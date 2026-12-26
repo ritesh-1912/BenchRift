@@ -1,0 +1,181 @@
+// Persist only user choices. The renderer and simulation never share mutable state.
+export const names = {
+  client: 'Client',
+  api: 'API server',
+  cache: 'Price cache',
+  db: 'Database',
+  balance: 'Load balancer',
+  queue: 'Message queue',
+  worker: 'Worker',
+  reply: 'Response',
+}
+export type Kind = keyof typeof names
+export const kinds = Object.keys(names) as Kind[]
+export type Part = {
+  id: string
+  kind: Kind
+  name: string
+  x: number
+  y: number
+  rate: number
+  hits: number
+  buffer: number
+  outage: boolean
+}
+export type Port = 'out' | 'hit' | 'miss'
+export type Wire = { from: string; to: string; port: Port }
+export type Graph = { name: string; parts: Part[]; wires: Wire[] }
+export const traffic = {
+  steady: 'Steady',
+  burst: 'Late burst',
+  ramp: 'Ramp up',
+  spike: 'Mid-sale spike',
+}
+export type Load = { count: number; pattern: keyof typeof traffic }
+export type Project = { version: 1; name: string; load: Load; graphs: Graph[] }
+export const maxParts = 30,
+  maxWires = 100,
+  maxGraphs = 6
+export const uid = () => crypto.randomUUID()
+export const wireId = (w: Wire) => [w.from, w.port, w.to].join(':')
+export const maxRate = (k: Kind) => (k === 'api' ? 1000 : 500)
+export const processing = (k: Kind) => ['api', 'db', 'queue', 'worker'].includes(k)
+export function part(kind: Kind, x: number, y: number, name = names[kind]): Part {
+  return {
+    id: uid(),
+    kind,
+    x,
+    y,
+    name,
+    rate: kind === 'db' ? 80 : kind === 'worker' ? 60 : 200,
+    hits: 65,
+    buffer: 50,
+    outage: false,
+  }
+}
+export function wire(a: Part, b: Part, port: Port = 'out'): Wire {
+  return { from: a.id, to: b.id, port }
+}
+export function ports(k: Kind): Port[] {
+  return k === 'reply' ? [] : k === 'cache' ? ['hit', 'miss'] : ['out']
+}
+
+export function connectionError(g: Graph, w: Wire) {
+  if (g.wires.length >= maxWires) return 'Each design supports up to 100 connections.'
+  const a = g.parts.find((n) => n.id === w.from),
+    b = g.parts.find((n) => n.id === w.to)
+  if (!a || !b) return 'Choose two components on this canvas.'
+  if (a === b) return 'A component cannot send a request to itself.'
+  if (b.kind === 'client' || !ports(a.kind).includes(w.port))
+    return 'Connect an output to an input.'
+  if (w.port === 'hit' && b.kind !== 'reply')
+    return 'A cache hit already has the answer. Connect Hit to a Response.'
+  if (w.port === 'miss' && b.kind === 'reply')
+    return 'A miss needs a lookup. Connect Miss to a database or server.'
+  if (a.kind === 'balance' && !['db', 'api', 'worker'].includes(b.kind))
+    return 'Split traffic between servers, workers or databases.'
+  if (a.kind === 'client' && b.kind === 'reply')
+    return 'Add a processing step between the client and response.'
+  const outgoing = g.wires.filter((e) => e.from === a.id && e.port === w.port)
+  if (outgoing.some((e) => e.to === b.id)) return 'These ports are already connected.'
+  if (outgoing.length && a.kind !== 'balance')
+    return 'This output is in use. Select the line to insert a component or remove it first.'
+  const pending = [b.id],
+    seen = new Set<string>()
+  while (pending.length) {
+    const id = pending.pop()!
+    if (id === a.id) return 'This would send requests in a loop. Connect toward a response instead.'
+    if (seen.has(id)) continue
+    seen.add(id)
+    for (const edge of g.wires) if (edge.from === id) pending.push(edge.to)
+  }
+  return ''
+}
+export function problems(g: Graph): string[] {
+  const list: string[] = []
+  if (!g.parts.some((n) => n.kind === 'client')) list.push('Add a Client to send requests.')
+  if (!g.parts.some((n) => n.kind === 'reply'))
+    list.push('Add a Response to collect finished requests.')
+  for (const n of g.parts) {
+    if (n.kind !== 'client' && !g.wires.some((w) => w.to === n.id))
+      list.push(n.name + ' needs an incoming connection.')
+    const outputs = g.wires.filter((w) => w.from === n.id)
+    for (const port of ports(n.kind))
+      if (!outputs.some((w) => w.port === port))
+        list.push('Connect ' + n.name + '’s ' + (port === 'out' ? 'output' : port + ' path') + '.')
+    if (n.kind === 'balance' && outputs.length === 1)
+      list.push('Give ' + n.name + ' a second destination to split traffic.')
+  }
+  return list
+}
+
+export function insert(g: Graph, w: Wire, n: Part): Graph {
+  const a = g.parts.find((p) => p.id === w.from)!,
+    b = g.parts.find((p) => p.id === w.to)!
+  const next = { ...g, parts: [...g.parts, n], wires: g.wires.filter((e) => e !== w) }
+  const links = [wire(a, n, w.port), wire(n, b, n.kind === 'cache' ? 'miss' : 'out')]
+  const reply = g.parts.find((p) => p.kind === 'reply')
+  if (n.kind === 'cache' && reply) links.push(wire(n, reply, 'hit'))
+  for (const l of links) {
+    const message = connectionError(next, l)
+    if (message) throw new Error(message)
+    next.wires.push(l)
+  }
+  return next
+}
+
+const integer = (n: number, lo: number, hi: number) => Number.isInteger(n) && n >= lo && n <= hi
+const label = (v: string) => typeof v === 'string' && v.length <= 60 && !!v.trim()
+export function parseProject(json: string): Project {
+  if (json.length > 250000) throw Error('File is too large.')
+  const p = JSON.parse(json) as Project
+  const fail = () => {
+    throw Error('Invalid Benchrift Studio project. Check the version, components and connections.')
+  }
+  if (
+    p?.version !== 1 ||
+    !label(p.name) ||
+    !integer(p.load?.count, 10, 500) ||
+    typeof p.load.pattern !== 'string' ||
+    !Object.hasOwn(traffic, p.load.pattern) ||
+    !Array.isArray(p.graphs) ||
+    !integer(p.graphs.length, 1, maxGraphs)
+  )
+    fail()
+  for (const g of p.graphs) {
+    if (
+      !label(g.name) ||
+      !Array.isArray(g.parts) ||
+      g.parts.length > maxParts ||
+      !Array.isArray(g.wires) ||
+      g.wires.length > maxWires
+    )
+      fail()
+    const ids = new Set<string>()
+    for (const n of g.parts) {
+      if (
+        typeof n.id !== 'string' ||
+        !/^[a-zA-Z0-9-]{1,64}$/.test(n.id) ||
+        Object.hasOwn(Object.prototype, n.id) ||
+        ids.has(n.id) ||
+        !kinds.includes(n.kind) ||
+        !label(n.name) ||
+        ![n.x, n.y].every((v) => Number.isFinite(v) && Math.abs(v) <= 100000) ||
+        !integer(n.rate, 10, maxRate(n.kind)) ||
+        n.rate % 10 ||
+        !integer(n.hits, 0, 100) ||
+        !integer(n.buffer, 1, 500) ||
+        typeof n.outage !== 'boolean'
+      )
+        fail()
+      ids.add(n.id)
+    }
+    for (const k of ['client', 'reply']) if (g.parts.filter((n) => n.kind === k).length > 1) fail()
+    const checked: Graph = { ...g, wires: [] }
+    for (const w of g.wires) {
+      if (connectionError(checked, w)) fail()
+      checked.wires.push(w)
+    }
+  }
+  return p
+}
