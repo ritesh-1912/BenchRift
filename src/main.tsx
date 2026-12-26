@@ -341,6 +341,13 @@ function App() {
                   per step. The rest wait. Use the timeline to follow a request until it finishes or
                   gets dropped.
                 </p>
+                <h3>Practice a failure</h3>
+                <p>
+                  Start Database Down in Studio or open Failure Lab on a connected design. The
+                  guided run pauses at 600 ms. Trace shoppers #41 and #42, then select Restore now.
+                  Open Incident report to compare the original failure with your recovery. Export
+                  the report before leaving the lab.
+                </p>
                 <h3>Keep a copy</h3>
                 <p>
                   Studio saves projects in this browser. Export a JSON file to move a project to

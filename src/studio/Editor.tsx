@@ -12,7 +12,9 @@ import {
   Trash2,
   Pencil,
   Workflow,
+  Activity,
 } from 'lucide-react'
+import { FailureLab } from './FailureLab'
 import { NameField } from './Parts'
 import { Diagram } from './Diagram'
 import { Traffic, Replay, Compare } from './Replay'
@@ -28,6 +30,7 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
   const [past, undoStack] = useState<Snapshot[]>([]),
     [future, redoStack] = useState<Snapshot[]>([])
   const [saved, status] = useState(true)
+  const [lab, setLab] = useState(false)
   const [compare, show] = useState(false)
   const [tick, setTick] = useState(saleEnd),
     [playing, play] = useState(false)
@@ -98,6 +101,7 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
     if (tick >= saleEnd) setTick(0)
     play(true)
   }
+  if (lab) return <FailureLab graph={g} load={project.load} exit={() => setLab(false)} />
   return (
     <main
       className="br-studio st-editor"
@@ -174,6 +178,21 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
               {project.graphs.length === maxGraphs ? '6 design limit' : 'Fork'}
             </button>
           </div>
+          {!compare && (
+            <button
+              className="btn fl-open"
+              disabled={!run}
+              title={issues[0]}
+              onClick={() => {
+                play(false)
+                setLab(true)
+                window.scrollTo(0, 0)
+              }}
+            >
+              <Activity />
+              Failure Lab
+            </button>
+          )}
           {compare ? (
             <button className="btn" onClick={() => open(index)}>
               <Workflow />

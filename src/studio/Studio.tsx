@@ -8,10 +8,12 @@ import {
   Trash2,
   PanelsTopLeft,
   Clock3,
+  Activity,
 } from 'lucide-react'
 import { templates, createProject, type Template } from './templates'
 import { parseProject, uid, type Project } from './graph'
 import { recent, read, save, remove, download } from './projects'
+import { FailureLab } from './FailureLab'
 import { Editor } from './Editor'
 import { Glyph } from './Parts'
 import '@xyflow/react/dist/style.css'
@@ -44,6 +46,7 @@ function Preview({ type }: { type: Template }) {
   )
 }
 export default function Studio({ id }: { id?: string }) {
+  const [guided] = useState(() => (id === 'database-down' ? createProject('sale') : null))
   const [initial] = useState(() => (id ? read(id)?.project : undefined))
   const [list, setList] = useState(() => (initial ? [] : recent()))
   const [message, setMessage] = useState(
@@ -57,6 +60,17 @@ export default function Studio({ id }: { id?: string }) {
     save(id, project)
     location.hash = 'studio/' + id
   }
+  if (guided)
+    return (
+      <FailureLab
+        graph={guided.graphs[1]}
+        load={guided.load}
+        guided
+        exit={() => {
+          location.hash = 'studio'
+        }}
+      />
+    )
   if (initial && id) return <Editor id={id} initial={initial} />
   return (
     <main className="wrap br-studio st-home">
@@ -113,6 +127,19 @@ export default function Studio({ id }: { id?: string }) {
           </button>
         ))}
       </div>
+      <a className="fl-launch" href="#studio/database-down">
+        <span className="fl-symbol">
+          <Activity />
+        </span>
+        <span>
+          <small>Failure Lab · Guided incident</small>
+          <strong>Database Down</strong>
+          <span>Keep a flash sale running while the database is offline.</span>
+        </span>
+        <b>
+          Start incident <ArrowUpRight />
+        </b>
+      </a>
       <h2>
         <Clock3 />
         Recent projects

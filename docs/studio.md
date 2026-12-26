@@ -19,6 +19,10 @@ Studio lets you ask one question at a time about a system. Start with **What wou
 
 The database can handle 80 lookups per second, so it has eight slots in each 100 ms step. In the burst, B answers 65 searches from saved prices and finishes eight more in the database. That leaves 27 shoppers waiting. The cache helps when people ask for the same thing. A real store would also need a way to keep those prices current.
 
+## Practice recovery
+
+Choose **Failure Lab** to test an incident on your current design, or open [Database Down](failure-lab.md) from the Studio gallery for a guided first run. Lab controls leave your saved project unchanged.
+
 ## Draw your own route
 
 Choose **Blank project**. Add **Client**, **API server** and **Response**. Drag a line from each right-hand output dot to the next input. On a phone, tap a component in the scrolling library to place it, select the sending component in the inspector and choose **Connect to…**. Use **Zoom to selected component** to read a small card and **Fit design** to see the whole route again.

@@ -1,3 +1,4 @@
+import { checkFailureLab } from './failure.mjs'
 import { checkStudio } from './studio.mjs'
 import { checkCanvas } from './canvas.mjs'
 import { readFile } from 'node:fs/promises'
@@ -204,6 +205,7 @@ try {
     assert.equal(await page.locator('.evidence').count(), 0)
   }
   await checkStudio(page, switchTheme)
+  await checkFailureLab(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

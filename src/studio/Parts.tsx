@@ -101,24 +101,46 @@ export function Library({ g, add }: { g: Graph; add: (k: Kind) => void }) {
     </div>
   )
 }
-export type BlockNode = Node<{ n: Part; stat?: Stats; trace: boolean; top: boolean }, 'block'>
-export function Block({ data: { n, stat: s, trace, top } }: NodeProps<BlockNode>) {
+export type BlockNode = Node<
+  {
+    n: Part
+    stat?: Stats
+    incident?: { state: string; fault: string; boost: boolean }
+    trace: boolean
+    top: boolean
+  },
+  'block'
+>
+export function Block({ data: { n, stat: s, trace, top, incident } }: NodeProps<BlockNode>) {
   const refresh = useUpdateNodeInternals()
   useEffect(() => {
     refresh(n.id)
   }, [top, n.id, refresh])
   const cache = n.kind === 'cache'
-  const subtitle = processing(n.kind)
-    ? n.rate + ' / sec'
-    : cache
-      ? n.hits + '% hits'
-      : n.kind === 'client'
-        ? 'Traffic source'
-        : n.kind === 'reply'
-          ? 'Completed'
-          : 'Round robin'
+  const active = incident?.state === 'Active'
+  const boosted = incident?.boost && ['Restored', 'Catching up'].includes(incident.state)
+  const subtitle = active
+    ? incident.fault
+    : boosted
+      ? n.rate * 2 + ' / sec · 2×'
+      : processing(n.kind)
+        ? n.rate + ' / sec'
+        : cache
+          ? n.hits + '% hits'
+          : n.kind === 'client'
+            ? 'Traffic source'
+            : n.kind === 'reply'
+              ? 'Completed'
+              : 'Round robin'
   return (
-    <div className={'st-block' + (trace ? ' traced' : '')} style={tint(n.kind)}>
+    <div
+      className={
+        'st-block' +
+        (trace ? ' traced' : '') +
+        (active ? ' fl-fault' : incident?.state === 'Catching up' ? ' fl-recovering' : '')
+      }
+      style={tint(n.kind)}
+    >
       {n.kind !== 'client' && (
         <Handle type="target" id="in" position={top ? Position.Top : Position.Left} />
       )}
@@ -134,17 +156,21 @@ export function Block({ data: { n, stat: s, trace, top } }: NodeProps<BlockNode>
           {s?.sent ?? 0} {cache ? 'routed' : n.kind === 'reply' ? 'done' : 'sent'}
         </span>
         <b className={s?.offline || s?.waiting.length || s?.dropped ? 'warn' : ''}>
-          {s?.offline
-            ? 'Offline'
-            : s?.waiting.length
-              ? s.waiting.length + ' waiting'
-              : s?.dropped
-                ? s.dropped + ' lost'
-                : cache
-                  ? (s?.hits ?? 0) + ' hits'
-                  : s?.sent
-                    ? 'Active'
-                    : 'Ready'}
+          {incident && s?.waiting.length
+            ? s.waiting.length + ' waiting'
+            : active
+              ? incident.fault
+              : s?.offline && !incident
+                ? 'Offline'
+                : s?.waiting.length
+                  ? s.waiting.length + ' waiting'
+                  : s?.dropped
+                    ? s.dropped + ' lost'
+                    : cache
+                      ? (s?.hits ?? 0) + ' hits'
+                      : s?.sent
+                        ? 'Active'
+                        : 'Ready'}
         </b>
       </div>
       {ports(n.kind).map((p) => (

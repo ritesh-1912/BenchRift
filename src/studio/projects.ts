@@ -51,12 +51,15 @@ export function remove(id: string) {
   return true
 }
 export function download(project: Project) {
+  downloadJSON(project, project.name)
+}
+export function downloadJSON(data: unknown, name: string) {
   const a = document.createElement('a')
   const url = URL.createObjectURL(
-    new Blob([JSON.stringify(project, null, 2)], { type: 'application/json' }),
+    new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),
   )
   a.href = url
-  a.download = project.name + '.json'
+  a.download = name + '.json'
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }

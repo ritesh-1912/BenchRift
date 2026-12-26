@@ -4,7 +4,7 @@
 
 Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, run real DuckDB-Wasm product lookups on your device in **Benchmark**, follow the same shopper through two designs in **Canvas**, or build and compare your own architectures in **Studio**.
 
-[Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
+[Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
 
 ![Benchrift search playground with three latency curves and workload controls](docs/playground.png)
 
@@ -26,6 +26,14 @@ Open **Studio → Flash Sale Replay**. Fork the cached design, change the cache 
 [Step-by-step Studio experiment and code tour](docs/studio.md)
 
 ![Editable Flash Sale Replay in Benchrift Studio](docs/studio.png)
+
+## Practice recovering from an outage
+
+Open **Studio → Database Down** and select **Run incident**. At the guided pause, compare shoppers #41 and #42. Restore the database early and open **Incident report** to see how long the queue took to clear. Open **Failure Lab** on your own connected designs to schedule failures, inject them during playback or try a recovery with double capacity.
+
+[Failure Lab guide and example results](docs/failure-lab.md)
+
+![Database Down with a live request trace and a timeline of waiting requests](docs/database-down.png)
 
 ## Your first Playground experiment
 

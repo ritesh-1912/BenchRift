@@ -29,7 +29,14 @@ const nodeTypes = { block: Block }
 const fit = { padding: { x: '5%', y: 58 }, maxZoom: 1.15 } as const
 type Props = {
   g: Graph
-  change: (g: Graph) => void
+  change?: (g: Graph) => void
+  lab?: {
+    target: string
+    select: (id: string) => void
+    state: string
+    fault: string
+    boost: boolean
+  }
   frame?: Run['frames'][number]
   trace?: Trace
   playing: boolean
@@ -43,10 +50,11 @@ export function Diagram(props: Props) {
     </ReactFlowProvider>
   )
 }
-function Board({ g, change, frame, trace, playing, issues, tick }: Props) {
-  const [selected, select] = useState(
+function Board({ g, change, lab, frame, trace, playing, issues, tick }: Props) {
+  const [picked, select] = useState(
     () => g.parts.find((n) => n.kind === 'cache')?.id ?? g.parts[1]?.id ?? '',
   )
+  const selected = lab?.target ?? picked
   const [message, inform] = useState('')
   const [hover, highlight] = useState('')
   const [moving, move] = useState<Record<string, XYPosition>>({})
@@ -67,7 +75,7 @@ function Board({ g, change, frame, trace, playing, issues, tick }: Props) {
   }
   function commit(next: Graph, id: string) {
     focus(id)
-    change(next)
+    change?.(next)
   }
   function edit(n: Part) {
     commit({ ...g, parts: g.parts.map((p) => (p.id === n.id ? n : p)) }, n.id)
@@ -140,6 +148,7 @@ function Board({ g, change, frame, trace, playing, issues, tick }: Props) {
     data: {
       n,
       stat: frame?.stats[n.id],
+      incident: lab && n.id === lab.target ? lab : undefined,
       trace: !!path?.some((v) => v.part === n.id),
       top: links.some((w) => w.port === 'miss' && w.to === n.id),
     },
@@ -151,26 +160,36 @@ function Board({ g, change, frame, trace, playing, issues, tick }: Props) {
       hover === id ||
       selected === id ||
       path?.some((v) => v.via === id && v.exit !== undefined && v.exit <= tick)
-    const color = marked
-      ? 'var(--purple)'
-      : w.port === 'hit'
-        ? 'var(--cache)'
-        : w.port === 'miss'
-          ? 'var(--scan)'
-          : 'var(--st-wire)'
+    const blocked =
+      lab?.state === 'Active' &&
+      w.from === lab.target &&
+      (lab.fault === 'Offline' || (lab.fault === 'Bypassed' && w.port === 'hit'))
+    const color = blocked
+      ? 'var(--fl-red)'
+      : marked
+        ? 'var(--purple)'
+        : w.port === 'hit'
+          ? 'var(--cache)'
+          : w.port === 'miss'
+            ? 'var(--scan)'
+            : 'var(--st-wire)'
     return {
       id,
       source: w.from,
       sourceHandle: w.port,
       target: w.to,
       targetHandle: 'in',
-      animated: playing && count > 0,
+      animated: !blocked && playing && count > 0,
       interactionWidth: 28,
       ariaLabel:
         g.parts.find((p) => p.id === w.from)?.name +
         ' to ' +
         g.parts.find((p) => p.id === w.to)?.name,
-      style: { stroke: color, strokeWidth: marked ? 3.5 : 2 },
+      style: {
+        strokeDasharray: blocked ? '5 6' : undefined,
+        stroke: color,
+        strokeWidth: marked ? 3.5 : 2,
+      },
       markerEnd: { type: MarkerType.ArrowClosed, color, width: 16, height: 16 },
     }
   })
@@ -192,17 +211,19 @@ function Board({ g, change, frame, trace, playing, issues, tick }: Props) {
   }
   return (
     <div className="st-work">
-      <Library g={g} add={(k) => add(k)} />
+      {!lab && <Library g={g} add={(k) => add(k)} />}
       <div
         ref={board}
         className="st-board"
         onDragOver={(e) => {
+          if (lab) return
           e.preventDefault()
           e.dataTransfer.dropEffect = 'copy'
           highlight(edgeAt(e.clientX, e.clientY))
         }}
         onDragLeave={() => highlight('')}
         onDrop={(e) => {
+          if (lab) return
           e.preventDefault()
           highlight('')
           const w = links.find((w) => wireId(w) === edgeAt(e.clientX, e.clientY))
@@ -218,6 +239,10 @@ function Board({ g, change, frame, trace, playing, issues, tick }: Props) {
           nodes={nodes}
           edges={edges}
           nodeTypes={nodeTypes}
+          nodesDraggable={!lab}
+          nodesConnectable={!lab}
+          edgesFocusable={!lab}
+          elementsSelectable={!lab}
           fitView
           fitViewOptions={fit}
           nodeExtent={[
@@ -229,6 +254,7 @@ function Board({ g, change, frame, trace, playing, issues, tick }: Props) {
           deleteKeyCode={null}
           multiSelectionKeyCode={null}
           onNodesChange={(changes) => {
+            if (lab) return
             for (const c of changes) {
               if (c.type === 'position' && c.position) {
                 if (c.dragging) move({ [c.id]: c.position })
@@ -242,7 +268,7 @@ function Board({ g, change, frame, trace, playing, issues, tick }: Props) {
               if (c.type === 'select' && c.selected) focus(c.id)
             }
           }}
-          onNodeClick={(_, n) => focus(n.id)}
+          onNodeClick={(_, n) => (lab ? lab.select(n.id) : focus(n.id))}
           onEdgeClick={(_, e) => focus(e.id)}
           onPaneClick={() => focus('')}
           onConnect={(c) =>
@@ -253,13 +279,23 @@ function Board({ g, change, frame, trace, playing, issues, tick }: Props) {
         </ReactFlow>
         {!nodes.length && <p className="st-empty">Add a Client to begin</p>}
         <div className={'st-health' + (note ? ' warn' : '')} role="status">
-          {note ? <TriangleAlert /> : <CheckCircle2 />}
-          {note ||
-            (playing
-              ? 'Replaying · ' + (tick / 10).toFixed(1) + ' s'
-              : tick === 10
-                ? 'Ready to replay'
-                : 'Paused · ' + (tick / 10).toFixed(1) + ' s')}
+          {lab ? (
+            <>
+              <span className="fl-dot" />
+              {lab.state}
+            </>
+          ) : note ? (
+            <TriangleAlert />
+          ) : (
+            <CheckCircle2 />
+          )}
+          {!lab &&
+            (note ||
+              (playing
+                ? 'Replaying · ' + (tick / 10).toFixed(1) + ' s'
+                : tick === 10
+                  ? 'Ready to replay'
+                  : 'Paused · ' + (tick / 10).toFixed(1) + ' s'))}
         </div>
         <div className="st-zoom">
           <button className="icon" aria-label="Zoom out" onClick={() => flow.zoomOut()}>
@@ -282,12 +318,14 @@ function Board({ g, change, frame, trace, playing, issues, tick }: Props) {
           </button>
         </div>
       </div>
-      {frame && (
+      {!lab && frame && (
         <div className="st-summary">
           {frame.complete} done · {frame.waiting} waiting · {frame.dropped} dropped
         </div>
       )}
-      <Inspector {...{ g, selected, edit, connect, remove, insert: add }} select={focus} />
+      {!lab && (
+        <Inspector {...{ g, selected, edit, connect, remove, insert: add }} select={focus} />
+      )}
     </div>
   )
 }
