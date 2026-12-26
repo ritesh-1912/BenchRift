@@ -1,0 +1,30 @@
+# Benchrift · product blueprint
+
+**Which implementation fits today, and when should we change it?**
+
+A small store is growing. Its developer wants search to feel quick during a sale. Adding a cache might help, but it also introduces new infrastructure and can show old prices. Benchrift should help that developer decide whether the extra work is justified.
+
+## First visit through return visit
+
+1. **Open the playground.** No account, installation or repository access. One store and three strategies are already running in a browser model. A shared URL opens the same assumptions.
+2. **Define success.** Choose a response time target. In this example the goal concerns the average response, so it says little about the slowest customers.
+3. **Explore growth.** Change requests per second or select a point on the chart. Change catalog size and the fraction of searches answered by cache. Hold the other inputs constant to understand cause and effect.
+4. **Choose a strategy.** Compare scanning, indexing and caching on top of an index. Highlight the simplest option that meets the target. Show when it stops qualifying, or say when nothing works. Give the fastest option no special preference.
+5. **Inspect evidence.** Open any strategy to see its request path, assumptions, costs and modeled limit. Read the guide before relying on an estimate.
+6. **Save and share.** Store a snapshot on this browser or share a versioned link containing only the inputs. A colleague can change the inputs without editing the original. A returning visitor can reopen a saved run or remove it.
+7. **Come back after growth.** Replay the original assumptions and adjust the traffic. Compare recommendations. This is a manual review today.
+
+## A design question before every feature
+
+Does it help someone choose, explain or revisit an engineering decision? A single clear example is more useful here than many disconnected dashboards. The two paths of the logo stand for alternative implementations. The chart and cards share the same colors and ordering.
+
+## From simulator to engineering decision platform
+
+- **Phase 1 · modeled playground.** Free static site. Test whether a beginner can explain why the fastest option can be unnecessary and find the traffic level where the recommendation changes.
+- **Phase 2 · measured experiments.** Begin with curated implementations, fixed datasets and independent correctness checks. Run one at a time on the same device, warm up, repeat, and publish the environment and variation. Mark measurements separately from estimates. Never extrapolate a browser measurement into server capacity.
+- **Phase 3 · local repository runner.** With explicit permission, use a selected revision and generate competing patches in separate environments. Keep the test criteria outside agent control. Show changes, failed checks and reproducible reports. Require review before applying a patch.
+- **Phase 4 · hosted agents.** Only after validating demand and cost, add strong isolation, permissions, time and spend limits, cleanup, and opt-in monitoring to revisit a decision. Charge for hosted execution. Keep the educational playground independent of paid capacity.
+
+## How to validate the idea
+
+Give five developers a task. “At 600 requests per second, do we need caching? What if traffic doubles? What if almost nobody repeats a search?” Observe whether they can justify a decision and describe which evidence is missing. Ask what they would want to measure in their own application. No telemetry or accounts are required.
