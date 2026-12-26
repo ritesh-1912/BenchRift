@@ -165,10 +165,10 @@ nav button {
   height: 100%;
   position: relative;
 }
-nav a {
+nav a[aria-current] {
   color: var(--purple);
 }
-nav a:after {
+nav a[aria-current]:after {
   content: '';
   position: absolute;
   bottom: -1px;

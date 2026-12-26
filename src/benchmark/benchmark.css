@@ -1,0 +1,309 @@
+.bench .intro .badge {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.bench .panel p,
+.setup > span,
+.localNote,
+.evidence .panelTitle span {
+  color: var(--sub);
+  line-height: 1.6;
+  font-size: 14px;
+}
+.bench .panel > p {
+  margin: 8px 0 16px;
+}
+.comparison,
+.setup {
+  display: flex;
+  flex-direction: column;
+}
+.method,
+.localNote,
+.verified,
+.rounds,
+.evidence summary {
+  display: flex;
+  align-items: center;
+}
+.method {
+  border-top: 1px solid var(--edge);
+  flex: 1;
+  gap: 16px;
+  padding: 20px 0;
+}
+.method .glyph {
+  height: 42px;
+  width: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+.method .glyph svg {
+  height: 22px;
+  width: 22px;
+}
+.methodInfo {
+  flex: 1;
+  min-width: 0;
+}
+.bench .method p {
+  font-size: 13px;
+  margin-top: 5px;
+}
+.pathSketch {
+  width: 28%;
+  height: auto;
+  max-width: 168px;
+  color: var(--tone);
+}
+.timeBar {
+  margin-top: 12px;
+  background: var(--rail);
+  height: 8px;
+  border-radius: 10px;
+}
+.timeBar div {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 60%, transparent), var(--tone));
+  border-radius: inherit;
+  height: 100%;
+  min-width: 2px;
+}
+.method strong {
+  font: 530 21px Mono;
+  letter-spacing: -1px;
+  text-align: right;
+  min-width: 122px;
+}
+.method small {
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--sub);
+}
+.verified,
+.localNote {
+  gap: 8px;
+}
+.verified {
+  color: var(--cache);
+  font-size: 13px;
+}
+.localNote {
+  border-top: 1px solid var(--edge);
+  padding-top: 16px;
+}
+.localNote svg {
+  color: var(--purple);
+}
+.setup fieldset {
+  min-inline-size: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+.setup .field {
+  margin: 22px 0;
+}
+.rounds {
+  margin: 10px 0 18px;
+  gap: 6px;
+}
+.rounds button {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  height: 35px;
+  flex: 1;
+  color: var(--sub);
+}
+.rounds button[aria-pressed='true'] {
+  color: var(--purple);
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.setup > span {
+  font-size: 13px;
+}
+.setup .btn {
+  margin-top: 12px;
+  width: 100%;
+}
+.setup progress {
+  width: 100%;
+  height: 20px;
+  accent-color: var(--purple);
+}
+.setup :disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.evidence {
+  margin-top: 20px;
+}
+.evidence details {
+  border-top: 1px solid var(--edge);
+}
+.evidence summary {
+  justify-content: space-between;
+  font-weight: 550;
+  color: var(--text);
+  padding: 15px 0;
+  list-style: none;
+}
+.evidence summary::-webkit-details-marker {
+  display: none;
+}
+.evidence details[open] summary svg {
+  transform: rotate(180deg);
+}
+.evidence table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 14px 0;
+}
+.evidence th,
+.evidence td {
+  font-size: 13px;
+  text-align: right;
+  padding: 10px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--edge);
+}
+.evidence th {
+  font-weight: 500;
+  color: var(--sub);
+}
+.evidence th:first-child {
+  text-align: left;
+}
+.evidence td {
+  font-family: Mono;
+}
+.evidence a {
+  color: var(--purple);
+  margin-bottom: 18px;
+}
+.evidence pre {
+  white-space: pre;
+  overflow: auto;
+  max-height: 360px;
+  display: block;
+  line-height: 1.6;
+}
+.bench footer a {
+  font-weight: 480;
+}
+@media (max-width: 900px) {
+  nav {
+    gap: 17px;
+  }
+}
+@media (max-width: 760px) {
+  .method {
+    gap: 12px;
+    padding: 16px 0;
+  }
+  .method strong {
+    min-width: 88px;
+    font-size: 16px;
+  }
+  .method .glyph {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+  .method .glyph svg {
+    height: 18px;
+    width: 18px;
+  }
+  .pathSketch {
+    width: 25%;
+  }
+  .verified {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .verified svg {
+    width: 15px;
+  }
+  .bench .intro .title {
+    flex-wrap: wrap;
+  }
+  .bench .intro .badge {
+    font-size: 11px;
+  }
+  .bench .method h3 {
+    font-size: 14px;
+  }
+  .bench .panel p,
+  .localNote {
+    font-size: 13px;
+  }
+  .bench .method p {
+    font-size: 12px;
+  }
+  .evidence th,
+  .evidence td {
+    font-size: 12px;
+    padding: 8px 4px;
+  }
+}
+@media (max-width: 560px) {
+  nav {
+    gap: 8px;
+  }
+  nav a,
+  nav button {
+    font-size: 12px;
+  }
+  nav svg {
+    display: none;
+  }
+  .bench .method {
+    gap: 9px;
+  }
+  .bench .panelTitle {
+    flex-wrap: wrap;
+  }
+  .bench .title h1 {
+    font-size: clamp(19px, 5.5vw, 26px);
+  }
+  .method strong {
+    min-width: auto;
+    letter-spacing: -0.5px;
+  }
+  .bench .panel p {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 370px) {
+  nav a,
+  nav button {
+    font-size: 11px;
+    gap: 2px;
+  }
+  nav small {
+    font-size: 10px;
+    padding: 1px 2px;
+  }
+  .pathSketch {
+    display: none;
+  }
+  .evidence th,
+  .evidence td {
+    font-size: 11px;
+    padding: 6px 2px;
+  }
+}
+.resultArea {
+  min-width: 0;
+  scroll-margin-top: 12px;
+}
+.comparison {
+  height: 100%;
+}
+@media (max-width: 940px) {
+  .bench .setup {
+    grid-row: 1;
+  }
+}

@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 import { preview } from 'vite'
@@ -12,6 +13,8 @@ try {
   const page = await context.newPage()
   page.setDefaultTimeout(5000)
   const errors = []
+  const assets = []
+  context.on('request', (req) => assets.push(req.url()))
   page.on('pageerror', (e) => errors.push(e.message))
   const button = (name) => page.getByRole('button', { name, exact: true })
   async function expectText(css, expected) {
@@ -78,6 +81,84 @@ try {
     }
     console.log('Journey and automated accessibility checks passed at ' + width + 'px')
   }
+  // The playground must not load the engine. Every run uses local assets only.
+  await page.goto(server.resolvedUrls.local[0])
+  await page.getByRole('link', { name: 'Benchmark', exact: true }).click()
+  await page.waitForSelector('.bench')
+  assert.equal(
+    assets.some((url) => url.endsWith('.wasm')),
+    false,
+  )
+  await button('Guide').click()
+  await expectText('dialog', 'Benchmark guide')
+  await button('Close').click()
+
+  // Pause the first database fetch to make cancellation deterministic.
+  let resume
+  const waiting = new Promise((resolve) => {
+    resume = resolve
+  })
+  await context.route(
+    '**/*.wasm',
+    async (route) => {
+      await waiting
+      await route.continue().catch(() => {})
+    },
+    { times: 1 },
+  )
+  const started = context.waitForEvent('request', (req) => req.url().endsWith('.wasm'))
+  await button('Run benchmark').click()
+  await started
+  await button('Cancel run').click()
+  resume()
+  await expectText('.bench [role=alert]', 'cancelled')
+  assert.equal(await page.locator('.evidence').count(), 0)
+
+  for (const width of [1360, 390]) {
+    await page.setViewportSize({ width, height: 870 })
+    await button('Reset').click()
+    if (width === 390) {
+      await page.locator('#bench-rows').press('Home')
+      await page.locator('#bench-hits').press('Home')
+      await button('3').click()
+    }
+    await button('Run benchmark').click()
+    await page.waitForSelector('.evidence, .bench [role=alert]', { timeout: 30000 })
+    assert.equal(await page.locator('.bench [role=alert]').count(), 0)
+    await expectText(
+      '.localNote',
+      width === 390 ? '180 prices verified · 0 cache hits' : '360 prices verified · 78 cache hits',
+    )
+    for (const text of ['Round timings', 'Compare with the simulator', 'SQL and query plans']) {
+      await page.getByText(text, { exact: true }).click()
+    }
+    await expectText('.evidence', 'Sequential Scan')
+    await expectText('.evidence', 'Index Scan')
+    assert.equal(await page.evaluate(() => document.body.scrollWidth), width)
+    const downloading = page.waitForEvent('download')
+    await button('Export JSON').click()
+    const file = await downloading
+    const data = JSON.parse(await readFile(await file.path(), 'utf8'))
+    assert.equal(data.config.rows, width === 390 ? 100000 : 1000000)
+    for (const samples of Object.values(data.samples)) {
+      assert.equal(samples.length, data.config.rounds)
+      assert.ok(samples.every((ms) => Number.isFinite(ms) && ms >= 0))
+    }
+    console.log('Verified DuckDB', data.engine, data.config, data.checked, 'lookups')
+    for (const theme of ['Light', 'Dark']) {
+      await button(theme + ' mode').click()
+      const { violations } = await new AxeBuilder({ page }).analyze()
+      assert.deepEqual(
+        violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+        [],
+      )
+    }
+    await page.locator('#bench-hits').press('End')
+    assert.equal(await page.locator('.evidence').count(), 0)
+  }
+  assert.ok(
+    assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
+  )
   assert.deepEqual(errors, [])
 } finally {
   await browser?.close()

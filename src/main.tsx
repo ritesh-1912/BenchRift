@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   FlaskConical,
+  Timer,
   Bookmark,
   BookOpen,
   Sun,
@@ -23,7 +24,9 @@ import { Controls, format } from './Controls'
 import { Details, Guide, Modal, icons } from './Details'
 import { defaults, decide, latency, strategies, names, type Strategy, type Inputs } from './model'
 import { encode, decode, readRuns, storageKey, type Run } from './runs'
+import { Benchmark, BenchmarkGuide } from './benchmark/Benchmark'
 import './styles.css'
+import './benchmark/benchmark.css'
 
 const titles = {
   ...names,
@@ -62,6 +65,15 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 }
 
 function App() {
+  const [bench, setBench] = useState(location.hash === '#benchmark')
+  useEffect(() => {
+    const sync = () => {
+      setBench(location.hash === '#benchmark')
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
   const [light, setLight] = useState(fetchLocal('theme') === 'light')
   const [input, setInput] = useState<Inputs>(initial ?? defaults)
   const [modal, open] = useState<Dialog | null>(null)
@@ -84,7 +96,10 @@ function App() {
   // Avoid hundreds of history updates during a single drag.
   useEffect(() => {
     if (!location.search && input === defaults) return
-    const timer = setTimeout(() => history.replaceState(null, '', encode(input)), 120)
+    const timer = setTimeout(
+      () => history.replaceState(null, '', encode(input) + location.hash),
+      120,
+    )
     return () => clearTimeout(timer)
   }, [input])
   const chart = { input, setRate: (traffic: number) => change({ ...input, traffic }) }
@@ -114,9 +129,13 @@ function App() {
             Benchrift
           </a>
           <nav>
-            <a href="#playground" aria-current="page">
+            <a href="#playground" aria-current={bench ? undefined : 'page'}>
               <FlaskConical />
               Playground
+            </a>
+            <a href="#benchmark" aria-current={bench ? 'page' : undefined}>
+              <Timer />
+              Benchmark
             </a>
             <button onClick={() => open('saved')}>
               <Bookmark />
@@ -155,7 +174,8 @@ function App() {
           </div>
         </div>
       </header>
-      <main id="playground" className="wrap">
+      <Benchmark active={bench} input={input} guide={() => open('guide')} />
+      <main id="playground" className="wrap" hidden={bench}>
         <div className="intro">
           <div>
             <div className="title">
@@ -260,9 +280,13 @@ function App() {
         </footer>
       </main>
       {modal && (
-        <Modal title={titles[modal]} wide={modal === 'graph'} close={() => open(null)}>
+        <Modal
+          title={modal === 'guide' && bench ? 'Benchmark guide' : titles[modal]}
+          wide={modal === 'graph'}
+          close={() => open(null)}
+        >
           {modal === 'graph' && <Chart {...chart} />}
-          {modal === 'guide' && <Guide />}
+          {modal === 'guide' && (bench ? <BenchmarkGuide /> : <Guide />)}
           {strategies.map(
             (key) => modal === key && <Details key={key} strategy={key} input={input} />,
           )}
@@ -291,7 +315,7 @@ function App() {
             <>
               <p>
                 {runs.length
-                  ? 'Saved on this browser. Select a run to restore it.'
+                  ? 'Playground simulations on this browser. Select a run to restore it.'
                   : 'No runs yet. Choose Save run in the playground to keep a snapshot on this browser.'}
               </p>
               {error && <p role="alert">{error}</p>}
@@ -300,6 +324,7 @@ function App() {
                   <button
                     onClick={() => {
                       change(run.input)
+                      if (bench) location.hash = 'playground'
                       open(null)
                     }}
                   >
