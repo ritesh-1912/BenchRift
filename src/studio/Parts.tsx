@@ -13,6 +13,8 @@ import {
   ArrowRight,
   SlidersHorizontal,
   Unplug,
+  ShieldCheck,
+  Repeat2,
 } from 'lucide-react'
 import { useUpdateNodeInternals, Handle, Position, type Node, type NodeProps } from '@xyflow/react'
 import {
@@ -105,13 +107,14 @@ export type BlockNode = Node<
   {
     n: Part
     stat?: Stats
+    retry?: { count: number; policy: string; limited: boolean }
     incident?: { state: string; fault: string; boost: boolean }
     trace: boolean
     top: boolean
   },
   'block'
 >
-export function Block({ data: { n, stat: s, trace, top, incident } }: NodeProps<BlockNode>) {
+export function Block({ data: { n, stat: s, trace, top, incident, retry } }: NodeProps<BlockNode>) {
   const refresh = useUpdateNodeInternals()
   useEffect(() => {
     refresh(n.id)
@@ -137,6 +140,7 @@ export function Block({ data: { n, stat: s, trace, top, incident } }: NodeProps<
       className={
         'st-block' +
         (trace ? ' traced' : '') +
+        (retry && s?.waiting.length ? ' rs-pressure' : '') +
         (active ? ' fl-fault' : incident?.state === 'Catching up' ? ' fl-recovering' : '')
       }
       style={tint(n.kind)}
@@ -159,7 +163,9 @@ export function Block({ data: { n, stat: s, trace, top, incident } }: NodeProps<
           {incident && s?.waiting.length
             ? s.waiting.length + ' waiting'
             : active
-              ? incident.fault
+              ? cache
+                ? (s?.hits ?? 0) + ' hits'
+                : 'Paused'
               : s?.offline && !incident
                 ? 'Offline'
                 : s?.waiting.length
@@ -173,6 +179,12 @@ export function Block({ data: { n, stat: s, trace, top, incident } }: NodeProps<
                         : 'Ready'}
         </b>
       </div>
+      {retry && (
+        <span className={'rs-badge' + (retry.limited ? ' guarded' : '')}>
+          {retry.limited ? <ShieldCheck /> : <Repeat2 />}
+          {retry.policy} · {retry.count} retries
+        </span>
+      )}
       {ports(n.kind).map((p) => (
         <Handle
           key={p}

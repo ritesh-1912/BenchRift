@@ -1,3 +1,4 @@
+import { checkRetryStorm } from './retry.mjs'
 import { checkFailureLab } from './failure.mjs'
 import { checkStudio } from './studio.mjs'
 import { checkCanvas } from './canvas.mjs'
@@ -206,6 +207,7 @@ try {
   }
   await checkStudio(page, switchTheme)
   await checkFailureLab(page, switchTheme)
+  await checkRetryStorm(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

@@ -348,6 +348,13 @@ function App() {
                   Open Incident report to compare the original failure with your recovery. Export
                   the report before leaving the lab.
                 </p>
+                <h3>Stop a retry storm</h3>
+                <p>
+                  Open Retry Storm and run the incident. A retry starts a second attempt for one
+                  shopper. At the first retry, choose Limited and fork the run. Compare the two
+                  outcomes in the resilience report. A timer asks for another attempt while a
+                  deadline ends the shopper’s wait.
+                </p>
                 <h3>Keep a copy</h3>
                 <p>
                   Studio saves projects in this browser. Export a JSON file to move a project to

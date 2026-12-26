@@ -49,3 +49,7 @@ The shaded band marks the failure. The solid line shows the waiting count across
 - [Model tests](../tests/failure.test.mjs) check the timing, recovery and request accounting. [Browser tests](../tests/failure.mjs) exercise the controls in Chrome and check accessibility and small screens.
 
 This is a teaching simulation. Traffic arrives for one second and processing can continue afterward. Each run has one failure and one optional recovery fork. The 2× choice models immediate extra capacity without provisioning time or cost. No real infrastructure is changed. Lab experiments are temporary and changing the setup clears the fork. Export your report before leaving. The report is separate from a Studio project file.
+
+## Next incident
+
+In [Retry Storm](retry-storm.md), a cache outage sends more work to a healthy database. Follow a shopper who asks twice and see how changing the retry rules during the outage affects everyone in line.

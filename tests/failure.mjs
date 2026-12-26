@@ -17,7 +17,7 @@ export async function checkFailureLab(page, switchTheme) {
     )
   }
   await page.setViewportSize({ width: 1360, height: 940 })
-  await page.locator('.fl-launch').click()
+  await page.locator('a[href="#studio/database-down"]').click()
   await button('Challenge').click()
   await field('Incident speed').selectOption('2')
   await button('Run incident').click()

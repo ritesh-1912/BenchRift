@@ -36,6 +36,7 @@ type Props = {
     state: string
     fault: string
     boost: boolean
+    retry?: { id: string; count: number; policy: string; limited: boolean }
   }
   frame?: Run['frames'][number]
   trace?: Trace
@@ -148,6 +149,7 @@ function Board({ g, change, lab, frame, trace, playing, issues, tick }: Props) {
     data: {
       n,
       stat: frame?.stats[n.id],
+      retry: lab?.retry?.id === n.id ? lab.retry : undefined,
       incident: lab && n.id === lab.target ? lab : undefined,
       trace: !!path?.some((v) => v.part === n.id),
       top: links.some((w) => w.port === 'miss' && w.to === n.id),
@@ -164,15 +166,18 @@ function Board({ g, change, lab, frame, trace, playing, issues, tick }: Props) {
       lab?.state === 'Active' &&
       w.from === lab.target &&
       (lab.fault === 'Offline' || (lab.fault === 'Bypassed' && w.port === 'hit'))
+    const pressure = lab?.retry && frame?.stats[w.to].waiting.length
     const color = blocked
       ? 'var(--fl-red)'
       : marked
         ? 'var(--purple)'
-        : w.port === 'hit'
-          ? 'var(--cache)'
-          : w.port === 'miss'
-            ? 'var(--scan)'
-            : 'var(--st-wire)'
+        : pressure
+          ? 'var(--scan)'
+          : w.port === 'hit'
+            ? 'var(--cache)'
+            : w.port === 'miss'
+              ? 'var(--scan)'
+              : 'var(--st-wire)'
     return {
       id,
       source: w.from,

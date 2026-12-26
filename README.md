@@ -4,7 +4,7 @@
 
 Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, run real DuckDB-Wasm product lookups on your device in **Benchmark**, follow the same shopper through two designs in **Canvas**, or build and compare your own architectures in **Studio**.
 
-[Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
+[Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
 
 ![Benchrift search playground with three latency curves and workload controls](docs/playground.png)
 
@@ -34,6 +34,14 @@ Open **Studio → Database Down** and select **Run incident**. At the guided pau
 [Failure Lab guide and example results](docs/failure-lab.md)
 
 ![Database Down with a live request trace and a timeline of waiting requests](docs/database-down.png)
+
+## Stop a retry storm
+
+In **Studio → Retry Storm**, run the guided incident. The cache fails and shoppers start asking for the same price twice. At the pause, inspect shopper #89, choose **Limited** and **Fork here**. Compare both outcomes to see why fewer requests can help more shoppers get an answer.
+
+[Follow the experiment and understand the results](docs/retry-storm.md)
+
+![Retry Storm showing the queue, retry controls and failure timeline](docs/retry-storm.png)
 
 ## Your first Playground experiment
 

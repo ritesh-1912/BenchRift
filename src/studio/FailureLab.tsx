@@ -1,3 +1,4 @@
+import { History } from './History'
 import { useEffect, useMemo, useState } from 'react'
 import {
   Activity,
@@ -15,6 +16,7 @@ import {
   Target,
   Zap,
 } from 'lucide-react'
+import { RetryStorm } from './RetryStorm'
 import { Diagram } from './Diagram'
 import { Modal } from '../Details'
 import { type Graph, type Load, processing, traffic } from './graph'
@@ -47,6 +49,7 @@ export function FailureLab({ graph: g, load, guided = false, exit }: Props) {
   const [report, showReport] = useState(false)
   const [trace, track] = useState(0)
   const [notice, notify] = useState('')
+  const [resilience, openResilience] = useState(false)
   const [goal, challenge] = useState(false)
   const [guidedPause, setPause] = useState(guided)
   const plan = viewFork && fork ? fork : schedule
@@ -159,6 +162,7 @@ export function FailureLab({ graph: g, load, guided = false, exit }: Props) {
           : finished
             ? 'Check the report to see how many requests slowed down, even if the line is now empty.'
             : 'Service is back and the waiting line is empty.'
+  if (resilience) return <RetryStorm graph={g} load={load} exit={() => openResilience(false)} />
   return (
     <main className="br-studio st-editor fl-lab" data-phase={state}>
       <div className="fl-title">
@@ -174,6 +178,17 @@ export function FailureLab({ graph: g, load, guided = false, exit }: Props) {
         <span>{guided ? 'Database Down' : g.name}</span>
         {guided && <small className="badge">Guided incident</small>}
         <div className="fl-right">
+          <button
+            className="btn rs-mode"
+            onClick={() => {
+              play(false)
+              openResilience(true)
+              window.scrollTo(0, 0)
+            }}
+          >
+            <Activity />
+            Retry Storm
+          </button>
           {guided && (
             <button className="btn" aria-pressed={goal} onClick={() => challenge(!goal)}>
               <Target />
@@ -516,75 +531,6 @@ function TraceView({
     </div>
   )
 }
-function History({
-  run,
-  base,
-  plan,
-  tick,
-  seek,
-}: {
-  run: Run
-  base: Run
-  plan: Incident
-  tick: number
-  seek: (n: number) => void
-}) {
-  const end = run.frames.length - 1
-  const peak = Math.max(
-    1,
-    ...run.frames.map((f, i) => Math.max(f.waiting, frameAt(base, i).waiting)),
-  )
-  const x = (i: number) => (1000 * i) / end
-  const line = (r: Run) =>
-    run.frames.map((_, i) => x(i) + ',' + (55 - (50 * frameAt(r, i).waiting) / peak)).join(' ')
-  return (
-    <div className="fl-history">
-      <svg
-        viewBox="0 0 1000 60"
-        preserveAspectRatio="none"
-        role="img"
-        aria-label={
-          'Waiting requests over the full replay. Peak of ' +
-          Math.max(...run.frames.map((f) => f.waiting))
-        }
-      >
-        <rect x={x(plan.start)} y="0" height="60" width={x((plan.end ?? end) - plan.start)} />
-        <polyline
-          points={line(base)}
-          fill="none"
-          stroke="var(--sub)"
-          strokeDasharray="5 5"
-          vectorEffect="non-scaling-stroke"
-        />
-        <polyline
-          points={line(run)}
-          fill="none"
-          stroke="var(--purple)"
-          strokeWidth={2.5}
-          vectorEffect="non-scaling-stroke"
-        />
-        <line
-          x1={x(tick)}
-          x2={x(tick)}
-          y1="0"
-          y2="60"
-          stroke="var(--text)"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
-      <input
-        type="range"
-        min={0}
-        max={end}
-        value={tick}
-        aria-label="Incident time"
-        aria-valuetext={time(tick)}
-        onChange={(e) => seek(e.target.valueAsNumber)}
-      />
-    </div>
-  )
-}
-
 function Report({
   g,
   load,

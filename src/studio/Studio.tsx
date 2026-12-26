@@ -9,15 +9,18 @@ import {
   PanelsTopLeft,
   Clock3,
   Activity,
+  Repeat2,
 } from 'lucide-react'
 import { templates, createProject, type Template } from './templates'
 import { parseProject, uid, type Project } from './graph'
 import { recent, read, save, remove, download } from './projects'
 import { FailureLab } from './FailureLab'
+import { RetryStorm } from './RetryStorm'
 import { Editor } from './Editor'
 import { Glyph } from './Parts'
 import '@xyflow/react/dist/style.css'
 import './studio.css'
+import './storm.css'
 
 function Preview({ type }: { type: Template }) {
   const split = type === 'split',
@@ -46,7 +49,9 @@ function Preview({ type }: { type: Template }) {
   )
 }
 export default function Studio({ id }: { id?: string }) {
-  const [guided] = useState(() => (id === 'database-down' ? createProject('sale') : null))
+  const [guided] = useState(() =>
+    id === 'database-down' || id === 'retry-storm' ? createProject('sale') : null,
+  )
   const [initial] = useState(() => (id ? read(id)?.project : undefined))
   const [list, setList] = useState(() => (initial ? [] : recent()))
   const [message, setMessage] = useState(
@@ -60,6 +65,17 @@ export default function Studio({ id }: { id?: string }) {
     save(id, project)
     location.hash = 'studio/' + id
   }
+  if (guided && id === 'retry-storm')
+    return (
+      <RetryStorm
+        graph={guided.graphs[1]}
+        load={guided.load}
+        guided
+        exit={() => {
+          location.hash = 'studio'
+        }}
+      />
+    )
   if (guided)
     return (
       <FailureLab
@@ -127,19 +143,34 @@ export default function Studio({ id }: { id?: string }) {
           </button>
         ))}
       </div>
-      <a className="fl-launch" href="#studio/database-down">
-        <span className="fl-symbol">
-          <Activity />
-        </span>
-        <span>
-          <small>Failure Lab · Guided incident</small>
-          <strong>Database Down</strong>
-          <span>Keep a flash sale running while the database is offline.</span>
-        </span>
-        <b>
-          Start incident <ArrowUpRight />
-        </b>
-      </a>
+      <div className="rs-lessons">
+        <a className="fl-launch" href="#studio/database-down">
+          <span className="fl-symbol">
+            <Activity />
+          </span>
+          <span>
+            <small>Failure Lab · Guided incident</small>
+            <strong>Database Down</strong>
+            <span>Keep a flash sale running while the database is offline.</span>
+          </span>
+          <b>
+            Start incident <ArrowUpRight />
+          </b>
+        </a>
+        <a className="fl-launch rs-launch" href="#studio/retry-storm">
+          <span className="fl-symbol">
+            <Repeat2 />
+          </span>
+          <span>
+            <small>Failure Lab · Resilience</small>
+            <strong>Retry Storm</strong>
+            <span>Stop repeated requests from overwhelming the database.</span>
+          </span>
+          <b>
+            Start incident <ArrowUpRight />
+          </b>
+        </a>
+      </div>
       <h2>
         <Clock3 />
         Recent projects
