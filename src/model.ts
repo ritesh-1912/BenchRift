@@ -1,16 +1,16 @@
 // Version 1 is a teaching model. All times are illustrative averages in ms.
 export const limits = {
-  traffic: [0, 1200, 1],       // requests per second
-  catalog: [100, 5000, 100],  // thousands of products
-  hits: [0, 100, 1],          // % of requests served from cache
-  target: [25, 400, 5],       // milliseconds
+  traffic: [0, 1200, 1], // requests per second
+  catalog: [100, 5000, 100], // thousands of products
+  hits: [0, 100, 1], // % of requests served from cache
+  target: [25, 400, 5], // milliseconds
 } as const
 export type Field = keyof typeof limits
 export type Inputs = Record<Field, number>
 export const fields = Object.keys(limits) as Field[]
 export const defaults: Inputs = { traffic: 700, catalog: 1000, hits: 65, target: 150 }
 export const strategies = ['scan', 'index', 'cache'] as const
-export type Strategy = typeof strategies[number]
+export type Strategy = (typeof strategies)[number]
 export const names = { scan: 'Full table scan', index: 'Indexed search', cache: 'Cached search' }
 
 export function valid(field: Field, value: unknown) {
@@ -34,7 +34,8 @@ export function latency(input: Inputs, traffic = input.traffic) {
 // The extra upper value represents "not found in the modeled range".
 export function firstMiss(input: Inputs, key: Strategy): number | null {
   const max = limits.traffic[1]
-  let lo = 0, hi = max + 1
+  let lo = 0,
+    hi = max + 1
   while (lo < hi) {
     const mid = Math.floor((lo + hi) / 2)
     if (latency(input, mid)[key] > input.target) hi = mid
@@ -45,6 +46,6 @@ export function firstMiss(input: Inputs, key: Strategy): number | null {
 
 export function decide(input: Inputs) {
   const times = latency(input)
-  const pick = strategies.find(key => times[key] <= input.target)
+  const pick = strategies.find((key) => times[key] <= input.target)
   return { times, pick, threshold: pick ? firstMiss(input, pick) : null }
 }

@@ -1,0 +1,332 @@
+import { useState, useEffect } from 'react'
+import { createRoot } from 'react-dom/client'
+import {
+  FlaskConical,
+  Bookmark,
+  BookOpen,
+  Sun,
+  Moon,
+  Share2,
+  Copy,
+  Check,
+  Trash2,
+  Lightbulb,
+  CircleCheck,
+  CircleAlert,
+  ArrowUpRight,
+  ArrowRight,
+  Info,
+  CodeXml,
+} from 'lucide-react'
+import { Chart, num } from './Chart'
+import { Controls, format } from './Controls'
+import { Details, Guide, Modal, icons } from './Details'
+import { defaults, decide, latency, strategies, names, type Strategy, type Inputs } from './model'
+import { encode, decode, readRuns, storageKey, type Run } from './runs'
+import './styles.css'
+
+const titles = {
+  ...names,
+  saved: 'Saved runs',
+  guide: 'Playground guide',
+  share: 'Share simulation',
+  graph: 'E-commerce search',
+}
+type Dialog = keyof typeof titles
+const initial = decode(location.search)
+function fetchLocal(key: string) {
+  try {
+    return localStorage.getItem(key)
+  } catch {
+    return null
+  }
+}
+
+function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
+  const get = (r: number) => latency(input, r)[strategy]
+  const y = (r: number) => 39 - (35 * get(r)) / get(1200)
+  const d = Array.from({ length: 61 }, (_, i) => (i ? 'L' : 'M') + 2 * i + ' ' + y(20 * i)).join(
+    ' ',
+  )
+  return (
+    <svg viewBox="-4 -3 128 49" className="spark" aria-hidden="true">
+      <linearGradient id={strategy} x2="0" y2="1">
+        <stop stopColor="var(--tone)" stopOpacity=".34" />
+        <stop offset="100%" stopColor="var(--tone)" stopOpacity="0" />
+      </linearGradient>
+      <path fill={'url(#' + strategy + ')'} d={d + 'V45H0Z'} />
+      <path fill="none" stroke="var(--tone)" strokeWidth="2" d={d} />
+      <circle cx={input.traffic / 10} cy={y(input.traffic)} r="3.5" fill="var(--tone)" />
+    </svg>
+  )
+}
+
+function App() {
+  const [light, setLight] = useState(fetchLocal('theme') === 'light')
+  const [input, setInput] = useState<Inputs>(initial ?? defaults)
+  const [modal, open] = useState<Dialog | null>(null)
+  const [runs, setRuns] = useState(() => readRuns(fetchLocal(storageKey)))
+  const [error, setError] = useState(initial ? '' : 'Invalid link. Showing default inputs.')
+  const [copy, setCopy] = useState('Copy link')
+  const { times, pick, threshold } = decide(input)
+  const why =
+    pick === 'scan'
+      ? 'No index or cache is needed.'
+      : pick === 'index'
+        ? 'A scan is too slow, but you can still skip the cache.'
+        : 'Only the cache meets this target. Check how often searches repeat.'
+  const shareUrl = location.origin + location.pathname + encode(input)
+  const saved = runs.find((run) => encode(run.input) === encode(input))
+  function change(next: Inputs) {
+    setInput(next)
+    setError('')
+  }
+  // Avoid hundreds of history updates during a single drag.
+  useEffect(() => {
+    if (!location.search && input === defaults) return
+    const timer = setTimeout(() => history.replaceState(null, '', encode(input)), 120)
+    return () => clearTimeout(timer)
+  }, [input])
+  const chart = { input, setRate: (traffic: number) => change({ ...input, traffic }) }
+  function updateRuns(next: Run[]) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next))
+      setRuns(next)
+      setError('')
+    } catch {
+      setError('Browser storage is unavailable. Use Share to keep a link instead.')
+    }
+  }
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(shareUrl)
+      setCopy('Copied')
+    } catch {
+      setCopy('Select the link above and copy it manually.')
+    }
+  }
+  return (
+    <div className={'app' + (light ? ' light' : '')}>
+      <header>
+        <div className="wrap bar">
+          <a className="brand" href="./">
+            <img src="./mark.svg" alt="" />
+            Benchrift
+          </a>
+          <nav>
+            <a href="#playground" aria-current="page">
+              <FlaskConical />
+              Playground
+            </a>
+            <button onClick={() => open('saved')}>
+              <Bookmark />
+              Saved runs{runs.length > 0 && <small>{runs.length}</small>}
+            </button>
+            <button onClick={() => open('guide')}>
+              <BookOpen />
+              Guide
+            </button>
+          </nav>
+          <div className="utilities">
+            <a
+              className="icon"
+              href="https://github.com/ritesh-1912/BenchRift"
+              aria-label="GitHub repository"
+              title="GitHub repository"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <CodeXml />
+            </a>
+            <button
+              className="icon"
+              aria-label={light ? 'Dark mode' : 'Light mode'}
+              onClick={() => {
+                setLight(!light)
+                try {
+                  localStorage.setItem('theme', light ? 'dark' : 'light')
+                } catch {
+                  /* theme remains active for this visit */
+                }
+              }}
+            >
+              {light ? <Moon /> : <Sun />}
+            </button>
+          </div>
+        </div>
+      </header>
+      <main id="playground" className="wrap">
+        <div className="intro">
+          <div>
+            <div className="title">
+              <h1>E-commerce search</h1>
+              <button className="badge" onClick={() => open('guide')}>
+                Simulated
+                <Info />
+              </button>
+            </div>
+            <p>Compare how three search strategies perform as traffic grows.</p>
+          </div>
+          <div className="actions">
+            <button
+              className="btn"
+              onClick={() =>
+                saved ? open('saved') : updateRuns([{ time: Date.now(), input }, ...runs])
+              }
+            >
+              {saved ? <Check /> : <Bookmark />}
+              {saved ? 'Saved' : 'Save run'}
+            </button>
+            <button
+              className="btn primary"
+              onClick={() => {
+                setCopy('Copy link')
+                open('share')
+              }}
+            >
+              <Share2 />
+              Share
+            </button>
+          </div>
+        </div>
+        {error && <p role="alert">{error}</p>}
+        <div className="play">
+          <Chart {...chart} expand={() => open('graph')} />
+          <Controls input={input} change={change} />
+        </div>
+        <div className="resultsTitle">
+          <h2>Strategy comparison</h2>
+          <span>At {num(input.traffic)} req/s</span>
+        </div>
+        <section className="cards" aria-label="Strategy comparison">
+          {strategies.map((key) => {
+            const Icon = icons[key]
+            const ok = times[key] <= input.target
+            return (
+              <button
+                key={key}
+                className={'panel card ' + key + (pick === key ? ' chosen' : '')}
+                onClick={() => open(key)}
+              >
+                <div className="cardTitle">
+                  <span className="glyph">
+                    <Icon />
+                  </span>
+                  {names[key]}
+                  {pick === key && <small>Recommended</small>}
+                  <ArrowUpRight className="arrow" />
+                </div>
+                <div className="value">
+                  <span>
+                    {num(Number(times[key].toFixed(1)))} <small>ms</small>
+                  </span>
+                  <Spark strategy={key} input={input} />
+                </div>
+                <span className={ok ? 'pass' : 'fail'}>
+                  {ok ? <CircleCheck /> : <CircleAlert />}
+                  {ok ? 'Within' : 'Above'} target
+                </span>
+              </button>
+            )
+          })}
+        </section>
+        <section className="advice" aria-live="polite">
+          <Lightbulb />
+          <div>
+            <h3>
+              {pick ? names[pick] + ' is the simplest fit' : 'All strategies exceed your target'}
+            </h3>
+            <p>
+              {pick
+                ? why +
+                  ' ' +
+                  (threshold === null
+                    ? 'It stays within target through 1,200 req/s.'
+                    : 'It first exceeds the target at ' + num(threshold) + ' req/s.')
+                : 'Reduce traffic or try a smaller catalog. Check real measurements before adding capacity.'}
+            </p>
+          </div>
+          {pick && (
+            <button onClick={() => open(pick)}>
+              Why this choice? <ArrowRight />
+            </button>
+          )}
+        </section>
+        <footer>
+          Benchrift · Simulation model v1{' '}
+          <button onClick={() => open('guide')}>
+            How it works <ArrowUpRight />
+          </button>
+        </footer>
+      </main>
+      {modal && (
+        <Modal title={titles[modal]} wide={modal === 'graph'} close={() => open(null)}>
+          {modal === 'graph' && <Chart {...chart} />}
+          {modal === 'guide' && <Guide />}
+          {strategies.map(
+            (key) => modal === key && <Details key={key} strategy={key} input={input} />,
+          )}
+          {modal === 'share' && (
+            <>
+              <p>
+                This link includes all four settings.{' '}
+                {['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+                  ? 'This is a local preview. The link only works on a device running Benchrift at this address.'
+                  : 'Anyone with access to this site can replay the simulation.'}
+              </p>
+              <input
+                aria-label="Simulation link"
+                className="link"
+                value={shareUrl}
+                onFocus={(e) => e.target.select()}
+                readOnly
+              />
+              <button className="btn primary" onClick={copyLink}>
+                {copy === 'Copied' ? <Check /> : <Copy />}
+                {copy}
+              </button>
+            </>
+          )}
+          {modal === 'saved' && (
+            <>
+              <p>
+                {runs.length
+                  ? 'Saved on this browser. Select a run to restore it.'
+                  : 'No runs yet. Choose Save run in the playground to keep a snapshot on this browser.'}
+              </p>
+              {error && <p role="alert">{error}</p>}
+              {runs.map((run) => (
+                <div className="run" key={run.time}>
+                  <button
+                    onClick={() => {
+                      change(run.input)
+                      open(null)
+                    }}
+                  >
+                    <strong>
+                      {format('traffic', run.input.traffic)} · {format('target', run.input.target)}{' '}
+                      target
+                    </strong>
+                    <span>
+                      {format('catalog', run.input.catalog)} products · {run.input.hits}% hits ·{' '}
+                      {new Date(run.time).toLocaleString()}
+                    </span>
+                  </button>
+                  <button
+                    className="icon"
+                    aria-label="Delete run"
+                    onClick={() => updateRuns(runs.filter((item) => item !== run))}
+                  >
+                    <Trash2 />
+                  </button>
+                </div>
+              ))}
+            </>
+          )}
+        </Modal>
+      )}
+    </div>
+  )
+}
+
+createRoot(document.getElementById('root')!).render(<App />)

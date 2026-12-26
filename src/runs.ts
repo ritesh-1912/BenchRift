@@ -1,14 +1,20 @@
 import { defaults, fields, valid, type Inputs } from './model.ts'
 
-export type Run = { time: number, input: Inputs }
+export type Run = { time: number; input: Inputs }
 export const storageKey = 'benchrift.runs.v1'
 export function readRuns(data: string | null): Run[] {
   try {
     const saved = JSON.parse(data ?? '[]')
     if (!Array.isArray(saved)) return []
-    return saved.filter(run => Number.isSafeInteger(run?.time) &&
-      Math.abs(run.time) < 8.64e15 && fields.every(field => valid(field, run.input?.[field])))
-  } catch { return [] }
+    return saved.filter(
+      (run) =>
+        Number.isSafeInteger(run?.time) &&
+        Math.abs(run.time) < 8.64e15 &&
+        fields.every((field) => valid(field, run.input?.[field])),
+    )
+  } catch {
+    return []
+  }
 }
 
 export function encode(input: Inputs) {
