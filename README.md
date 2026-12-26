@@ -4,7 +4,7 @@
 
 Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, then run real DuckDB-Wasm product lookups on your device in **Benchmark**.
 
-[Product vision and complete user journey](docs/vision.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
+[Product vision and complete user journey](docs/vision.md) · [Phase 3 canvas proposal](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
 
 ![Benchrift search playground with three latency curves and workload controls](docs/playground.png)
 
