@@ -21,6 +21,16 @@ try {
     const value = await page.locator(css).innerText()
     assert.ok(value.includes(expected), 'Expected ' + expected + ' in ' + value)
   }
+  async function switchTheme(theme) {
+    await button(theme + ' mode').click()
+    await page.waitForFunction((name) => {
+      const applied = document.querySelector('.app').classList.contains('light')
+      return (
+        applied === (name === 'Light') &&
+        !document.getAnimations().some((a) => a.animationName === 'theme-sweep')
+      )
+    }, theme)
+  }
   await page.goto(server.resolvedUrls.local[0])
   await page.waitForSelector('.plot')
   await page.evaluate(() => document.fonts.ready)
@@ -29,6 +39,40 @@ try {
     assert.equal(await page.evaluate(() => document.body.scrollWidth), width)
   }
 
+  // Both directions should originate at the actual button, including keyboard activation.
+  await page.evaluate(() => {
+    window.waves = []
+    document.addEventListener('animationstart', (event) => {
+      if (event.animationName !== 'theme-sweep') return
+      const root = document.documentElement
+      const rect = document.querySelector('.utilities button').getBoundingClientRect()
+      window.waves.push({
+        x: parseFloat(root.style.getPropertyValue('--theme-x')) - rect.left - rect.width / 2,
+        y: parseFloat(root.style.getPropertyValue('--theme-y')) - rect.top - rect.height / 2,
+        mask: getComputedStyle(root, '::view-transition-new(root)').maskImage,
+      })
+    })
+  })
+  await switchTheme('Light')
+  await page.setViewportSize({ width: 390, height: 870 })
+  await button('Dark mode').press('Enter')
+  await page.waitForFunction(() => window.waves.length === 2)
+  const waves = await page.evaluate(() => window.waves)
+  for (const wave of waves) {
+    assert.ok(Math.abs(wave.x) < 1 && Math.abs(wave.y) < 1)
+    assert.match(wave.mask, /radial-gradient/)
+  }
+  await page.waitForFunction(
+    () => !document.getAnimations().some((a) => a.animationName === 'theme-sweep'),
+  )
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await switchTheme('Light')
+  assert.equal(await page.evaluate(() => window.waves.length), 2)
+  await page.reload()
+  await button('Dark mode').waitFor()
+  await switchTheme('Dark')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  console.log('Theme origin, keyboard, reduced motion and persistence passed')
   for (const width of [1360, 390]) {
     await page.setViewportSize({ width, height: 870 })
     await button('Reset').click()
@@ -72,7 +116,7 @@ try {
     await button('Guide').click()
     await button('Close').click()
     for (const theme of ['Light', 'Dark']) {
-      await button(theme + ' mode').click()
+      await switchTheme(theme)
       const { violations } = await new AxeBuilder({ page }).analyze()
       assert.deepEqual(
         violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
@@ -146,7 +190,7 @@ try {
     }
     console.log('Verified DuckDB', data.engine, data.config, data.checked, 'lookups')
     for (const theme of ['Light', 'Dark']) {
-      await button(theme + ' mode').click()
+      await switchTheme(theme)
       const { violations } = await new AxeBuilder({ page }).analyze()
       assert.deepEqual(
         violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),

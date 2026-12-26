@@ -25,6 +25,7 @@ import { Details, Guide, Modal, icons } from './Details'
 import { defaults, decide, latency, strategies, names, type Strategy, type Inputs } from './model'
 import { encode, decode, readRuns, storageKey, type Run } from './runs'
 import { Benchmark, BenchmarkGuide } from './benchmark/Benchmark'
+import { revealTheme } from './theme'
 import './styles.css'
 import './benchmark/benchmark.css'
 
@@ -75,6 +76,13 @@ function App() {
     return () => window.removeEventListener('hashchange', sync)
   }, [])
   const [light, setLight] = useState(fetchLocal('theme') === 'light')
+  useEffect(() => {
+    try {
+      localStorage.setItem('theme', light ? 'light' : 'dark')
+    } catch {
+      /* theme remains active for this visit */
+    }
+  }, [light])
   const [input, setInput] = useState<Inputs>(initial ?? defaults)
   const [modal, open] = useState<Dialog | null>(null)
   const [runs, setRuns] = useState(() => readRuns(fetchLocal(storageKey)))
@@ -160,14 +168,9 @@ function App() {
             <button
               className="icon"
               aria-label={light ? 'Dark mode' : 'Light mode'}
-              onClick={() => {
-                setLight(!light)
-                try {
-                  localStorage.setItem('theme', light ? 'dark' : 'light')
-                } catch {
-                  /* theme remains active for this visit */
-                }
-              }}
+              onClick={(event) =>
+                revealTheme(event.currentTarget, () => setLight((value) => !value))
+              }
             >
               {light ? <Moon /> : <Sun />}
             </button>
