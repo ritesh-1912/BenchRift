@@ -1,0 +1,50 @@
+{
+  "experiment": "benchrift-sku-v1",
+  "batchSize": 20,
+  "units": "milliseconds per lookup, averaged within each round",
+  "config": {
+    "rows": 1000000,
+    "hits": 65,
+    "rounds": 6
+  },
+  "engine": "v1.5.4",
+  "created": "2026-12-26T15:03:49.742Z",
+  "plans": {
+    "scan": "┌─────────────────────────────────────┐\n│┌───────────────────────────────────┐│\n││    Query Profiling Information    ││\n│└───────────────────────────────────┘│\n└─────────────────────────────────────┘\nEXPLAIN ANALYZE SELECT sku, cents FROM products WHERE sku = 43\n┌────────────────────────────────────────────────┐\n│┌──────────────────────────────────────────────┐│\n││              Total Time: 0.0083s             ││\n│└──────────────────────────────────────────────┘│\n└────────────────────────────────────────────────┘\n┌───────────────────────────┐\n│           QUERY           │\n└─────────────┬─────────────┘\n┌─────────────┴─────────────┐\n│      EXPLAIN_ANALYZE      │\n│    ────────────────────   │\n│                           │\n│           0 rows          │\n│           0.00s           │\n└─────────────┬─────────────┘\n┌─────────────┴─────────────┐\n│         TABLE_SCAN        │\n│    ────────────────────   │\n│           Table:          │\n│    memory.main.products   │\n│                           │\n│   Type: Sequential Scan   │\n│                           │\n│        Projections:       │\n│            sku            │\n│           cents           │\n│                           │\n│      Filters: sku=43      │\n│                           │\n│                           │\n│                           │\n│           1 row           │\n│           0.00s           │\n└───────────────────────────┘\n",
+    "index": "┌─────────────────────────────────────┐\n│┌───────────────────────────────────┐│\n││    Query Profiling Information    ││\n│└───────────────────────────────────┘│\n└─────────────────────────────────────┘\nEXPLAIN ANALYZE SELECT sku, cents FROM indexed_products WHERE sku = 43\n┌────────────────────────────────────────────────┐\n│┌──────────────────────────────────────────────┐│\n││              Total Time: 0.0021s             ││\n│└──────────────────────────────────────────────┘│\n└────────────────────────────────────────────────┘\n┌───────────────────────────┐\n│           QUERY           │\n└─────────────┬─────────────┘\n┌─────────────┴─────────────┐\n│      EXPLAIN_ANALYZE      │\n│    ────────────────────   │\n│                           │\n│           0 rows          │\n│           0.00s           │\n└─────────────┬─────────────┘\n┌─────────────┴─────────────┐\n│         TABLE_SCAN        │\n│    ────────────────────   │\n│           Table:          │\n│        memory.main        │\n│     .indexed_products     │\n│                           │\n│      Type: Index Scan     │\n│                           │\n│        Projections:       │\n│            sku            │\n│           cents           │\n│                           │\n│      Filters: sku=43      │\n│                           │\n│                           │\n│                           │\n│           1 row           │\n│           0.00s           │\n└───────────────────────────┘\n"
+  },
+  "setupMs": 201,
+  "samples": {
+    "scan": [
+      1.0600000001490115,
+      1.0050000004470347,
+      1.0549999997019768,
+      1.025,
+      1.0700000002980232,
+      1.0350000001490116
+    ],
+    "index": [
+      0.3899999998509884,
+      0.40999999940395354,
+      0.3600000001490116,
+      0.34500000029802325,
+      0.35499999970197677,
+      0.3850000001490116
+    ],
+    "cache": [
+      0.20500000044703484,
+      0.23500000014901162,
+      0.2600000001490116,
+      0.19499999955296515,
+      0.2450000002980232,
+      0.2
+    ]
+  },
+  "cacheHits": 78,
+  "checked": 360,
+  "sql": [
+    "CREATE TABLE products AS\nSELECT sku, ((sku * 31 + 499) % 50000)::INTEGER AS cents\nFROM (SELECT ((i * 65537) % 1000000)::INTEGER AS sku\n      FROM range(1000000) AS t(i));\nCREATE TABLE indexed_products AS SELECT * FROM products;\nCREATE INDEX sku_idx ON indexed_products(sku);",
+    "SELECT sku, cents FROM products WHERE sku = 43",
+    "SELECT sku, cents FROM indexed_products WHERE sku = 43"
+  ]
+}

@@ -59,4 +59,4 @@ The recipient's browser calculates the result again. Invalid or unsupported inpu
 
 [The model tests](../tests/model.test.mjs) compare the fast threshold search with checking every whole rate from 0 through 1,200 across 450 combinations of size, hit rate and target. [The browser tests](../tests/browser.mjs) simulate a visitor using the compiled site. They also screen for common accessibility issues. Neither test proves real server performance.
 
-A useful next experiment is a controlled search benchmark. Generate a known dataset, verify that every strategy returns identical answers, then time repeated runs and show the variation. Keep that evidence separate from this model.
+Continue with the [Phase 2 benchmark walkthrough](benchmark.md) to run actual database queries and examine the evidence.

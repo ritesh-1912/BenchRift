@@ -21,7 +21,7 @@ Does it help someone choose, explain or revisit an engineering decision? A singl
 ## From simulator to engineering decision platform
 
 - **Phase 1 · modeled playground.** Free static site. Test whether a beginner can explain why the fastest option can be unnecessary and find the traffic level where the recommendation changes.
-- **Phase 2 · measured experiments.** Begin with curated implementations, fixed datasets and independent correctness checks. Run one at a time on the same device, warm up, repeat, and publish the environment and variation. Mark measurements separately from estimates. Never extrapolate a browser measurement into server capacity.
+- **Phase 2 · measured experiments.** The [local DuckDB benchmark](benchmark.md) uses curated implementations, fixed datasets and independent correctness checks. Run one at a time on the same device, warm up, repeat, and publish the environment and variation. Mark measurements separately from estimates. Never extrapolate a browser measurement into server capacity.
 - **Phase 3 · local repository runner.** With explicit permission, use a selected revision and generate competing patches in separate environments. Keep the test criteria outside agent control. Show changes, failed checks and reproducible reports. Require review before applying a patch.
 - **Phase 4 · hosted agents.** Only after validating demand and cost, add strong isolation, permissions, time and spend limits, cleanup, and opt-in monitoring to revisit a decision. Charge for hosted execution. Keep the educational playground independent of paid capacity.
 

@@ -2,7 +2,7 @@
 
 **Which search strategy fits today, and when will it stop meeting our goal?**
 
-Benchrift is a browser-based engineering playground. Explore a simulated store, compare three ways to search it, and find the traffic level where the simplest acceptable choice changes.
+Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, then run real DuckDB-Wasm product lookups on your device in **Benchmark**.
 
 [Product vision and complete user journey](docs/vision.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
 
@@ -26,17 +26,25 @@ Open the local URL printed by Vite. No accounts, keys or paid services are neede
 3. Take traffic to 1,100 and lower cache hits to zero. Each request now pays for a cache lookup and still needs the database. None of these strategies satisfies the goal.
 4. Choose **Save run**, change an input and reopen the snapshot from **Saved runs**. These snapshots live only in local browser storage. **Share** copies a URL with the four inputs and a model version. A localhost URL requires a local copy running at that address.
 
+## Measure the database
+
+Open **Benchmark** and choose **Run benchmark**. Compare identical product lookups on a plain table, an indexed copy and a JavaScript cache backed by the indexed copy. Inspect the observed query plans and export the round averages. The first run loads the database engine on demand.
+
+[Step-by-step benchmark guide](docs/benchmark.md) · [Sample JSON report](docs/example-run.json)
+
+![Measured lookup times from a local DuckDB run](docs/benchmark.png)
+
 ## Check the work
 
 | Command | Purpose |
 | --- | --- |
-| `npm test` | Exercise formulas, thresholds, storage and link parsing |
+| `npm test` | Exercise the model, workload, verification rules, statistics, storage and links |
 | `npm run build` | Check TypeScript and create the static site in `dist/` |
 | `npm run preview` | Serve the built files locally |
 | `npm run test:browser` | Build and run the journey with Playwright, installed Google Chrome and axe accessibility checks |
 
 ## What the results mean
 
-Version 1 uses illustrative mathematical curves. It does not send traffic, query a database or execute a repository. Real decisions require representative data, correctness checks and repeated benchmarks. The next phase is to add measured experiments alongside these simulated ones. AI agents and hosted execution are future work.
+Playground uses illustrative mathematical curves. Benchmark measures exact product ID lookups, one at a time, using synthetic data. Local measurements cannot establish server capacity or validate the simulated limits. AI agents and hosted execution are future work.
 
 The production output is a static site with relative asset paths. Repository pushes alone do not publish it. Deploy only the generated `dist/` folder to a static host when ready.
