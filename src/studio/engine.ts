@@ -59,9 +59,35 @@ function ordered(g: Graph) {
   return result
 }
 
-export function simulate(g: Graph, load: Load): Run {
+// A tick marks a boundary. A failure from 4 to 7 blocks service in
+// intervals [400,500), [500,600), [600,700). Normal Studio keeps its own pauses.
+export type Incident = {
+  target: string
+  mode: 'outage' | 'slow' | 'bypass' | 'overflow'
+  start: number
+  end: number | null
+  boost?: boolean
+}
+export function simulate(g: Graph, load: Load, incident?: Incident): Run {
   const issue = problems(g)[0]
   if (issue) throw Error(issue)
+  if (incident) {
+    const { target, start, end, mode } = incident
+    const n = g.parts.find((p) => p.id === target)
+    const allowed =
+      n &&
+      ((processing(n.kind) && (mode === 'outage' || mode === 'slow')) ||
+        (mode === 'bypass' && n.kind === 'cache') ||
+        (mode === 'overflow' && n.kind === 'queue'))
+    if (
+      !allowed ||
+      !Number.isInteger(start) ||
+      start < 0 ||
+      start >= saleEnd ||
+      (end !== null && (!Number.isInteger(end) || end <= start || end > start + 10))
+    )
+      throw Error('Choose a valid incident and time range.')
+  }
   const nodes = ordered(g)
   const outputs = new Map(nodes.map((n) => [n.id, g.wires.filter((w) => w.from === n.id)]))
   const timeline = arrivals(load)
@@ -90,8 +116,16 @@ export function simulate(g: Graph, load: Load): Run {
       ),
     })
   }
+  const stop = incident?.end ?? saleEnd
+  // A manually held fault can last forever. Pause at the end of arrivals
+  // and wait for a restore action instead of trying to drain a blocked queue.
+  const horizon = Math.max(saleEnd, stop)
   snapshot({})
-  for (let tick = 1; tick <= saleEnd || complete + dropped < load.count; tick++) {
+  for (
+    let tick = 1;
+    tick <= horizon || (incident?.end !== null && complete + dropped < load.count);
+    tick++
+  ) {
     const flow: Record<string, number> = {}
     function enter(target: string, req: Trace) {
       stats[target].received++
@@ -106,16 +140,31 @@ export function simulate(g: Graph, load: Load): Run {
     for (const n of nodes) {
       const s = stats[n.id],
         outs = outputs.get(n.id)!
-      s.offline = n.outage && processing(n.kind) && tick >= 5 && tick <= 7
+      const target = incident?.target === n.id
+      const failed = target && tick > incident.start && tick <= stop
+      s.offline = incident
+        ? failed && incident.mode === 'outage'
+        : n.outage && processing(n.kind) && tick >= 5 && tick <= 7
       // A finite message queue admits its oldest jobs first, before service.
-      if (n.kind === 'queue' && s.waiting.length > n.buffer) {
-        for (const id of s.waiting.splice(n.buffer)) {
+      // Tightening the limit only rejects new arrivals. Keep jobs already admitted.
+      const limit =
+        failed && incident.mode === 'overflow'
+          ? Math.max(1, frames[tick - 1].stats[n.id].waiting.length)
+          : n.buffer
+      if (n.kind === 'queue' && s.waiting.length > limit) {
+        for (const id of s.waiting.splice(limit)) {
           requests[id - 1].dropped = tick
           dropped++
           s.dropped++
         }
       }
-      const slots = s.offline ? 0 : processing(n.kind) ? n.rate / 10 : s.waiting.length
+      let slots = s.offline ? 0 : processing(n.kind) ? n.rate / 10 : s.waiting.length
+      if (failed && incident.mode === 'slow') {
+        // Keep half a slot across ticks for odd capacities.
+        const elapsed = tick - incident.start
+        slots = Math.floor((elapsed * slots) / 2) - Math.floor(((elapsed - 1) * slots) / 2)
+      }
+      if (target && incident.boost && tick > stop && processing(n.kind)) slots *= 2
       for (const id of s.waiting.splice(0, slots)) {
         const req = requests[id - 1],
           visit = req.visits.at(-1)!
@@ -129,7 +178,9 @@ export function simulate(g: Graph, load: Load): Run {
         let out = outs[0]
         if (n.kind === 'balance') out = outs[(s.sent - 1) % outs.length]
         if (n.kind === 'cache') {
-          const hit = Math.floor((s.sent * n.hits) / 100) > s.hits
+          const hit =
+            !(failed && incident.mode === 'bypass') &&
+            Math.floor((s.sent * n.hits) / 100) > Math.floor(((s.sent - 1) * n.hits) / 100)
           if (hit) s.hits++
           out = outs.find((w) => w.port === (hit ? 'hit' : 'miss'))!
         }
