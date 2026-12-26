@@ -1,0 +1,154 @@
+import { useState, useRef } from 'react'
+import {
+  ArrowUpRight,
+  Upload,
+  Download,
+  Plus,
+  FolderOpen,
+  Trash2,
+  PanelsTopLeft,
+  Clock3,
+} from 'lucide-react'
+import { templates, createProject, type Template } from './templates'
+import { parseProject, uid, type Project } from './graph'
+import { recent, read, save, remove, download } from './projects'
+import { Editor } from './Editor'
+import { Glyph } from './Parts'
+import '@xyflow/react/dist/style.css'
+import './studio.css'
+
+function Preview({ type }: { type: Template }) {
+  const split = type === 'split',
+    sale = type === 'sale'
+  return (
+    <div className={'st-preview ' + type} aria-hidden="true">
+      <svg preserveAspectRatio="none" viewBox="0 0 300 144">
+        <path d={split ? 'M30 72 H105' : 'M30 72 H270'} stroke="var(--rail)" fill="none" />
+        <path
+          d={
+            split
+              ? 'M30 72 H105 C150 72 145 30 190 30 S230 72 270 72 M105 72 C150 72 145 114 190 114 S230 72 270 72'
+              : sale
+                ? 'M190 72 V115 C190 115 190 115 190 115 S230 72 270 72 M30 72 H270'
+                : 'M30 72 H270'
+          }
+          className="st-beam"
+        />
+      </svg>
+      <Glyph kind="client" />
+      <Glyph kind={sale ? 'api' : split ? 'balance' : 'queue'} />
+      <Glyph kind={sale ? 'cache' : split ? 'api' : 'worker'} />
+      <Glyph kind="reply" />
+      {type !== 'jobs' && <Glyph kind={sale ? 'db' : 'api'} />}
+    </div>
+  )
+}
+export default function Studio({ id }: { id?: string }) {
+  const [initial] = useState(() => (id ? read(id)?.project : undefined))
+  const [list, setList] = useState(() => (initial ? [] : recent()))
+  const [message, setMessage] = useState(
+    id && !initial
+      ? 'This project is unavailable in this browser. Import its JSON file to open a copy.'
+      : '',
+  )
+  const file = useRef<HTMLInputElement>(null)
+  function create(project: Project) {
+    const id = uid()
+    save(id, project)
+    location.hash = 'studio/' + id
+  }
+  if (initial && id) return <Editor id={id} initial={initial} />
+  return (
+    <main className="wrap br-studio st-home">
+      <div className="intro">
+        <div>
+          <h1>Benchrift Studio</h1>
+          <p>Design a system, replay traffic and see where requests slow down.</p>
+        </div>
+        <div className="actions">
+          <input
+            type="file"
+            accept=".json,application/json"
+            hidden
+            ref={file}
+            aria-label="Project file"
+            onChange={async (e) => {
+              const f = e.target.files?.[0]
+              e.target.value = ''
+              if (!f) return
+              try {
+                if (f.size > 250000) throw Error()
+                create(parseProject(await f.text()))
+              } catch {
+                setMessage(
+                  'Could not open that file. Choose a valid Studio JSON project under 250 KB.',
+                )
+              }
+            }}
+          />
+          <button className="btn" onClick={() => file.current?.click()}>
+            <Upload />
+            Import JSON
+          </button>
+          <button className="btn primary" onClick={() => create(createProject('blank'))}>
+            <Plus />
+            Blank project
+          </button>
+        </div>
+      </div>
+      {message && <p role="alert">{message}</p>}
+      <h2>
+        <PanelsTopLeft />
+        Start from a template
+      </h2>
+      <div className="st-cards">
+        {(['sale', 'split', 'jobs'] as const).map((key) => (
+          <button className="st-card" key={key} onClick={() => create(createProject(key))}>
+            <Preview type={key} />
+            <strong>
+              {templates[key].title}
+              <ArrowUpRight />
+            </strong>
+            <span>{templates[key].description}</span>
+          </button>
+        ))}
+      </div>
+      <h2>
+        <Clock3 />
+        Recent projects
+      </h2>
+      <div className="st-list">
+        {!list.length && (
+          <p>Your projects will appear here as you edit. Export a JSON file to keep a backup.</p>
+        )}
+        {list.map(({ id, modified, project: p, saved }) => (
+          <div className="st-row" key={id}>
+            <a href={'#studio/' + id}>
+              <FolderOpen />
+              <span>{p.name}</span>
+            </a>
+            <small>
+              {p.graphs.length} {p.graphs.length === 1 ? 'design' : 'designs'}
+            </small>
+            <small>{saved ? new Date(modified).toLocaleString() : 'Session only'}</small>
+            <button className="icon" aria-label={'Export ' + p.name} onClick={() => download(p)}>
+              <Download />
+            </button>
+            <button
+              className="icon"
+              aria-label={'Delete ' + p.name}
+              onClick={() => {
+                if (confirm('Delete “' + p.name + '” from this browser?')) {
+                  if (!remove(id)) setMessage('Browser storage is unavailable.')
+                  setList(recent())
+                }
+              }}
+            >
+              <Trash2 />
+            </button>
+          </div>
+        ))}
+      </div>
+    </main>
+  )
+}

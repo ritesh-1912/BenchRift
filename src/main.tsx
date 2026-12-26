@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react'
+import { lazy, Suspense, useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   FlaskConical,
   Workflow,
+  PanelsTopLeft,
   Timer,
   Bookmark,
   BookOpen,
@@ -33,6 +34,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Studio = lazy(() => import('./studio/Studio'))
 const titles = {
   ...names,
   saved: 'Saved runs',
@@ -71,6 +73,7 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
+  const studio = route.split('/')[0] === '#studio'
   const bench = route === '#benchmark'
   const canvas = route.split('?')[0] === '#canvas'
   useEffect(() => {
@@ -144,7 +147,7 @@ function App() {
             Benchrift
           </a>
           <nav>
-            <a href="#playground" aria-current={bench || canvas ? undefined : 'page'}>
+            <a href="#playground" aria-current={bench || canvas || studio ? undefined : 'page'}>
               <FlaskConical />
               Playground
             </a>
@@ -155,6 +158,10 @@ function App() {
             <a href="#canvas" aria-current={canvas ? 'page' : undefined}>
               <Workflow />
               Canvas
+            </a>
+            <a href="#studio" aria-current={studio ? 'page' : undefined}>
+              <PanelsTopLeft />
+              Studio
             </a>
             <button onClick={() => open('saved')}>
               <Bookmark />
@@ -189,8 +196,13 @@ function App() {
         </div>
       </header>
       <Benchmark active={bench} input={input} guide={() => open('guide')} />
+      {studio && (
+        <Suspense fallback={<p className="wrap">Opening Studio…</p>}>
+          <Studio key={route} id={route.split('/')[1]} />
+        </Suspense>
+      )}
       {canvas && <Canvas key={route} blocked={!!modal} guide={() => open('guide')} />}
-      <main id="playground" className="wrap" hidden={bench || canvas}>
+      <main id="playground" className="wrap" hidden={bench || canvas || studio}>
         <div className="intro">
           <div>
             <div className="title">
@@ -297,17 +309,51 @@ function App() {
       {modal && (
         <Modal
           title={
-            modal === 'guide' && canvas
-              ? 'Canvas guide'
-              : modal === 'guide' && bench
-                ? 'Benchmark guide'
-                : titles[modal]
+            modal === 'guide' && studio
+              ? 'Studio guide'
+              : modal === 'guide' && canvas
+                ? 'Canvas guide'
+                : modal === 'guide' && bench
+                  ? 'Benchmark guide'
+                  : titles[modal]
           }
           wide={modal === 'graph'}
           close={() => open(null)}
         >
           {modal === 'graph' && <Chart {...chart} />}
-          {modal === 'guide' && (canvas ? <CanvasGuide /> : bench ? <BenchmarkGuide /> : <Guide />)}
+          {modal === 'guide' &&
+            (studio ? (
+              <div className="prose">
+                <h3>Start with Flash Sale Replay</h3>
+                <p>
+                  Open the template and run 100 requests. Compare the two designs at the one-second
+                  mark. Fork a design to keep the original while you experiment.
+                </p>
+                <h3>Draw the route</h3>
+                <p>
+                  Drag a part onto empty space or onto a connection. Join an output dot to another
+                  part’s input. You can also tap to add a part, then choose a destination in its
+                  settings. Select a line to remove it or add a step.
+                </p>
+                <h3>Follow one request</h3>
+                <p>
+                  Each step lasts 100 ms. A database set to 80 requests per second can finish eight
+                  per step. The rest wait. Use the timeline to follow a request until it finishes or
+                  gets dropped.
+                </p>
+                <h3>Keep a copy</h3>
+                <p>
+                  Studio saves projects in this browser. Export a JSON file to move a project to
+                  another device. All traffic is simulated locally.
+                </p>
+              </div>
+            ) : canvas ? (
+              <CanvasGuide />
+            ) : bench ? (
+              <BenchmarkGuide />
+            ) : (
+              <Guide />
+            ))}
           {strategies.map(
             (key) => modal === key && <Details key={key} strategy={key} input={input} />,
           )}
@@ -345,7 +391,7 @@ function App() {
                   <button
                     onClick={() => {
                       change(run.input)
-                      if (bench || canvas) location.hash = 'playground'
+                      if (bench || canvas || studio) location.hash = 'playground'
                       open(null)
                     }}
                   >

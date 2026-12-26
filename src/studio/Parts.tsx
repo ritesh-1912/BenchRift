@@ -1,0 +1,390 @@
+import { useState, useEffect, type CSSProperties } from 'react'
+import {
+  Monitor,
+  Server,
+  Layers3,
+  Database,
+  Network,
+  ListOrdered,
+  Cpu,
+  Send,
+  Trash2,
+  GripVertical,
+  ArrowRight,
+  SlidersHorizontal,
+  Unplug,
+} from 'lucide-react'
+import { useUpdateNodeInternals, Handle, Position, type Node, type NodeProps } from '@xyflow/react'
+import {
+  names,
+  maxRate,
+  kinds,
+  ports,
+  processing,
+  connectionError,
+  wireId,
+  type Kind,
+  type Part,
+  type Port,
+  type Graph,
+  type Wire,
+} from './graph'
+import type { Stats } from './engine'
+
+const icons = {
+  client: Monitor,
+  api: Server,
+  cache: Layers3,
+  db: Database,
+  balance: Network,
+  queue: ListOrdered,
+  worker: Cpu,
+  reply: Send,
+}
+const colors = {
+  client: 'blue',
+  api: 'purple',
+  cache: 'cache',
+  db: 'scan',
+  balance: 'blue',
+  queue: 'purple',
+  worker: 'scan',
+  reply: 'cache',
+}
+const hints = {
+  client: 'Starts each request in the traffic pattern.',
+  api: 'Handles requests before passing them on.',
+  cache: 'A hit returns a saved price. A miss needs a fresh lookup.',
+  db: 'Looks up records. Extra requests wait in line.',
+  balance: 'Takes turns sending one request to each destination.',
+  queue: 'Holds jobs until they can leave. New arrivals beyond the limit are dropped.',
+  worker: 'Processes jobs in the order they arrive.',
+  reply: 'Counts completed requests.',
+}
+const tint = (k: Kind) => ({ '--st-color': 'var(--' + colors[k] + ')' }) as CSSProperties
+export function Glyph({ kind }: { kind: Kind }) {
+  const Icon = icons[kind]
+  return (
+    <span className="st-glyph" style={tint(kind)}>
+      <Icon />
+    </span>
+  )
+}
+export const dragType = 'application/x-benchrift'
+export function Library({ g, add }: { g: Graph; add: (k: Kind) => void }) {
+  return (
+    <div className="st-library">
+      <h2>Components</h2>
+      <div>
+        {kinds.map((k) => {
+          const used = (k === 'reply' || k === 'client') && g.parts.some((n) => n.kind === k)
+          return (
+            <button
+              key={k}
+              disabled={used}
+              draggable={!used}
+              title={used ? 'Already on this canvas' : hints[k]}
+              onDragStart={(e) => {
+                e.dataTransfer.setData(dragType, k)
+                e.dataTransfer.effectAllowed = 'copy'
+              }}
+              onClick={() => add(k)}
+            >
+              <Glyph kind={k} />
+              {names[k]}
+              <GripVertical />
+            </button>
+          )
+        })}
+      </div>
+      <p>Drag onto the canvas or a line. Tap to add.</p>
+    </div>
+  )
+}
+export type BlockNode = Node<{ n: Part; stat?: Stats; trace: boolean; top: boolean }, 'block'>
+export function Block({ data: { n, stat: s, trace, top } }: NodeProps<BlockNode>) {
+  const refresh = useUpdateNodeInternals()
+  useEffect(() => {
+    refresh(n.id)
+  }, [top, n.id, refresh])
+  const cache = n.kind === 'cache'
+  const subtitle = processing(n.kind)
+    ? n.rate + ' / sec'
+    : cache
+      ? n.hits + '% hits'
+      : n.kind === 'client'
+        ? 'Traffic source'
+        : n.kind === 'reply'
+          ? 'Completed'
+          : 'Round robin'
+  return (
+    <div className={'st-block' + (trace ? ' traced' : '')} style={tint(n.kind)}>
+      {n.kind !== 'client' && (
+        <Handle type="target" id="in" position={top ? Position.Top : Position.Left} />
+      )}
+      <div>
+        <Glyph kind={n.kind} />
+        <div>
+          <strong>{n.name}</strong>
+          <small>{subtitle}</small>
+        </div>
+      </div>
+      <div className="st-stats">
+        <span>
+          {s?.sent ?? 0} {cache ? 'routed' : n.kind === 'reply' ? 'done' : 'sent'}
+        </span>
+        <b className={s?.offline || s?.waiting.length || s?.dropped ? 'warn' : ''}>
+          {s?.offline
+            ? 'Offline'
+            : s?.waiting.length
+              ? s.waiting.length + ' waiting'
+              : s?.dropped
+                ? s.dropped + ' lost'
+                : cache
+                  ? (s?.hits ?? 0) + ' hits'
+                  : s?.sent
+                    ? 'Active'
+                    : 'Ready'}
+        </b>
+      </div>
+      {ports(n.kind).map((p) => (
+        <Handle
+          key={p}
+          type="source"
+          id={p}
+          position={p === 'miss' ? Position.Bottom : Position.Right}
+          title={p}
+        >
+          {cache && <span>{p}</span>}
+        </Handle>
+      ))}
+    </div>
+  )
+}
+export function NameField({
+  name,
+  label,
+  commit,
+}: {
+  name: string
+  label: string
+  commit: (s: string) => void
+}) {
+  return (
+    <input
+      key={name}
+      maxLength={60}
+      aria-label={label}
+      defaultValue={name}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') e.currentTarget.value = name
+        if (['Escape', 'Enter'].includes(e.key)) e.currentTarget.blur()
+      }}
+      onBlur={(e) => {
+        const value = e.target.value.trim() || name
+        e.target.value = value
+        if (value !== name) commit(value)
+      }}
+    />
+  )
+}
+export function Range({
+  label,
+  value,
+  min,
+  max,
+  step = 1,
+  unit = '',
+  change,
+}: {
+  label: string
+  value: number
+  min: number
+  max: number
+  step?: number
+  unit?: string
+  change: (v: number) => void
+}) {
+  return (
+    <label className="st-range">
+      <span>
+        {label}
+        <b>
+          {value}
+          {unit}
+        </b>
+      </span>
+      <input
+        aria-label={label}
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(e) => change(e.target.valueAsNumber)}
+      />
+    </label>
+  )
+}
+type InspectorProps = {
+  g: Graph
+  selected: string
+  select: (s: string) => void
+  edit: (n: Part) => void
+  connect: (w: Wire) => void
+  remove: (id: string) => void
+  insert: (k: Kind, w: Wire) => void
+}
+export function Inspector({ g, selected, select, edit, connect, remove, insert }: InspectorProps) {
+  const n = g.parts.find((p) => p.id === selected)
+  const w = g.wires.find((e) => wireId(e) === selected)
+  const [kind, setKind] = useState<Kind>('api')
+  const name = (id: string) => g.parts.find((p) => p.id === id)?.name
+  function output(n: Part, port: Port) {
+    const links = g.wires.filter((e) => e.from === n.id && e.port === port)
+    const options = g.parts.filter((p) => !connectionError(g, { from: n.id, to: p.id, port }))
+    return (
+      <div key={port} className="st-output">
+        {links.map((e) => (
+          <button key={e.to} title="Edit connection" onClick={() => select(wireId(e))}>
+            {port === 'out' ? 'To' : port}
+            <ArrowRight />
+            {name(e.to)}
+          </button>
+        ))}
+        {(!links.length || n.kind === 'balance') && (
+          <select
+            aria-label={'Connect ' + port}
+            value=""
+            onChange={(e) => connect({ from: n.id, to: e.target.value, port })}
+          >
+            <option value="" disabled>
+              {options.length
+                ? port === 'out'
+                  ? 'Connect to…'
+                  : port + ' to…'
+                : 'Add a destination'}
+            </option>
+            {options.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
+    )
+  }
+  return (
+    <div className="st-inspector">
+      <h2>
+        <SlidersHorizontal />
+        Inspector
+      </h2>
+      <select
+        aria-label="Inspect component or connection"
+        value={n || w ? selected : ''}
+        onChange={(e) => select(e.target.value)}
+      >
+        <option value="">Choose a component</option>
+        {g.parts.map((p) => (
+          <option key={p.id} value={p.id}>
+            {p.name}
+          </option>
+        ))}
+        {g.wires.map((e) => (
+          <option key={wireId(e)} value={wireId(e)}>
+            {name(e.from)} → {name(e.to)}
+          </option>
+        ))}
+      </select>
+      {n ? (
+        <>
+          <div className="st-name">
+            <Glyph kind={n.kind} />
+            <NameField
+              label="Component name"
+              name={n.name}
+              commit={(name) => edit({ ...n, name })}
+            />
+          </div>
+          <p>{hints[n.kind]}</p>
+          {processing(n.kind) && (
+            <>
+              <Range
+                label="Capacity"
+                unit="/s"
+                min={10}
+                max={maxRate(n.kind)}
+                step={10}
+                value={n.rate}
+                change={(rate) => edit({ ...n, rate })}
+              />
+              {n.kind === 'queue' && (
+                <Range
+                  label="Queue limit"
+                  min={1}
+                  max={500}
+                  value={n.buffer}
+                  change={(buffer) => edit({ ...n, buffer })}
+                />
+              )}
+              <label className="st-check">
+                <input
+                  type="checkbox"
+                  checked={n.outage}
+                  onChange={() => edit({ ...n, outage: !n.outage })}
+                />
+                Pause from 400 to 700 ms
+              </label>
+            </>
+          )}
+          {n.kind === 'cache' && (
+            <Range
+              label="Cache hit rate"
+              unit="%"
+              min={0}
+              max={100}
+              value={n.hits}
+              change={(hits) => edit({ ...n, hits })}
+            />
+          )}
+          {ports(n.kind).map((p) => output(n, p))}
+          <button className="st-remove" onClick={() => remove(n.id)}>
+            <Trash2 />
+            Remove component
+          </button>
+        </>
+      ) : w ? (
+        <>
+          <p>Insert a step on this connection. A new cache sends hits straight to the response.</p>
+          <select
+            aria-label="Insert component"
+            value={kind}
+            onChange={(e) => setKind(e.target.value as Kind)}
+          >
+            {kinds
+              .filter((k) => k !== 'reply' && k !== 'client')
+              .map((k) => (
+                <option key={k} value={k}>
+                  {names[k]}
+                </option>
+              ))}
+          </select>
+          <button className="btn" onClick={() => insert(kind, w)}>
+            Insert on line
+          </button>
+          <button className="st-remove" onClick={() => remove(selected)}>
+            <Unplug />
+            Disconnect
+          </button>
+        </>
+      ) : (
+        <p>
+          Select a component to change how it works. Join an output dot to an input, or choose a
+          destination here.
+        </p>
+      )}
+    </div>
+  )
+}

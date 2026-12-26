@@ -1,0 +1,56 @@
+# Benchrift Studio · Phase 3.1
+
+Studio lets you ask one question at a time about a system. Start with **What would happen if fewer people searched for the same product?** You can change the percentage of searches answered by a cache and see which shoppers end up waiting.
+
+![The editable Flash Sale Replay with request 87 highlighted](studio.png)
+
+## Your first experiment
+
+1. Open **Studio → Flash Sale Replay**. You get your own local copy. **A · Direct lookup** sends every shopper through a database. **B · Cached** checks for a saved price first.
+2. Select **Run replay**. Studio slows the animation to a quarter of normal speed and stops at one simulated second. The initial screen already shows that snapshot. Use the slider to rewind or step through in tenths of a second.
+3. Pick **Request #87** in the trace menu. Switch between A and B. At one second, shopper 87 is waiting in A and already has a price in B. In A, select **Finish backlog** to process the line after new shoppers stop arriving.
+4. Select B and choose **Fork**. A fork is an independent copy. Rename it with the pencil field below the editor. Select **Price cache** and move **Cache hit rate** to zero. A hit means the saved price answered the search. At zero, everyone needs a database lookup.
+5. Open **Compare designs**. The same 100 shoppers arrive in each design. You should see 80 completions in A, 100 in B and 80 in your copy. Change **Steady** to **Late burst** to send the whole crowd in the final 100 milliseconds.
+
+| Traffic pattern | A · Direct lookup | B · 65% hits | C · 0% hits |
+| --- | ---: | ---: | ---: |
+| Steady, finished by 1 second | 80 | 100 | 80 |
+| Late burst, finished by 1 second | 8 | 73 | 8 |
+
+The database can handle 80 lookups per second, so it has eight slots in each 100 ms step. In the burst, B answers 65 searches from saved prices and finishes eight more in the database. That leaves 27 shoppers waiting. The cache helps when people ask for the same thing. A real store would also need a way to keep those prices current.
+
+## Draw your own route
+
+Choose **Blank project**. Add **Client**, **API server** and **Response**. Drag a line from each right-hand output dot to the next input. On a phone, tap a component in the scrolling library to place it, select the sending component in the inspector and choose **Connect to…**. Use **Zoom to selected component** to read a small card and **Fit design** to see the whole route again.
+
+Drag a **Database** onto the line from API server to Response. Studio makes room and connects both sides. You can also select the line, choose Database and press **Insert on line**. Now change its capacity or pause it for 300 ms. A disconnected component keeps the diagram editable and pauses simulation until the route is complete. The message above the canvas tells you what to fix.
+
+| Component | What it does |
+| --- | --- |
+| Client | Introduces the requests according to the selected pattern. |
+| API server | Accepts work up to its capacity. Extra requests wait. |
+| Price cache | Sends hits to Response and misses down the lookup path. |
+| Database | Finishes a limited number of lookups each step. |
+| Load balancer | Takes turns sending requests to at least two servers, workers or databases. Try **Split traffic**. |
+| Message queue | Holds work temporarily. Arrivals beyond its limit are dropped before processing. Try **Order processing**. |
+| Worker | Processes jobs in arrival order. |
+| Response | Counts successful completions. |
+
+Use **Undo** and **Redo** while editing. Select a line to disconnect it, or select a component to remove it along with its lines. You can also rename the project at the top of the editor.
+
+## Where your work goes
+
+Studio saves projects in the current browser on the current site. **Recent projects** reopens them. The project URL uses a local ID. Use **Export JSON** to keep a backup or send a copy to someone else. **Import JSON** opens a new project and leaves existing ones alone. If storage is blocked or full, export before closing or refreshing. Undo history and playback position last only for the editing session.
+
+A project supports up to six designs with 30 components and 100 connections each. The shared traffic control accepts 10 to 500 requests over one second. The editor uses the free core of React Flow. Simulation, storage and file handling run locally. No account, API key, paid service or live traffic generator is involved.
+
+## How the code fits together
+
+1. [Templates](../src/studio/templates.ts) create a starting diagram. [Studio](../src/studio/Studio.tsx) opens the gallery or the local project named by the URL.
+2. [Graph rules](../src/studio/graph.ts) describe components and the arrows between them. Each new link is checked for problems such as loops. A loop could send the same shopper around forever.
+3. [Diagram](../src/studio/Diagram.tsx) handles dragging, zooming and connecting. [Parts](../src/studio/Parts.tsx) draws the component cards and settings. Moving a card changes its coordinates. Changing a connection changes the route.
+4. [The engine](../src/studio/engine.ts) divides arrivals into ten groups, processes each step from upstream to downstream and stores a snapshot. It continues until every request has finished or been dropped. Each request remembers the components it visited.
+5. [Editor](../src/studio/Editor.tsx) coordinates the design tabs, forks, undo and playback. [Replay](../src/studio/Replay.tsx) reads the snapshots and compares results. [Project storage](../src/studio/projects.ts) saves the settings so the snapshots can be calculated again.
+6. [Model tests](../tests/studio.test.mjs) check the math against the original Canvas replay. [Browser tests](../tests/studio.mjs) exercise the controls, including an actual drag onto a wire and a mobile build from scratch.
+
+**How to interpret the numbers.** The model uses fixed capacities, repeatable cache hits and first-in, first-out waiting lines. A request can pass through several components during one step. Network delay, cache refresh costs, retries and operating costs are outside this model. P95 is the time by which 95% of successful requests have completed, measured from each request’s arrival. It includes waiting after the one-second mark. Check dropped requests separately. Use **Benchmark** for measured DuckDB lookup times on your device.

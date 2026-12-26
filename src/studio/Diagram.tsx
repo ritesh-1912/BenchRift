@@ -1,0 +1,293 @@
+import { useState, useEffect, useRef } from 'react'
+import {
+  ReactFlow,
+  Background,
+  MarkerType,
+  useReactFlow,
+  ReactFlowProvider,
+  type XYPosition,
+} from '@xyflow/react'
+import { Minus, Plus, Scan, Focus, CheckCircle2, TriangleAlert } from 'lucide-react'
+import { Block, Library, Inspector, dragType, type BlockNode } from './Parts'
+import {
+  kinds,
+  insert,
+  wireId,
+  connectionError,
+  part,
+  names,
+  maxParts,
+  type Graph,
+  type Wire,
+  type Kind,
+  type Part,
+  type Port,
+} from './graph'
+import { type Run, type Trace } from './engine'
+
+const nodeTypes = { block: Block }
+const fit = { padding: { x: '5%', y: 58 }, maxZoom: 1.15 } as const
+type Props = {
+  g: Graph
+  change: (g: Graph) => void
+  frame?: Run['frames'][number]
+  trace?: Trace
+  playing: boolean
+  issues: string[]
+  tick: number
+}
+export function Diagram(props: Props) {
+  return (
+    <ReactFlowProvider>
+      <Board {...props} />
+    </ReactFlowProvider>
+  )
+}
+function Board({ g, change, frame, trace, playing, issues, tick }: Props) {
+  const [selected, select] = useState(
+    () => g.parts.find((n) => n.kind === 'cache')?.id ?? g.parts[1]?.id ?? '',
+  )
+  const [message, inform] = useState('')
+  const [hover, highlight] = useState('')
+  const [moving, move] = useState<Record<string, XYPosition>>({})
+  const flow = useReactFlow<BlockNode>()
+  const board = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const observer = new ResizeObserver(() => {
+      flow.fitView(fit)
+    })
+    observer.observe(board.current!)
+    return () => observer.disconnect()
+  }, [flow])
+  const links = g.wires
+  const path = trace?.visits.filter((v) => v.entry <= tick)
+  function focus(id: string) {
+    select(id)
+    inform('')
+  }
+  function commit(next: Graph, id: string) {
+    focus(id)
+    change(next)
+  }
+  function edit(n: Part) {
+    commit({ ...g, parts: g.parts.map((p) => (p.id === n.id ? n : p)) }, n.id)
+  }
+  function remove(id: string) {
+    commit(
+      {
+        ...g,
+        parts: g.parts.filter((p) => p.id !== id),
+        wires: links.filter((w) => w.from !== id && w.to !== id && wireId(w) !== id),
+      },
+      '',
+    )
+  }
+  function connect(w: Wire) {
+    const err = connectionError(g, w)
+    if (err) return inform(err)
+    commit({ ...g, wires: [...links, w] }, w.from)
+  }
+  function add(k: Kind, w?: Wire, pos?: XYPosition) {
+    if (!kinds.includes(k)) return
+    if (g.parts.length >= maxParts)
+      return inform('A design supports up to ' + maxParts + ' components.')
+    if ((k === 'client' || k === 'reply') && (w || g.parts.some((p) => p.kind === k)))
+      return inform('Place one client at the start and one response at the end.')
+    const a = g.parts.find((n) => n.id === w?.from),
+      b = g.parts.find((n) => n.id === w?.to)
+    let parts = g.parts
+    let x = pos ? Math.round(pos.x - 85) : (g.parts.length % 4) * 230,
+      y = pos ? Math.round(pos.y - 48) : Math.floor(g.parts.length / 4) * 165
+    if (w && a && b) {
+      if (Math.abs(b.x - a.x) >= Math.abs(b.y - a.y)) {
+        const left = Math.min(a.x, b.x),
+          shift = Math.max(0, 460 - Math.abs(b.x - a.x))
+        parts = parts.map((p) => (p.x > left ? { ...p, x: p.x + shift } : p))
+        x = left + 230
+        y = a.y
+      } else {
+        const top = Math.min(a.y, b.y),
+          shift = Math.max(0, 340 - Math.abs(b.y - a.y))
+        parts = parts.map((p) => (p.y > top ? { ...p, y: p.y + shift } : p))
+        y = top + 170
+        x = a.x
+      }
+    }
+    while (parts.some((p) => Math.abs(p.x - x) < 185 && Math.abs(p.y - y) < 115)) y += 165
+    if (
+      parts.some((n) => Math.max(Math.abs(n.x), Math.abs(n.y)) > 100000) ||
+      Math.max(Math.abs(x), Math.abs(y)) > 100000
+    )
+      return inform('Move closer to the center before adding a component.')
+    const n = part(k, x, y)
+    let i = 2
+    while (parts.some((p) => p.name === n.name)) n.name = names[k] + ' ' + i++
+    try {
+      commit(w ? insert({ ...g, parts }, w, n) : { ...g, parts: [...parts, n] }, n.id)
+    } catch (error) {
+      inform((error as Error).message)
+    }
+  }
+  const nodes: BlockNode[] = g.parts.map((n) => ({
+    id: n.id,
+    type: 'block',
+    position: moving[n.id] ?? { x: n.x, y: n.y },
+    width: 170,
+    height: 96,
+    measured: { width: 170, height: 96 },
+    selected: selected === n.id,
+    ariaLabel: n.name,
+    data: {
+      n,
+      stat: frame?.stats[n.id],
+      trace: !!path?.some((v) => v.part === n.id),
+      top: links.some((w) => w.port === 'miss' && w.to === n.id),
+    },
+  }))
+  const edges = links.map((w) => {
+    const id = wireId(w),
+      count = frame?.flow[id] ?? 0
+    const marked =
+      hover === id ||
+      selected === id ||
+      path?.some((v) => v.via === id && v.exit !== undefined && v.exit <= tick)
+    const color = marked
+      ? 'var(--purple)'
+      : w.port === 'hit'
+        ? 'var(--cache)'
+        : w.port === 'miss'
+          ? 'var(--scan)'
+          : 'var(--st-wire)'
+    return {
+      id,
+      source: w.from,
+      sourceHandle: w.port,
+      target: w.to,
+      targetHandle: 'in',
+      animated: playing && count > 0,
+      interactionWidth: 28,
+      ariaLabel:
+        g.parts.find((p) => p.id === w.from)?.name +
+        ' to ' +
+        g.parts.find((p) => p.id === w.to)?.name,
+      style: { stroke: color, strokeWidth: marked ? 3.5 : 2 },
+      markerEnd: { type: MarkerType.ArrowClosed, color, width: 16, height: 16 },
+    }
+  })
+  function edgeAt(x: number, y: number) {
+    const edge = document
+      .elementsFromPoint(x, y)
+      .find((e) => e.closest('.react-flow__edge'))
+      ?.closest('.react-flow__edge')
+    return edge?.getAttribute('data-id') ?? ''
+  }
+  const note = message || issues[0]
+  const active = g.parts.find((n) => n.id === selected)
+  const focusPart = () => {
+    if (!active) return
+    flow.setCenter(active.x + 85, active.y + 48, {
+      zoom: 1.22,
+      duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220,
+    })
+  }
+  return (
+    <div className="st-work">
+      <Library g={g} add={(k) => add(k)} />
+      <div
+        ref={board}
+        className="st-board"
+        onDragOver={(e) => {
+          e.preventDefault()
+          e.dataTransfer.dropEffect = 'copy'
+          highlight(edgeAt(e.clientX, e.clientY))
+        }}
+        onDragLeave={() => highlight('')}
+        onDrop={(e) => {
+          e.preventDefault()
+          highlight('')
+          const w = links.find((w) => wireId(w) === edgeAt(e.clientX, e.clientY))
+          add(
+            e.dataTransfer.getData(dragType) as Kind,
+            w,
+            flow.screenToFlowPosition({ x: e.clientX, y: e.clientY }),
+          )
+        }}
+      >
+        <ReactFlow<BlockNode>
+          key={nodes.length}
+          nodes={nodes}
+          edges={edges}
+          nodeTypes={nodeTypes}
+          fitView
+          fitViewOptions={fit}
+          nodeExtent={[
+            [-100000, -100000],
+            [100000, 100000],
+          ]}
+          minZoom={0.08}
+          maxZoom={2}
+          deleteKeyCode={null}
+          multiSelectionKeyCode={null}
+          onNodesChange={(changes) => {
+            for (const c of changes) {
+              if (c.type === 'position' && c.position) {
+                if (c.dragging) move({ [c.id]: c.position })
+                else {
+                  const n = g.parts.find((p) => p.id === c.id)
+                  move({})
+                  if (n && (c.position.x !== n.x || c.position.y !== n.y))
+                    edit({ ...n, ...c.position })
+                }
+              }
+              if (c.type === 'select' && c.selected) focus(c.id)
+            }
+          }}
+          onNodeClick={(_, n) => focus(n.id)}
+          onEdgeClick={(_, e) => focus(e.id)}
+          onPaneClick={() => focus('')}
+          onConnect={(c) =>
+            connect({ from: c.source, to: c.target, port: (c.sourceHandle ?? 'out') as Port })
+          }
+        >
+          <Background gap={20} size={1.2} color="var(--st-dot)" />
+        </ReactFlow>
+        {!nodes.length && <p className="st-empty">Add a Client to begin</p>}
+        <div className={'st-health' + (note ? ' warn' : '')} role="status">
+          {note ? <TriangleAlert /> : <CheckCircle2 />}
+          {note ||
+            (playing
+              ? 'Replaying · ' + (tick / 10).toFixed(1) + ' s'
+              : tick === 10
+                ? 'Ready to replay'
+                : 'Paused · ' + (tick / 10).toFixed(1) + ' s')}
+        </div>
+        <div className="st-zoom">
+          <button className="icon" aria-label="Zoom out" onClick={() => flow.zoomOut()}>
+            <Minus />
+          </button>
+          <button className="icon" aria-label="Zoom in" onClick={() => flow.zoomIn()}>
+            <Plus />
+          </button>
+          <button
+            className="icon"
+            disabled={!active}
+            title="Zoom to selected component"
+            aria-label="Zoom to selected component"
+            onClick={focusPart}
+          >
+            <Focus />
+          </button>
+          <button className="icon" aria-label="Fit design" onClick={() => flow.fitView(fit)}>
+            <Scan />
+          </button>
+        </div>
+      </div>
+      {frame && (
+        <div className="st-summary">
+          {frame.complete} done · {frame.waiting} waiting · {frame.dropped} dropped
+        </div>
+      )}
+      <Inspector {...{ g, selected, edit, connect, remove, insert: add }} select={focus} />
+    </div>
+  )
+}

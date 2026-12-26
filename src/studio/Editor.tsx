@@ -1,0 +1,243 @@
+import { useEffect, useState, useMemo } from 'react'
+import {
+  ArrowLeft,
+  Download,
+  Undo2,
+  Redo2,
+  GitFork,
+  ChartNoAxesColumn,
+  Play,
+  Pause,
+  HardDrive,
+  Trash2,
+  Pencil,
+  Workflow,
+} from 'lucide-react'
+import { NameField } from './Parts'
+import { Diagram } from './Diagram'
+import { Traffic, Replay, Compare } from './Replay'
+import { save, download } from './projects'
+import { maxGraphs, problems, type Project, type Graph } from './graph'
+import { simulate, saleEnd, frameAt } from './engine'
+
+type Snapshot = { project: Project; index: number }
+const letter = (i: number) => String.fromCharCode(65 + i)
+export function Editor({ id, initial }: { id: string; initial: Project }) {
+  const [current, set] = useState<Snapshot>({ project: initial, index: initial.graphs.length - 1 })
+  const { project, index } = current
+  const [past, undoStack] = useState<Snapshot[]>([]),
+    [future, redoStack] = useState<Snapshot[]>([])
+  const [saved, status] = useState(true)
+  const [compare, show] = useState(false)
+  const [tick, setTick] = useState(saleEnd),
+    [playing, play] = useState(false)
+  const [trace, track] = useState(0),
+    [speed, setSpeed] = useState(0.25)
+  const g = project.graphs[index]
+  const issues = useMemo(() => problems(g), [g])
+  const run = useMemo(
+    () => (issues.length ? null : simulate(g, project.load)),
+    [g, issues, project.load],
+  )
+  useEffect(() => {
+    status(save(id, project))
+  }, [id, project])
+  useEffect(() => {
+    if (!playing || !run) return
+    const timer = setTimeout(() => {
+      const next = tick + 1
+      setTick(next)
+      if (next === saleEnd || next >= run.frames.length - 1) play(false)
+    }, 100 / speed)
+    return () => clearTimeout(timer)
+  }, [tick, playing, run, speed])
+  function seek(t: number) {
+    play(false)
+    setTick(t)
+  }
+  function restore(next: Snapshot) {
+    seek(saleEnd)
+    if (trace > next.project.load.count) track(0)
+    set(next)
+  }
+  function change(project: Project, i = index) {
+    undoStack([...past.slice(-59), current])
+    redoStack([])
+    restore({ project, index: i })
+  }
+  function replace(next: Graph) {
+    change({ ...project, graphs: project.graphs.map((v, i) => (i === index ? next : v)) })
+  }
+  function undo() {
+    if (!past.length) return
+    redoStack([...future, current])
+    undoStack(past.slice(0, -1))
+    restore(past.at(-1)!)
+  }
+  function redo() {
+    if (!future.length) return
+    undoStack([...past, current])
+    redoStack(future.slice(0, -1))
+    restore(future.at(-1)!)
+  }
+  function open(i: number) {
+    show(false)
+    restore({ project, index: i })
+  }
+  function fork() {
+    const copy = structuredClone(g)
+    copy.name = g.name.slice(0, 50) + ' copy'
+    change({ ...project, graphs: [...project.graphs, copy] }, project.graphs.length)
+    show(false)
+  }
+  function toggle() {
+    if (playing) {
+      play(false)
+      return
+    }
+    if (tick >= saleEnd) setTick(0)
+    play(true)
+  }
+  return (
+    <main
+      className="br-studio st-editor"
+      onKeyDown={(e) => {
+        if (
+          (e.metaKey || e.ctrlKey) &&
+          e.key.toLowerCase() === 'z' &&
+          !(e.target instanceof HTMLInputElement)
+        ) {
+          e.preventDefault()
+          if (e.shiftKey) redo()
+          else undo()
+        }
+      }}
+    >
+      <div className="st-toolbar">
+        <a href="#studio" aria-label="Back to Studio" className="icon">
+          <ArrowLeft />
+        </a>
+        <h1>
+          <NameField
+            label="Project name"
+            name={project.name}
+            commit={(name) => change({ ...project, name })}
+          />
+        </h1>
+        <small className={saved ? '' : 'warn'}>
+          <HardDrive />
+          {saved ? 'Saved locally' : 'Session only · Export a backup'}
+        </small>
+        <div>
+          <button className="icon" aria-label="Undo" disabled={!past.length} onClick={undo}>
+            <Undo2 />
+          </button>
+          <button className="icon" aria-label="Redo" disabled={!future.length} onClick={redo}>
+            <Redo2 />
+          </button>
+          <button className="btn" onClick={() => download(project)}>
+            <Download />
+            Export JSON
+          </button>
+          {!compare && (
+            <button className="btn primary" disabled={!run} title={issues[0]} onClick={toggle}>
+              {playing ? (
+                <>
+                  <Pause />
+                  Pause
+                </>
+              ) : (
+                <>
+                  <Play />
+                  Run replay
+                </>
+              )}
+            </button>
+          )}
+        </div>
+      </div>
+      <div className="st-frame">
+        <div className="st-tabs">
+          <div>
+            {project.graphs.map((graph, i) => (
+              <button key={i} aria-pressed={!compare && i === index} onClick={() => open(i)}>
+                <b>{letter(i)}</b>
+                <span>{graph.name}</span>
+              </button>
+            ))}
+            <button
+              disabled={project.graphs.length === maxGraphs}
+              title="Make an independent copy"
+              onClick={fork}
+            >
+              <GitFork />
+              {project.graphs.length === maxGraphs ? '6 design limit' : 'Fork'}
+            </button>
+          </div>
+          {compare ? (
+            <button className="btn" onClick={() => open(index)}>
+              <Workflow />
+              Edit design
+            </button>
+          ) : (
+            <button
+              className="btn"
+              onClick={() => {
+                play(false)
+                show(true)
+              }}
+            >
+              <ChartNoAxesColumn />
+              Compare designs
+            </button>
+          )}
+        </div>
+        {compare ? (
+          <Compare project={project} open={open} />
+        ) : (
+          <Diagram
+            key={index}
+            {...{ g, playing, issues, tick }}
+            change={replace}
+            frame={run ? frameAt(run, tick) : undefined}
+            trace={run?.requests[trace - 1]}
+          />
+        )}
+        <div className="st-console">
+          <Traffic load={project.load} change={(load) => change({ ...project, load })} />
+          {!compare &&
+            (run ? (
+              <Replay {...{ g, run, tick, seek, trace, track, speed, setSpeed }} />
+            ) : (
+              <p className="st-hint">
+                {issues[0]} Replay unlocks when every route reaches a response.
+              </p>
+            ))}
+        </div>
+      </div>
+      {!compare && (
+        <div className="st-design">
+          <Pencil />
+          <NameField label="Design name" name={g.name} commit={(name) => replace({ ...g, name })} />
+          <span>
+            {g.parts.length} components · {g.wires.length} connections
+          </span>
+          <button
+            className="icon"
+            aria-label="Delete design"
+            disabled={project.graphs.length === 1}
+            onClick={() => {
+              if (confirm('Delete ' + g.name + '?'))
+                change(
+                  { ...project, graphs: project.graphs.filter((_, i) => i !== index) },
+                  Math.max(0, index - 1),
+                )
+            }}
+          >
+            <Trash2 />
+          </button>
+        </div>
+      )}
+    </main>
+  )
+}

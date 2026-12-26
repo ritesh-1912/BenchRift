@@ -2,9 +2,9 @@
 
 **Which search strategy fits today, and when will it stop meeting our goal?**
 
-Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, run real DuckDB-Wasm product lookups on your device in **Benchmark**, and follow the same shopper through two designs in **Canvas**.
+Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, run real DuckDB-Wasm product lookups on your device in **Benchmark**, follow the same shopper through two designs in **Canvas**, or build and compare your own architectures in **Studio**.
 
-[Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
+[Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
 
 ![Benchrift search playground with three latency curves and workload controls](docs/playground.png)
 
@@ -19,7 +19,15 @@ npm run dev
 
 Open the local URL printed by Vite. No accounts, keys or paid services are needed. All fonts and computation are local. To stop the server, press Control+C in its terminal.
 
-## Your first experiment
+## Build a system in Studio
+
+Open **Studio → Flash Sale Replay**. Fork the cached design, change the cache hit rate and select **Compare designs**. Follow a single request through the edited diagram. Drag a new component onto a connection to change the route. Projects save in your browser and can be imported and exported as JSON.
+
+[Step-by-step Studio experiment and code tour](docs/studio.md)
+
+![Editable Flash Sale Replay in Benchrift Studio](docs/studio.png)
+
+## Your first Playground experiment
 
 1. Start with one million products, 700 searches per second and a 150 ms average latency target. Select **Indexed search** to see why caching can be faster but unnecessary.
 2. Click **Try the limit at 848 req/s**. The index now takes about 150.3 ms. Caching is the only strategy still within target. Click **Back** to compare.

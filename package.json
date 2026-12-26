@@ -17,6 +17,7 @@
     "@duckdb/duckdb-wasm": "1.33.1-dev57.0",
     "@fontsource-variable/geist": "5",
     "@fontsource-variable/geist-mono": "5",
+    "@xyflow/react": "13.1.0",
     "lucide-react": "1.31.0",
     "react": "19.2.8",
     "react-dom": "19.2.8"

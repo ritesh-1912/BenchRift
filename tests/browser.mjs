@@ -1,3 +1,4 @@
+import { checkStudio } from './studio.mjs'
 import { checkCanvas } from './canvas.mjs'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
@@ -202,6 +203,7 @@ try {
     await page.locator('#bench-hits').press('End')
     assert.equal(await page.locator('.evidence').count(), 0)
   }
+  await checkStudio(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )
