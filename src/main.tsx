@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   FlaskConical,
+  Workflow,
   Timer,
   Bookmark,
   BookOpen,
@@ -26,8 +27,11 @@ import { defaults, decide, latency, strategies, names, type Strategy, type Input
 import { encode, decode, readRuns, storageKey, type Run } from './runs'
 import { Benchmark, BenchmarkGuide } from './benchmark/Benchmark'
 import { revealTheme } from './theme'
+import { Canvas } from './canvas/Canvas'
+import { CanvasGuide } from './canvas/Routes'
 import './styles.css'
 import './benchmark/benchmark.css'
+import './canvas/canvas.css'
 
 const titles = {
   ...names,
@@ -66,10 +70,13 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 }
 
 function App() {
-  const [bench, setBench] = useState(location.hash === '#benchmark')
+  const [route, setRoute] = useState(location.hash)
+  const bench = route === '#benchmark'
+  const canvas = route.split('?')[0] === '#canvas'
   useEffect(() => {
     const sync = () => {
-      setBench(location.hash === '#benchmark')
+      setRoute(location.hash)
+      open(null)
       window.scrollTo(0, 0)
     }
     window.addEventListener('hashchange', sync)
@@ -137,13 +144,17 @@ function App() {
             Benchrift
           </a>
           <nav>
-            <a href="#playground" aria-current={bench ? undefined : 'page'}>
+            <a href="#playground" aria-current={bench || canvas ? undefined : 'page'}>
               <FlaskConical />
               Playground
             </a>
             <a href="#benchmark" aria-current={bench ? 'page' : undefined}>
               <Timer />
               Benchmark
+            </a>
+            <a href="#canvas" aria-current={canvas ? 'page' : undefined}>
+              <Workflow />
+              Canvas
             </a>
             <button onClick={() => open('saved')}>
               <Bookmark />
@@ -178,7 +189,8 @@ function App() {
         </div>
       </header>
       <Benchmark active={bench} input={input} guide={() => open('guide')} />
-      <main id="playground" className="wrap" hidden={bench}>
+      {canvas && <Canvas key={route} blocked={!!modal} guide={() => open('guide')} />}
+      <main id="playground" className="wrap" hidden={bench || canvas}>
         <div className="intro">
           <div>
             <div className="title">
@@ -284,12 +296,18 @@ function App() {
       </main>
       {modal && (
         <Modal
-          title={modal === 'guide' && bench ? 'Benchmark guide' : titles[modal]}
+          title={
+            modal === 'guide' && canvas
+              ? 'Canvas guide'
+              : modal === 'guide' && bench
+                ? 'Benchmark guide'
+                : titles[modal]
+          }
           wide={modal === 'graph'}
           close={() => open(null)}
         >
           {modal === 'graph' && <Chart {...chart} />}
-          {modal === 'guide' && (bench ? <BenchmarkGuide /> : <Guide />)}
+          {modal === 'guide' && (canvas ? <CanvasGuide /> : bench ? <BenchmarkGuide /> : <Guide />)}
           {strategies.map(
             (key) => modal === key && <Details key={key} strategy={key} input={input} />,
           )}
@@ -327,7 +345,7 @@ function App() {
                   <button
                     onClick={() => {
                       change(run.input)
-                      if (bench) location.hash = 'playground'
+                      if (bench || canvas) location.hash = 'playground'
                       open(null)
                     }}
                   >

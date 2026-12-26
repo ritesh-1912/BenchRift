@@ -1,0 +1,977 @@
+/* The architecture board uses the same theme tokens as the playground. */
+.canvasPage {
+  --surface: color-mix(in srgb, var(--panel) 78%, var(--bg));
+  --node: color-mix(in srgb, var(--panel) 95%, var(--sub));
+  --dots: color-mix(in srgb, var(--edge) 78%, transparent);
+}
+.canvasPage .intro {
+  margin: 29px 0 23px;
+}
+.canvasPage .intro h1 {
+  font-size: 32px;
+}
+.canvasPage button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.canvasPage select {
+  font: inherit;
+  color: var(--text);
+  background: var(--node);
+  border: 1px solid var(--edge);
+  padding: 7px 9px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 296px;
+  gap: 17px;
+}
+.board,
+.tools,
+.transport {
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: var(--panel);
+  min-width: 0;
+}
+.board {
+  display: grid;
+  grid-template-rows: auto 1fr 1fr;
+  background:
+    radial-gradient(circle, var(--dots) 0.9px, transparent 1.1px) 0 1px/17px 17px,
+    var(--surface);
+  overflow: hidden;
+}
+.scenario,
+.scenario label,
+.arrivalOptions,
+.laneTitle,
+.transport,
+.playerControls,
+.pickRequest,
+.eyebrow,
+.jumpArrival,
+.trace strong,
+.designToggle,
+.hitControl label,
+.clockLabels {
+  display: flex;
+  align-items: center;
+}
+.scenario {
+  padding: 14px 21px;
+  gap: 18px;
+  border-bottom: 1px solid var(--edge);
+  background: var(--panel);
+  font-size: 13px;
+  color: var(--sub);
+}
+.arrivalOptions,
+.laneSwitch {
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 3px;
+}
+.arrivalOptions button,
+.laneSwitch button {
+  border-radius: 7px;
+  padding: 7px 12px;
+  gap: 6px;
+}
+.arrivalOptions svg,
+.outage svg {
+  height: 15px;
+  width: 15px;
+}
+.arrivalOptions [aria-pressed='true'],
+.laneSwitch [aria-pressed='true'] {
+  background: var(--rail);
+  color: var(--text);
+}
+.scenario label {
+  margin-left: auto;
+  gap: 8px;
+}
+.scenario select {
+  font-size: 13px;
+}
+.outage {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.outage[aria-pressed='true'] {
+  color: var(--scan);
+  border-color: var(--scan);
+  background: color-mix(in srgb, var(--scan) 9%, transparent);
+}
+.laneSwitch {
+  display: none;
+}
+.lane {
+  padding: 19px 24px 0;
+  min-height: 224px;
+}
+.laneB {
+  border-top: 1px solid var(--edge);
+}
+.laneTitle {
+  gap: 10px;
+}
+.laneTitle h2 {
+  font-size: 16px;
+  letter-spacing: -0.25px;
+}
+.routeID,
+.trace strong span {
+  background: var(--tint);
+  border: 1px solid #9877ff44;
+  display: grid;
+  place-items: center;
+  color: var(--purple);
+  border-radius: 7px;
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+  font-weight: 630;
+}
+.laneTitle .waitingCount {
+  font: 500 13px Mono;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.laneTitle .waitingCount:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--ink) 40%, transparent);
+}
+.incoming {
+  --ink: var(--purple);
+}
+.busy,
+.waiting {
+  --ink: var(--scan);
+}
+.clear,
+.done {
+  --ink: var(--cache);
+}
+.pending {
+  --ink: var(--sub);
+}
+.diagram {
+  display: grid;
+  grid-template-columns: 18.5% 1fr 18.5% 1fr 18.5% 1fr 18.5%;
+  position: relative;
+  align-items: center;
+  margin-top: 38px;
+}
+.laneB .diagram {
+  margin-top: 54px;
+}
+.station {
+  height: 76px;
+  width: 100%;
+  position: relative;
+  gap: 10px;
+  justify-content: flex-start;
+  padding: 0 10%;
+  border: 1px solid color-mix(in srgb, var(--ink) 24%, var(--edge));
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--ink) 5%, transparent), transparent),
+    var(--node);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px #0000000c;
+}
+.station:hover,
+.station:focus-visible {
+  border-color: var(--ink);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.station svg {
+  color: var(--ink);
+  height: 21px;
+  width: 21px;
+}
+.station span {
+  font-size: 14px;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+  font-weight: 570;
+}
+.station small {
+  display: block;
+  font: 12px Mono;
+  color: var(--ink);
+  margin-top: 6px;
+  letter-spacing: -0.4px;
+}
+.wire {
+  position: relative;
+  height: 2px;
+  background: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+.wire::after,
+.shortcut::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: solid var(--ink);
+  border-width: 2px 2px 0 0;
+  top: -3px;
+  right: 2px;
+  transform: rotate(45deg);
+}
+.wire i {
+  display: block;
+  position: absolute;
+  background: var(--ink);
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  left: 48%;
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--ink);
+}
+.wire small {
+  position: absolute;
+  bottom: 9px;
+  color: var(--sub);
+  font: 12px Mono;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.middleStation {
+  position: relative;
+}
+.lineup {
+  position: absolute;
+  display: flex;
+  width: 100%;
+  top: calc(100% + 6px);
+  justify-content: flex-start;
+}
+.lineup button {
+  position: relative;
+  display: block;
+  width: 5%;
+  height: 22px;
+  min-width: 0;
+  padding: 4px 1px;
+}
+.lineup i {
+  background: var(--scan);
+  display: block;
+  height: 13px;
+  border-radius: 2px;
+}
+.lineup button:is(:hover, .pinned) i {
+  height: 18px;
+  background: var(--text);
+}
+.lineup button span {
+  position: absolute;
+  top: 23px;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 11px Mono;
+}
+.moreWait {
+  position: absolute;
+  top: 100%;
+  left: 102%;
+  width: 54px;
+  font-size: 11px;
+  color: var(--scan);
+  height: 25px;
+}
+.shortcut {
+  position: absolute;
+  left: 36.4167%;
+  right: 9.25%;
+  height: 34px;
+  bottom: 100%;
+  color: var(--ink);
+}
+.shortcut svg {
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+}
+.shortcut .packet {
+  stroke-dasharray: 1.3 100;
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+.shortcut::after {
+  top: auto;
+  right: -3px;
+  bottom: 2px;
+  transform: rotate(135deg);
+}
+.shortcut button {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--ink) 9%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 16px;
+  font-size: 12px;
+  padding: 5px 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .running .wire.flowing i {
+    animation: forward var(--beat) linear infinite;
+  }
+  .running .shortcut.flowing .packet {
+    animation: bypass var(--beat) linear infinite;
+  }
+}
+@keyframes forward {
+  from {
+    left: 0;
+  }
+  to {
+    left: 96%;
+  }
+}
+@keyframes bypass {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -101.3;
+  }
+}
+/* Request inspector and route editor */
+.tools {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.inspector,
+.designTools {
+  padding: 21px;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 11px;
+  color: var(--purple);
+  font-weight: 660;
+  gap: 8px;
+}
+.eyebrow svg,
+.jumpArrival svg {
+  width: 15px;
+  height: 15px;
+}
+.pickRequest {
+  margin-top: 12px;
+  gap: 2px;
+}
+.pickRequest select {
+  font: 600 21px Geist;
+  letter-spacing: -0.8px;
+  border: 0;
+  padding: 4px 0;
+  background: var(--panel);
+  margin-right: auto;
+}
+.pickRequest .icon {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--edge);
+}
+.jumpArrival {
+  margin: 6px 0 18px;
+  gap: 7px;
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 420;
+}
+.trace {
+  padding-top: 13px;
+  border-top: 1px solid var(--edge);
+}
+.trace + .trace {
+  margin-top: 14px;
+}
+.trace strong {
+  font-size: 14px;
+  font-weight: 570;
+  color: var(--ink);
+  gap: 8px;
+}
+.trace strong span {
+  background: var(--node);
+  color: var(--text);
+  width: 21px;
+  height: 21px;
+  border-radius: 5px;
+  border-color: var(--edge);
+  font-size: 12px;
+}
+.trace p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--sub);
+  margin: 5px 0 0;
+}
+.designTools {
+  border-top: 1px solid var(--edge);
+  background: var(--tint);
+  border-radius: 0 0 16px 16px;
+  min-height: 194px;
+}
+.designToggle {
+  width: 100%;
+  justify-content: space-between;
+  font-size: 14px;
+  min-height: 26px;
+  margin-top: 14px;
+}
+.designToggle i {
+  display: block;
+  height: 18px;
+  width: 32px;
+  border-radius: 20px;
+  background: var(--rail);
+  padding: 3px;
+}
+.designToggle i::before {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: var(--muted);
+  border-radius: 50%;
+}
+.designToggle[aria-checked='true'] i {
+  background: #845cef;
+}
+.designToggle[aria-checked='true'] i::before {
+  background: white;
+  transform: translateX(14px);
+}
+.hitControl {
+  margin-top: 9px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.hitControl input[type='range'] {
+  margin: 2px 0 -6px;
+}
+/* Playback */
+.transport {
+  grid-column: 1/-1;
+  padding: 18px 22px;
+  gap: 25px;
+  min-height: 86px;
+}
+.playerControls {
+  gap: 6px;
+}
+.playerControls .btn {
+  min-width: 105px;
+  margin-right: 7px;
+}
+.playerControls .icon {
+  color: var(--text);
+}
+.playerControls select {
+  margin-left: 5px;
+  font: 13px Mono;
+}
+.scrub {
+  flex: 1;
+  min-width: 0;
+}
+.scrub input[type='range'] {
+  margin: 0;
+}
+.clockLabels {
+  justify-content: space-between;
+  font: 11px Mono;
+  color: var(--muted);
+  position: relative;
+}
+.clockLabels button {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 11px Geist;
+}
+.clock {
+  min-width: 110px;
+  text-align: right;
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+}
+.clock output {
+  font: 500 16px Mono;
+  color: var(--text);
+}
+.clock button {
+  color: var(--purple);
+  font-size: 12px;
+  gap: 5px;
+}
+.clock small {
+  color: var(--sub);
+}
+.clock svg {
+  width: 13px;
+  height: 13px;
+}
+.canvasPage .advice {
+  margin-top: 17px;
+}
+.history {
+  margin-top: 18px;
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.history summary {
+  display: list-item;
+}
+@media (max-width: 1200px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr) 262px;
+    gap: 12px;
+  }
+  .lane {
+    padding-inline: 15px;
+  }
+  .inspector,
+  .designTools {
+    padding: 17px;
+  }
+  .scenario {
+    gap: 10px;
+    padding: 13px;
+  }
+  .station {
+    gap: 6px;
+    padding-inline: 6%;
+  }
+  .station span {
+    font-size: 13px;
+  }
+  .station small {
+    font-size: 11px;
+  }
+  .station svg {
+    width: 17px;
+  }
+  .bar {
+    gap: 32px;
+  }
+  nav {
+    gap: 22px;
+  }
+}
+@media (max-width: 1000px) {
+  .studio {
+    grid-template-columns: 100%;
+  }
+  .tools {
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .designTools {
+    border: 0;
+    border-left: 1px solid var(--edge);
+    border-radius: 0 16px 16px 0;
+  }
+  .designToggle {
+    margin-top: 23px;
+  }
+  .transport {
+    gap: 15px;
+  }
+  nav {
+    gap: 14px;
+    font-size: 13px;
+  }
+  .bar {
+    gap: 16px;
+  }
+  .utilities {
+    gap: 1px;
+  }
+}
+@media (min-width: 761px) and (max-width: 865px) {
+  nav svg {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .canvasPage .intro {
+    margin: 21px 0 16px;
+    gap: 12px;
+  }
+  .canvasPage .intro h1 {
+    font-size: 26px;
+  }
+  .canvasPage .intro p {
+    font-size: 14px;
+  }
+  .canvasPage .actions .btn {
+    height: 34px;
+    font-size: 13px;
+  }
+  nav {
+    gap: 0;
+    justify-content: space-between;
+  }
+  nav svg {
+    display: none;
+  }
+  .scenario {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .scenario label {
+    margin: 0;
+  }
+  .scenario button,
+  .scenario select,
+  .scenario label {
+    font-size: 12px;
+  }
+  .scenario .arrivalOptions button {
+    padding: 5px 7px;
+  }
+  .laneTitle h2 {
+    font-size: 14px;
+  }
+  .station {
+    height: 71px;
+  }
+  .station span {
+    font-size: 12px;
+  }
+  .station small {
+    font-size: 10px;
+  }
+  .station svg {
+    width: 15px;
+  }
+  .transport {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 13px 15px;
+  }
+  .scrub {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .playerControls .btn {
+    min-width: 80px;
+    margin: 0;
+    padding: 0 9px;
+  }
+  .playerControls {
+    gap: 2px;
+  }
+  .clock {
+    min-width: auto;
+  }
+  .clock output {
+    font-size: 14px;
+  }
+  .clock button {
+    font-size: 11px;
+  }
+  .playerControls select {
+    padding: 5px;
+    margin: 0;
+    font-size: 12px;
+  }
+  .playerControls .icon {
+    width: 27px;
+  }
+}
+@media (max-width: 640px) {
+  nav {
+    font-size: 12px;
+  }
+  nav small {
+    display: none;
+  }
+  .tools {
+    display: flex;
+  }
+  .designTools {
+    border: 0;
+    border-top: 1px solid var(--edge);
+    border-radius: 0 0 16px 16px;
+    min-height: auto;
+  }
+  .designToggle {
+    margin-top: 12px;
+  }
+  .board {
+    display: block;
+  }
+  .laneSwitch {
+    display: flex;
+    gap: 4px;
+    margin: 10px 12px 0;
+  }
+  .laneSwitch button {
+    flex: 1;
+    color: var(--sub);
+    font-size: 12px;
+  }
+  .lane {
+    padding: 12px 16px 14px;
+    min-height: 0;
+    border-top: 0;
+  }
+  .laneTitle .routeID,
+  .laneTitle .waitingCount {
+    display: none;
+  }
+  .laneTitle {
+    margin-bottom: 10px;
+  }
+  .diagram,
+  .laneB .diagram {
+    margin: 0;
+    grid-template-columns: 1fr;
+    grid-template-rows: 52px 25px 52px 25px 52px 25px 52px;
+    width: 64%;
+  }
+  .station {
+    height: 52px;
+    padding: 0 12px;
+    gap: 10px;
+  }
+  .station span {
+    font-size: 13px;
+  }
+  .station small {
+    margin-top: 1px;
+    font-size: 11px;
+  }
+  .station svg {
+    width: 18px;
+  }
+  .wire {
+    width: 2px;
+    height: 100%;
+    margin: auto;
+  }
+  .wire::after {
+    transform: rotate(135deg);
+    top: auto;
+    bottom: 2px;
+    right: -3px;
+  }
+  .wire i {
+    top: 40%;
+    left: -2px;
+  }
+  .wire small {
+    left: 18px;
+    bottom: 6px;
+  }
+  .shortcut {
+    left: 100%;
+    right: auto;
+    top: 103px;
+    width: 48%;
+    height: 154px;
+    border: solid var(--cache);
+    border-width: 1.5px 1.5px 1.5px 0;
+    border-radius: 0 14px 14px 0;
+  }
+  .shortcut svg {
+    display: none;
+  }
+  .shortcut::after {
+    right: auto;
+    left: 1px;
+    bottom: -5px;
+    transform: rotate(225deg);
+  }
+  .shortcut button {
+    white-space: normal;
+    width: 92%;
+    top: 24%;
+    left: 58%;
+    font-size: 11px;
+    padding: 4px;
+    text-align: center;
+    border-radius: 8px;
+  }
+  .lineup {
+    top: 6px;
+    left: 104%;
+    width: 40%;
+  }
+  .lineup button {
+    padding-inline: 0.6px;
+  }
+  .lineup button span {
+    top: 19px;
+  }
+  .moreWait {
+    top: 38px;
+    left: 109%;
+  }
+  .showA .laneB,
+  .showB .laneA {
+    display: none;
+  }
+  .scenario {
+    gap: 6px;
+  }
+  .scenario .arrivalOptions {
+    width: 100%;
+  }
+  .scenario .arrivalOptions button {
+    flex: 1;
+  }
+  .scenario label {
+    gap: 4px;
+  }
+  .scenario select,
+  .outage {
+    padding: 5px 6px;
+  }
+  .outage {
+    gap: 4px;
+  }
+  .canvasPage .advice {
+    padding: 15px;
+  }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .running .wire.flowing i {
+    animation-name: verticalFlow;
+  }
+}
+@keyframes verticalFlow {
+  from {
+    top: 0;
+  }
+  to {
+    top: 96%;
+  }
+}
+@media (max-width: 430px) {
+  nav button,
+  nav a {
+    font-size: 11px;
+  }
+  .playerControls .btn {
+    min-width: 65px;
+    font-size: 12px;
+    padding: 6px;
+  }
+  .playerControls .btn svg,
+  .outage svg {
+    display: none;
+  }
+  .playerControls select {
+    font-size: 11px;
+    padding-inline: 1px;
+  }
+  .transport {
+    padding: 12px 9px;
+    gap: 8px;
+  }
+  .clock button {
+    gap: 2px;
+  }
+}
+@media (max-width: 365px) {
+  nav button,
+  nav a {
+    font-size: 10px;
+  }
+  .scenario label {
+    font-size: 11px;
+  }
+  .clock button svg {
+    display: none;
+  }
+}
+.laneTitle .waitingCount:disabled {
+  opacity: 1;
+}
+.laneTitle .waitingCount:enabled:hover,
+.mobileWait:hover {
+  text-decoration: underline;
+}
+.mobileWait {
+  display: none;
+}
+.waitingGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: 6px;
+}
+.waitingGrid button {
+  height: 37px;
+  border: 1px solid var(--edge);
+  background: var(--bg);
+  border-radius: 6px;
+  font: 13px Mono;
+}
+.waitingGrid button[aria-pressed='true'],
+.waitingGrid button:hover {
+  background: var(--tint);
+  border-color: var(--accent);
+  color: var(--purple);
+}
+@media (max-width: 640px) {
+  .mobileWait {
+    display: flex;
+    color: var(--purple);
+    font-size: 12px;
+  }
+}
+.history button {
+  color: var(--purple);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.history li + li {
+  margin-top: 5px;
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .running .shortcut.flowing::before {
+    content: '';
+    position: absolute;
+    right: -4px;
+    top: 0;
+    width: 7px;
+    height: 7px;
+    background: var(--ink);
+    border-radius: 50%;
+    box-shadow: 0 0 9px var(--ink);
+    animation: verticalFlow var(--beat) linear infinite;
+  }
+}

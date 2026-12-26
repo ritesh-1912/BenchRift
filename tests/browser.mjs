@@ -1,3 +1,4 @@
+import { checkCanvas } from './canvas.mjs'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
@@ -125,7 +126,8 @@ try {
     }
     console.log('Journey and automated accessibility checks passed at ' + width + 'px')
   }
-  // The playground must not load the engine. Every run uses local assets only.
+  await checkCanvas(page)
+  // The playground and canvas must not load the engine. Every run uses local assets only.
   await page.goto(server.resolvedUrls.local[0])
   await page.getByRole('link', { name: 'Benchmark', exact: true }).click()
   await page.waitForSelector('.bench')
