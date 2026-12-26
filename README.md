@@ -2,9 +2,9 @@
 
 **Which search strategy fits today, and when will it stop meeting our goal?**
 
-Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, then run real DuckDB-Wasm product lookups on your device in **Benchmark**.
+Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, run real DuckDB-Wasm product lookups on your device in **Benchmark**, and follow the same shopper through two designs in **Canvas**.
 
-[Product vision and complete user journey](docs/vision.md) · [Phase 3 canvas proposal](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
+[Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
 
 ![Benchrift search playground with three latency curves and workload controls](docs/playground.png)
 
@@ -34,11 +34,19 @@ Open **Benchmark** and choose **Run benchmark**. Compare identical product looku
 
 ![Measured lookup times from a local DuckDB run](docs/benchmark.png)
 
+## Trace a flash sale
+
+Select **Canvas** and press **Replay**. The simulation pauses one second into a sale so you can compare waiting lines. Follow search #87, switch on a second reader or try sending the whole crowd at once. Select **Share moment** to copy the exact design, selected request and time. These are simulated queues with explicit capacity assumptions.
+
+[Walk through the simulation](docs/canvas.md) · [Mobile canvas](docs/flash-sale-mobile.png)
+
+![Search 87 waits on route A and finishes through a cache on route B](docs/flash-sale.png)
+
 ## Check the work
 
 | Command | Purpose |
 | --- | --- |
-| `npm test` | Exercise the model, workload, verification rules, statistics, storage and links |
+| `npm test` | Exercise the model, workload, verification rules, statistics, queue behavior, storage and links |
 | `npm run build` | Check TypeScript and create the static site in `dist/` |
 | `npm run preview` | Serve the built files locally |
 | `npm run test:browser` | Build and run the journey with Playwright, installed Google Chrome and axe accessibility checks |
