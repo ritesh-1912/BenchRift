@@ -45,7 +45,7 @@ export function arrivals(load: Load) {
 
 // Processing every upstream node before its destinations lets a request cross
 // multiple stages in the same 100 ms interval without depending on screen order.
-function ordered(g: Graph) {
+export function ordered(g: Graph) {
   const pending = new Set(g.parts)
   const result: Part[] = []
   while (pending.size) {
