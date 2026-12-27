@@ -1,3 +1,4 @@
+import type { Router } from './routing.ts'
 import { Breaker, type Protection, type Decision } from './breaker.ts'
 import { arrivals, ordered, type Run, type Stats, type Trace } from './engine.ts'
 import { problems, processing, wireId, type Graph, type Load } from './graph.ts'
@@ -118,6 +119,7 @@ export function storm(
   branch?: Intervention,
   healthy = false,
   protection?: Protection,
+  router?: Router,
 ): StormRun {
   const { target, source, start, end, deadline } = scenario
   const issue = problems(g)[0]
@@ -127,7 +129,7 @@ export function storm(
     !within(start, 0, 19) ||
     !within(end, start + 1, 30) ||
     !within(deadline, 2, 10) ||
-    !g.parts.some((n) => n.id === target && processing(n.kind)) ||
+    !g.parts.some((n) => n.id === target && (router ? n.kind === 'balance' : processing(n.kind))) ||
     !g.parts.some((n) => n.id === source && (processing(n.kind) || n.kind === 'cache')) ||
     !valid(policy) ||
     (branch && (!within(branch.at, 0, maxTicks - 1) || !valid(branch.policy)))
@@ -135,7 +137,7 @@ export function storm(
     throw Error('Invalid incident timing, component or retry policy.')
   const gate = protection && new Breaker(g, protection, target)
   const flash = protection?.flash
-  const duration = flash ? 40 : arrivalEnd
+  const duration = flash || router ? 40 : arrivalEnd
   let cached = 0,
     fastErrors = 0
   const nodes = ordered(g)
@@ -161,6 +163,7 @@ export function storm(
     inFlight = 0
   let flow: Record<string, number> = {}
   function snapshot() {
+    router?.finish(frames.length, queues, stats)
     const queuedAttempts: StormFrame['queuedAttempts'] = []
     const snapshotStats: Record<string, Stats> = {}
     let waiting = 0,
@@ -197,6 +200,7 @@ export function storm(
   gate?.begin(0)
   snapshot()
   for (let t = 0; t < maxTicks; t++) {
+    router?.begin(t)
     const rule = branch && t >= branch.at ? branch.policy : policy
     const outage = !healthy && t >= start && t < end && !(flash && t === 9)
     const denied = new Map<Shopper, boolean>()
@@ -285,8 +289,9 @@ export function storm(
       s.offline = outage && n.id === source
       // In False Recovery the service refuses new calls during the outage.
       // Retry Storm retains its original queued outage behavior.
-      if (flash && s.offline) {
+      if ((flash || router) && s.offline) {
         for (const a of q.splice(0)) {
+          router?.answer(a, false)
           gate?.answer(a, false)
           a.dropped = t + 1
           s.dropped++
@@ -305,6 +310,28 @@ export function storm(
       const slots =
         s.offline && processing(n.kind) ? 0 : processing(n.kind) ? n.rate / 10 : q.length
       for (const a of q.splice(0, slots)) {
+        let routed: ReturnType<Router['choose']> | undefined
+        if (router && n.id === target) {
+          const owner = shoppers[a.id - 1]
+          if (owner.finish || owner.expired) {
+            a.dropped = t + 1
+            inFlight--
+            s.dropped++
+            continue
+          }
+          routed = router.choose(a, t, queues)
+          if (routed === 'wait') {
+            q.push(a)
+            continue
+          }
+          if (routed === 'reject') {
+            a.dropped = t + 1
+            inFlight--
+            s.dropped++
+            denied.set(owner, false)
+            continue
+          }
+        } else if (router) router.answer(a, true)
         if (n.id === target) gate?.answer(a, true)
         const v = a.visits.at(-1)!
         v.exit = t + 1
@@ -321,7 +348,8 @@ export function storm(
           continue
         }
         let next = out[0]
-        if (n.kind === 'balance') next = out[(s.sent - 1) % out.length]
+        if (n.kind === 'balance')
+          next = (typeof routed === 'object' ? routed : undefined) ?? out[(s.sent - 1) % out.length]
         if (n.kind === 'cache') {
           const hit =
             !s.offline &&
@@ -360,6 +388,7 @@ export function storm(
     snapshot()
     if (
       t + 1 >= Math.max(duration, end) &&
+      !router?.awaitingChecks &&
       inFlight === 0 &&
       complete + cached + dropped === shoppers.length
     )

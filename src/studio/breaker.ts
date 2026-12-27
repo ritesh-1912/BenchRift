@@ -125,9 +125,12 @@ export class Breaker {
     if (this.state === 'Open' && t >= this.until)
       this.transition(t, 'Half-open', 'Testing', 'Cooldown ended. Only test calls may pass.')
   }
+  get available() {
+    return this.state !== 'Open' && (this.state !== 'Half-open' || this.slots < this.rule.probes)
+  }
   admit(a: Attempt, t: number) {
     const probe = this.state === 'Half-open'
-    if (this.state === 'Open' || (probe && this.slots >= this.rule.probes)) {
+    if (!this.available) {
       this.totals.rejected++
       return false
     }

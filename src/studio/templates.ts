@@ -76,3 +76,20 @@ export function createProject(key: Template): Project {
     graphs,
   }
 }
+
+// Three read replicas with different service rates. Every lookup has the same answer.
+export function domino() {
+  const client = part('client', 0, 148, 'Shoppers'),
+    lb = part('balance', 224, 148, 'Load balancer'),
+    reply = part('reply', 765, 148, 'Replies')
+  const replicas = [60, 80, 40].map((rate, i) => ({
+    ...part('db', 500, i * 148, 'Replica ' + String.fromCharCode(65 + i)),
+    rate,
+  }))
+  const g: Graph = {
+    name: 'The Domino Effect',
+    parts: [client, lb, ...replicas, reply],
+    wires: [wire(client, lb), ...replicas.flatMap((r) => [wire(lb, r), wire(r, reply)])],
+  }
+  return { g, load: { count: 120, pattern: 'steady' } as const }
+}

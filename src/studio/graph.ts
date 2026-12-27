@@ -179,3 +179,30 @@ export function parseProject(json: string): Project {
   }
   return p
 }
+
+// Copy one destination and its downstream connection in a single undoable edit.
+export function addReplica(g: Graph, group: string, source: string): Graph {
+  const hub = g.parts.find((p) => p.id === group && p.kind === 'balance')
+  const sample = g.parts.find((p) => p.id === source)
+  if (!hub || !sample || !g.wires.some((w) => w.from === group && w.to === source))
+    throw Error('Choose a connected destination to copy.')
+  if (g.parts.length >= maxParts) throw Error('This design has reached its component limit.')
+  const downstream = g.wires.find((w) => w.from === source)
+  const base = sample.name.replace(/\s+\d+$/, '').slice(0, 54)
+  let i = 2
+  while (g.parts.some((p) => p.name === base + ' ' + i)) i++
+  const clone = { ...sample, id: uid(), name: base + ' ' + i, outage: false }
+  while (g.parts.some((p) => Math.abs(p.x - clone.x) < 185 && Math.abs(p.y - clone.y) < 125))
+    clone.y += 148
+  if (clone.y > 100000) throw Error('Move the server closer to the center first.')
+  const next = { ...g, parts: [...g.parts, clone], wires: [...g.wires] }
+  for (const link of [
+    wire(hub, clone),
+    ...(downstream ? [{ ...downstream, from: clone.id }] : []),
+  ]) {
+    const problem = connectionError(next, link)
+    if (problem) throw Error(problem)
+    next.wires.push(link)
+  }
+  return next
+}
