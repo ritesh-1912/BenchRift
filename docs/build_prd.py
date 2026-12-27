@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.4")
+c.setTitle("Benchrift | Product requirements | Phase 3.5")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.4", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.5", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-034    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-035    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -152,7 +152,7 @@ def body(value):
 
 
 def table(headers, rows, widths, size=9.4):
-    if n == 13:
+    if n in (12, 15):
         size = 8.9
     global y
     widths = [U * w / 100 for w in widths]
@@ -206,6 +206,7 @@ def picture(file, caption, height=166):
         "flash-sale.png": 0.18,
         "studio.png": 0.19,
         "false-recovery.png": 0.267,
+        "domino-effect.png": 0.228,
         "retry-storm.png": 0.598,
     }[file]
     c.saveState()
@@ -257,38 +258,34 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-for i, (key, col, arr) in enumerate(
+# The first four seconds in the verified capacity-aware intervention.
+for i, (key, col, values) in enumerate(
     [
-        ("Service", "#53D6B5", [1] * 4 + [0] * 5 + [1] + [0] * 8 + [1] * 12),
-        (
-            "Breaker",
-            "#B6A1FF",
-            [1] * 5 + [0] * 4 + [2] * 2 + [0] * 4 + [2] + [0] * 4 + [2] * 2 + [1] * 8,
-        ),
+        ("Replica A", "#94B1FF", "4444444444440000000000000000000112334444"),
+        ("Replica B", "#53D6B5", "4444444444448888888888888888888777666666"),
+        ("Replica C", "#B6A1FF", "4444444444444444444444444444444443332222"),
     ]
 ):
-    label(M, 496 + i * 24, key, 10, "#E3E5F4", "B")
-    for j, v in enumerate(arr):
-        rect(
-            M + 78 + j * 14.3,
-            497 + i * 24,
-            12,
-            11,
-            [("#F089A4" if not i else "#525371"), col, "#FFB661"][v],
-            2,
-        )
+    assert len(values) == 40
+    label(M, 483 + i * 27, key, 9.5, "#E3E5F4", "B")
+    for j, value in enumerate(values):
+        h = int(value) * 2
+        x = M + 76 + j * 10.8
+        rect(x, 481 + i * 27, 9, 16, "#353952", 1.8)
+        if h:
+            rect(x, 497 + i * 27 - h, 9, h, col, 1.8)
 label(
     M,
-    550,
-    "False Recovery   /   100 ms per block   /   Balanced protection",
+    572,
+    "The Domino Effect   /   Assigned lookups per 100 ms   /   Capacity-aware from 1,200 ms",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-034  /  v1.0"),
-        ("Scope", "Phases 1 through 3.4"),
+        ("Document", "BR-PRD-035  /  v1.1"),
+        ("Scope", "Phases 1 through 3.5"),
         ("Status", "For review"),
         ("Revision", "27 December 2026"),
     ]
@@ -313,7 +310,7 @@ body(
     "Keep the learning path free and browser-based. Connect a familiar price lookup to a real local measurement, then to an editable architecture and guided outage. A user should leave with an explanation they can reproduce."
 )
 body(
-    "Phase 3.4 adds connection-level circuit breakers. Review the guided incident, the treatment of saved prices and the evidence required before public launch. The repository records implementation. Public hosting remains a separate decision."
+    "Phase 3.5 adds automatic failover. Review how delayed health checks affect routing, and why equal traffic can overload a smaller replica. Use the acceptance examples on pages 12 and 13 to check this release. Public hosting remains a separate decision."
 )
 table(
     ["Responsibility", "Review expectation"],
@@ -328,7 +325,7 @@ table(
         ),
         (
             "Review status",
-            "First consolidated PRD. No approval or user study is assumed. Refresh after each change to a model or release gate.",
+            "Revision 1.1 adds routing criteria. No approval or user study is assumed. Refresh after each change to a model or release gate.",
         ),
     ],
     [27, 73],
@@ -340,9 +337,10 @@ for a, b, dest in [
     ("Canvas and Studio", "06 - 07", 6),
     ("Failure Lab and Retry Storm", "08 - 09", 8),
     ("Circuit breakers and the reference incident", "10 - 11", 10),
-    ("Data, quality and operating constraints", "12 - 13", 12),
-    ("Success criteria and release plan", "14 - 15", 14),
-    ("Roadmap, risks and open decisions", "16", 16),
+    ("Automatic failover and The Domino Effect", "12 - 13", 12),
+    ("Data, quality and operating constraints", "14 - 15", 14),
+    ("Success criteria and release plan", "16 - 17", 16),
+    ("Roadmap, risks and open decisions", "18", 18),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
@@ -397,7 +395,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 16 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 18 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -752,7 +750,89 @@ body(
 )
 end("Recovery acceptance tests", "../tests/recovery.test.mjs")
 page(
-    "11   /   Technical contract",
+    "11   /   Phase 3.5     •     Routing",
+    "Automatic failover",
+    "Redirect traffic after a failure. Explain where a specific lookup went and how the system decided.",
+)
+req(
+    [
+        (
+            "RT-01",
+            "Create a replica group in Studio.",
+            "Select a connected load balancer. Copy a destination, capacity and onward link in one undoable edit. Reload or import the project without losing the new replica.",
+        ),
+        (
+            "RT-02",
+            "Detect failure from observable evidence.",
+            "Keep actual health separate from the router's view. Allow 100-500 ms intervals and one to five missed checks. Optional per-route breakers can act earlier.",
+        ),
+        (
+            "RT-03",
+            "Compare five routing strategies.",
+            "Use fixed or healthy rotation, weighted shares, least unfinished work or earliest estimated completion. The last policy respects free processing slots.",
+        ),
+        (
+            "RT-04",
+            "Control overload and recovery.",
+            "Choose fast rejection or a bounded wait. Restore after one check, after verification or in five steps. Isolate a replica manually and release it back to health checks.",
+        ),
+        (
+            "RT-05",
+            "Explain individual decisions.",
+            "Show health, calls, capacity, utilization and waiting counts. Explain why a replica was skipped and compare the same attempt across runs.",
+        ),
+        (
+            "RT-06",
+            "Fork and export repeatable results.",
+            "Keep evidence through the fork. Report replies, misses, diverted attempts, detection and failover delays, peak waiting, utilization and restoration timing. Include graph, controls, events and snapshots in JSON.",
+        ),
+    ]
+)
+head("Interaction and scope")
+body(
+    "Choose one balancer. Assigned calls stay in place. Retries can use a different replica. Combine retries with a Balanced breaker on each outgoing link. Other balancers retain their normal rotation."
+)
+note(
+    "Assumption",
+    "Replicas answer equivalent reads. The model excludes write promotion, replica lag, consensus and scaling. No live service is contacted.",
+)
+end("Routing walkthrough", "domino-effect.md")
+
+page(
+    "12   /   Reference experiment     •     Phase 3.5",
+    "The Domino Effect",
+    "An equal split gives two servers identical work even when one can serve twice as many shoppers. Compare the same 480 lookups before and after a routing change.",
+)
+picture(
+    "domino-effect.png",
+    "Request #148 goes to B under the new policy. Equal rotation sends it to C.",
+    150,
+)
+body(
+    "Send 120 lookups/s for four seconds. A, B and C have capacities of 60, 80 and 40/s. A fails at 800 ms. Two checks 200 ms apart detect the failure at 1,200 ms. The first redirected calls appear at 1,300 ms. Disable retries and breakers to isolate routing."
+)
+table(
+    ["Policy from 1,200 ms", "On time", "Missed", "Peak waiting"],
+    [
+        ("Fixed round robin", "408", "72", "0"),
+        ("Healthy round robin", "363", "117", "43"),
+        ("Weighted by capacity", "464", "16", "0"),
+        ("Least outstanding", "464", "16", "4"),
+        ("Capacity-aware", "464", "16", "0"),
+    ],
+    [43, 17, 16, 24],
+)
+body(
+    "Healthy rotation assigns six lookups to B and six to C every 100 ms. B can process eight and C can process four. C’s queue grows by two per step. Capacity-aware routing fills eight and four slots instead. Both runs lose 16 lookups before detection."
+)
+note(
+    "Challenge acceptance",
+    "Serve at least 460 shoppers within 500 ms. Keep peak waiting at four or fewer and reach full capacity by 3,800 ms. A returns at 2,600 ms, passes two checks and ramps from 10% to 25%, 50%, 75% and 100% in 200 ms steps.",
+)
+end("Routing model tests", "../tests/routing.test.mjs")
+
+page(
+    "13   /   Technical contract",
     "Data and execution boundaries",
     "Each surface owns a different kind of evidence. A link, a project and a report have different lifetimes and should stay distinguishable.",
 )
@@ -805,7 +885,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "12   /   Nonfunctional requirements",
+    "14   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -825,7 +905,7 @@ table(
         (
             "NFR-03",
             "Bound incident execution.",
-            "At 10-500 arrivals/s, cap Retry Storm at 1,000 shoppers and False Recovery at 2,000. Stop both after 10 s and flag pending work.",
+            "At 10-500 arrivals/s, cap Retry Storm at 1,000 shoppers and both recovery and failover at 2,000. Flag pending work at 10 s.",
         ),
         (
             "NFR-04",
@@ -861,7 +941,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "13   /   Product validation",
+    "15   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -911,7 +991,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "14   /   Delivery",
+    "16   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -950,7 +1030,7 @@ body(
     "02   Follow #87, compare a fork and repair a broken Studio connection. Export the design, import it into a clean profile and confirm its traffic settings."
 )
 body(
-    "03   Reproduce each incident fixture. Exercise both recovery choices, saved prices, a manual probe, a different line and Retry Storm integration. Rewind and compare the JSON against the screen."
+    "03   Reproduce each incident fixture. Test both recovery choices, saved prices, retries and routing for #148. Rewind and compare the JSON against the screen."
 )
 note(
     "Rollback and support",
@@ -959,7 +1039,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "15   /   Roadmap and governance",
+    "17   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -968,14 +1048,14 @@ table(
     ["Candidate", "Learning outcome", "Dependency or decision gate"],
     [
         (
-            "3.5   Failover",
-            "Move calls to a healthy replica and see whether it can absorb the load.",
-            "Define replica capacity, health policy, routing and return-to-primary behavior.",
-        ),
-        (
             "3.6   Scaling",
             "Compare adding capacity with controlling demand.",
             "Model startup delay, cooldown and an explicit resource budget.",
+        ),
+        (
+            "3.7   Consistency",
+            "Explain why two copies might return different prices.",
+            "Model replication lag and read freshness before considering writes.",
         ),
         (
             "Local code experiments",
@@ -998,15 +1078,15 @@ body(
     "Stale information. The demo permits saved product prices only on eligible lookup paths. Define acceptable age and business rules before adding another fallback, especially for inventory or checkout."
 )
 body(
-    "Interaction complexity. Test whether users can distinguish the current policy from a pending change. Consider gradual traffic restoration and multiple protected connections only after the single-line case is understood."
+    "Interaction complexity. Test whether users can distinguish the current policy from a pending change. Verify that learners can explain why a healthy replica still has a queue, then trace the same lookup on both routes."
 )
 body(
     "Public access. Select a static host after measuring bandwidth. Decide which browsers to support and whether moderated studies answer the learning questions before proposing analytics."
 )
 note(
     "Change control",
-    "This first edition consolidates repository behavior through Phase 3.4. Product and engineering should revise the acceptance fixtures, walkthroughs and this document together whenever the simulation contract changes.",
+    "Revision 1.1 adds Phase 3.5 and supersedes the Phase 3.4 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 16
+assert n == 18
 c.save()

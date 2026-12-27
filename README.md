@@ -4,7 +4,7 @@
 
 Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, run real DuckDB-Wasm product lookups on your device in **Benchmark**, follow the same shopper through two designs in **Canvas**, or build and compare your own architectures in **Studio**.
 
-[Product requirements (PDF)](output/pdf/Benchrift-PRD.pdf) · [False Recovery walkthrough](docs/false-recovery.md) · [Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
+[Product requirements (PDF)](output/pdf/Benchrift-PRD.pdf) · [The Domino Effect walkthrough](docs/domino-effect.md) · [False Recovery walkthrough](docs/false-recovery.md) · [Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
 
 ![Benchrift search playground with three latency curves and workload controls](docs/playground.png)
 
@@ -51,6 +51,14 @@ In **Studio → False Recovery**, run the incident and fork with **Balanced** at
 
 ![False Recovery and the circuit inspector](docs/false-recovery.png)
 
+## Redirect traffic when a replica fails
+
+In **Studio → The Domino Effect**, select **Run incident**. At 1,200 ms, fork with **Capacity-aware** and inspect request #148. See how a faster server with a longer line can finish first. Resume and compare the number of shoppers served within 500 ms. To try your own design, select a load balancer in Studio and open **Automatic failover**.
+
+[Walk through all five strategies and the recovery timeline](docs/domino-effect.md)
+
+![The Domino Effect with three replicas and a routing decision for request 148](docs/domino-effect.png)
+
 ## Your first Playground experiment
 
 1. Start with one million products, 700 searches per second and a 150 ms average latency target. Select **Indexed search** to see why caching can be faster but unnecessary.
@@ -91,4 +99,4 @@ The production output is a static site with relative asset paths. Repository pus
 
 ## Product requirements
 
-The [16-page PRD](output/pdf/Benchrift-PRD.pdf) covers the learning journey, acceptance criteria, operating limits, release checks and proposed roadmap through Phase 3.4. To regenerate the PDF after editing [its source](docs/build_prd.py), run `python3 docs/build_prd.py` with ReportLab 4 available. Only document generation uses Python.
+The [18-page PRD](output/pdf/Benchrift-PRD.pdf) covers the learning journey, acceptance criteria, operating limits, release checks and proposed roadmap through Phase 3.5. To regenerate the PDF after editing [its source](docs/build_prd.py), run `python3 docs/build_prd.py` with ReportLab 4 available. Only document generation uses Python.
