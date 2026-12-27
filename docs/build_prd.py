@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.6")
+c.setTitle("Benchrift | Product requirements | Phase 3.7")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.6", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.7", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-036    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-037    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -208,6 +208,7 @@ def picture(file, caption, height=166):
         "false-recovery.png": 0.267,
         "domino-effect.png": 0.228,
         "midnight-drop.png": 0.233,
+        "last-pair.png": 0.24,
         "retry-storm.png": 0.598,
     }[file]
     c.saveState()
@@ -236,7 +237,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Choose a search strategy, measure local lookups, then replay a failure or a launch with a fixed infrastructure budget.",
+    "Choose a search strategy, measure local lookups, then test an architecture for speed, resilience, cost and correct inventory.",
     M,
     247,
     U - 36,
@@ -259,33 +260,30 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Each column represents one quarter second of the ten-second drop.
-for i, (key, col, values) in enumerate(
-    [
-        ("Demand", "#B6A1FF", [80] * 12 + [300] * 12 + [80] * 4 + [240] * 4 + [80] * 8),
-        ("Fixed", "#94B1FF", [120] * 40),
-        ("Scheduled", "#53D6B5", [120] * 12 + [360] * 26 + [120] * 2),
-    ]
+# One committed reservation. The second unsafe receipt changes no stock.
+for i, (key, at) in enumerate(
+    [("Primary", 100), ("Replica A", 400), ("Replica B", 600)]
 ):
-    assert len(values) == 40
-    label(M, 483 + i * 27, key, 9.5, "#E3E5F4", "B")
-    for j, value in enumerate(values):
-        h = value / 360 * 16
-        x = M + 76 + j * 10.8
-        rect(x, 481 + i * 27, 9, 16, "#353952", 1.8)
-        rect(x, 497 + i * 27 - h, 9, h, col, 1.8)
+    yy = 480 + 29 * i
+    label(M, yy, key, 10, "#E3E5F4", "B")
+    x = M + 85
+    split = round((U - 85) * at / 700)
+    rect(x, yy, split, 15, "#B6A1FF", 3)
+    rect(x + split + 3, yy, U - 88 - split, 15, "#53D6B5", 3)
+    label(x + 5, yy + 2, "v1", 8, INK, "B")
+    label(x + split + 8, yy + 2, "v2", 8, INK, "B")
 label(
     M,
-    572,
-    "The Midnight Drop   /   Demand and ready capacity in requests per second   /   10 seconds",
+    580,
+    "The Last Pair   /   v1 has one pair. Inventory drops to zero in v2 at 100, 400 and 600 ms.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-036  /  v1.2"),
-        ("Scope", "Phases 1 through 3.6"),
+        ("Document", "BR-PRD-037  /  v1.3"),
+        ("Scope", "Phases 1 through 3.7"),
         ("Status", "For review"),
         ("Revision", "27 December 2026"),
     ]
@@ -310,7 +308,7 @@ body(
     "Keep the learning path free and browser-based. Connect a familiar price lookup to a real local measurement, then to an editable architecture and guided outage. A user should leave with an explanation they can reproduce."
 )
 body(
-    "Phase 3.6 adds auto scaling. Can the learner meet a response deadline within a fixed budget? Check the launch timing, queue and cost examples on pages 14 and 15. Public hosting remains a separate decision."
+    "Phase 3.7 introduces Consistency Lab. Can a learner explain how one pair gets sold twice and test a repair? See pages 16 and 17. Public hosting remains a separate decision."
 )
 table(
     ["Responsibility", "Review expectation"],
@@ -325,7 +323,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.2 adds scaling criteria. No approval or user study is assumed. Refresh after each change to a model or release gate.",
+            "Revision 1.3 adds consistency criteria. No approval or user study is assumed. Refresh after each change to a model or release gate.",
         ),
     ],
     [27, 73],
@@ -339,9 +337,10 @@ for a, b, dest in [
     ("Circuit breakers and the reference incident", "10 - 11", 10),
     ("Automatic failover and The Domino Effect", "12 - 13", 12),
     ("Auto scaling and The Midnight Drop", "14 - 15", 14),
-    ("Data, quality and operating constraints", "16 - 17", 16),
-    ("Success criteria and release plan", "18 - 19", 18),
-    ("Roadmap, risks and open decisions", "20", 20),
+    ("Consistency Lab and The Last Pair", "16 - 17", 16),
+    ("Data, quality and operating constraints", "18 - 19", 18),
+    ("Success criteria and release plan", "20 - 21", 20),
+    ("Roadmap, risks and open decisions", "22", 22),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
@@ -396,7 +395,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 20 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 22 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -911,7 +910,86 @@ note(
 end("Scaling model tests", "../tests/scaling.test.mjs")
 
 page(
-    "15   /   Technical contract",
+    "15   /   Phase 3.7     •     Distributed databases",
+    "Consistency Lab",
+    "Show learners why a fresh product page and a safe inventory reservation solve different problems.",
+)
+req(
+    [
+        (
+            "CL-01",
+            "Configure a Studio database cluster.",
+            "Save a policy and workload on a database. Reopen, undo or import without losing the setup. Keep the original graph replay independent.",
+        ),
+        (
+            "CL-02",
+            "Control read freshness.",
+            "Offer replica, primary, read-your-own-writes, bounded lag and wait-for-version reads. Distinguish product reads from post-order refreshes.",
+        ),
+        (
+            "CL-03",
+            "Protect a single inventory row.",
+            "Compare unsafe checkout, atomic reservation, a version check with one retry and a 40 ms row lock. Repeated keys can reuse a receipt.",
+        ),
+        (
+            "CL-04",
+            "Reproduce operation ordering.",
+            "Run a stable event queue in integer milliseconds. Edit arrival and checkout timing by dragging or keyboard. A fork preserves all events through the chosen instant.",
+        ),
+        (
+            "CL-05",
+            "Make evidence inspectable.",
+            "Show both customers, versions, pending updates and receipt validity. Jump to a transaction and compare the first changed event. Export the complete replay as JSON.",
+        ),
+        (
+            "CL-06",
+            "Test progressively harder cases.",
+            "Offer delayed inventory, concurrent reads, 100 buyers and repeated submissions. Bound custom runs to 500 shoppers, 100 items and five replicas.",
+        ),
+    ]
+)
+note(
+    "Model boundary",
+    "Simulate one primary and asynchronous read copies in the browser. No payment is taken. Network partitions, multi-writer consensus and real database isolation levels are outside this lab.",
+)
+end("Consistency walkthrough", "last-pair.md")
+
+page(
+    "16   /   Reference experiment     •     Phase 3.7",
+    "The Last Pair",
+    "Asha buys at 100 ms. Dev sees one pair at 200 ms and submits at 300 ms. Can the store still avoid an incorrect confirmation?",
+)
+picture(
+    "last-pair.png",
+    "At 200 ms the primary holds v2. Both replicas still show one available pair in v1.",
+    146,
+)
+body(
+    "Start with one pair, zero network delay and a 500 ms deadline. Replica A updates at 400 ms and B at 600 ms. Fork at 200 ms to change how checkout reserves inventory. Both histories keep Dev’s earlier read."
+)
+table(
+    ["Experiment", "Stale reads", "Receipts", "Invalid"],
+    [
+        ("A   Replica and unsafe checkout", "1", "2", "1"),
+        ("B   Atomic after 200 ms", "1", "1", "0"),
+        ("Primary and unsafe from start", "0", "1", "0"),
+        ("Simultaneous primary reads, unsafe", "0", "2", "1"),
+        ("Simultaneous primary reads, atomic", "0", "1", "0"),
+    ],
+    [56, 16, 15, 13],
+    size=9,
+)
+body(
+    "The first changed outcome in B is a sold-out response at 300 ms. Repeat with both reads at zero. Both pages are current, but unsafe checkout still produces a second receipt. Count product-page reads separately from refreshes."
+)
+note(
+    "Challenge acceptance",
+    "Issue exactly one valid order in the guided sale. Allow no timeouts or invalid receipts. Respond within 500 ms and converge by 1 s. In the retry challenge, return each repeated key’s original receipt.",
+)
+end("Consistency model tests", "../tests/consistency.test.mjs")
+
+page(
+    "17   /   Technical contract",
     "Data and execution boundaries",
     "Each surface owns a different kind of evidence. A link, a project and a report have different lifetimes and should stay distinguishable.",
 )
@@ -940,7 +1018,7 @@ table(
         (
             "Studio project",
             "Local version 1 design with JSON import and export.",
-            "Save edits and explicit scaling settings in this browser. Validate imports and keep design files portable.",
+            "Save scaling and cluster settings with the design. Validate imports and retain version 1 compatibility.",
         ),
         (
             "Incident report",
@@ -952,7 +1030,7 @@ table(
 )
 head("Simulation invariants")
 body(
-    "Process work upstream to downstream in 100 ms steps. The same graph, settings and events must yield the same results. Route by connections, independent of canvas positions. Keep original request identity across retries."
+    "Consistency Lab processes timed events in milliseconds. Earlier replays use 100 ms steps. Keep outcomes reproducible, independent of node position, with stable shopper IDs."
 )
 body(
     "An intervention changes future decisions. Existing work and running timers retain their history. Resolve simultaneous tests as a batch. Ignore stale observations when deciding whether a newly opened circuit may close."
@@ -964,7 +1042,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "16   /   Nonfunctional requirements",
+    "18   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -984,7 +1062,7 @@ table(
         (
             "NFR-03",
             "Bound incident execution.",
-            "Cap arrivals at 1,000 for retries, 2,000 for recovery or routing and 2,480 for scaling.",
+            "Cap retries at 1,000, recovery or routing 2,000, scaling 2,480 and consistency 500.",
         ),
         (
             "NFR-04",
@@ -1020,7 +1098,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "17   /   Product validation",
+    "19   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -1070,7 +1148,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "18   /   Delivery",
+    "20   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -1109,7 +1187,7 @@ body(
     "02   Follow #87, compare a fork and repair a broken Studio connection. Export the design, import it into a clean profile and confirm its traffic settings."
 )
 body(
-    "03   Reproduce the incidents. Verify recovery, retries and route #148. Trace #313 across both scaling runs and reconcile the 54.6 credits with the JSON."
+    "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms. Confirm that A and B show identical reads and different receipt counts."
 )
 note(
     "Rollback and support",
@@ -1118,7 +1196,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "19   /   Roadmap and governance",
+    "21   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -1126,11 +1204,6 @@ head("Proposed roadmap  /  no delivery dates committed")
 table(
     ["Candidate", "Learning outcome", "Dependency or decision gate"],
     [
-        (
-            "3.7   Consistency",
-            "Explain why two copies might return different prices.",
-            "Model replication lag and read freshness before considering writes.",
-        ),
         (
             "Local code experiments",
             "Compare candidate implementations against the same tests on a selected revision.",
@@ -1149,7 +1222,7 @@ body(
     "Misleading precision. Keep models visibly labeled and retain verified fixtures. Decide whether each future scenario needs a calibration exercise or only a qualitative lesson."
 )
 body(
-    "Stale information. The demo permits saved product prices only on eligible lookup paths. Define acceptable age and business rules before adding another fallback, especially for inventory or checkout."
+    "Correctness. A closed stock count can hide invalid receipts. Always compare the order log with the initial inventory. Test a stale display and simultaneous fresh reads separately."
 )
 body(
     "Interaction complexity. Test whether users can distinguish the current policy from a pending change. Test whether learners can distinguish starting from ready, and explain the 34.4 extra credits spent to serve 588 more shoppers."
@@ -1159,8 +1232,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.2 adds Phase 3.6 and supersedes the Phase 3.5 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.3 adds Phase 3.7 and supersedes the Phase 3.6 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 20
+assert n == 22
 c.save()

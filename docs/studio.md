@@ -31,6 +31,10 @@ Open **Split traffic** and select the load balancer. Choose a destination to cop
 
 Select a connected load balancer, choose a replica and open **Auto Scaling Group**. This experiment isolates a pool of identical servers. It starts with the selected replica’s capacity. Compare a fixed pool with a scheduled or automatic policy. Use **Save policy to design** to persist the settings on the balancer. The ordinary design replay keeps its original topology. [The Midnight Drop](midnight-drop.md) explains startup delays, the second wave and simulated credits.
 
+## Investigate a double sale
+
+Select a database and open **Database Cluster**. The lab models one inventory record and up to five read replicas. Choose a read policy and checkout protection. Use **Restart with settings** after editing the workload, then **Save cluster to design**. The design stores this configuration for Consistency Lab. Its ordinary traffic replay continues to use the database’s capacity. [The Last Pair](last-pair.md) walks through the 200 ms decision and explains how to prevent two orders for one pair.
+
 ## Draw your own route
 
 Choose **Blank project**. Add **Client**, **API server** and **Response**. Drag a line from each right-hand output dot to the next input. On a phone, tap a component in the scrolling library to place it, select the sending component in the inspector and choose **Connect to…**. Use **Zoom to selected component** to read a small card and **Fit design** to see the whole route again.
