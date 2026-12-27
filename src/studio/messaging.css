@@ -1,0 +1,447 @@
+.rs-lessons .mq-launch {
+  grid-column: 1/-1;
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--cache) 10%, var(--panel)),
+    var(--panel) 58%,
+    var(--tint)
+  );
+}
+.mq-launch .fl-symbol,
+.mq-launch small,
+.mq .green {
+  color: var(--cache);
+}
+.mq-launch .fl-symbol {
+  background: color-mix(in srgb, var(--cache) 12%, var(--panel));
+}
+.mq .lp-product svg.lucide {
+  color: var(--purple);
+  width: 42px;
+  height: 42px;
+  stroke-width: 1.4;
+}
+.mq .blue {
+  color: var(--blue);
+}
+.mq .amber {
+  color: var(--scan);
+}
+.mq .red {
+  color: var(--fl-red);
+}
+.mq .lp-controls,
+.mq .lp-controls select {
+  min-width: 0;
+}
+.mq-canvas {
+  background:
+    radial-gradient(var(--st-dot) 0.8px, transparent 1px) center/16px 16px,
+    radial-gradient(ellipse at 20% 10%, var(--tint), transparent 70%),
+    var(--st-surface);
+  padding: 24px clamp(14px, 2.5vw, 40px) 17px;
+  border-block: 1px solid var(--edge);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  gap: 9px;
+}
+.mq-route {
+  display: grid;
+  grid-template-columns: 1fr 0.55fr 1fr 0.55fr 1fr;
+  align-items: center;
+}
+.mq-route > div:not(.mq-line),
+.mq-lane {
+  background: var(--panel);
+  border: 1px solid var(--rail);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px #00000008;
+  padding: 13px;
+  display: grid;
+  align-items: center;
+}
+.mq-route > div:not(.mq-line) {
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+}
+.mq .mq-route svg.lucide,
+.mq .mq-worker svg.lucide {
+  grid-row: 1/3;
+  width: 35px;
+  height: 35px;
+  padding: 7px;
+  color: var(--purple);
+  background: var(--tint);
+  border-radius: 9px;
+}
+.mq-route > div:first-child svg {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 10%, transparent);
+}
+.mq-route > div:last-child svg,
+.mq .mq-worker svg.lucide {
+  color: var(--cache);
+  background: color-mix(in srgb, var(--cache) 10%, transparent);
+}
+.mq-route > div.red:not(.mq-line),
+.mq-worker.red {
+  border-color: var(--fl-red);
+}
+.mq .red svg {
+  color: var(--fl-red);
+  background: color-mix(in srgb, var(--fl-red) 10%, transparent);
+}
+.mq-line {
+  height: 2px;
+  background: var(--rail);
+  position: relative;
+}
+.mq-line.moving {
+  background: var(--purple);
+}
+.mq-line.moving:before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--purple);
+  box-shadow: 0 0 0 5px var(--tint);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mq[data-playing='true'] .mq-line.moving:before {
+    animation: mq-send 0.95s linear infinite;
+  }
+}
+@keyframes mq-send {
+  from {
+    left: 0;
+  }
+  to {
+    left: 93%;
+  }
+}
+.mq-line.broken {
+  background: transparent;
+  border-top: 2px dashed var(--fl-red);
+}
+.mq-line.broken:before {
+  content: '×';
+  position: absolute;
+  top: -13px;
+  left: calc(50% - 11px);
+  color: var(--fl-red);
+  background: var(--st-surface);
+  font: 20px Mono;
+  width: 22px;
+  text-align: center;
+}
+.mq-mode {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 9px 0 3px;
+}
+.mq-mode strong {
+  color: var(--purple);
+  font: 12px Mono;
+}
+.mq-mode:after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--rail);
+}
+.mq-lane {
+  grid-template-columns: 100px minmax(0, 1fr) 20px 145px 70px;
+  gap: 9px;
+}
+.mq-lane.chosen {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px var(--tint);
+}
+.mq-lane > svg,
+.mq-open svg {
+  width: 16px;
+  height: 16px;
+  color: var(--sub);
+}
+.mq-open,
+.mq-worker {
+  text-align: left;
+  font-weight: 550;
+}
+.mq-open span,
+.mq-worker,
+.mq-key span,
+.mq-journey span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mq-lane button:hover,
+.mq-journey button:hover {
+  color: var(--purple);
+}
+.mq-lane small {
+  display: block;
+  font-weight: 400;
+}
+.mq-worker {
+  position: relative;
+  gap: 10px;
+}
+.mq-worker i {
+  position: absolute;
+  height: 2px;
+  background: var(--cache);
+  bottom: -5px;
+  left: 0;
+}
+.mq-result {
+  text-align: right;
+  border-left: 1px solid var(--edge);
+}
+.mq-result b {
+  font: 500 17px Mono;
+}
+.mq-track {
+  min-height: 43px;
+  padding: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  background: var(--st-surface);
+  border: 1px dashed var(--rail);
+  border-radius: 8px;
+}
+.mq-tile {
+  padding: 6px 5px;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  background: color-mix(in srgb, currentColor 8%, var(--panel));
+  border-radius: 6px;
+  font: 11px Mono;
+}
+.mq-key {
+  justify-content: center;
+  gap: 15px;
+  font-size: 11px;
+  color: var(--sub);
+  margin-top: 7px;
+}
+.mq-key i {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.mq-journey {
+  display: flex;
+  overflow: auto;
+  gap: 6px;
+  padding: 5px 2px;
+}
+.mq-journey button {
+  flex: none;
+  text-align: left;
+  border-radius: 7px;
+  padding: 8px 10px;
+  background: var(--st-surface);
+  border: 1px solid var(--edge);
+  font-size: 12px;
+}
+.mq-journey span {
+  font: 11px Mono;
+  margin-bottom: 5px;
+  color: var(--sub);
+}
+.mq-journey svg {
+  width: 13px;
+  height: 13px;
+  color: var(--cache);
+}
+.mq .future {
+  border-style: dashed;
+}
+.mq .future,
+.mq .future svg {
+  color: var(--sub);
+}
+.mq button[aria-current] {
+  background: var(--tint);
+  border-color: var(--purple);
+  color: var(--purple);
+}
+.mq-actions {
+  margin-bottom: 14px;
+  gap: 6px;
+}
+.mq-actions .btn {
+  font-size: 12px;
+  height: 32px;
+}
+.mq .lp-bottom select:first-of-type {
+  margin-left: auto;
+}
+.mq-inspect {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 16px;
+}
+.mq-inspect > div {
+  min-width: 0;
+}
+.mq-inspect p,
+.mq-inspect summary {
+  margin-top: 8px;
+}
+.mq-inspect summary {
+  color: var(--purple);
+  cursor: pointer;
+}
+.mq-inspect pre {
+  font: 12px/1.6 Mono;
+  overflow: auto;
+  padding: 12px;
+  background: var(--st-surface);
+  border-radius: 8px;
+}
+.mq-history {
+  max-height: 320px;
+  overflow: auto;
+}
+.mq-history button {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  text-align: left;
+  border-top: 1px solid var(--edge);
+  width: 100%;
+  padding: 9px;
+  gap: 3px;
+}
+.mq-history button:hover {
+  background: var(--tint);
+}
+.mq-history button span {
+  font: 12px Mono;
+}
+.mq-history button small {
+  grid-column: 2;
+}
+.mq-bin {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.mq-bin > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  overflow: auto;
+  max-height: 156px;
+  padding: 4px;
+}
+@media (max-width: 1100px) {
+  .mq-route > div:not(.mq-line) {
+    padding: 10px;
+    column-gap: 6px;
+  }
+  .mq-route {
+    grid-template-columns: 1fr 0.3fr 1fr 0.3fr 1fr;
+  }
+  .mq-lane {
+    grid-template-columns: 89px 1fr 16px 120px 62px;
+  }
+}
+@media (max-width: 700px) {
+  .mq-canvas {
+    padding: 16px 10px;
+  }
+  .mq-route > div:not(.mq-line) {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    font-size: 12px;
+    gap: 3px;
+    padding: 8px 2px;
+  }
+  .mq-route small,
+  .mq-lane small {
+    font-size: 11px;
+  }
+  .mq-route {
+    grid-template-columns: 1fr 0.18fr 1fr 0.18fr 1fr;
+  }
+  .mq .mq-route svg.lucide,
+  .mq .mq-worker svg.lucide {
+    height: 29px;
+    width: 29px;
+    padding: 6px;
+  }
+  .mq-lane {
+    grid-template-columns: 1fr 1.35fr 0.8fr;
+    gap: 6px;
+    padding: 10px;
+    font-size: 12px;
+  }
+  .mq-lane > svg {
+    display: none;
+  }
+  .mq-worker {
+    gap: 5px;
+    justify-content: center;
+  }
+  .mq-track {
+    grid-column: 1/-1;
+    grid-row: 2;
+    min-height: 32px;
+  }
+  .mq-mode,
+  .mq-key {
+    gap: 5px;
+  }
+  .mq-inspect,
+  .mq-bin {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .mq .lp-bottom select:first-of-type {
+    margin-left: 0;
+  }
+  .mq .lp-transport input {
+    order: 5;
+    flex-basis: 100%;
+  }
+  .mq .lp-transport select {
+    margin-left: auto;
+  }
+  .mq-history button {
+    grid-template-columns: 70px 1fr;
+  }
+}
+
+.mq-open,
+.mq-journey button {
+  display: block;
+}
+.mq .mq-open {
+  padding: 0;
+  justify-self: stretch;
+}
+.mq-journey button {
+  min-width: 115px;
+}
+.mq-journey button span {
+  justify-content: flex-start;
+}
+.mq .mq-lane button {
+  height: auto;
+}

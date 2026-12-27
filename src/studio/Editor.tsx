@@ -1,3 +1,5 @@
+import { EventLab } from './EventLab'
+import { basic, missing } from './messaging'
 import { ConsistencyLab } from './ConsistencyLab'
 import { ScalingLab } from './ScalingLab'
 import { base, sale } from './scaling'
@@ -35,6 +37,7 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
   const [past, undoStack] = useState<Snapshot[]>([]),
     [future, redoStack] = useState<Snapshot[]>([])
   const [saved, status] = useState(true)
+  const [queue, broker] = useState('')
   const [database, cluster] = useState('')
   const [pool, scale] = useState<{ id: string; source: string } | null>(null)
   const [group, route] = useState('')
@@ -109,6 +112,24 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
     }
     if (tick >= saleEnd) setTick(0)
     play(true)
+  }
+  if (queue) {
+    const node = g.parts.find((v) => v.id === queue)!
+    return (
+      <EventLab
+        initial={
+          node.broker ?? {
+            policy: { ...basic, capacity: node.buffer },
+            traffic: { ...missing, publisher: 0, orders: project.load.count },
+          }
+        }
+        name={node.name}
+        exit={() => broker('')}
+        save={(value) =>
+          replace({ ...g, parts: g.parts.map((p) => (p === node ? { ...p, broker: value } : p)) })
+        }
+      />
+    )
   }
   if (database) {
     const node = g.parts.find((v) => v.id === database)!
@@ -273,6 +294,11 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
           <Diagram
             key={index}
             {...{ g, playing, issues, tick }}
+            broker={(id) => {
+              play(false)
+              broker(id)
+              window.scrollTo(0, 0)
+            }}
             cluster={(id) => {
               play(false)
               cluster(id)

@@ -383,6 +383,12 @@ function App() {
                   Atomic reservation, then try Simultaneous checkout with both reads on the primary.
                   Select a database in a Studio design to save your own cluster settings.
                 </p>
+                <h3>Follow an order through a queue</h3>
+                <p>
+                  In The Missing Order, inspect BR-1042 at the crash. Rewind to save the event with
+                  the order, then compare shipments. Try The Double Delivery and reuse the shipment
+                  on retry. Select a message queue in Studio to configure Event Lab.
+                </p>
                 <h3>Keep a copy</h3>
                 <p>
                   Studio saves projects in this browser. Export a JSON file to move a project to

@@ -281,6 +281,7 @@ export function Range({
   )
 }
 type InspectorProps = {
+  broker?: (id: string) => void
   cluster?: (id: string) => void
   scale?: (id: string, source: string) => void
   route?: (id: string) => void
@@ -295,6 +296,7 @@ type InspectorProps = {
   insert: (k: Kind, w: Wire) => void
 }
 export function Inspector({
+  broker,
   cluster,
   scale,
   route,
@@ -384,6 +386,20 @@ export function Inspector({
             />
           </div>
           <p>{hints[n.kind]}</p>
+          {broker && n.kind === 'queue' && (
+            <>
+              <button className="btn" onClick={() => broker(selected)}>
+                <ListOrdered />
+                Event Lab
+              </button>
+              {n.broker && (
+                <p>
+                  Saved broker · {n.broker.traffic.orders} orders · {n.broker.policy.workers}{' '}
+                  workers per queue
+                </p>
+              )}
+            </>
+          )}
           {cluster && n.kind === 'db' && (
             <>
               <button className="btn" onClick={() => cluster(selected)}>

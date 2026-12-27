@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.7")
+c.setTitle("Benchrift | Product requirements | Phase 3.8")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.7", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.8", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-037    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-038    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -209,6 +209,7 @@ def picture(file, caption, height=166):
         "domino-effect.png": 0.228,
         "midnight-drop.png": 0.233,
         "last-pair.png": 0.24,
+        "missing-order.png": 0.349,
         "retry-storm.png": 0.598,
     }[file]
     c.saveState()
@@ -237,7 +238,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Choose a search strategy, measure local lookups, then test an architecture for speed, resilience, cost and correct inventory.",
+    "Choose a search strategy, measure local lookups, then test an architecture for speed, resilience, cost, inventory and reliable delivery.",
     M,
     247,
     U - 36,
@@ -260,30 +261,41 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# One committed reservation. The second unsafe receipt changes no stock.
-for i, (key, at) in enumerate(
-    [("Primary", 100), ("Replica A", 400), ("Replica B", 600)]
+# BR-1042 with an outbox. Each bar ends at a recorded event.
+for i, (key, at, action) in enumerate(
+    [
+        ("Checkout", 100, "Saved"),
+        ("Publisher", 450, "Published"),
+        ("Shipping", 650, "ACK"),
+    ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 85
-    split = round((U - 85) * at / 700)
-    rect(x, yy, split, 15, "#B6A1FF", 3)
-    rect(x + split + 3, yy, U - 88 - split, 15, "#53D6B5", 3)
-    label(x + 5, yy + 2, "v1", 8, INK, "B")
-    label(x + split + 8, yy + 2, "v2", 8, INK, "B")
+    width = round((U - 85) * at / 650)
+    rect(x, yy, U - 85, 16, "#292C46", 3)
+    rect(x, yy, width, 16, "#B6A1FF" if i < 2 else "#53D6B5", 3)
+    label(x + 6, yy + 3, action, 8, INK, "B")
+    label(
+        x + width + 6 if i < 2 else x + width - 46,
+        yy + 3,
+        f"{at} ms",
+        8,
+        WHITE if i < 2 else INK,
+        "B",
+    )
 label(
     M,
     580,
-    "The Last Pair   /   v1 has one pair. Inventory drops to zero in v2 at 100, 400 and 600 ms.",
+    "The Missing Order   /   A saved outbox entry survives the publisher crash at 150 ms.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-037  /  v1.3"),
-        ("Scope", "Phases 1 through 3.7"),
+        ("Document", "BR-PRD-038  /  v1.4"),
+        ("Scope", "Phases 1 through 3.8"),
         ("Status", "For review"),
         ("Revision", "27 December 2026"),
     ]
@@ -308,7 +320,7 @@ body(
     "Keep the learning path free and browser-based. Connect a familiar price lookup to a real local measurement, then to an editable architecture and guided outage. A user should leave with an explanation they can reproduce."
 )
 body(
-    "Phase 3.7 introduces Consistency Lab. Can a learner explain how one pair gets sold twice and test a repair? See pages 16 and 17. Public hosting remains a separate decision."
+    "Phase 3.8 adds Event Lab. Can a learner recover a missing order and explain why retries can ship it twice? See pages 18 and 19. Public hosting remains a separate decision."
 )
 table(
     ["Responsibility", "Review expectation"],
@@ -323,7 +335,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.3 adds consistency criteria. No approval or user study is assumed. Refresh after each change to a model or release gate.",
+            "Revision 1.4 adds delivery criteria. No approval or user study is assumed. Refresh after each change to a model or release gate.",
         ),
     ],
     [27, 73],
@@ -338,15 +350,16 @@ for a, b, dest in [
     ("Automatic failover and The Domino Effect", "12 - 13", 12),
     ("Auto scaling and The Midnight Drop", "14 - 15", 14),
     ("Consistency Lab and The Last Pair", "16 - 17", 16),
-    ("Data, quality and operating constraints", "18 - 19", 18),
-    ("Success criteria and release plan", "20 - 21", 20),
-    ("Roadmap, risks and open decisions", "22", 22),
+    ("Event Lab and The Missing Order", "18 - 19", 18),
+    ("Data, quality and operating constraints", "20 - 21", 20),
+    ("Success criteria and release plan", "22 - 23", 22),
+    ("Roadmap, risks and open decisions", "24", 24),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
-    link(M, y - 3, U, 22, dest)
-    rect(M, y + 19, U, 0.6, LINE)
-    y += 23
+    link(M, y - 3, U, 20, dest)
+    rect(M, y + 17, U, 0.6, LINE)
+    y += 20
 end("Project vision", "vision.md")
 
 page(
@@ -395,7 +408,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 22 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 24 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -989,7 +1002,103 @@ note(
 end("Consistency model tests", "../tests/consistency.test.mjs")
 
 page(
-    "17   /   Technical contract",
+    "17   /   Phase 3.8     •     Event-driven architecture",
+    "Event Lab",
+    "Follow a confirmed order to the warehouse. Locate lost work, prevent repeat shipments and explain why acknowledging delivery changes recovery.",
+)
+req(
+    [
+        (
+            "MQ-01",
+            "Open The Missing Order in Studio or configure a message queue in a design.",
+            "Preserve the planned broker policy and active workload through save, reload and design import. Keep base graph traffic independent.",
+        ),
+        (
+            "MQ-02",
+            "Follow one OrderConfirmed event through a single queue or three subscriptions.",
+            "Show order, payload, attempt, worker, state and time. Shipping, Email and Analytics share an event ID and acknowledge independently.",
+        ),
+        (
+            "MQ-03",
+            "Compare a volatile publication with a transactional outbox. Pause and change policy at a chosen time.",
+            "An outbox survives publisher failure only when the pending event was saved with the order. A later fork must preserve prior loss.",
+        ),
+        (
+            "MQ-04",
+            "Test early and late acknowledgements, worker crashes, timeouts and duplicate prevention.",
+            "An early ACK can lose unfinished work. A late ACK can cause redelivery. Reuse the recorded result per subscription. Ignore stale timers.",
+        ),
+        (
+            "MQ-05",
+            "Inspect queued work, vary retry timing and repair a dead letter.",
+            "Support immediate, fixed, exponential and repeatable jitter delays. Allow up to five retries. Redrive the same event ID and retain earlier attempts.",
+        ),
+        (
+            "MQ-06",
+            "Change capacity, batch size, backpressure and staffing. Compare two histories and export JSON.",
+            "Show the first change, order counts, attempts, duplicate actions, losses and unfinished work. A report includes both configurations, interventions and event histories when B exists.",
+        ),
+    ]
+)
+note(
+    "Operating boundary",
+    "Run locally for up to 30 simulated seconds, 500 orders, three subscriptions and 100 interventions. Each queue supports 1 to 10 workers with 1 to 20 simultaneous messages each. No external broker, email, payment or shipment service is called.",
+)
+end("Event Lab walkthrough", "missing-order.md")
+
+page(
+    "18   /   Reference experiment     •     Phase 3.8",
+    "The Missing Order",
+    "At 100 ms checkout saves BR-1042. The publisher crashes at 150 ms, before the scheduled send at 200 ms. The customer has a receipt and the warehouse has no order.",
+)
+picture(
+    "missing-order.png",
+    "The second incident at 350 ms. Shipping has acted but its worker is offline before the ACK.",
+    140,
+)
+body(
+    "Replay with an outbox from the start. The first change is the save at 100 ms. Publication resumes at 450 ms. The worker receives the event at 500 ms, ships at 550 ms and acknowledges at 650 ms."
+)
+table(
+    ["Challenge", "Original or fault", "Expected intervention"],
+    [
+        (
+            "The Missing Order",
+            "1 saved, 0 published, 0 shipped",
+            "Outbox before save. 1 published, 1 shipped.",
+        ),
+        (
+            "The Double Delivery",
+            "2 shipments, 1 email, 1 sale",
+            "Fork at 350 ms. Reuse the shipment at 650 ms. One retry still occurs.",
+        ),
+        (
+            "The Poison Message",
+            "1 invalid address, 3 attempts",
+            "Repair and redrive EVT-1042. All 6 orders ship.",
+        ),
+        (
+            "The Backlog",
+            "47 of 100 dropped",
+            "Backpressure, 4 workers and batches of 2. Last ACK at 2,215 ms.",
+        ),
+        (
+            "Black Friday Chaos",
+            "500 orders, 3 queues, 3 invalid addresses",
+            "Add outbox and duplicate prevention to the backlog plan. Repair all at 10,200 ms. Finish at 10,400 ms.",
+        ),
+    ],
+    [28, 27, 45],
+    size=8.9,
+)
+note(
+    "Challenge acceptance",
+    "Require all planned orders, one shipment per order, no duplicate actions, losses, dead letters or unfinished work. Finish The Backlog by 5 seconds. In Chaos, use at most eight workers per queue. The reference run completes 500 actions on each queue and prevents two repeats.",
+)
+end("Message delivery tests", "../tests/messaging.test.mjs")
+
+page(
+    "19   /   Technical contract",
     "Data and execution boundaries",
     "Each surface owns a different kind of evidence. A link, a project and a report have different lifetimes and should stay distinguishable.",
 )
@@ -1018,7 +1127,7 @@ table(
         (
             "Studio project",
             "Local version 1 design with JSON import and export.",
-            "Save scaling and cluster settings with the design. Validate imports and retain version 1 compatibility.",
+            "Save scaling, cluster and broker settings with the design. Validate imports and retain version 1 compatibility.",
         ),
         (
             "Incident report",
@@ -1030,7 +1139,7 @@ table(
 )
 head("Simulation invariants")
 body(
-    "Consistency Lab processes timed events in milliseconds. Earlier replays use 100 ms steps. Keep outcomes reproducible, independent of node position, with stable shopper IDs."
+    "Consistency Lab and Event Lab process timed events in milliseconds. Earlier replays use 100 ms steps. Keep outcomes reproducible, independent of node position, with stable shopper IDs."
 )
 body(
     "An intervention changes future decisions. Existing work and running timers retain their history. Resolve simultaneous tests as a batch. Ignore stale observations when deciding whether a newly opened circuit may close."
@@ -1042,7 +1151,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "18   /   Nonfunctional requirements",
+    "20   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -1062,7 +1171,7 @@ table(
         (
             "NFR-03",
             "Bound incident execution.",
-            "Cap retries at 1,000, recovery or routing 2,000, scaling 2,480 and consistency 500.",
+            "Limit Retry Storm to 1,000, recovery and routing to 2,000 each, scaling to 2,480, and consistency and messaging to 500 each.",
         ),
         (
             "NFR-04",
@@ -1098,7 +1207,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "19   /   Product validation",
+    "21   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -1148,7 +1257,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "20   /   Delivery",
+    "22   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -1187,7 +1296,10 @@ body(
     "02   Follow #87, compare a fork and repair a broken Studio connection. Export the design, import it into a clean profile and confirm its traffic settings."
 )
 body(
-    "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms. Confirm that A and B show identical reads and different receipt counts."
+    "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
+)
+body(
+    "04   Verify event loss, duplicate prevention, address repair and saved broker settings."
 )
 note(
     "Rollback and support",
@@ -1196,7 +1308,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "21   /   Roadmap and governance",
+    "23   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -1222,7 +1334,7 @@ body(
     "Misleading precision. Keep models visibly labeled and retain verified fixtures. Decide whether each future scenario needs a calibration exercise or only a qualitative lesson."
 )
 body(
-    "Correctness. A closed stock count can hide invalid receipts. Always compare the order log with the initial inventory. Test a stale display and simultaneous fresh reads separately."
+    "Correctness. A closed stock count can hide invalid receipts. Always compare the order log with the initial inventory. Check that repeated deliveries do not inflate the count of unique shipments."
 )
 body(
     "Interaction complexity. Test whether users can distinguish the current policy from a pending change. Test whether learners can distinguish starting from ready, and explain the 34.4 extra credits spent to serve 588 more shoppers."
@@ -1232,8 +1344,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.3 adds Phase 3.7 and supersedes the Phase 3.6 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.4 adds Phase 3.8 and supersedes the Phase 3.7 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 22
+assert n == 24
 c.save()

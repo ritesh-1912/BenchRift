@@ -1,3 +1,5 @@
+import { EventLab } from './EventLab'
+import { PackageOpen } from 'lucide-react'
 import { ConsistencyLab } from './ConsistencyLab'
 import { Database } from 'lucide-react'
 import { ScalingLab } from './ScalingLab'
@@ -77,6 +79,14 @@ export default function Studio({ id }: { id?: string }) {
     save(id, project)
     location.hash = 'studio/' + id
   }
+  if (id === 'missing-order')
+    return (
+      <EventLab
+        exit={() => {
+          location.hash = 'studio'
+        }}
+      />
+    )
   if (id === 'last-pair')
     return (
       <ConsistencyLab
@@ -195,6 +205,19 @@ export default function Studio({ id }: { id?: string }) {
         ))}
       </div>
       <div className="rs-lessons">
+        <a className="fl-launch mq-launch" href="#studio/missing-order">
+          <span className="fl-symbol">
+            <PackageOpen />
+          </span>
+          <span>
+            <small>Event Lab · Message queues</small>
+            <strong>The Missing Order</strong>
+            <span>Recover a confirmed order and ship it once, even after a crash.</span>
+          </span>
+          <b>
+            Start incident <ArrowUpRight />
+          </b>
+        </a>
         <a className="fl-launch lp-launch" href="#studio/last-pair">
           <span className="fl-symbol">
             <Database />

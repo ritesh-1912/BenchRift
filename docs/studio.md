@@ -35,6 +35,10 @@ Select a connected load balancer, choose a replica and open **Auto Scaling Group
 
 Select a database and open **Database Cluster**. The lab models one inventory record and up to five read replicas. Choose a read policy and checkout protection. Use **Restart with settings** after editing the workload, then **Save cluster to design**. The design stores this configuration for Consistency Lab. Its ordinary traffic replay continues to use the database’s capacity. [The Last Pair](last-pair.md) walks through the 200 ms decision and explains how to prevent two orders for one pair.
 
+## Trace a message
+
+Select a **Message queue** and open **Event Lab**. Try a crash, inspect waiting messages and compare deliveries with shipments. Choose **Save broker to design** to keep the current workload and planned policy. The regular graph still uses the queue’s buffer setting. [The Missing Order](missing-order.md) explains when a retry can help and when you need an outbox.
+
 ## Draw your own route
 
 Choose **Blank project**. Add **Client**, **API server** and **Response**. Drag a line from each right-hand output dot to the next input. On a phone, tap a component in the scrolling library to place it, select the sending component in the inspector and choose **Connect to…**. Use **Zoom to selected component** to read a small card and **Fit design** to see the whole route again.

@@ -1,3 +1,4 @@
+import { validBroker, type Broker } from './messaging.ts'
 import { validCluster, type Cluster } from './consistency.ts'
 import { validGroup, type Group } from './scaling.ts'
 // Persist only user choices. The renderer and simulation never share mutable state.
@@ -23,6 +24,7 @@ export type Part = {
   hits: number
   buffer: number
   outage: boolean
+  broker?: Broker
   cluster?: Cluster
   scaling?: Group
 }
@@ -170,6 +172,7 @@ export function parseProject(json: string): Project {
         !integer(n.hits, 0, 100) ||
         !integer(n.buffer, 1, 500) ||
         typeof n.outage !== 'boolean' ||
+        (n.broker !== undefined && (n.kind !== 'queue' || !validBroker(n.broker))) ||
         (n.cluster !== undefined && (n.kind !== 'db' || !validCluster(n.cluster))) ||
         (n.scaling !== undefined && (n.kind !== 'balance' || !validGroup(n.scaling)))
       )
