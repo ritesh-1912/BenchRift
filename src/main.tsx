@@ -370,6 +370,13 @@ function App() {
                   In your own design select a load balancer to add a replica or open Automatic
                   failover. The setup panel controls checks, retries and circuit breakers.
                 </p>
+                <h3>Scale for a launch</h3>
+                <p>
+                  Start The Midnight Drop. At midnight, choose Rewind &amp; pre-warm to start four
+                  servers two seconds early. Resume through the lull and compare costs. In Studio,
+                  select a load balancer and open Auto Scaling Group to save a policy for that
+                  design.
+                </p>
                 <h3>Keep a copy</h3>
                 <p>
                   Studio saves projects in this browser. Export a JSON file to move a project to

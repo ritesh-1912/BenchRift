@@ -120,6 +120,7 @@ const nodeTypes = { block: Block }
 const fit = { padding: { x: '5%', y: 58 }, maxZoom: 1.15 } as const
 type Props = {
   g: Graph
+  scale?: (id: string, source: string) => void
   route?: (id: string) => void
   protect?: (id: string) => void
   change?: (g: Graph) => void
@@ -151,7 +152,19 @@ export function Diagram(props: Props) {
     </ReactFlowProvider>
   )
 }
-function Board({ route, protect, g, change, lab, frame, trace, playing, issues, tick }: Props) {
+function Board({
+  scale,
+  route,
+  protect,
+  g,
+  change,
+  lab,
+  frame,
+  trace,
+  playing,
+  issues,
+  tick,
+}: Props) {
   const [picked, select] = useState(
     () => g.parts.find((n) => n.kind === 'cache')?.id ?? g.parts[1]?.id ?? '',
   )
@@ -468,7 +481,7 @@ function Board({ route, protect, g, change, lab, frame, trace, playing, issues, 
               inform((e as Error).message)
             }
           }}
-          {...{ route, protect, g, selected, edit, connect, remove, insert: add }}
+          {...{ scale, route, protect, g, selected, edit, connect, remove, insert: add }}
           select={focus}
         />
       )}

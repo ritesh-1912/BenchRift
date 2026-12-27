@@ -1,3 +1,5 @@
+import { ScalingLab } from './ScalingLab'
+import { base, sale } from './scaling'
 import { RecoveryLab } from './RecoveryLab'
 import { RoutingLab } from './RoutingLab'
 import { useEffect, useState, useMemo } from 'react'
@@ -32,6 +34,7 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
   const [past, undoStack] = useState<Snapshot[]>([]),
     [future, redoStack] = useState<Snapshot[]>([])
   const [saved, status] = useState(true)
+  const [pool, scale] = useState<{ id: string; source: string } | null>(null)
   const [group, route] = useState('')
   const [edge, protect] = useState('')
   const [lab, setLab] = useState(false)
@@ -104,6 +107,26 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
     }
     if (tick >= saleEnd) setTick(0)
     play(true)
+  }
+  if (pool) {
+    const hub = g.parts.find((p) => p.id === pool.id)!
+    const sample = g.parts.find((p) => p.id === pool.source)!
+    const min = Math.min(8, g.wires.filter((w) => w.from === pool.id).length)
+    return (
+      <ScalingLab
+        initial={
+          hub.scaling ?? {
+            plan: { ...base, min, warm: Math.max(6, min) },
+            scenario: { ...sale, rate: sample.rate },
+          }
+        }
+        name={hub.name + ' · ' + (hub.scaling ? 'Saved group' : 'Modeled on ' + sample.name)}
+        exit={() => scale(null)}
+        save={(scaling) =>
+          replace({ ...g, parts: g.parts.map((p) => (p === hub ? { ...p, scaling } : p)) })
+        }
+      />
+    )
   }
   if (group)
     return (
@@ -235,6 +258,15 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
           <Diagram
             key={index}
             {...{ g, playing, issues, tick }}
+            scale={
+              issues.length
+                ? undefined
+                : (id, source) => {
+                    play(false)
+                    scale({ id, source })
+                    window.scrollTo(0, 0)
+                  }
+            }
             route={
               issues.length
                 ? undefined

@@ -281,6 +281,7 @@ export function Range({
   )
 }
 type InspectorProps = {
+  scale?: (id: string, source: string) => void
   route?: (id: string) => void
   copyReplica: (group: string, source: string) => void
   protect?: (id: string) => void
@@ -293,6 +294,7 @@ type InspectorProps = {
   insert: (k: Kind, w: Wire) => void
 }
 export function Inspector({
+  scale,
   route,
   copyReplica,
   protect,
@@ -427,6 +429,17 @@ export function Inspector({
                   <Network />
                   Automatic failover
                 </button>
+              )}
+              {scale && (
+                <button className="btn" onClick={() => scale(selected, sample)}>
+                  Auto Scaling Group
+                </button>
+              )}
+              {n.scaling && (
+                <p>
+                  Saved scaling group · {n.scaling.plan.min}–{n.scaling.plan.max} servers ·{' '}
+                  {n.scaling.scenario.rate}/s each
+                </p>
               )}
               <select
                 aria-label="Replica to copy"

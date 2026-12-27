@@ -1,3 +1,5 @@
+import { ScalingLab } from './ScalingLab'
+import { MoonStar } from 'lucide-react'
 import { RoutingLab } from './RoutingLab'
 import { domino } from './templates'
 import { Network } from 'lucide-react'
@@ -73,6 +75,14 @@ export default function Studio({ id }: { id?: string }) {
     save(id, project)
     location.hash = 'studio/' + id
   }
+  if (id === 'midnight-drop')
+    return (
+      <ScalingLab
+        exit={() => {
+          location.hash = 'studio'
+        }}
+      />
+    )
   if (demo)
     return (
       <RoutingLab
@@ -175,6 +185,19 @@ export default function Studio({ id }: { id?: string }) {
         ))}
       </div>
       <div className="rs-lessons">
+        <a className="fl-launch md-launch" href="#studio/midnight-drop">
+          <span className="fl-symbol">
+            <MoonStar />
+          </span>
+          <span>
+            <small>Elastic infrastructure · Auto scaling</small>
+            <strong>The Midnight Drop</strong>
+            <span>Get servers ready for a midnight sale and stay within budget.</span>
+          </span>
+          <b>
+            Start incident <ArrowUpRight />
+          </b>
+        </a>
         <a className="fl-launch" href="#studio/database-down">
           <span className="fl-symbol">
             <Activity />
