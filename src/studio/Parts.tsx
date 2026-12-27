@@ -106,6 +106,8 @@ export function Library({ g, add }: { g: Graph; add: (k: Kind) => void }) {
 export type BlockNode = Node<
   {
     n: Part
+    member?: import('./routing').RouteFrame['members'][number]
+    strategy?: string
     stat?: Stats
     retry?: { count: number; policy: string; limited: boolean }
     incident?: { state: string; fault: string; boost: boolean }
@@ -114,7 +116,9 @@ export type BlockNode = Node<
   },
   'block'
 >
-export function Block({ data: { n, stat: s, trace, top, incident, retry } }: NodeProps<BlockNode>) {
+export function Block({
+  data: { n, member, strategy, stat: s, trace, top, incident, retry },
+}: NodeProps<BlockNode>) {
   const refresh = useUpdateNodeInternals()
   useEffect(() => {
     refresh(n.id)
@@ -122,23 +126,27 @@ export function Block({ data: { n, stat: s, trace, top, incident, retry } }: Nod
   const cache = n.kind === 'cache'
   const active = incident?.state === 'Active'
   const boosted = incident?.boost && ['Restored', 'Catching up'].includes(incident.state)
-  const subtitle = active
-    ? incident.fault
-    : boosted
-      ? n.rate * 2 + ' / sec · 2×'
-      : processing(n.kind)
-        ? n.rate + ' / sec'
-        : cache
-          ? n.hits + '% hits'
-          : n.kind === 'client'
-            ? 'Traffic source'
-            : n.kind === 'reply'
-              ? 'Completed'
-              : 'Round robin'
+  const subtitle = member
+    ? (member.actual ? 'Offline' : member.health) + ' · ' + n.rate + '/s'
+    : (strategy ??
+      (active
+        ? incident.fault
+        : boosted
+          ? n.rate * 2 + ' / sec · 2×'
+          : processing(n.kind)
+            ? n.rate + ' / sec'
+            : cache
+              ? n.hits + '% hits'
+              : n.kind === 'client'
+                ? 'Traffic source'
+                : n.kind === 'reply'
+                  ? 'Completed'
+                  : 'Round robin'))
   return (
     <div
       className={
         'st-block' +
+        (member ? ' rt-member' : '') +
         (trace ? ' traced' : '') +
         (retry && s?.waiting.length ? ' rs-pressure' : '') +
         (active ? ' fl-fault' : incident?.state === 'Catching up' ? ' fl-recovering' : '')
@@ -155,30 +163,38 @@ export function Block({ data: { n, stat: s, trace, top, incident, retry } }: Nod
           <small>{subtitle}</small>
         </div>
       </div>
-      <div className="st-stats">
-        <span>
-          {s?.sent ?? 0} {cache ? 'routed' : n.kind === 'reply' ? 'done' : 'sent'}
-        </span>
-        <b className={s?.offline || s?.waiting.length || s?.dropped ? 'warn' : ''}>
-          {incident && s?.waiting.length
-            ? s.waiting.length + ' waiting'
-            : active
-              ? cache
-                ? (s?.hits ?? 0) + ' hits'
-                : 'Paused'
-              : s?.offline && !incident
-                ? 'Offline'
-                : s?.waiting.length
-                  ? s.waiting.length + ' waiting'
-                  : s?.dropped
-                    ? s.dropped + ' lost'
-                    : cache
-                      ? (s?.hits ?? 0) + ' hits'
-                      : s?.sent
-                        ? 'Active'
-                        : 'Ready'}
-        </b>
-      </div>
+      {member ? (
+        <div className="st-stats rt-stats">
+          <span>{member.calls} in</span>
+          <b className={member.waiting ? 'warn' : ''}>{member.waiting} queued</b>
+          <i style={{ width: Math.min(100, (member.served * 1000) / n.rate) + '%' }} />
+        </div>
+      ) : (
+        <div className="st-stats">
+          <span>
+            {s?.sent ?? 0} {cache ? 'routed' : n.kind === 'reply' ? 'done' : 'sent'}
+          </span>
+          <b className={s?.offline || s?.waiting.length || s?.dropped ? 'warn' : ''}>
+            {incident && s?.waiting.length
+              ? s.waiting.length + ' waiting'
+              : active
+                ? cache
+                  ? (s?.hits ?? 0) + ' hits'
+                  : 'Paused'
+                : s?.offline && !incident
+                  ? 'Offline'
+                  : s?.waiting.length
+                    ? s.waiting.length + ' waiting'
+                    : s?.dropped
+                      ? s.dropped + ' lost'
+                      : cache
+                        ? (s?.hits ?? 0) + ' hits'
+                        : s?.sent
+                          ? 'Active'
+                          : 'Ready'}
+          </b>
+        </div>
+      )}
       {retry && (
         <span className={'rs-badge' + (retry.limited ? ' guarded' : '')}>
           {retry.limited ? <ShieldCheck /> : <Repeat2 />}
@@ -265,6 +281,8 @@ export function Range({
   )
 }
 type InspectorProps = {
+  route?: (id: string) => void
+  copyReplica: (group: string, source: string) => void
   protect?: (id: string) => void
   g: Graph
   selected: string
@@ -275,6 +293,8 @@ type InspectorProps = {
   insert: (k: Kind, w: Wire) => void
 }
 export function Inspector({
+  route,
+  copyReplica,
   protect,
   g,
   selected,
@@ -286,6 +306,9 @@ export function Inspector({
 }: InspectorProps) {
   const n = g.parts.find((p) => p.id === selected)
   const w = g.wires.find((e) => wireId(e) === selected)
+  const [copyFrom, setCopyFrom] = useState('')
+  const choices = g.wires.filter((e) => e.from === selected)
+  const sample = choices.find((e) => e.to === copyFrom)?.to ?? choices[0]?.to
   const [kind, setKind] = useState<Kind>('api')
   const name = (id: string) => g.parts.find((p) => p.id === id)?.name
   function output(n: Part, port: Port) {
@@ -396,6 +419,30 @@ export function Inspector({
               value={n.hits}
               change={(hits) => edit({ ...n, hits })}
             />
+          )}
+          {n.kind === 'balance' && sample && (
+            <>
+              {route && (
+                <button className="btn primary" onClick={() => route(selected)}>
+                  <Network />
+                  Automatic failover
+                </button>
+              )}
+              <select
+                aria-label="Replica to copy"
+                value={sample}
+                onChange={(e) => setCopyFrom(e.target.value)}
+              >
+                {choices.map((e) => (
+                  <option key={e.to} value={e.to}>
+                    Copy {name(e.to)}
+                  </option>
+                ))}
+              </select>
+              <button className="btn" onClick={() => copyReplica(selected, sample)}>
+                Add replica
+              </button>
+            </>
           )}
           {ports(n.kind).map((p) => output(n, p))}
           <button className="st-remove" onClick={() => remove(n.id)}>

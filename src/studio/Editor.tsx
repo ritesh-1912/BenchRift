@@ -1,4 +1,5 @@
 import { RecoveryLab } from './RecoveryLab'
+import { RoutingLab } from './RoutingLab'
 import { useEffect, useState, useMemo } from 'react'
 import {
   ArrowLeft,
@@ -31,6 +32,7 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
   const [past, undoStack] = useState<Snapshot[]>([]),
     [future, redoStack] = useState<Snapshot[]>([])
   const [saved, status] = useState(true)
+  const [group, route] = useState('')
   const [edge, protect] = useState('')
   const [lab, setLab] = useState(false)
   const [compare, show] = useState(false)
@@ -103,6 +105,10 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
     if (tick >= saleEnd) setTick(0)
     play(true)
   }
+  if (group)
+    return (
+      <RoutingLab g={g} load={project.load} initial={group} back="design" exit={() => route('')} />
+    )
   if (edge)
     return (
       <RecoveryLab
@@ -229,6 +235,15 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
           <Diagram
             key={index}
             {...{ g, playing, issues, tick }}
+            route={
+              issues.length
+                ? undefined
+                : (id) => {
+                    play(false)
+                    route(id)
+                    window.scrollTo(0, 0)
+                  }
+            }
             protect={
               issues.length
                 ? undefined

@@ -1,3 +1,4 @@
+import { checkRouting } from './routing.mjs'
 import { checkRecovery } from './recovery.mjs'
 import { checkRetryStorm } from './retry.mjs'
 import { checkFailureLab } from './failure.mjs'
@@ -210,6 +211,7 @@ try {
   await checkFailureLab(page, switchTheme)
   await checkRetryStorm(page, switchTheme)
   await checkRecovery(page, switchTheme)
+  await checkRouting(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

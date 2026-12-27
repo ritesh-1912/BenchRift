@@ -1,0 +1,337 @@
+@media (min-width: 851px) {
+  .br-studio .rs-lessons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.rt-launch {
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--blue) 10%, var(--panel)),
+    var(--panel) 70%
+  );
+}
+.rt-launch .fl-symbol,
+.rt-launch small {
+  color: var(--blue);
+}
+.rt-launch .fl-symbol {
+  background: color-mix(in srgb, var(--blue) 11%, var(--panel));
+}
+.rt .st-work {
+  min-height: 460px;
+}
+.rt-member {
+  overflow: visible;
+}
+.rt-stats {
+  position: relative;
+}
+.rt-stats i {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  height: 3px;
+  background: var(--st-color);
+  transition: width 0.2s;
+}
+.rt .st-block small {
+  font-size: 10px;
+}
+.rt .rt-ping {
+  animation: rt-probe 0.5s ease-out;
+}
+@keyframes rt-probe {
+  from {
+    opacity: 0.2;
+    r: 9px;
+  }
+}
+.rt .react-flow__edge-path {
+  transition:
+    stroke-width 0.2s,
+    stroke 0.2s;
+}
+.rt-pool {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 10px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--edge);
+}
+.rt-pool button {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  text-align: left;
+  background: var(--st-surface);
+  border: 1px solid var(--edge);
+  border-radius: 11px;
+  padding: 11px;
+  min-width: 0;
+  color: var(--text);
+}
+.rt-pool button:hover {
+  border-color: var(--purple);
+}
+.rt-pool strong {
+  font-size: 13px;
+  font-weight: 570;
+  overflow-wrap: anywhere;
+}
+.rt-pool button small {
+  font-size: 11px;
+  color: var(--cache);
+}
+.rt-pool button .rt-red {
+  color: var(--fl-red);
+}
+.rt-pool button .rt-amber {
+  color: var(--scan);
+}
+.rt-pool span {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  font: 11px Mono;
+  color: var(--sub);
+}
+.rt-pool b {
+  color: var(--text);
+  font-weight: 500;
+}
+.rt-pool i,
+.rt-pool em {
+  height: 5px;
+  border-radius: 4px;
+  display: block;
+  background: var(--edge);
+}
+.rt-pool em {
+  background: var(--blue);
+  transition: width 0.25s;
+}
+.rt-pool button:nth-child(3n + 2) em {
+  background: var(--cache);
+}
+.rt-pool button:nth-child(3n) em {
+  background: var(--purple);
+}
+.rt-explain {
+  border-top: 1px solid var(--edge);
+  padding: 12px 18px;
+}
+.rt-explain > div,
+.rt-explain ul,
+.rt-key {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.rt-explain > div > svg {
+  color: var(--purple);
+}
+.rt-explain h2 {
+  font-size: 13px;
+  letter-spacing: -0.2px;
+}
+.rt-explain select,
+.rt-explain .btn {
+  width: auto;
+  max-width: 100%;
+  font-size: 12px;
+  min-height: 32px;
+  height: 32px;
+}
+.rt-explain p,
+.rt-explain ul {
+  margin: 8px 0 0;
+  color: var(--sub);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.rt-explain strong {
+  color: var(--text);
+  font-weight: 550;
+}
+.rt-explain ul {
+  list-style: none;
+  padding: 0;
+}
+.rt-explain li {
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--st-surface);
+  font-size: 11px;
+  min-width: 0;
+}
+.rt-explain b {
+  font-weight: 550;
+  margin-right: 5px;
+}
+.rt-explain li[data-picked='true'] {
+  color: var(--cache);
+  background: color-mix(in srgb, var(--cache) 9%, var(--panel));
+}
+.rt .rs-settings select {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
+.rt .rs-settings details {
+  grid-column: 1/-1;
+}
+.rt-actions {
+  display: grid;
+  gap: 8px;
+}
+.rt-live {
+  color: var(--purple);
+  font: 12px Mono;
+}
+.rt-key {
+  margin-left: auto;
+  gap: 12px;
+  color: var(--sub);
+  font-size: 12px;
+}
+.rt-key span:before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 6px;
+  background: var(--fl-red);
+}
+.rt-key span:nth-child(2):before,
+.rt-lane .away {
+  background: repeating-linear-gradient(120deg, var(--muted) 0 2px, var(--edge) 2px 5px);
+}
+.rt-key span:nth-child(3):before,
+.rt-lane.wait em {
+  background: var(--scan);
+}
+.rt-lanes {
+  display: grid;
+  gap: 5px;
+  margin-top: 16px;
+}
+.rt-lanes > div {
+  display: grid;
+  grid-template-columns: 95px minmax(0, 1fr) 66px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+.rt-lanes small {
+  font: 11px Mono;
+  text-align: right;
+}
+.rt-lane {
+  display: flex;
+  gap: 2px;
+  height: 17px;
+}
+.rt-lane i {
+  flex: 1;
+  display: flex;
+  align-items: end;
+  border-radius: 2px;
+  background: var(--edge);
+  position: relative;
+}
+.rt-lane em {
+  width: 100%;
+  border-radius: 2px;
+  background: var(--blue);
+}
+.rt-lanes > div:nth-child(3n + 2) .rt-lane:not(.wait) em {
+  background: var(--cache);
+}
+.rt-lanes > div:nth-child(3n) .rt-lane:not(.wait) em {
+  background: var(--purple);
+}
+.rt-lane .out {
+  background: repeating-linear-gradient(
+    120deg,
+    var(--fl-red) 0 3px,
+    color-mix(in srgb, var(--fl-red) 50%, var(--panel)) 3px 5px
+  );
+}
+.rt-lane i[data-now='true']:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 2px;
+  background: var(--text);
+  height: calc(100% + 6px);
+  z-index: 1;
+}
+.rt-lanes input {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--purple);
+}
+@media (max-width: 690px) {
+  .rt .st-work {
+    min-height: 315px;
+  }
+  .rt-lanes > div {
+    grid-template-columns: 57px minmax(0, 1fr) 51px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  .rt-lanes small {
+    font-size: 10px;
+  }
+  .rt-lane {
+    gap: 0;
+  }
+  .rt-pool {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 10px;
+    gap: 5px;
+  }
+  .rt-pool button {
+    padding: 7px;
+  }
+  .rt-pool button strong,
+  .rt-pool button small,
+  .rt-pool button span {
+    font-size: 10px;
+  }
+  .rt-key {
+    margin-left: 0;
+    font-size: 11px;
+  }
+  .rt-explain {
+    padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rt .rt-ping {
+    animation: none;
+  }
+  .rt .rt-stats i,
+  .rt .rt-pool em,
+  .rt .react-flow__edge-path {
+    transition: none;
+  }
+}
+.rt-pool button {
+  justify-content: stretch;
+}
+.rt-pool span {
+  overflow-wrap: anywhere;
+}
+.rt-lanes .rt-lane.limits:not(.wait) em {
+  background: var(--sub);
+}
+.rt .rt-key {
+  flex-wrap: wrap;
+}

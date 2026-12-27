@@ -1,3 +1,4 @@
+import { RoutingLab } from './RoutingLab'
 import { RecoveryLab } from './RecoveryLab'
 import { History } from './History'
 import { useEffect, useMemo, useState } from 'react'
@@ -50,6 +51,7 @@ export function FailureLab({ graph: g, load, guided = false, exit }: Props) {
   const [report, showReport] = useState(false)
   const [trace, track] = useState(0)
   const [notice, notify] = useState('')
+  const [routing, route] = useState(false)
   const [breaker, openBreaker] = useState(false)
   const [resilience, openResilience] = useState(false)
   const [goal, challenge] = useState(false)
@@ -164,6 +166,7 @@ export function FailureLab({ graph: g, load, guided = false, exit }: Props) {
           : finished
             ? 'Check the report to see how many requests slowed down, even if the line is now empty.'
             : 'Service is back and the waiting line is empty.'
+  if (routing) return <RoutingLab g={g} load={load} back="Failure Lab" exit={() => route(false)} />
   if (breaker)
     return <RecoveryLab g={g} load={load} exit={() => openBreaker(false)} back="Failure Lab" />
   if (resilience) return <RetryStorm graph={g} load={load} exit={() => openResilience(false)} />
@@ -182,6 +185,19 @@ export function FailureLab({ graph: g, load, guided = false, exit }: Props) {
         <span>{guided ? 'Database Down' : g.name}</span>
         {guided && <small className="badge">Guided incident</small>}
         <div className="fl-right">
+          {g.parts.some((n) => n.kind === 'balance') && (
+            <button
+              className="btn"
+              onClick={() => {
+                play(false)
+                route(true)
+                window.scrollTo(0, 0)
+              }}
+            >
+              <Activity />
+              Automatic failover
+            </button>
+          )}
           <button
             className="btn"
             onClick={() => {

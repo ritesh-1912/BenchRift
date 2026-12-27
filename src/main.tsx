@@ -363,6 +363,13 @@ function App() {
                   a connected design to try Add circuit breaker, or open Circuit breakers inside
                   Retry Storm.
                 </p>
+                <h3>Move traffic after a failure</h3>
+                <p>
+                  Run The Domino Effect. At 1200 ms, fork with Capacity-aware and inspect request
+                  #148. An equal split can fill a smaller replica while another has spare capacity.
+                  In your own design select a load balancer to add a replica or open Automatic
+                  failover. The setup panel controls checks, retries and circuit breakers.
+                </p>
                 <h3>Keep a copy</h3>
                 <p>
                   Studio saves projects in this browser. Export a JSON file to move a project to

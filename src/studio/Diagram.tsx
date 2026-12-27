@@ -13,6 +13,7 @@ import {
 import { Minus, Plus, Scan, Focus, CheckCircle2, TriangleAlert } from 'lucide-react'
 import { Block, Library, Inspector, dragType, type BlockNode } from './Parts'
 import {
+  addReplica,
   kinds,
   insert,
   wireId,
@@ -82,11 +83,44 @@ function BreakerEdge(props: EdgeProps) {
     </>
   )
 }
-const edgeTypes = { breaker: BreakerEdge }
+function RouteEdge(props: EdgeProps) {
+  const [path, x, y] = getBezierPath(props)
+  const color = props.style?.stroke
+  return (
+    <>
+      <BaseEdge
+        id={props.id}
+        path={path}
+        style={props.style}
+        markerEnd={props.markerEnd}
+        interactionWidth={28}
+      />
+      <g transform={'translate(' + x + ' ' + y + ')'} style={{ color }} aria-hidden="true">
+        <rect
+          x="-15"
+          y="-10"
+          width="30"
+          height="20"
+          rx="8"
+          fill="var(--panel)"
+          stroke="currentColor"
+        />
+        <text y="4" textAnchor="middle" fill="currentColor" style={{ font: '12px Mono' }}>
+          {Number(props.data?.count)}
+        </text>
+        {props.data?.check === true && (
+          <circle className="rt-ping" cx="13" cy="-8" r="4" fill="currentColor" />
+        )}
+      </g>
+    </>
+  )
+}
+const edgeTypes = { breaker: BreakerEdge, route: RouteEdge }
 const nodeTypes = { block: Block }
 const fit = { padding: { x: '5%', y: 58 }, maxZoom: 1.15 } as const
 type Props = {
   g: Graph
+  route?: (id: string) => void
   protect?: (id: string) => void
   change?: (g: Graph) => void
   lab?: {
@@ -95,6 +129,12 @@ type Props = {
     state: string
     fault: string
     boost: boolean
+    routing?: {
+      group: string
+      label: string
+      members: import('./routing').RouteFrame['members']
+      check: boolean
+    }
     gate?: { edge: string; state: string; choose: (id: string) => void }
     retry?: { id: string; count: number; policy: string; limited: boolean }
   }
@@ -111,7 +151,7 @@ export function Diagram(props: Props) {
     </ReactFlowProvider>
   )
 }
-function Board({ protect, g, change, lab, frame, trace, playing, issues, tick }: Props) {
+function Board({ route, protect, g, change, lab, frame, trace, playing, issues, tick }: Props) {
   const [picked, select] = useState(
     () => g.parts.find((n) => n.kind === 'cache')?.id ?? g.parts[1]?.id ?? '',
   )
@@ -209,6 +249,8 @@ function Board({ protect, g, change, lab, frame, trace, playing, issues, tick }:
     data: {
       n,
       stat: frame?.stats[n.id],
+      member: lab?.routing?.members.find((m) => m.id === n.id),
+      strategy: lab?.routing?.group === n.id ? lab.routing.label : undefined,
       retry: lab?.retry?.id === n.id ? lab.retry : undefined,
       incident: lab && n.id === lab.target ? lab : undefined,
       trace: !!path?.some((v) => v.part === n.id),
@@ -222,32 +264,43 @@ function Board({ protect, g, change, lab, frame, trace, playing, issues, tick }:
       hover === id ||
       selected === id ||
       path?.some((v) => v.via === id && v.exit !== undefined && v.exit <= tick)
+    const lane =
+      lab?.routing?.group === w.from ? lab.routing.members.find((m) => m.id === w.to) : undefined
     const gate = lab?.gate?.edge === id ? lab.gate : undefined
     const blocked =
+      !!lane?.excluded ||
       gate?.state === 'Open' ||
       (lab?.state === 'Active' &&
         w.from === lab.target &&
         (lab.fault === 'Offline' || (lab.fault === 'Bypassed' && w.port === 'hit')))
     const pressure = lab?.retry && frame?.stats[w.to].waiting.length
-    const color = gate
-      ? gate.state === 'Closed'
-        ? 'var(--cache)'
-        : gate.state === 'Half-open'
-          ? 'var(--scan)'
-          : gate.state === 'Open'
-            ? 'var(--fl-red)'
-            : 'var(--purple)'
-      : blocked
+    const color = lane
+      ? lane.excluded
         ? 'var(--fl-red)'
-        : marked
-          ? 'var(--purple)'
-          : pressure
+        : lane.waiting
+          ? 'var(--scan)'
+          : marked
+            ? 'var(--purple)'
+            : 'var(--blue)'
+      : gate
+        ? gate.state === 'Closed'
+          ? 'var(--cache)'
+          : gate.state === 'Half-open'
             ? 'var(--scan)'
-            : w.port === 'hit'
-              ? 'var(--cache)'
-              : w.port === 'miss'
-                ? 'var(--scan)'
-                : 'var(--st-wire)'
+            : gate.state === 'Open'
+              ? 'var(--fl-red)'
+              : 'var(--purple)'
+        : blocked
+          ? 'var(--fl-red)'
+          : marked
+            ? 'var(--purple)'
+            : pressure
+              ? 'var(--scan)'
+              : w.port === 'hit'
+                ? 'var(--cache)'
+                : w.port === 'miss'
+                  ? 'var(--scan)'
+                  : 'var(--st-wire)'
     return {
       id,
       source: w.from,
@@ -256,8 +309,8 @@ function Board({ protect, g, change, lab, frame, trace, playing, issues, tick }:
       targetHandle: 'in',
       animated: !blocked && playing && count > 0,
       interactionWidth: 28,
-      type: gate ? 'breaker' : undefined,
-      data: gate ? { state: gate.state } : undefined,
+      type: lane ? 'route' : gate ? 'breaker' : undefined,
+      data: lane ? { count, check: lab?.routing?.check } : gate ? { state: gate.state } : undefined,
       ariaLabel:
         g.parts.find((p) => p.id === w.from)?.name +
         ' to ' +
@@ -265,9 +318,14 @@ function Board({ protect, g, change, lab, frame, trace, playing, issues, tick }:
       style: {
         strokeDasharray: blocked ? '5 6' : undefined,
         stroke: color,
-        strokeWidth: marked ? 3.5 : 2,
+        strokeWidth: lane ? Math.min(6, 1.5 + count * 0.48) : marked ? 3.5 : 2,
       },
-      markerEnd: { type: MarkerType.ArrowClosed, color, width: 16, height: 16 },
+      markerEnd: {
+        type: MarkerType.ArrowClosed,
+        color,
+        width: lane ? 8 : 16,
+        height: lane ? 8 : 16,
+      },
     }
   })
   function edgeAt(x: number, y: number) {
@@ -403,7 +461,14 @@ function Board({ protect, g, change, lab, frame, trace, playing, issues, tick }:
       )}
       {!lab && (
         <Inspector
-          {...{ protect, g, selected, edit, connect, remove, insert: add }}
+          copyReplica={(group, source) => {
+            try {
+              commit(addReplica(g, group, source), group)
+            } catch (e) {
+              inform((e as Error).message)
+            }
+          }}
+          {...{ route, protect, g, selected, edit, connect, remove, insert: add }}
           select={focus}
         />
       )}

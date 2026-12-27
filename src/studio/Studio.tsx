@@ -1,3 +1,6 @@
+import { RoutingLab } from './RoutingLab'
+import { domino } from './templates'
+import { Network } from 'lucide-react'
 import { RecoveryLab } from './RecoveryLab'
 import { useState, useRef } from 'react'
 import {
@@ -51,6 +54,7 @@ function Preview({ type }: { type: Template }) {
   )
 }
 export default function Studio({ id }: { id?: string }) {
+  const [demo] = useState(() => (id === 'domino-effect' ? domino() : null))
   const [guided] = useState(() =>
     id === 'database-down' || id === 'retry-storm' || id === 'false-recovery'
       ? createProject('sale')
@@ -69,6 +73,17 @@ export default function Studio({ id }: { id?: string }) {
     save(id, project)
     location.hash = 'studio/' + id
   }
+  if (demo)
+    return (
+      <RoutingLab
+        {...demo}
+        guided
+        back="Studio"
+        exit={() => {
+          location.hash = 'studio'
+        }}
+      />
+    )
   if (guided && id === 'false-recovery')
     return (
       <RecoveryLab
@@ -194,6 +209,19 @@ export default function Studio({ id }: { id?: string }) {
             <small>Failure Lab · Circuit breakers</small>
             <strong>False Recovery</strong>
             <span>Test a shaky connection before restoring traffic.</span>
+          </span>
+          <b>
+            Start incident <ArrowUpRight />
+          </b>
+        </a>
+        <a className="fl-launch rt-launch" href="#studio/domino-effect">
+          <span className="fl-symbol">
+            <Network />
+          </span>
+          <span>
+            <small>Failure Lab · Failover</small>
+            <strong>The Domino Effect</strong>
+            <span>Move traffic without overloading the next replica.</span>
           </span>
           <b>
             Start incident <ArrowUpRight />
