@@ -120,6 +120,7 @@ const nodeTypes = { block: Block }
 const fit = { padding: { x: '5%', y: 58 }, maxZoom: 1.15 } as const
 type Props = {
   g: Graph
+  cluster?: (id: string) => void
   scale?: (id: string, source: string) => void
   route?: (id: string) => void
   protect?: (id: string) => void
@@ -153,6 +154,7 @@ export function Diagram(props: Props) {
   )
 }
 function Board({
+  cluster,
   scale,
   route,
   protect,
@@ -481,7 +483,7 @@ function Board({
               inform((e as Error).message)
             }
           }}
-          {...{ scale, route, protect, g, selected, edit, connect, remove, insert: add }}
+          {...{ cluster, scale, route, protect, g, selected, edit, connect, remove, insert: add }}
           select={focus}
         />
       )}

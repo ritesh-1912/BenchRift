@@ -377,6 +377,12 @@ function App() {
                   select a load balancer and open Auto Scaling Group to save a policy for that
                   design.
                 </p>
+                <h3>Investigate a double sale</h3>
+                <p>
+                  Start The Last Pair. At 200 ms, compare Dev’s copy with the primary. Fork with
+                  Atomic reservation, then try Simultaneous checkout with both reads on the primary.
+                  Select a database in a Studio design to save your own cluster settings.
+                </p>
                 <h3>Keep a copy</h3>
                 <p>
                   Studio saves projects in this browser. Export a JSON file to move a project to

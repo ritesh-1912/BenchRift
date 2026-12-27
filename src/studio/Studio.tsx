@@ -1,3 +1,5 @@
+import { ConsistencyLab } from './ConsistencyLab'
+import { Database } from 'lucide-react'
 import { ScalingLab } from './ScalingLab'
 import { MoonStar } from 'lucide-react'
 import { RoutingLab } from './RoutingLab'
@@ -75,6 +77,14 @@ export default function Studio({ id }: { id?: string }) {
     save(id, project)
     location.hash = 'studio/' + id
   }
+  if (id === 'last-pair')
+    return (
+      <ConsistencyLab
+        exit={() => {
+          location.hash = 'studio'
+        }}
+      />
+    )
   if (id === 'midnight-drop')
     return (
       <ScalingLab
@@ -185,6 +195,19 @@ export default function Studio({ id }: { id?: string }) {
         ))}
       </div>
       <div className="rs-lessons">
+        <a className="fl-launch lp-launch" href="#studio/last-pair">
+          <span className="fl-symbol">
+            <Database />
+          </span>
+          <span>
+            <small>Consistency Lab · Distributed databases</small>
+            <strong>The Last Pair</strong>
+            <span>Trace two receipts for one pair and repair checkout.</span>
+          </span>
+          <b>
+            Start incident <ArrowUpRight />
+          </b>
+        </a>
         <a className="fl-launch md-launch" href="#studio/midnight-drop">
           <span className="fl-symbol">
             <MoonStar />

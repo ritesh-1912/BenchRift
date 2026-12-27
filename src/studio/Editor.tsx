@@ -1,3 +1,4 @@
+import { ConsistencyLab } from './ConsistencyLab'
 import { ScalingLab } from './ScalingLab'
 import { base, sale } from './scaling'
 import { RecoveryLab } from './RecoveryLab'
@@ -34,6 +35,7 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
   const [past, undoStack] = useState<Snapshot[]>([]),
     [future, redoStack] = useState<Snapshot[]>([])
   const [saved, status] = useState(true)
+  const [database, cluster] = useState('')
   const [pool, scale] = useState<{ id: string; source: string } | null>(null)
   const [group, route] = useState('')
   const [edge, protect] = useState('')
@@ -107,6 +109,19 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
     }
     if (tick >= saleEnd) setTick(0)
     play(true)
+  }
+  if (database) {
+    const node = g.parts.find((v) => v.id === database)!
+    return (
+      <ConsistencyLab
+        initial={node.cluster}
+        name={node.name}
+        exit={() => cluster('')}
+        save={(value) =>
+          replace({ ...g, parts: g.parts.map((p) => (p === node ? { ...p, cluster: value } : p)) })
+        }
+      />
+    )
   }
   if (pool) {
     const hub = g.parts.find((p) => p.id === pool.id)!
@@ -258,6 +273,11 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
           <Diagram
             key={index}
             {...{ g, playing, issues, tick }}
+            cluster={(id) => {
+              play(false)
+              cluster(id)
+              window.scrollTo(0, 0)
+            }}
             scale={
               issues.length
                 ? undefined

@@ -160,7 +160,7 @@ export function Block({
         <Glyph kind={n.kind} />
         <div>
           <strong>{n.name}</strong>
-          <small>{subtitle}</small>
+          <small>{n.cluster ? n.cluster.work.replicas + ' replicas · Lab' : subtitle}</small>
         </div>
       </div>
       {member ? (
@@ -281,6 +281,7 @@ export function Range({
   )
 }
 type InspectorProps = {
+  cluster?: (id: string) => void
   scale?: (id: string, source: string) => void
   route?: (id: string) => void
   copyReplica: (group: string, source: string) => void
@@ -294,6 +295,7 @@ type InspectorProps = {
   insert: (k: Kind, w: Wire) => void
 }
 export function Inspector({
+  cluster,
   scale,
   route,
   copyReplica,
@@ -382,6 +384,20 @@ export function Inspector({
             />
           </div>
           <p>{hints[n.kind]}</p>
+          {cluster && n.kind === 'db' && (
+            <>
+              <button className="btn" onClick={() => cluster(selected)}>
+                <Database />
+                Database Cluster
+              </button>
+              {n.cluster && (
+                <p>
+                  Consistency Lab · {n.cluster.work.replicas} replicas · {n.cluster.work.stock} in
+                  stock
+                </p>
+              )}
+            </>
+          )}
           {processing(n.kind) && (
             <>
               <Range
