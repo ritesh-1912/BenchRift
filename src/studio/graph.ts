@@ -1,3 +1,4 @@
+import { validGroup, type Group } from './scaling.ts'
 // Persist only user choices. The renderer and simulation never share mutable state.
 export const names = {
   client: 'Client',
@@ -21,6 +22,7 @@ export type Part = {
   hits: number
   buffer: number
   outage: boolean
+  scaling?: Group
 }
 export type Port = 'out' | 'hit' | 'miss'
 export type Wire = { from: string; to: string; port: Port }
@@ -165,7 +167,8 @@ export function parseProject(json: string): Project {
         n.rate % 10 ||
         !integer(n.hits, 0, 100) ||
         !integer(n.buffer, 1, 500) ||
-        typeof n.outage !== 'boolean'
+        typeof n.outage !== 'boolean' ||
+        (n.scaling !== undefined && (n.kind !== 'balance' || !validGroup(n.scaling)))
       )
         fail()
       ids.add(n.id)
