@@ -39,6 +39,10 @@ Select a database and open **Database Cluster**. The lab models one inventory re
 
 Select a **Message queue** and open **Event Lab**. Try a crash, inspect waiting messages and compare deliveries with shipments. Choose **Save broker to design** to keep the current workload and planned policy. The regular graph still uses the queue’s buffer setting. [The Missing Order](missing-order.md) explains when a retry can help and when you need an outbox.
 
+## Build a distributed checkout
+
+Select an API server or worker and open **Saga Lab**. Choose how services coordinate, change the service order and enable corrections under **Edit workflow**. Use **Apply from start** to compare the new workflow with A. **Save workflow to design** stores the plan, experiment and seed on this component. The graph’s normal traffic simulation stays independent. [The Phantom Refund](phantom-refund.md) shows how to repair a missing credit safely.
+
 ## Draw your own route
 
 Choose **Blank project**. Add **Client**, **API server** and **Response**. Drag a line from each right-hand output dot to the next input. On a phone, tap a component in the scrolling library to place it, select the sending component in the inspector and choose **Connect to…**. Use **Zoom to selected component** to read a small card and **Fit design** to see the whole route again.

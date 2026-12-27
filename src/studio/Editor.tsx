@@ -5,7 +5,7 @@ import { ScalingLab } from './ScalingLab'
 import { base, sale } from './scaling'
 import { RecoveryLab } from './RecoveryLab'
 import { RoutingLab } from './RoutingLab'
-import { useEffect, useState, useMemo } from 'react'
+import { lazy, useEffect, useState, useMemo } from 'react'
 import {
   ArrowLeft,
   Download,
@@ -29,6 +29,8 @@ import { save, download } from './projects'
 import { maxGraphs, problems, type Project, type Graph } from './graph'
 import { simulate, saleEnd, frameAt } from './engine'
 
+const SagaLab = lazy(() => import('./SagaLab'))
+
 type Snapshot = { project: Project; index: number }
 const letter = (i: number) => String.fromCharCode(65 + i)
 export function Editor({ id, initial }: { id: string; initial: Project }) {
@@ -37,6 +39,7 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
   const [past, undoStack] = useState<Snapshot[]>([]),
     [future, redoStack] = useState<Snapshot[]>([])
   const [saved, status] = useState(true)
+  const [workflow, saga] = useState('')
   const [queue, broker] = useState('')
   const [database, cluster] = useState('')
   const [pool, scale] = useState<{ id: string; source: string } | null>(null)
@@ -112,6 +115,18 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
     }
     if (tick >= saleEnd) setTick(0)
     play(true)
+  }
+  if (workflow) {
+    const node = g.parts.find((n) => n.id === workflow)!
+    return (
+      <SagaLab
+        initial={node.saga}
+        exit={() => saga('')}
+        save={(value) =>
+          replace({ ...g, parts: g.parts.map((n) => (n === node ? { ...n, saga: value } : n)) })
+        }
+      />
+    )
   }
   if (queue) {
     const node = g.parts.find((v) => v.id === queue)!
@@ -294,6 +309,11 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
           <Diagram
             key={index}
             {...{ g, playing, issues, tick }}
+            saga={(id) => {
+              play(false)
+              saga(id)
+              window.scrollTo(0, 0)
+            }}
             broker={(id) => {
               play(false)
               broker(id)

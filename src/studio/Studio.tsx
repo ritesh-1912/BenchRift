@@ -1,3 +1,4 @@
+import { Workflow } from 'lucide-react'
 import { EventLab } from './EventLab'
 import { PackageOpen } from 'lucide-react'
 import { ConsistencyLab } from './ConsistencyLab'
@@ -8,7 +9,7 @@ import { RoutingLab } from './RoutingLab'
 import { domino } from './templates'
 import { Network } from 'lucide-react'
 import { RecoveryLab } from './RecoveryLab'
-import { useState, useRef } from 'react'
+import { lazy, useState, useRef } from 'react'
 import {
   ArrowUpRight,
   Upload,
@@ -32,6 +33,8 @@ import { Glyph } from './Parts'
 import '@xyflow/react/dist/style.css'
 import './studio.css'
 import './storm.css'
+
+const SagaLab = lazy(() => import('./SagaLab'))
 
 function Preview({ type }: { type: Template }) {
   const split = type === 'split',
@@ -79,6 +82,14 @@ export default function Studio({ id }: { id?: string }) {
     save(id, project)
     location.hash = 'studio/' + id
   }
+  if (id === 'phantom-refund')
+    return (
+      <SagaLab
+        exit={() => {
+          location.hash = 'studio'
+        }}
+      />
+    )
   if (id === 'missing-order')
     return (
       <EventLab
@@ -205,6 +216,19 @@ export default function Studio({ id }: { id?: string }) {
         ))}
       </div>
       <div className="rs-lessons">
+        <a className="fl-launch sg-launch" href="#studio/phantom-refund">
+          <span className="fl-symbol">
+            <Workflow />
+          </span>
+          <span>
+            <small>Saga Lab · Distributed transactions</small>
+            <strong>The Phantom Refund</strong>
+            <span>The receipt says refunded. Follow the money and recover the order.</span>
+          </span>
+          <b>
+            Start incident <ArrowUpRight />
+          </b>
+        </a>
         <a className="fl-launch mq-launch" href="#studio/missing-order">
           <span className="fl-symbol">
             <PackageOpen />

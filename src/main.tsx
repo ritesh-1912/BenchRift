@@ -389,6 +389,12 @@ function App() {
                   the order, then compare shipments. Try The Double Delivery and reuse the shipment
                   on retry. Select a message queue in Studio to configure Event Lab.
                 </p>
+                <h3>Trace a missing refund</h3>
+                <p>
+                  Open The Phantom Refund. At the crash compare Customer view with the ledger, then
+                  run reconciliation. Try a protected replay. Open Saga Lab on an API server or
+                  worker to save your workflow.
+                </p>
                 <h3>Keep a copy</h3>
                 <p>
                   Studio saves projects in this browser. Export a JSON file to move a project to

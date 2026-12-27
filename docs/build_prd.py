@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.8")
+c.setTitle("Benchrift | Product requirements | Phase 3.9")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.8", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.9", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-038    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-039    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -160,13 +160,10 @@ def table(headers, rows, widths, size=9.4):
     for i, row in enumerate([headers] + rows):
         size0 = size if i else 8.7
         pad = 8
-        h = (
-            max(
-                para(v, 0, 0, w - 2 * pad, size0, bold=(j == 0 or i == 0), draw=False)
-                for j, (w, v) in enumerate(zip(widths, row))
-            )
-            + 14
-        )
+        h = max(
+            para(v, 0, 0, w - 2 * pad, size0, bold=(j == 0 or i == 0), draw=False)
+            for j, (w, v) in enumerate(zip(widths, row))
+        ) + (11 if n == 21 else 14)
         rect(M, y, U, h, INK if not i else (WASH if i % 2 else WHITE))
         x = M
         for j, (v, w) in enumerate(zip(row, widths)):
@@ -210,13 +207,19 @@ def picture(file, caption, height=166):
         "midnight-drop.png": 0.233,
         "last-pair.png": 0.24,
         "missing-order.png": 0.349,
+        "phantom-refund.png": 0.358,
         "retry-storm.png": 0.598,
     }[file]
     c.saveState()
     p = c.beginPath()
     p.roundRect(M, H - y - height, U, height, 8)
     c.clipPath(p, stroke=0)
-    c.drawImage(img, M, H - y - (1 - off) * U * h / w, U, U * h / w)
+    # The Saga comparison uses the service map alone, excluding the plan editor.
+    left, span = (64, 934) if file == "phantom-refund.png" else (0, w)
+    scale = U / span
+    c.drawImage(
+        img, M - left * scale, H - y - (1 - off) * scale * h, scale * w, scale * h
+    )
     c.restoreState()
     link(M, y, U, height, DOC + file)
     y += height + 7
@@ -238,7 +241,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Choose a search strategy, measure local lookups, then test an architecture for speed, resilience, cost, inventory and reliable delivery.",
+    "Choose a search strategy, measure local lookups, then test an architecture for speed, resilience, cost, inventory, delivery and transaction recovery.",
     M,
     247,
     U - 36,
@@ -261,18 +264,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# BR-1042 with an outbox. Each bar ends at a recorded event.
+# Protected Saga. Each bar ends when the service records its result.
 for i, (key, at, action) in enumerate(
     [
-        ("Checkout", 100, "Saved"),
-        ("Publisher", 450, "Published"),
-        ("Shipping", 650, "ACK"),
+        ("Payment", 300, "Paid"),
+        ("Inventory", 500, "Sold out"),
+        ("Refund", 2500, "Credited"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 85
-    width = round((U - 85) * at / 650)
+    width = round((U - 85) * at / 2500)
     rect(x, yy, U - 85, 16, "#292C46", 3)
     rect(x, yy, width, 16, "#B6A1FF" if i < 2 else "#53D6B5", 3)
     label(x + 6, yy + 3, action, 8, INK, "B")
@@ -287,15 +290,15 @@ for i, (key, at, action) in enumerate(
 label(
     M,
     580,
-    "The Missing Order   /   A saved outbox entry survives the publisher crash at 150 ms.",
+    "The Phantom Refund   /   One credit returns INR 4,999 after the refund service restarts.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-038  /  v1.4"),
-        ("Scope", "Phases 1 through 3.8"),
+        ("Document", "BR-PRD-039  /  v1.5"),
+        ("Scope", "Phases 1 through 3.9"),
         ("Status", "For review"),
         ("Revision", "27 December 2026"),
     ]
@@ -320,7 +323,7 @@ body(
     "Keep the learning path free and browser-based. Connect a familiar price lookup to a real local measurement, then to an editable architecture and guided outage. A user should leave with an explanation they can reproduce."
 )
 body(
-    "Phase 3.8 adds Event Lab. Can a learner recover a missing order and explain why retries can ship it twice? See pages 18 and 19. Public hosting remains a separate decision."
+    "Phase 3.9 adds Saga Lab. Can a learner find a missing refund and explain when a retry pays twice? See pages 20 and 21. Public hosting remains a separate decision."
 )
 table(
     ["Responsibility", "Review expectation"],
@@ -335,7 +338,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.4 adds delivery criteria. No approval or user study is assumed. Refresh after each change to a model or release gate.",
+            "Revision 1.5 adds Saga criteria. No approval or user study is assumed. Refresh after each change to a model or release gate.",
         ),
     ],
     [27, 73],
@@ -351,9 +354,10 @@ for a, b, dest in [
     ("Auto scaling and The Midnight Drop", "14 - 15", 14),
     ("Consistency Lab and The Last Pair", "16 - 17", 16),
     ("Event Lab and The Missing Order", "18 - 19", 18),
-    ("Data, quality and operating constraints", "20 - 21", 20),
-    ("Success criteria and release plan", "22 - 23", 22),
-    ("Roadmap, risks and open decisions", "24", 24),
+    ("Saga Lab and The Phantom Refund", "20 - 21", 20),
+    ("Data, quality and operating constraints", "22 - 23", 22),
+    ("Success criteria and release plan", "24 - 25", 24),
+    ("Roadmap, risks and open decisions", "26", 26),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
@@ -408,7 +412,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 24 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 26 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -1098,7 +1102,103 @@ note(
 end("Message delivery tests", "../tests/messaging.test.mjs")
 
 page(
-    "19   /   Technical contract",
+    "19   /   Phase 3.9     •     Distributed transactions",
+    "Saga Lab",
+    "A customer has a cancellation receipt and no refund. Find the conflicting records, decide whether to retry and prove the final balance.",
+)
+req(
+    [
+        (
+            "SG-01",
+            "Follow one checkout from the customer and engineer perspectives.",
+            "Use one playhead for the receipt, service map and ledger. Separate forward actions from compensation. Expand a Saga X-Ray event to inspect its key, attempt and balances.",
+        ),
+        (
+            "SG-02",
+            "Compare orchestration with choreography on the same orders.",
+            "A coordinator restarts from a saved checkpoint. Subscribers receive an event after a modeled 50 ms hop and need no coordinator.",
+        ),
+        (
+            "SG-03",
+            "Configure payment, stock, shipping and compensation in Studio.",
+            "Allow payment or inventory first, optional shipping, release and refund toggles, and either recovery order. Save a policy, scenario and seed on an API server or worker. Validate imported designs.",
+        ),
+        (
+            "SG-04",
+            "Interrupt a workflow and intervene without rewriting history.",
+            "Inject a failure, duplicate, delay or lost reply. Crash and restart, retry, escalate or close a case. Invalidate old timers. Preserve history at a fork.",
+        ),
+        (
+            "SG-05",
+            "Prevent repeat effects and reconcile incomplete transactions.",
+            "Support stable operation keys, pending receipts, saved events, bounded retries and record checks. Resume from committed work. Flag extra charges or credits for review. Never erase a ledger entry.",
+        ),
+        (
+            "SG-06",
+            "Compare two complete histories and preserve evidence.",
+            "Seek the first changed service event. Export simulated histories and monetary totals in integer paise. Sum amounts owed and excess credits separately across orders.",
+        ),
+    ]
+)
+note(
+    "Simulation boundary",
+    "Run one or 500 independent checkouts for up to 60 simulated seconds. Allow 100 interventions and up to five automatic retries per step. Checkpoints survive a modeled crash. In-progress runs are temporary. No bank, broker or payment API is contacted.",
+)
+end("Saga Lab walkthrough", "phantom-refund.md")
+
+page(
+    "20   /   Reference experiment     •     Phase 3.9",
+    "The Phantom Refund",
+    "Payment captures INR 4,999 at 300 ms. Inventory fails at 500 ms. The store cancels at 650 ms and claims a refund at 800 ms, before any credit exists.",
+)
+picture(
+    "phantom-refund.png",
+    "At 900 ms the service crashes. The receipt says refunded while the ledger shows zero credited.",
+    227,
+)
+body(
+    "In a protected replay the receipt stays pending. The first retry at 1,400 ms finds the service offline. It restarts at 1,600 ms. The next request at 2,400 ms posts the credit at 2,500 ms."
+)
+table(
+    ["Experiment", "Original evidence", "Protected orchestration"],
+    [
+        (
+            "The Phantom Refund",
+            "INR 4,999 still owed",
+            "Balance back to INR 10,000.",
+        ),
+        (
+            "The Double Refund",
+            "INR 9,998 returned",
+            "Verify the credit at 900 ms. Stop.",
+        ),
+        (
+            "The Forgotten Transaction",
+            "Progress lost at 400 ms",
+            "Restore the saved step. Finish at 1,400 ms without a second charge.",
+        ),
+        (
+            "The Broken Chain",
+            "One stranded reservation and an unpaid refund",
+            "Retry release, then refund. Both corrections finish by 1,750 ms.",
+        ),
+        (
+            "Black Friday, seed 42",
+            "208 unresolved, 72 duplicate charges",
+            "344 fulfilled, 156 cancelled and none unresolved. Last event at 42,420 ms.",
+        ),
+    ],
+    [30, 28, 42],
+    size=8.5,
+)
+note(
+    "Challenge acceptance",
+    "Verify both modes. Require zero unresolved orders, unpaid balances, excess credits, duplicate charges or stranded reservations. A cancellation alone does not prove recovery.",
+)
+end("Saga model tests", "../tests/saga.test.mjs")
+
+page(
+    "21   /   Technical contract",
     "Data and execution boundaries",
     "Each surface owns a different kind of evidence. A link, a project and a report have different lifetimes and should stay distinguishable.",
 )
@@ -1127,7 +1227,7 @@ table(
         (
             "Studio project",
             "Local version 1 design with JSON import and export.",
-            "Save scaling, cluster and broker settings with the design. Validate imports and retain version 1 compatibility.",
+            "Store scaling, cluster, broker and Saga settings. Validate imports and retain version 1 compatibility.",
         ),
         (
             "Incident report",
@@ -1139,7 +1239,7 @@ table(
 )
 head("Simulation invariants")
 body(
-    "Consistency Lab and Event Lab process timed events in milliseconds. Earlier replays use 100 ms steps. Keep outcomes reproducible, independent of node position, with stable shopper IDs."
+    "Consistency, Event and Saga Labs process timed events in milliseconds. Earlier replays use 100 ms steps. Keep outcomes reproducible, independent of node position, with stable shopper IDs."
 )
 body(
     "An intervention changes future decisions. Existing work and running timers retain their history. Resolve simultaneous tests as a batch. Ignore stale observations when deciding whether a newly opened circuit may close."
@@ -1151,7 +1251,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "20   /   Nonfunctional requirements",
+    "22   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -1171,7 +1271,7 @@ table(
         (
             "NFR-03",
             "Bound incident execution.",
-            "Limit Retry Storm to 1,000, recovery and routing to 2,000 each, scaling to 2,480, and consistency and messaging to 500 each.",
+            "Cap retries at 1,000, recovery and routing at 2,000, scaling at 2,480, and consistency, events and Sagas at 500 each.",
         ),
         (
             "NFR-04",
@@ -1207,7 +1307,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "21   /   Product validation",
+    "23   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -1257,7 +1357,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "22   /   Delivery",
+    "24   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -1298,9 +1398,7 @@ body(
 body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
-body(
-    "04   Verify event loss, duplicate prevention, address repair and saved broker settings."
-)
+body("04   Verify queue repairs, saved policies, missing credits and excess refunds.")
 note(
     "Rollback and support",
     "If published assets fail, restore the prior build as a unit. Preserve version 1 project compatibility. Ask for a minimal synthetic design, browser version, steps and expected result. Do not request sensitive production data.",
@@ -1308,7 +1406,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "23   /   Roadmap and governance",
+    "25   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -1334,7 +1432,7 @@ body(
     "Misleading precision. Keep models visibly labeled and retain verified fixtures. Decide whether each future scenario needs a calibration exercise or only a qualitative lesson."
 )
 body(
-    "Correctness. A closed stock count can hide invalid receipts. Always compare the order log with the initial inventory. Check that repeated deliveries do not inflate the count of unique shipments."
+    "Correctness. A closed stock count can hide invalid receipts. Always compare the order log with the initial inventory. Check unique shipments and compare refund receipts with posted credits."
 )
 body(
     "Interaction complexity. Test whether users can distinguish the current policy from a pending change. Test whether learners can distinguish starting from ready, and explain the 34.4 extra credits spent to serve 588 more shoppers."
@@ -1344,8 +1442,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.4 adds Phase 3.8 and supersedes the Phase 3.7 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.5 adds Phase 3.9 and supersedes the Phase 3.8 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 24
+assert n == 26
 c.save()

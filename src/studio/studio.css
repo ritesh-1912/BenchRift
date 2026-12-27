@@ -951,3 +951,20 @@
     height: 37px;
   }
 }
+
+.rs-lessons .sg-launch {
+  grid-column: 1/-1;
+  background: linear-gradient(
+    120deg,
+    var(--tint),
+    var(--panel) 56%,
+    color-mix(in srgb, var(--scan) 6%, var(--panel))
+  );
+}
+.sg-launch small,
+.sg-launch .fl-symbol {
+  color: var(--purple);
+}
+.sg-launch .fl-symbol {
+  background: var(--tint);
+}

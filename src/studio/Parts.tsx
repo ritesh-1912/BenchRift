@@ -1,5 +1,6 @@
 import { useState, useEffect, type CSSProperties } from 'react'
 import {
+  Workflow,
   Monitor,
   Server,
   Layers3,
@@ -281,6 +282,7 @@ export function Range({
   )
 }
 type InspectorProps = {
+  saga?: (id: string) => void
   broker?: (id: string) => void
   cluster?: (id: string) => void
   scale?: (id: string, source: string) => void
@@ -296,6 +298,7 @@ type InspectorProps = {
   insert: (k: Kind, w: Wire) => void
 }
 export function Inspector({
+  saga,
   broker,
   cluster,
   scale,
@@ -386,6 +389,15 @@ export function Inspector({
             />
           </div>
           <p>{hints[n.kind]}</p>
+          {saga && ['worker', 'api'].includes(n.kind) && (
+            <>
+              <button className="btn" onClick={() => saga(selected)}>
+                <Workflow />
+                Saga Lab
+              </button>
+              {n.saga && <small>Saved workflow · {n.saga.policy.mode}</small>}
+            </>
+          )}
           {broker && n.kind === 'queue' && (
             <>
               <button className="btn" onClick={() => broker(selected)}>

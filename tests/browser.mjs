@@ -1,3 +1,4 @@
+import { checkSaga } from './saga.mjs'
 import { checkMessaging } from './messaging.mjs'
 import { checkConsistency } from './consistency.mjs'
 import { checkScaling } from './scaling.mjs'
@@ -218,6 +219,7 @@ try {
   await checkScaling(page, switchTheme)
   await checkConsistency(page, switchTheme)
   await checkMessaging(page, switchTheme)
+  await checkSaga(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )
