@@ -4,7 +4,7 @@
 
 Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, run real DuckDB-Wasm product lookups on your device in **Benchmark**, follow the same shopper through two designs in **Canvas**, or build and compare your own architectures in **Studio**.
 
-[Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
+[Product requirements (PDF)](output/pdf/Benchrift-PRD.pdf) · [False Recovery walkthrough](docs/false-recovery.md) · [Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
 
 ![Benchrift search playground with three latency curves and workload controls](docs/playground.png)
 
@@ -43,6 +43,14 @@ In **Studio → Retry Storm**, run the guided incident. The cache fails and shop
 
 ![Retry Storm showing the queue, retry controls and failure timeline](docs/retry-storm.png)
 
+## Test a recovery before restoring traffic
+
+In **Studio → False Recovery**, run the incident and fork with **Balanced** at 500 ms. At the first successful probe, choose whether to trust the connection. Compare normal replies, older saved prices, errors and failed calls. Select a line in your own Studio design to add a circuit breaker, or combine it with **Retry Storm**.
+
+[Explore the timeline and reference results](docs/false-recovery.md)
+
+![False Recovery and the circuit inspector](docs/false-recovery.png)
+
 ## Your first Playground experiment
 
 1. Start with one million products, 700 searches per second and a 150 ms average latency target. Select **Indexed search** to see why caching can be faster but unnecessary.
@@ -80,3 +88,7 @@ Select **Canvas** and press **Replay**. The simulation pauses one second into a 
 Playground uses illustrative mathematical curves. Benchmark measures exact product ID lookups, one at a time, using synthetic data. Local measurements cannot establish server capacity or validate the simulated limits. AI agents and hosted execution are future work.
 
 The production output is a static site with relative asset paths. Repository pushes alone do not publish it. Deploy only the generated `dist/` folder to a static host when ready.
+
+## Product requirements
+
+The [16-page PRD](output/pdf/Benchrift-PRD.pdf) covers the learning journey, acceptance criteria, operating limits, release checks and proposed roadmap through Phase 3.4. To regenerate the PDF after editing [its source](docs/build_prd.py), run `python3 docs/build_prd.py` with ReportLab 4 available. Only document generation uses Python.

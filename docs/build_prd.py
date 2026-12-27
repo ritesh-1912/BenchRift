@@ -1,0 +1,1012 @@
+"""Regenerate the project PRD with Python 3 and ReportLab 4 from the repo root."""
+
+from pathlib import Path
+import reportlab
+from reportlab.pdfgen import canvas
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.pdfbase import pdfmetrics as fm
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.lib.utils import ImageReader
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import Paragraph
+from xml.sax.saxutils import escape
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "output/pdf/Benchrift-PRD.pdf"
+OUT.parent.mkdir(parents=True, exist_ok=True)
+for name, file in [("R", "Vera"), ("B", "VeraBd")]:
+    fm.registerFont(
+        TTFont(name, str(Path(reportlab.__file__).parent / "fonts" / (file + ".ttf")))
+    )
+W, H = A4
+M = 44
+U = W - 2 * M
+INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
+    "#16192E",
+    "#4B536D",
+    "#5C38BA",
+    "#086B62",
+    "#DBE0EB",
+    "#F3F4FA",
+    "#FFFFFF",
+)
+REPO = "https://github.com/ritesh-1912/BenchRift"
+DOC = REPO + "/blob/main/docs/"
+c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
+c.setTitle("Benchrift | Product requirements | Phase 3.4")
+c.setCreator("Benchrift documentation")
+c.setAuthor("Benchrift")
+c.setSubject("Browser-based engineering experiments, architecture and resilience")
+n = 0
+y = 0
+
+
+def fill(col):
+    c.setFillColor(colors.HexColor(col))
+
+
+def rect(x, top, w, h, col, radius=0):
+    fill(col)
+    c.roundRect(x, H - top - h, w, h, radius, stroke=0, fill=1)
+
+
+def label(x, top, value, size=10, color=INK, font="R", right=False):
+    fill(color)
+    c.setFont(font, size)
+    draw = c.drawRightString if right else c.drawString
+    draw(x, H - top - size, value)
+
+
+def para(text, x, top, width, size=10, col=INK, bold=False, draw=True):
+    p = Paragraph(
+        escape(text),
+        ParagraphStyle(
+            "body",
+            fontName="B" if bold else "R",
+            fontSize=size,
+            leading=size * 1.44,
+            textColor=colors.HexColor(col),
+            splitLongWords=False,
+        ),
+    )
+    _, height = p.wrap(width, 900)
+    if draw:
+        p.drawOn(c, x, H - top - height)
+    return height
+
+
+def logo(x, top, scale=1):
+    c.saveState()
+    c.translate(x, H - top)
+    c.scale(scale, -scale)
+    fill("#986DFB")
+    p = c.beginPath()
+    p.moveTo(8, 3)
+    p.lineTo(23, 3)
+    p.curveTo(31, 3, 34, 14, 28, 16)
+    p.lineTo(25, 18)
+    p.curveTo(33, 23, 28, 33, 20, 33)
+    for pt in [(3, 33), (11, 21), (19, 21), (15, 27), (20, 27)]:
+        p.lineTo(*pt)
+    p.curveTo(23, 27, 25, 22, 21, 21)
+    for pt in [(16, 18), (24, 12)]:
+        p.lineTo(*pt)
+    p.curveTo(25, 11, 24, 9, 22, 9)
+    for pt in [(18, 9), (3, 30), (3, 11)]:
+        p.lineTo(*pt)
+    p.close()
+    c.drawPath(p, stroke=0, fill=1)
+    c.restoreState()
+
+
+def link(x, top, width, height, dest):
+    coords = (x, H - top - height, x + width, H - top)
+    if isinstance(dest, int):
+        c.linkRect("", "p" + str(dest), coords, thickness=0)
+    else:
+        c.linkURL(dest, coords, relative=0, thickness=0)
+
+
+def page(section, title, lead):
+    global n, y
+    n += 1
+    c.bookmarkPage("p" + str(n))
+    c.addOutlineEntry(title, "p" + str(n))
+    logo(M, 24, 0.56)
+    label(M + 25, 27, "Benchrift", 11, INK, "B")
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.4", 8, MUTED, "B", True)
+    rect(M, 56, U, 0.8, LINE)
+    label(M, 76, section.upper(), 9, VIOLET, "B")
+    size = min(25, U / fm.stringWidth(title, "B", 1))
+    label(M, 94, title, size, INK, "B")
+    y = 135 + para(lead, M, 135, U, 11.4, MUTED) + 13
+
+
+def end(source="", file=""):
+    global y
+    print(n, "last content", round(y))
+    assert y < 777, (n, y)
+    rect(M, 787, U, 0.8, LINE)
+    label(M, 798, "Contents", 8, VIOLET, "B")
+    link(M, 793, 50, 18, 2)
+    if source:
+        label(M + 68, 798, source, 8, VIOLET, "B")
+        from urllib.parse import urljoin
+
+        link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
+    label(W - M, 798, "BR-PRD-034    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    c.showPage()
+
+
+def head(value):
+    global y
+    y += 8
+    label(M, y, value, 13, INK, "B")
+    y += 24
+
+
+def body(value):
+    global y
+    y += para(value, M, y, U, 10.1) + 9
+
+
+def table(headers, rows, widths, size=9.4):
+    if n == 13:
+        size = 8.9
+    global y
+    widths = [U * w / 100 for w in widths]
+    assert abs(sum(widths) - U) < 0.1
+    for i, row in enumerate([headers] + rows):
+        size0 = size if i else 8.7
+        pad = 8
+        h = (
+            max(
+                para(v, 0, 0, w - 2 * pad, size0, bold=(j == 0 or i == 0), draw=False)
+                for j, (w, v) in enumerate(zip(widths, row))
+            )
+            + 14
+        )
+        rect(M, y, U, h, INK if not i else (WASH if i % 2 else WHITE))
+        x = M
+        for j, (v, w) in enumerate(zip(row, widths)):
+            para(
+                v,
+                x + pad,
+                y + 6,
+                w - 2 * pad,
+                size0,
+                WHITE if not i else (VIOLET if not j else INK),
+                j == 0 or not i,
+            )
+            x += w
+        y += h
+    rect(M, y, U, 0.7, LINE)
+    y += 11
+
+
+def note(title, value):
+    global y
+    h = para(value, 0, 0, U - 32, 9.7, draw=False) + 41
+    rect(M, y, U, h, "#EEFAF7", 7)
+    rect(M, y + 7, 3, h - 14, JADE)
+    label(M + 15, y + 9, title, 10, JADE, "B")
+    para(value, M + 15, y + 26, U - 32, 9.7)
+    y += h + 7
+
+
+def picture(file, caption, height=166):
+    global y
+    img = ImageReader(str(ROOT / "docs" / file))
+    w, h = img.getSize()
+    # Crop the navigation and lower controls to keep the center stage legible.
+    off = {
+        "playground.png": 0.164,
+        "benchmark.png": 0.172,
+        "flash-sale.png": 0.18,
+        "studio.png": 0.19,
+        "false-recovery.png": 0.267,
+        "retry-storm.png": 0.598,
+    }[file]
+    c.saveState()
+    p = c.beginPath()
+    p.roundRect(M, H - y - height, U, height, 8)
+    c.clipPath(p, stroke=0)
+    c.drawImage(img, M, H - y - (1 - off) * U * h / w, U, U * h / w)
+    c.restoreState()
+    link(M, y, U, height, DOC + file)
+    y += height + 7
+    y += para(caption, M, y, U, 8.6, MUTED) + 10
+
+
+def req(rows):
+    table(["ID", "User requirement", "Acceptance check"], rows, [14, 39, 47])
+
+
+# Cover
+n = 1
+c.bookmarkPage("p1")
+c.addOutlineEntry("Benchrift", "p1")
+rect(0, 0, W, H, INK)
+logo(M, 40, 1.1)
+label(M + 50, 44, "Benchrift", 22, WHITE, "B")
+label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
+label(M, 148, "Product requirements", 37, WHITE, "B")
+label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
+para(
+    "Choose a search strategy, measure local lookups, then watch an architecture fail and recover under the same traffic.",
+    M,
+    247,
+    U - 36,
+    14,
+    "#E3E5F4",
+)
+# A circuit trace echoes the editable connections in Studio.
+for k, xx in enumerate([M, M + 180, M + 360]):
+    rect(xx, 368, 145, 88, "#292C46", 10)
+    label(
+        xx + 13,
+        383,
+        ["01     ESTIMATE", "02     MEASURE", "03     REPLAY"][k],
+        8.5,
+        "#B9A0FF",
+        "B",
+    )
+    label(xx + 13, 411, ["Playground", "Benchmark", "Studio"][k], 14, WHITE, "B")
+    if k < 2:
+        rect(xx + 145, 410, 35, 2, "#A48BFB")
+        for at in [145, 180]:
+            rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
+for i, (key, col, arr) in enumerate(
+    [
+        ("Service", "#53D6B5", [1] * 4 + [0] * 5 + [1] + [0] * 8 + [1] * 12),
+        (
+            "Breaker",
+            "#B6A1FF",
+            [1] * 5 + [0] * 4 + [2] * 2 + [0] * 4 + [2] + [0] * 4 + [2] * 2 + [1] * 8,
+        ),
+    ]
+):
+    label(M, 496 + i * 24, key, 10, "#E3E5F4", "B")
+    for j, v in enumerate(arr):
+        rect(
+            M + 78 + j * 14.3,
+            497 + i * 24,
+            12,
+            11,
+            [("#F089A4" if not i else "#525371"), col, "#FFB661"][v],
+            2,
+        )
+label(
+    M,
+    550,
+    "False Recovery   /   100 ms per block   /   Balanced protection",
+    9,
+    "#C9CDE0",
+)
+rect(M, 637, U, 1, "#434563")
+for i, (key, value) in enumerate(
+    [
+        ("Document", "BR-PRD-034  /  v1.0"),
+        ("Scope", "Phases 1 through 3.4"),
+        ("Status", "For review"),
+        ("Revision", "27 December 2026"),
+    ]
+):
+    x = M + (i % 2) * 258
+    top = 660 + (i // 2) * 52
+    label(x, top, key.upper(), 8, "#B9A0FF", "B")
+    label(x, top + 14, value, 11, WHITE, "B")
+label(M, 791, "Open repository", 9, "#C6B4FF", "B")
+link(M, 782, 99, 24, REPO)
+label(W - M, 791, "Contents    /    02", 9, WHITE, "B", True)
+link(W - M - 95, 782, 95, 24, 2)
+c.showPage()
+
+page(
+    "01   /   Decision brief",
+    "What this release should prove",
+    "Can a new developer explain why a system fails, try one repair and defend the trade-off with evidence?",
+)
+head("Product decision")
+body(
+    "Keep the learning path free and browser-based. Connect a familiar price lookup to a real local measurement, then to an editable architecture and guided outage. A user should leave with an explanation they can reproduce."
+)
+body(
+    "Phase 3.4 adds connection-level circuit breakers. Review the guided incident, the treatment of saved prices and the evidence required before public launch. The repository records implementation. Public hosting remains a separate decision."
+)
+table(
+    ["Responsibility", "Review expectation"],
+    [
+        (
+            "Product owner",
+            "Benchrift repository maintainer. Confirms scope, learning goals and launch readiness.",
+        ),
+        (
+            "Engineering & QA",
+            "Verify the model, user journeys, exports and browser constraints. The maintainer can cover these roles.",
+        ),
+        (
+            "Review status",
+            "First consolidated PRD. No approval or user study is assumed. Refresh after each change to a model or release gate.",
+        ),
+    ],
+    [27, 73],
+)
+head("Document map")
+for a, b, dest in [
+    ("Users and the core journey", "03", 3),
+    ("Playground and Benchmark", "04 - 05", 4),
+    ("Canvas and Studio", "06 - 07", 6),
+    ("Failure Lab and Retry Storm", "08 - 09", 8),
+    ("Circuit breakers and the reference incident", "10 - 11", 10),
+    ("Data, quality and operating constraints", "12 - 13", 12),
+    ("Success criteria and release plan", "14 - 15", 14),
+    ("Roadmap, risks and open decisions", "16", 16),
+]:
+    label(M, y, a, 10, INK, "B")
+    label(W - M, y, b, 10, VIOLET, "B", True)
+    link(M, y - 3, U, 22, dest)
+    rect(M, y + 19, U, 0.6, LINE)
+    y += 25
+end("Project vision", "vision.md")
+
+page(
+    "02   /   Audience and scope",
+    "One question, three kinds of evidence",
+    "A student can draw a cache on a diagram and still struggle to explain when it helps. Benchrift makes that decision observable and repeatable.",
+)
+head("Who needs it")
+table(
+    ["Audience", "Job to be done", "Completion signal"],
+    [
+        (
+            "New developer",
+            "Choose an approach for a growing store and explain the cost of a cache.",
+            "Names the simplest qualifying option and the traffic level where it fails.",
+        ),
+        (
+            "Interview candidate",
+            "Trace an individual request across two designs and defend a repair.",
+            "Can show a delayed request, explain its cause and compare outcomes.",
+        ),
+        (
+            "Mentor or reviewer",
+            "Give two learners the same starting conditions.",
+            "Can open shared inputs or import a design and reproduce the scenario.",
+        ),
+    ],
+    [24, 38, 38],
+)
+head("Core journey")
+body(
+    "01   Start in Playground with a one-million-product catalog. Set a response goal and explore growth. Inspect the recommendation and save the inputs."
+)
+body(
+    "02   Run Benchmark on the same device. Compare lookup timings and query plans. Explain why the local experiment answers a narrower question."
+)
+body(
+    "03   Trace shopper #87 in Canvas. Build a variation in Studio, fork it, then run the same traffic through both designs."
+)
+body(
+    "04   Open Failure Lab. Choose a recovery, compare it against the original, export the evidence and explain one disadvantage of the change."
+)
+note(
+    "Scope boundary",
+    "The current product uses synthetic data. Live traffic injection, production sizing, repository execution, accounts, collaboration and hosted AI agents are outside this release. A user can enter any module directly.",
+)
+head("Scope priorities")
+body(
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 16 is a separate set of proposals."
+)
+end("Product journey", "vision.md")
+page(
+    "03   /   Phase 1     •     Modeled estimates",
+    "Playground",
+    "Help a developer pick the simplest search strategy that meets a target average response time. Show when growth changes that recommendation.",
+)
+picture(
+    "playground.png",
+    "Playground uses a shared input set for the chart, strategy cards and decision.",
+)
+req(
+    [
+        (
+            "PG-01",
+            "Adjust traffic, catalog size, cache hits and the mean latency goal.",
+            "Accept 0-1,200 searches/s, 100K-5M products, 0-100% hits and a 25-400 ms goal. Reset restores defaults.",
+        ),
+        (
+            "PG-02",
+            "Inspect a scan, an index and a cache backed by an index.",
+            "Changing a slider or chart point updates every result. Strategy details expose the path, assumptions and costs.",
+        ),
+        (
+            "PG-03",
+            "Recommend the least complex qualifying option.",
+            "Check scan, index and cache in order. Include equality. Show the first whole rate above target, no qualifying option or no crossing in range.",
+        ),
+        (
+            "PG-04",
+            "Revisit an experiment or send its inputs to a peer.",
+            "Save, reopen and remove local runs. A versioned link restores valid inputs. Invalid values do not become active settings.",
+        ),
+    ]
+)
+note(
+    "Reference case",
+    "At 700 searches/s, one million products, 65% hits and a 150 ms target, choose the index. At 848 searches/s the index exceeds the goal. These curves are illustrative averages with no empirical calibration.",
+)
+end("Model and assumptions", "walkthrough.md")
+
+page(
+    "04   /   Phase 2     •     Local measurement",
+    "Benchmark",
+    "Let users measure three implementations of an exact product lookup, inspect the evidence and explain why different devices return different timings.",
+)
+picture(
+    "benchmark.png",
+    "DuckDB-Wasm runs in a temporary browser worker. The user can cancel the experiment.",
+)
+req(
+    [
+        (
+            "BM-01",
+            "Configure the generated catalog and workload.",
+            "Support 100K-1M rows in 100K steps, cache hits in 5% steps and 3, 6 or 9 rounds. Use the same keys for each approach.",
+        ),
+        (
+            "BM-02",
+            "Compare equivalent data with a warm start.",
+            "Build identical tables and index one. Warm up, rotate strategy order and time 20 sequential lookups per strategy per round. Exclude setup.",
+        ),
+        (
+            "BM-03",
+            "Reject invalid measurements.",
+            "Verify each ID and price and check scan and index plans. A failure discards the timing. Show progress and clean up the worker on cancel, error or timeout.",
+        ),
+        (
+            "BM-04",
+            "Inspect and export measured results.",
+            "Display medians and spread, round timings, SQL and plans. JSON includes configuration, engine, setup, samples and checks. Invalidate old results on input change.",
+        ),
+    ]
+)
+note(
+    "Evidence boundary",
+    "Six rounds verify 360 timed lookups. At 65% hits, the cached strategy uses 78 saved answers. This experiment measures sequential local work. It cannot establish concurrent server throughput or production tail latency.",
+)
+end("Benchmark protocol", "benchmark.md")
+
+page(
+    "05   /   Phase 3     •     Architecture replay",
+    "Canvas",
+    "Make queueing visible. Follow the same shopper through two stores, first with a direct lookup and then with a price cache.",
+)
+picture(
+    "flash-sale.png",
+    "Flash Sale Replay compares two designs using the same arrival order.",
+    191,
+)
+req(
+    [
+        (
+            "CV-01",
+            "Watch the original store and a variation under identical traffic.",
+            "Arrive in batches of ten every 100 ms for one second. At 1,000 ms the direct path has 80 replies and the cached path has 100.",
+        ),
+        (
+            "CV-02",
+            "Identify the bottleneck for shopper #87.",
+            "Pause, step, rewind and inspect the wait list. Show #87 answered at 900 ms via cache and at 1,100 ms on the direct path.",
+        ),
+        (
+            "CV-03",
+            "Change one architectural choice.",
+            "Disable B’s cache and match A. Add a reader and show the changed capacity. Keep both designs accessible on a small screen.",
+        ),
+        (
+            "CV-04",
+            "Return to a particular moment.",
+            "Share the model version, design settings, replay time and shopper in a URL. Reset restores the original experiment.",
+        ),
+    ]
+)
+note(
+    "Teaching rule",
+    "A queue is unfinished work. Finish queue must continue serving the same arrivals. The direct store clears at 1,300 ms even though the sale ends at 1,000 ms.",
+)
+end("Replay walkthrough", "canvas.md")
+
+page(
+    "06   /   Phase 3.1     •     Architecture editor",
+    "Benchrift Studio",
+    "Give users an editable design that they can fork, compare and carry between devices without creating an account.",
+)
+picture(
+    "studio.png",
+    "Studio combines an editable graph with a component library, inspector and replay.",
+    157,
+)
+req(
+    [
+        (
+            "ST-01",
+            "Start with Flash Sale Replay, Split traffic, Order processing or a blank project.",
+            "Provide a client, API, price cache, database, load balancer, queue, worker and response. Offer drag, tap and inspector controls.",
+        ),
+        (
+            "ST-02",
+            "Connect, insert, move, tune and remove parts. Undo or redo an edit.",
+            "Reject cycles and incompatible ports. A cache needs hit and miss routes. A balancer needs two destinations. Incomplete designs remain editable while playback is blocked.",
+        ),
+        (
+            "ST-03",
+            "Compare up to six designs.",
+            "Send 10-500 arrivals through steady, ramp, late burst or spike patterns. At 100 steady arrivals, direct and cached finish 80 and 100. A late burst yields 8 and 73.",
+        ),
+        (
+            "ST-04",
+            "Name, fork, reopen, export, import and delete projects.",
+            "Copy designs independently. Validate version 1 projects, up to 30 parts and 100 lines per design. Warn if edits are session-only.",
+        ),
+    ]
+)
+note(
+    "Edit contract",
+    "The library offers capacity, cache hit rate, queue limit and outage controls where applicable. Lab investigations must leave the saved architecture intact.",
+)
+end("Studio guide", "studio.md")
+
+page(
+    "07   /   Phase 3.2     •     Failure Lab",
+    "Database Down",
+    "Separate the moment a service is available again from the moment everyone waiting has finally received an answer.",
+)
+
+body(
+    "The price cache answers 65% of requests. Work that misses the cache normally reaches a database with eight slots per 100 ms. At 400 ms, the database goes offline. At 600 ms, compare shoppers #41 and #42 to explain why only one is waiting."
+)
+req(
+    [
+        (
+            "FL-01",
+            "Run a guided incident or choose a component on a connected Studio design.",
+            "Support a service outage, half capacity, cache bypass and a queue reduced to one slot. Only show faults supported by that component.",
+        ),
+        (
+            "FL-02",
+            "Schedule or inject a fault during playback.",
+            "Honor the start and duration. With manual recovery, pause at the end of arrivals and wait for a decision. Keep prior work in line.",
+        ),
+        (
+            "FL-03",
+            "Try another recovery without changing the saved design.",
+            "Restore at the selected time or try 2x capacity where supported. Preserve the original as A. Replacing B must keep the earlier history.",
+        ),
+        (
+            "FL-04",
+            "Explain impact for both individual shoppers and the whole store.",
+            "Expose time travel, event details, queue peak, response times, recovery timing and a downloadable comparison against normal traffic.",
+        ),
+    ]
+)
+head("Acceptance fixture  /  100 shoppers")
+table(
+    ["Case", "Peak waiting", "Database back", "Queue clear"],
+    [
+        ("Healthy", "0", "Always online", "Always empty"),
+        ("Scheduled repair", "11", "700 ms", "1,000 ms"),
+        ("Early repair", "7", "600 ms", "800 ms"),
+        ("Early repair at 2x", "7", "600 ms", "700 ms"),
+    ],
+    [37, 20, 21, 22],
+)
+note(
+    "Model limit",
+    "One fault is active per experiment. Doubling capacity takes effect immediately in the simulation. Real provisioning delay and cost are outside the experiment.",
+)
+end("Database Down guide", "failure-lab.md")
+
+page(
+    "08   /   Phase 3.3     •     Cascading failures",
+    "Retry Storm",
+    "Show how repeating a slow lookup can make every shopper wait longer. Let the user change the retry policy while the incident is in progress.",
+)
+picture(
+    "retry-storm.png",
+    "The first retry appears in the 1,100 ms snapshot. Shopper #89 has already received the original reply.",
+    107,
+)
+req(
+    [
+        (
+            "RS-01",
+            "Distinguish a shopper from their attempts.",
+            "A shopper can succeed once. A reply on the deadline counts. Earlier attempts can keep consuming resources after the winner or deadline.",
+        ),
+        (
+            "RS-02",
+            "Configure Fast, Limited, Backoff or Off.",
+            "Allow up to three retries. Keep the retry timer, extra delay, doubling, repeatable jitter and shared budget separate from the shopper deadline.",
+        ),
+        (
+            "RS-03",
+            "Inspect the first duplicate and fork.",
+            "The original timer expires at 1,000 ms. Limited at 1,100 ms keeps existing work and expiry times. The budget restricts future retries.",
+        ),
+        (
+            "RS-04",
+            "Compare healthy traffic, incident A and intervention B.",
+            "Report shoppers, deadlines, retries, blocked retries, attempts per shopper, peak line, late or duplicate replies and P95 of successful shoppers.",
+        ),
+    ]
+)
+table(
+    ["200 shoppers", "On time", "Retries", "Peak queue"],
+    [
+        ("Fast throughout", "179", "92", "64"),
+        ("Limited from 1,100 ms", "200", "8", "24"),
+    ],
+    [42, 20, 18, 20],
+)
+body(
+    "The cache is bypassed from 400 to 1,400 ms. At recovery, 42 attempts still wait. A later intervention at 1,400 ms serves 194 within the 500 ms deadline."
+)
+end("Retry Storm guide", "retry-storm.md")
+
+page(
+    "09   /   Phase 3.4     •     Automatic recovery",
+    "Circuit breakers",
+    "Protect one dependency at a time. Decide whether new calls can pass using observed results, with no advance knowledge of the repair schedule.",
+)
+head("Protection rules")
+table(
+    ["State", "What may pass", "Transition"],
+    [
+        (
+            "Monitoring",
+            "All calls. This is the unprotected baseline.",
+            "Record failure streaks. Protection activates only when the user applies a policy.",
+        ),
+        (
+            "Closed",
+            "Normal traffic, including eligible retries.",
+            "Open when consecutive failures or timed-out calls reach the threshold. A success resets the streak.",
+        ),
+        (
+            "Open",
+            "Block new calls on this line. Existing work may finish.",
+            "After cooldown, admit limited tests. A user can try a probe early.",
+        ),
+        (
+            "Half-open",
+            "A bounded number of real lookups test the dependency.",
+            "Close after enough successes. A failed test reopens the circuit, even if another test succeeds in the same step.",
+        ),
+    ],
+    [22, 34, 44],
+)
+req(
+    [
+        (
+            "CB-01",
+            "Protect an eligible connection in Studio or Failure Lab.",
+            "Attach to a line entering an API, database, worker or queue. Indicate the actual state on the line. Leave unrelated routes unaffected.",
+        ),
+        (
+            "CB-02",
+            "Configure opening, testing and closing.",
+            "Offer Unprotected, Aggressive, Balanced and Conservative. Tune failures, cooldown, probe limit, checks to close and timeout.",
+        ),
+        (
+            "CB-03",
+            "Choose a blocked-call outcome.",
+            "Fail fast or serve an older price only on a cache miss line into a database with eligible data. Count fallback answers separately.",
+        ),
+        (
+            "CB-04",
+            "Intervene, rewind and compare.",
+            "Support manual opening, an early test and the guided trust decision. Keep A intact. Display service health, breaker state, calls, blocks and probes.",
+        ),
+        (
+            "CB-05",
+            "Combine protection and Retry Storm.",
+            "Reuse the outage, graph, traffic, deadline and selected retry policy. Limit protection to an incoming line at the retry target.",
+        ),
+    ]
+)
+end("False Recovery guide", "false-recovery.md")
+
+page(
+    "10   /   Reference experiment     •     Phase 3.4",
+    "False Recovery",
+    "The database accepts calls for just 100 ms before failing again. Would you trust the first successful probe?",
+)
+picture(
+    "false-recovery.png",
+    "At 1,000 ms the first probe has passed and the service has already relapsed.",
+    146,
+)
+body(
+    "Use the cached design, 400 shoppers across four seconds, retries off and a 500 ms deadline. The database refuses calls at 400 ms, returns at 900 ms, fails again at 1,000 ms and recovers at 1,800 ms."
+)
+body(
+    "Fork at 500 ms with Balanced. Three failures open the breaker for 400 ms. Permit one concurrent test, require two passes and time out after 200 ms. Keep testing at 1,000 ms. The breaker closes at 2,200 ms."
+)
+table(
+    ["Policy at 500 ms", "On time", "Saved", "Errors", "Failed calls"],
+    [
+        ("A   Unprotected", "354", "0", "46", "46"),
+        ("B   Balanced, fail fast", "340", "0", "60", "6"),
+        ("B   Balanced, saved price", "340", "48", "12", "6"),
+    ],
+    [38, 14, 13, 13, 22],
+)
+note(
+    "Decision to explain",
+    "Balanced prevents 40 failed calls, yet 14 fewer shoppers receive normal answers. Older prices reduce errors only if a saved value is available. The product must make this cost visible.",
+)
+body(
+    "Challenge acceptance requires at least 340 normal replies, at most eight failed calls, no early close and a close by 2,300 ms. Trusting one probe causes a premature close. The report preserves the comparison as JSON."
+)
+end("Recovery acceptance tests", "../tests/recovery.test.mjs")
+page(
+    "11   /   Technical contract",
+    "Data and execution boundaries",
+    "Each surface owns a different kind of evidence. A link, a project and a report have different lifetimes and should stay distinguishable.",
+)
+
+body(
+    "React and TypeScript render the experience. Vite packages a static site. The default calculator is synchronous. Benchmark runs DuckDB-Wasm in a worker. React Flow draws the Studio graph. Pure simulation functions produce replay snapshots."
+)
+table(
+    ["Record", "Location and lifetime", "User contract"],
+    [
+        (
+            "Playground run",
+            "Local storage plus versioned input URL.",
+            "Reopening recomputes estimates. Validate limits and version. Handle missing or unreadable storage.",
+        ),
+        (
+            "Benchmark",
+            "One worker and in-memory results. Export JSON before replacing the run.",
+            "Include units, configuration, plans, checks and samples. Keep setup separate from timed work.",
+        ),
+        (
+            "Canvas moment",
+            "Versioned link containing replay state.",
+            "Recreate route choices, tick and selected shopper on the same application version.",
+        ),
+        (
+            "Studio project",
+            "Local version 1 design with JSON import and export.",
+            "Save edits on this browser. Copy a file to move across devices. Treat names and imported content as user input.",
+        ),
+        (
+            "Incident report",
+            "Temporary history with a downloadable JSON summary.",
+            "Keep incident controls out of the saved project. Reports are evidence exports. Studio imports design files only.",
+        ),
+    ],
+    [22, 35, 43],
+)
+head("Simulation invariants")
+body(
+    "Process work upstream to downstream in 100 ms steps. The same graph, settings and events must yield the same results. Route by connections, independent of canvas positions. Keep original request identity across retries."
+)
+body(
+    "An intervention changes future decisions. Existing work and running timers retain their history. Resolve simultaneous tests as a batch. Ignore stale observations when deciding whether a newly opened circuit may close."
+)
+note(
+    "Data handling",
+    "No account, application analytics or remote experiment service is required. Users control the links and JSON files they share. Exported designs can contain identifying names. A local browser clear can erase unsaved work.",
+)
+end("Studio persistence", "studio.md")
+
+page(
+    "12   /   Nonfunctional requirements",
+    "Quality and operating limits",
+    "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
+)
+table(
+    ["ID", "Requirement", "Acceptance or release check"],
+    [
+        (
+            "NFR-01",
+            "Operate without a paid runtime service.",
+            "Use same-origin assets. Require no external database, API key or telemetry.",
+        ),
+        (
+            "NFR-02",
+            "Keep benchmarks interruptible.",
+            "Load the engine on demand. Stop on cancel, invalid evidence, worker failure or the two-minute limit. Offer a smaller catalog on constrained devices.",
+        ),
+        (
+            "NFR-03",
+            "Bound incident execution.",
+            "At 10-500 arrivals/s, cap Retry Storm at 1,000 shoppers and False Recovery at 2,000. Stop both after 10 s and flag pending work.",
+        ),
+        (
+            "NFR-04",
+            "Support keyboard and small-screen use.",
+            "Keep an alternative to dragging, visible focus, named inputs and text for color-coded states. Check representative flows at 320, 390 and 1,360 px.",
+        ),
+        (
+            "NFR-05",
+            "Preserve theme and motion preferences.",
+            "Keep light and dark appearance usable, animate from the toggle and respect reduced motion. A user can pause or step through the incident.",
+        ),
+        (
+            "NFR-06",
+            "Handle malformed or missing data.",
+            "Reject invalid projects, unsafe IDs, out-of-range settings and bad links. Preserve valid drafts. Keep drafts in memory if writes fail.",
+        ),
+        (
+            "NFR-07",
+            "Make every metric interpretable.",
+            "Label estimates, device timings and simulated incident results. Display units and count repeat attempts separately. A capped run must not appear fully recovered.",
+        ),
+    ],
+    [17, 32, 51],
+)
+head("Hosting readiness")
+body(
+    "Publish only compiled assets after host verification. The Wasm file is about 36 MB before compression. Verify file-size limits, MIME type, caching, cold downloads and route links. Measure delivery cost before inviting wider traffic."
+)
+note(
+    "Release boundary",
+    "Validate on low-memory devices and other browsers before promising broad support. Hosting and future compute may carry costs.",
+)
+end("Repository and build instructions")
+
+page(
+    "13   /   Product validation",
+    "How to judge success",
+    "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
+)
+head("Proposed pilot measures")
+table(
+    ["Measure", "How to count it", "Review target"],
+    [
+        (
+            "Primary outcome",
+            "Participants who choose an intervention, justify it with two numbers and name one trade-off, divided by all who start.",
+            "At least 4 of 5 participants in a first moderated pilot.",
+        ),
+        (
+            "Activation",
+            "First-time users who change one input and explain its effect without help.",
+            "4 of 5 within five minutes.",
+        ),
+        (
+            "Evidence literacy",
+            "Participants who distinguish a modeled average, a local measurement and simulated capacity.",
+            "4 of 5 during a short debrief.",
+        ),
+        (
+            "Recovery literacy",
+            "Participants who identify the false return and explain why one probe can mislead.",
+            "4 of 5 before seeing the reference answer.",
+        ),
+        (
+            "Portability",
+            "Participants who reproduce a comparison from a shared moment or a design file.",
+            "4 of 5 without facilitator help.",
+        ),
+    ],
+    [25, 47, 28],
+)
+head("Study plan")
+body(
+    "Recruit five beginner developers for the first usability round. Ask them to choose a strategy at 700 searches/s, explain shopper #87 and resolve False Recovery. Rotate the order of the last two tasks. Record completion, wrong turns, time and what each participant says."
+)
+body(
+    "Score the primary task with one point each for a policy, two correct figures and a stated cost. Count a pass only at three points. Record dropouts in the denominator. Review confusing controls before recruiting a second group."
+)
+note(
+    "Measurement status",
+    "All targets are proposed. There is no measured user baseline or adoption claim. Start with consent-based observation and anonymous notes. A small pilot identifies usability issues and cannot estimate population-wide success.",
+)
+end("Validation hypothesis", "vision.md")
+
+page(
+    "14   /   Delivery",
+    "Release and verification plan",
+    "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
+)
+head("Release gates")
+table(
+    ["Gate", "Evidence and owner", "Decision"],
+    [
+        (
+            "G1   Model",
+            "Engineering runs npm test. Check workload correctness, queues, deadlines, stale probes and deterministic forks.",
+            "Block a release on any wrong reference result, lost request or incorrect winner.",
+        ),
+        (
+            "G2   Interface",
+            "QA runs npm run test:browser. This builds the app and exercises Chrome journeys, keyboard controls, themes and automated accessibility checks.",
+            "Resolve regressions, unexpected network requests, unusable controls or broken exports.",
+        ),
+        (
+            "G3   Product",
+            "Maintainer follows the first-run guide from an empty profile, tests a custom design and reads the reports.",
+            "Require an understandable recovery decision and accurate evidence labels. Review with learners.",
+        ),
+        (
+            "G4   Public launch",
+            "Maintainer selects a host, checks Wasm delivery, privacy, browser support, bandwidth limits and an earlier working release.",
+            "Approve publishing separately. Retain the last verified static build for rollback.",
+        ),
+    ],
+    [20, 45, 35],
+)
+head("Regression checklist")
+body(
+    "01   Verify the modeled recommendation, local save and share round trip. Cancel a benchmark, rerun it and inspect verified results. Check query plans and exported JSON."
+)
+body(
+    "02   Follow #87, compare a fork and repair a broken Studio connection. Export the design, import it into a clean profile and confirm its traffic settings."
+)
+body(
+    "03   Reproduce each incident fixture. Exercise both recovery choices, saved prices, a manual probe, a different line and Retry Storm integration. Rewind and compare the JSON against the screen."
+)
+note(
+    "Rollback and support",
+    "If published assets fail, restore the prior build as a unit. Preserve version 1 project compatibility. Ask for a minimal synthetic design, browser version, steps and expected result. Do not request sensitive production data.",
+)
+end("Browser regression suite", "../tests/browser.mjs")
+
+page(
+    "15   /   Roadmap and governance",
+    "What comes next",
+    "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
+)
+head("Proposed roadmap  /  no delivery dates committed")
+table(
+    ["Candidate", "Learning outcome", "Dependency or decision gate"],
+    [
+        (
+            "3.5   Failover",
+            "Move calls to a healthy replica and see whether it can absorb the load.",
+            "Define replica capacity, health policy, routing and return-to-primary behavior.",
+        ),
+        (
+            "3.6   Scaling",
+            "Compare adding capacity with controlling demand.",
+            "Model startup delay, cooldown and an explicit resource budget.",
+        ),
+        (
+            "Local code experiments",
+            "Compare candidate implementations against the same tests on a selected revision.",
+            "Obtain explicit permission, isolate execution, set limits, record provenance and require human review.",
+        ),
+        (
+            "Hosted coding agents",
+            "Run comparable experiments for authorized users in isolated workspaces.",
+            "Validate demand and costs first. Require identity, isolation, cleanup, quotas, spend controls and review before external writes.",
+        ),
+    ],
+    [25, 35, 40],
+)
+head("Risks and open decisions")
+body(
+    "Misleading precision. Keep models visibly labeled and retain verified fixtures. Decide whether each future scenario needs a calibration exercise or only a qualitative lesson."
+)
+body(
+    "Stale information. The demo permits saved product prices only on eligible lookup paths. Define acceptable age and business rules before adding another fallback, especially for inventory or checkout."
+)
+body(
+    "Interaction complexity. Test whether users can distinguish the current policy from a pending change. Consider gradual traffic restoration and multiple protected connections only after the single-line case is understood."
+)
+body(
+    "Public access. Select a static host after measuring bandwidth. Decide which browsers to support and whether moderated studies answer the learning questions before proposing analytics."
+)
+note(
+    "Change control",
+    "This first edition consolidates repository behavior through Phase 3.4. Product and engineering should revise the acceptance fixtures, walkthroughs and this document together whenever the simulation contract changes.",
+)
+end("Product direction", "vision.md")
+assert n == 16
+c.save()
