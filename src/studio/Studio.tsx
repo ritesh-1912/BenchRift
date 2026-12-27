@@ -1,3 +1,4 @@
+import { RecoveryLab } from './RecoveryLab'
 import { useState, useRef } from 'react'
 import {
   ArrowUpRight,
@@ -9,6 +10,7 @@ import {
   PanelsTopLeft,
   Clock3,
   Activity,
+  ShieldCheck,
   Repeat2,
 } from 'lucide-react'
 import { templates, createProject, type Template } from './templates'
@@ -50,7 +52,9 @@ function Preview({ type }: { type: Template }) {
 }
 export default function Studio({ id }: { id?: string }) {
   const [guided] = useState(() =>
-    id === 'database-down' || id === 'retry-storm' ? createProject('sale') : null,
+    id === 'database-down' || id === 'retry-storm' || id === 'false-recovery'
+      ? createProject('sale')
+      : null,
   )
   const [initial] = useState(() => (id ? read(id)?.project : undefined))
   const [list, setList] = useState(() => (initial ? [] : recent()))
@@ -65,6 +69,18 @@ export default function Studio({ id }: { id?: string }) {
     save(id, project)
     location.hash = 'studio/' + id
   }
+  if (guided && id === 'false-recovery')
+    return (
+      <RecoveryLab
+        g={guided.graphs[1]}
+        load={guided.load}
+        guided
+        back="Studio"
+        exit={() => {
+          location.hash = 'studio'
+        }}
+      />
+    )
   if (guided && id === 'retry-storm')
     return (
       <RetryStorm
@@ -165,6 +181,19 @@ export default function Studio({ id }: { id?: string }) {
             <small>Failure Lab · Resilience</small>
             <strong>Retry Storm</strong>
             <span>Stop repeated requests from overwhelming the database.</span>
+          </span>
+          <b>
+            Start incident <ArrowUpRight />
+          </b>
+        </a>
+        <a className="fl-launch cb-launch" href="#studio/false-recovery">
+          <span className="fl-symbol">
+            <ShieldCheck />
+          </span>
+          <span>
+            <small>Failure Lab · Circuit breakers</small>
+            <strong>False Recovery</strong>
+            <span>Test a shaky connection before restoring traffic.</span>
           </span>
           <b>
             Start incident <ArrowUpRight />

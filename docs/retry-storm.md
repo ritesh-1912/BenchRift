@@ -49,3 +49,7 @@ This is a repeatable browser simulation. It sends no traffic to a live service a
 - [retry.ts](../src/studio/retry.ts) schedules arrivals, timers and deadlines. Each step routes work through the design, then records a snapshot. The timeline can jump between snapshots without sending any requests.
 - [RetryStorm.tsx](../src/studio/RetryStorm.tsx) connects those snapshots to the canvas, traces, policy controls and outcome report. [History.tsx](../src/studio/History.tsx) draws the timeline shared with [Database Down](failure-lab.md).
 - [Model tests](../tests/retry.test.mjs) check the numbers above and what happens when capacity changes. [Browser tests](../tests/retry.mjs) walk through the challenge, report and custom designs.
+
+## Try a circuit breaker
+
+Choose **Circuit breakers** to replay the selected outage and retry policy with a protected connection. [False Recovery](false-recovery.md) explains why one successful probe can be misleading.

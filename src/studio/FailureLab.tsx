@@ -1,3 +1,4 @@
+import { RecoveryLab } from './RecoveryLab'
 import { History } from './History'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -49,6 +50,7 @@ export function FailureLab({ graph: g, load, guided = false, exit }: Props) {
   const [report, showReport] = useState(false)
   const [trace, track] = useState(0)
   const [notice, notify] = useState('')
+  const [breaker, openBreaker] = useState(false)
   const [resilience, openResilience] = useState(false)
   const [goal, challenge] = useState(false)
   const [guidedPause, setPause] = useState(guided)
@@ -162,6 +164,8 @@ export function FailureLab({ graph: g, load, guided = false, exit }: Props) {
           : finished
             ? 'Check the report to see how many requests slowed down, even if the line is now empty.'
             : 'Service is back and the waiting line is empty.'
+  if (breaker)
+    return <RecoveryLab g={g} load={load} exit={() => openBreaker(false)} back="Failure Lab" />
   if (resilience) return <RetryStorm graph={g} load={load} exit={() => openResilience(false)} />
   return (
     <main className="br-studio st-editor fl-lab" data-phase={state}>
@@ -178,6 +182,17 @@ export function FailureLab({ graph: g, load, guided = false, exit }: Props) {
         <span>{guided ? 'Database Down' : g.name}</span>
         {guided && <small className="badge">Guided incident</small>}
         <div className="fl-right">
+          <button
+            className="btn"
+            onClick={() => {
+              play(false)
+              openBreaker(true)
+              window.scrollTo(0, 0)
+            }}
+          >
+            <Zap />
+            Circuit breakers
+          </button>
           <button
             className="btn rs-mode"
             onClick={() => {

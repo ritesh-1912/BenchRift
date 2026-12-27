@@ -355,6 +355,14 @@ function App() {
                   outcomes in the resilience report. A timer asks for another attempt while a
                   deadline ends the shopper’s wait.
                 </p>
+                <h3>Test a recovery</h3>
+                <p>
+                  In False Recovery, run the outage and fork with Balanced at 500 ms. One probe gets
+                  a reply. Choose whether to trust it or keep testing. Open blocks calls, half-open
+                  tests the connection and closed lets traffic through. Select a processing link in
+                  a connected design to try Add circuit breaker, or open Circuit breakers inside
+                  Retry Storm.
+                </p>
                 <h3>Keep a copy</h3>
                 <p>
                   Studio saves projects in this browser. Export a JSON file to move a project to

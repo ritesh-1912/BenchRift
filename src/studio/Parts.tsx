@@ -265,6 +265,7 @@ export function Range({
   )
 }
 type InspectorProps = {
+  protect?: (id: string) => void
   g: Graph
   selected: string
   select: (s: string) => void
@@ -273,7 +274,16 @@ type InspectorProps = {
   remove: (id: string) => void
   insert: (k: Kind, w: Wire) => void
 }
-export function Inspector({ g, selected, select, edit, connect, remove, insert }: InspectorProps) {
+export function Inspector({
+  protect,
+  g,
+  selected,
+  select,
+  edit,
+  connect,
+  remove,
+  insert,
+}: InspectorProps) {
   const n = g.parts.find((p) => p.id === selected)
   const w = g.wires.find((e) => wireId(e) === selected)
   const [kind, setKind] = useState<Kind>('api')
@@ -395,6 +405,12 @@ export function Inspector({ g, selected, select, edit, connect, remove, insert }
         </>
       ) : w ? (
         <>
+          {protect && processing(g.parts.find((p) => p.id === w.to)!.kind) && (
+            <button className="btn" onClick={() => protect(selected)}>
+              <ShieldCheck />
+              Add circuit breaker
+            </button>
+          )}
           <p>Insert a step on this connection. A new cache sends hits straight to the response.</p>
           <select
             aria-label="Insert component"

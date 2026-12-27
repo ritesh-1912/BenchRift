@@ -2,6 +2,9 @@ import { useState, useEffect, useRef } from 'react'
 import {
   ReactFlow,
   Background,
+  BaseEdge,
+  getBezierPath,
+  type EdgeProps,
   MarkerType,
   useReactFlow,
   ReactFlowProvider,
@@ -25,10 +28,66 @@ import {
 } from './graph'
 import { type Run, type Trace } from './engine'
 
+function BreakerEdge(props: EdgeProps) {
+  const [path, x, y] = getBezierPath(props)
+  const state = props.data?.state,
+    color = props.style?.stroke
+  return (
+    <>
+      <BaseEdge
+        path={path}
+        id={props.id}
+        markerEnd={props.markerEnd}
+        style={props.style}
+        interactionWidth={28}
+      />
+      <g transform={'translate(' + x + ' ' + y + ')'}>
+        <svg
+          x="-18"
+          y="-14"
+          width="36"
+          height="28"
+          viewBox="0 0 36 28"
+          className="cb-contact"
+          style={{ color }}
+          aria-hidden="true"
+        >
+          <rect
+            x="1"
+            y="1"
+            width="34"
+            height="26"
+            rx="9"
+            stroke="currentColor"
+            fill="var(--panel)"
+          />
+          <path
+            d="M9 18H27"
+            style={{
+              transform:
+                state === 'Open'
+                  ? 'rotate(-43deg)'
+                  : state === 'Half-open'
+                    ? 'rotate(-23deg)'
+                    : 'rotate(0deg)',
+            }}
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <circle cx="9" cy="18" r="3" fill="currentColor" />
+          <circle cx="27" cy="18" r="3" fill="currentColor" />
+        </svg>
+      </g>
+    </>
+  )
+}
+const edgeTypes = { breaker: BreakerEdge }
 const nodeTypes = { block: Block }
 const fit = { padding: { x: '5%', y: 58 }, maxZoom: 1.15 } as const
 type Props = {
   g: Graph
+  protect?: (id: string) => void
   change?: (g: Graph) => void
   lab?: {
     target: string
@@ -36,6 +95,7 @@ type Props = {
     state: string
     fault: string
     boost: boolean
+    gate?: { edge: string; state: string; choose: (id: string) => void }
     retry?: { id: string; count: number; policy: string; limited: boolean }
   }
   frame?: Run['frames'][number]
@@ -51,7 +111,7 @@ export function Diagram(props: Props) {
     </ReactFlowProvider>
   )
 }
-function Board({ g, change, lab, frame, trace, playing, issues, tick }: Props) {
+function Board({ protect, g, change, lab, frame, trace, playing, issues, tick }: Props) {
   const [picked, select] = useState(
     () => g.parts.find((n) => n.kind === 'cache')?.id ?? g.parts[1]?.id ?? '',
   )
@@ -162,22 +222,32 @@ function Board({ g, change, lab, frame, trace, playing, issues, tick }: Props) {
       hover === id ||
       selected === id ||
       path?.some((v) => v.via === id && v.exit !== undefined && v.exit <= tick)
+    const gate = lab?.gate?.edge === id ? lab.gate : undefined
     const blocked =
-      lab?.state === 'Active' &&
-      w.from === lab.target &&
-      (lab.fault === 'Offline' || (lab.fault === 'Bypassed' && w.port === 'hit'))
+      gate?.state === 'Open' ||
+      (lab?.state === 'Active' &&
+        w.from === lab.target &&
+        (lab.fault === 'Offline' || (lab.fault === 'Bypassed' && w.port === 'hit')))
     const pressure = lab?.retry && frame?.stats[w.to].waiting.length
-    const color = blocked
-      ? 'var(--fl-red)'
-      : marked
-        ? 'var(--purple)'
-        : pressure
+    const color = gate
+      ? gate.state === 'Closed'
+        ? 'var(--cache)'
+        : gate.state === 'Half-open'
           ? 'var(--scan)'
-          : w.port === 'hit'
-            ? 'var(--cache)'
-            : w.port === 'miss'
-              ? 'var(--scan)'
-              : 'var(--st-wire)'
+          : gate.state === 'Open'
+            ? 'var(--fl-red)'
+            : 'var(--purple)'
+      : blocked
+        ? 'var(--fl-red)'
+        : marked
+          ? 'var(--purple)'
+          : pressure
+            ? 'var(--scan)'
+            : w.port === 'hit'
+              ? 'var(--cache)'
+              : w.port === 'miss'
+                ? 'var(--scan)'
+                : 'var(--st-wire)'
     return {
       id,
       source: w.from,
@@ -186,6 +256,8 @@ function Board({ g, change, lab, frame, trace, playing, issues, tick }: Props) {
       targetHandle: 'in',
       animated: !blocked && playing && count > 0,
       interactionWidth: 28,
+      type: gate ? 'breaker' : undefined,
+      data: gate ? { state: gate.state } : undefined,
       ariaLabel:
         g.parts.find((p) => p.id === w.from)?.name +
         ' to ' +
@@ -244,6 +316,7 @@ function Board({ g, change, lab, frame, trace, playing, issues, tick }: Props) {
           nodes={nodes}
           edges={edges}
           nodeTypes={nodeTypes}
+          edgeTypes={edgeTypes}
           nodesDraggable={!lab}
           nodesConnectable={!lab}
           edgesFocusable={!lab}
@@ -274,7 +347,7 @@ function Board({ g, change, lab, frame, trace, playing, issues, tick }: Props) {
             }
           }}
           onNodeClick={(_, n) => (lab ? lab.select(n.id) : focus(n.id))}
-          onEdgeClick={(_, e) => focus(e.id)}
+          onEdgeClick={(_, e) => (lab?.gate ? lab.gate.choose(e.id) : focus(e.id))}
           onPaneClick={() => focus('')}
           onConnect={(c) =>
             connect({ from: c.source, to: c.target, port: (c.sourceHandle ?? 'out') as Port })
@@ -329,7 +402,10 @@ function Board({ g, change, lab, frame, trace, playing, issues, tick }: Props) {
         </div>
       )}
       {!lab && (
-        <Inspector {...{ g, selected, edit, connect, remove, insert: add }} select={focus} />
+        <Inspector
+          {...{ protect, g, selected, edit, connect, remove, insert: add }}
+          select={focus}
+        />
       )}
     </div>
   )

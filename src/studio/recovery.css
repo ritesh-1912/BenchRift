@@ -1,0 +1,230 @@
+@media (min-width: 851px) {
+  .rs-lessons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .rs-lessons .fl-launch b {
+    display: none;
+  }
+}
+.cb-launch small,
+.cb-launch .fl-symbol {
+  color: var(--cache);
+}
+.cb-launch .fl-symbol {
+  background: color-mix(in srgb, var(--cache) 12%, var(--panel));
+}
+.cb-launch {
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--cache) 9%, var(--panel)),
+    var(--panel) 70%
+  );
+}
+.cb-contact {
+  cursor: pointer;
+  pointer-events: all;
+}
+.cb-contact path {
+  transform-origin: 9px 18px;
+  transition: transform 0.26s ease-out;
+}
+.cb [data-state='Monitoring'] {
+  --signal: var(--purple);
+}
+.cb [data-state='Closed'] {
+  --signal: var(--cache);
+}
+.cb [data-state='Open'],
+.cb [data-state='blocked'] {
+  --signal: var(--fl-red);
+}
+.cb [data-state='Half-open'] {
+  --signal: var(--scan);
+}
+.cb [data-state='admitted'] {
+  --signal: var(--blue);
+}
+.cb-strip {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  border-top: 1px solid var(--edge);
+  background: linear-gradient(
+    95deg,
+    color-mix(in srgb, var(--signal) 6%, var(--panel)),
+    var(--panel) 60%
+  );
+}
+.cb-strip b,
+.cb-strip > svg.lucide {
+  color: var(--signal);
+}
+.cb-strip > svg.lucide {
+  width: 24px;
+  height: 24px;
+}
+.cb-strip b {
+  font-weight: 550;
+  font-size: 14px;
+}
+.cb-strip small {
+  display: block;
+  color: var(--sub);
+  font-size: 12px;
+  margin-top: 3px;
+}
+.cb-strip .cb-evidence {
+  margin-left: auto;
+}
+.cb-evidence b {
+  color: var(--text);
+  font: 12px Mono;
+}
+.cb-actions {
+  display: grid;
+  gap: 7px;
+}
+.cb .rs-settings details {
+  grid-column: 1/-1;
+}
+.cb-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  font-size: 12px;
+  color: var(--sub);
+  margin-left: auto;
+}
+.cb-key span:before {
+  content: '';
+  display: inline-block;
+  border-radius: 2px;
+  width: 9px;
+  height: 9px;
+  background: var(--cache);
+  margin-right: 6px;
+}
+.cb-key span:nth-child(2):before,
+.cb-lane em[data-state='Open'] {
+  background: repeating-linear-gradient(
+    120deg,
+    var(--fl-red) 0 4px,
+    color-mix(in srgb, var(--fl-red) 65%, var(--panel)) 4px 6px
+  );
+}
+.cb-key span:nth-child(3):before {
+  background: var(--scan);
+}
+.cb-tracks {
+  display: grid;
+  gap: 5px;
+  margin-top: 16px;
+}
+.cb-tracks > div {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) 116px;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--sub);
+}
+.cb-tracks small {
+  font: 11px Mono;
+  text-align: right;
+  color: var(--text);
+}
+.cb-lane {
+  display: flex;
+  height: 13px;
+  gap: 2px;
+}
+.cb-lane i {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: end;
+  background: var(--edge);
+  border-radius: 2px;
+}
+.cb-lane em {
+  width: 100%;
+  background: var(--signal);
+  border-radius: 2px;
+}
+.cb-lane .cb-now:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  height: calc(100% + 6px);
+  width: 2px;
+  background: var(--text);
+  box-shadow: 0 0 2px var(--panel);
+}
+.cb-tracks input {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--purple);
+  cursor: ew-resize;
+}
+.cb .rs-settings select {
+  max-width: 100%;
+  min-width: 0;
+  width: 100%;
+}
+.cb .st-work {
+  min-height: 370px;
+}
+@media (max-width: 690px) {
+  .cb-key {
+    width: 100%;
+    font-size: 11px;
+  }
+  .cb-tracks > div {
+    grid-template-columns: 54px minmax(0, 1fr) 76px;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .cb-tracks small {
+    font-size: 10px;
+  }
+  .cb-lane {
+    gap: 0;
+  }
+  .cb-lane em {
+    border-radius: 0;
+  }
+  .cb-strip {
+    padding: 12px;
+    gap: 8px;
+  }
+  .cb-strip .cb-evidence {
+    margin-left: 0;
+  }
+  .cb .st-work {
+    min-height: 290px;
+  }
+  .cb-strip button {
+    flex: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cb-contact path {
+    transition: none;
+  }
+}
+
+.cb-key span:nth-child(4):before {
+  background: var(--purple);
+}
+.cb-choice button:first-of-type {
+  margin-left: auto;
+}
+@media (max-width: 690px) {
+  .cb-choice button:first-of-type {
+    margin-left: 0;
+  }
+}

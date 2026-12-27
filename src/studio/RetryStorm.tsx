@@ -1,3 +1,4 @@
+import { RecoveryLab } from './RecoveryLab'
 import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowLeft,
@@ -58,6 +59,7 @@ function description(p: Policy) {
 const same = (a: Policy, b: Policy) =>
   (Object.keys(a) as (keyof Policy)[]).every((k) => a[k] === b[k])
 export function RetryStorm({ graph: g, load, guided, exit }: Props) {
+  const [breaker, openBreaker] = useState(false)
   const [setup, configure] = useState(() => scenarioFor(g))
   const [policy, apply] = useState<Policy>(presets.Fast)
   const [draft, edit] = useState<Policy>(presets.Fast)
@@ -233,6 +235,17 @@ export function RetryStorm({ graph: g, load, guided, exit }: Props) {
                   frame.waiting +
                   ' queued attempts are retries.'
                 : 'Service is back. The waiting line is empty.')
+  if (breaker)
+    return (
+      <RecoveryLab
+        g={g}
+        load={load}
+        back="Retry Storm"
+        exit={() => openBreaker(false)}
+        stormSetup={setup}
+        retry={draft}
+      />
+    )
   return (
     <main className="br-studio st-editor fl-lab rs" data-phase={state}>
       <div className="fl-title">
@@ -248,6 +261,17 @@ export function RetryStorm({ graph: g, load, guided, exit }: Props) {
         <span>Retry Storm</span>
         <small className="badge">{guided ? 'Guided incident' : g.name}</small>
         <div className="fl-right">
+          <button
+            className="btn"
+            onClick={() => {
+              play(false)
+              openBreaker(true)
+              window.scrollTo(0, 0)
+            }}
+          >
+            <ShieldCheck />
+            Circuit breakers
+          </button>
           {guided && (
             <button className="btn" aria-pressed={challenge} onClick={() => goal(!challenge)}>
               <Target />

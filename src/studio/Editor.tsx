@@ -1,3 +1,4 @@
+import { RecoveryLab } from './RecoveryLab'
 import { useEffect, useState, useMemo } from 'react'
 import {
   ArrowLeft,
@@ -30,6 +31,7 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
   const [past, undoStack] = useState<Snapshot[]>([]),
     [future, redoStack] = useState<Snapshot[]>([])
   const [saved, status] = useState(true)
+  const [edge, protect] = useState('')
   const [lab, setLab] = useState(false)
   const [compare, show] = useState(false)
   const [tick, setTick] = useState(saleEnd),
@@ -101,6 +103,16 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
     if (tick >= saleEnd) setTick(0)
     play(true)
   }
+  if (edge)
+    return (
+      <RecoveryLab
+        g={g}
+        load={project.load}
+        initial={edge}
+        back="design"
+        exit={() => protect('')}
+      />
+    )
   if (lab) return <FailureLab graph={g} load={project.load} exit={() => setLab(false)} />
   return (
     <main
@@ -217,6 +229,15 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
           <Diagram
             key={index}
             {...{ g, playing, issues, tick }}
+            protect={
+              issues.length
+                ? undefined
+                : (e) => {
+                    play(false)
+                    protect(e)
+                    window.scrollTo(0, 0)
+                  }
+            }
             change={replace}
             frame={run ? frameAt(run, tick) : undefined}
             trace={run?.requests[trace - 1]}
