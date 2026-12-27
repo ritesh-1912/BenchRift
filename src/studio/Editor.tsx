@@ -29,6 +29,7 @@ import { save, download } from './projects'
 import { maxGraphs, problems, type Project, type Graph } from './graph'
 import { simulate, saleEnd, frameAt } from './engine'
 
+const TraceLab = lazy(() => import('./TraceLab'))
 const SagaLab = lazy(() => import('./SagaLab'))
 
 type Snapshot = { project: Project; index: number }
@@ -39,6 +40,7 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
   const [past, undoStack] = useState<Snapshot[]>([]),
     [future, redoStack] = useState<Snapshot[]>([])
   const [saved, status] = useState(true)
+  const [monitor, observe] = useState('')
   const [workflow, saga] = useState('')
   const [queue, broker] = useState('')
   const [database, cluster] = useState('')
@@ -116,6 +118,14 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
     if (tick >= saleEnd) setTick(0)
     play(true)
   }
+  if (monitor)
+    return (
+      <TraceLab
+        design={{ g, load: project.load, target: monitor }}
+        save={replace}
+        exit={() => observe('')}
+      />
+    )
   if (workflow) {
     const node = g.parts.find((n) => n.id === workflow)!
     return (
@@ -309,6 +319,15 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
           <Diagram
             key={index}
             {...{ g, playing, issues, tick }}
+            observe={
+              issues.length
+                ? undefined
+                : (id) => {
+                    play(false)
+                    observe(id)
+                    window.scrollTo(0, 0)
+                  }
+            }
             saga={(id) => {
               play(false)
               saga(id)

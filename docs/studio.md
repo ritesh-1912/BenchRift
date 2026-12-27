@@ -43,6 +43,10 @@ Select a **Message queue** and open **Event Lab**. Try a crash, inspect waiting 
 
 Select an API server or worker and open **Saga Lab**. Choose how services coordinate, change the service order and enable corrections under **Edit workflow**. Use **Apply from start** to compare the new workflow with A. **Save workflow to design** stores the plan, experiment and seed on this component. The graph’s normal traffic simulation stays independent. [The Phantom Refund](phantom-refund.md) shows how to repair a missing credit safely.
 
+## Instrument your design
+
+Select any component in a connected design and open **Trace Lab**. Change which components record metrics, logs and spans. Try a fault on a processing component in B and compare boosted recovery in C. **Save monitoring to design** stores component settings with the project. The board has a separate local save. [The Invisible Bottleneck](invisible-bottleneck.md) explains span timing, sampling and the five guided challenges.
+
 ## Draw your own route
 
 Choose **Blank project**. Add **Client**, **API server** and **Response**. Drag a line from each right-hand output dot to the next input. On a phone, tap a component in the scrolling library to place it, select the sending component in the inspector and choose **Connect to…**. Use **Zoom to selected component** to read a small card and **Fit design** to see the whole route again.

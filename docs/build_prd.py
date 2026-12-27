@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.9")
+c.setTitle("Benchrift | Product requirements | Phase 3.10")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.9", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.10", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-039    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0310    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -208,14 +208,18 @@ def picture(file, caption, height=166):
         "last-pair.png": 0.24,
         "missing-order.png": 0.349,
         "phantom-refund.png": 0.358,
+        "invisible-bottleneck.png": 780 / h,
         "retry-storm.png": 0.598,
     }[file]
     c.saveState()
     p = c.beginPath()
     p.roundRect(M, H - y - height, U, height, 8)
     c.clipPath(p, stroke=0)
-    # The Saga comparison uses the service map alone, excluding the plan editor.
-    left, span = (64, 934) if file == "phantom-refund.png" else (0, w)
+    # Exclude the side controls when enlarging the map or waterfall.
+    left, span = {
+        "phantom-refund.png": (64, 934),
+        "invisible-bottleneck.png": (64, 942),
+    }.get(file, (0, w))
     scale = U / span
     c.drawImage(
         img, M - left * scale, H - y - (1 - off) * scale * h, scale * w, scale * h
@@ -241,7 +245,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Choose a search strategy, measure local lookups, then test an architecture for speed, resilience, cost, inventory, delivery and transaction recovery.",
+    "Choose a search strategy, measure local lookups, then test an architecture for speed, resilience, cost, inventory, delivery, recovery and observability.",
     M,
     247,
     U - 36,
@@ -264,41 +268,33 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Protected Saga. Each bar ends when the service records its result.
-for i, (key, at, action) in enumerate(
+# BR-1042. Bars share an 8-second scale.
+for i, (key, at, tint) in enumerate(
     [
-        ("Payment", 300, "Paid"),
-        ("Inventory", 500, "Sold out"),
-        ("Refund", 2500, "Credited"),
+        ("Checkout A", 8000, "#B6A1FF"),
+        ("Pool wait", 7500, "#FFAF88"),
+        ("Checkout B", 900, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 85
-    width = round((U - 85) * at / 2500)
+    width = round((U - 85) * at / 8000)
     rect(x, yy, U - 85, 16, "#292C46", 3)
-    rect(x, yy, width, 16, "#B6A1FF" if i < 2 else "#53D6B5", 3)
-    label(x + 6, yy + 3, action, 8, INK, "B")
-    label(
-        x + width + 6 if i < 2 else x + width - 46,
-        yy + 3,
-        f"{at} ms",
-        8,
-        WHITE if i < 2 else INK,
-        "B",
-    )
+    rect(x, yy, width, 16, tint, 3)
+    label(x + 6, yy + 3, f"{at:,} ms", 8, INK, "B")
 label(
     M,
     580,
-    "The Phantom Refund   /   One credit returns INR 4,999 after the refund service restarts.",
+    "The Invisible Bottleneck   /   Releasing the connection before upload saves 7,100 ms.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-039  /  v1.5"),
-        ("Scope", "Phases 1 through 3.9"),
+        ("Document", "BR-PRD-0310  /  v1.6"),
+        ("Scope", "Phases 1 through 3.10"),
         ("Status", "For review"),
         ("Revision", "27 December 2026"),
     ]
@@ -323,7 +319,7 @@ body(
     "Keep the learning path free and browser-based. Connect a familiar price lookup to a real local measurement, then to an editable architecture and guided outage. A user should leave with an explanation they can reproduce."
 )
 body(
-    "Phase 3.9 adds Saga Lab. Can a learner find a missing refund and explain when a retry pays twice? See pages 20 and 21. Public hosting remains a separate decision."
+    "Phase 3.10 adds Trace Lab. Can learners explain an eight-second checkout and verify their fix? See pages 22 and 23. Public hosting remains a separate decision."
 )
 table(
     ["Responsibility", "Review expectation"],
@@ -338,7 +334,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.5 adds Saga criteria. No approval or user study is assumed. Refresh after each change to a model or release gate.",
+            "Revision 1.6 adds trace criteria. No approval or user study is assumed. Refresh after each change to a model or release gate.",
         ),
     ],
     [27, 73],
@@ -355,15 +351,16 @@ for a, b, dest in [
     ("Consistency Lab and The Last Pair", "16 - 17", 16),
     ("Event Lab and The Missing Order", "18 - 19", 18),
     ("Saga Lab and The Phantom Refund", "20 - 21", 20),
-    ("Data, quality and operating constraints", "22 - 23", 22),
-    ("Success criteria and release plan", "24 - 25", 24),
-    ("Roadmap, risks and open decisions", "26", 26),
+    ("Trace Lab and The Invisible Bottleneck", "22 - 23", 22),
+    ("Data, quality and operating constraints", "24 - 25", 24),
+    ("Success criteria and release plan", "26 - 27", 26),
+    ("Roadmap, risks and open decisions", "28", 28),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
-    link(M, y - 3, U, 20, dest)
-    rect(M, y + 17, U, 0.6, LINE)
-    y += 20
+    link(M, y - 3, U, 19, dest)
+    rect(M, y + 16, U, 0.6, LINE)
+    y += 19
 end("Project vision", "vision.md")
 
 page(
@@ -412,7 +409,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 26 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 28 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -1198,7 +1195,103 @@ note(
 end("Saga model tests", "../tests/saga.test.mjs")
 
 page(
-    "21   /   Technical contract",
+    "21   /   Phase 3.10     •     Observability and root cause analysis",
+    "Trace Lab",
+    "Investigate a slow request using only the evidence the selected instruments can collect. Explain where the time went and test a repair with the same arrivals.",
+)
+req(
+    [
+        (
+            "TR-01",
+            "Follow one request through the service map and waterfall.",
+            "Select a request, pause, seek, zoom and expand Inventory. Highlight the critical path. Measure uncovered time using the union of child intervals so parallel work counts once.",
+        ),
+        (
+            "TR-02",
+            "Correlate resource ownership, logs and metrics.",
+            "Show active connections and waiting requests. Filter logs by ID, severity, service, time and text. Jump to the matching span. Synchronize charts, playhead and service state.",
+        ),
+        (
+            "TR-03",
+            "Choose which signals to collect and compare sampling costs.",
+            "Offer full, head, random, tail, error-only and slow-only policies. Report retained traces, slow cases, storage and credits. Instrumentation changes must preserve execution times.",
+        ),
+        (
+            "TR-04",
+            "Test a hypothesis with or without hints.",
+            "Pin observed spans, owners or logs. Require the complete supported diagnosis and a verified repair. Preserve up to 24 pins, selected causes and notes locally on explicit save.",
+        ),
+        (
+            "TR-05",
+            "Compare alternatives and export a postmortem.",
+            "Retain A while testing B and C from the start. Use a shared time scale for the selected request. Include impact, evidence, action, outcome, cost and prevention in printable and JSON reports.",
+        ),
+        (
+            "TR-06",
+            "Monitor a connected Studio project.",
+            "Save per-component metrics, tracing, logs, context and sampling. Use actual routes and 100 ms ticks. Inject bounded failures. Compare ordinary and boosted recovery without changing the design.",
+        ),
+    ]
+)
+note(
+    "Operating boundary",
+    "Run up to 5,000 synthetic checkouts locally. Each recorded span costs 240 modeled bytes. Logs add 160 bytes per retained trace. Round up to one credit per 20,000 bytes. Metrics, ownership and worker visibility add 3, 4 and 3 credits respectively. No telemetry leaves the browser.",
+)
+end("Trace Lab walkthrough", "invisible-bottleneck.md")
+
+page(
+    "22   /   Reference experiment     •     Phase 3.10",
+    "The Invisible Bottleneck",
+    "Health checks pass. BR-1042 takes eight seconds. Ten export workers finish reading at 2,100 ms but retain their database connections until uploads finish at 9,600 ms.",
+)
+picture(
+    "invisible-bottleneck.png",
+    "BR-1042 starts at 2,000 ms. The waterfall uses request time. The long striped bar shows a 7,500 ms wait.",
+    143,
+)
+body(
+    "Payment takes 600 ms in parallel with Inventory. In A, Inventory takes 7,700 ms including a 200 ms query. In B, release connections before uploading. Payment now sets the pace. Add 100 ms at the gateway and 200 ms at confirmation for a 900 ms checkout."
+)
+table(
+    ["Experiment", "Evidence in A", "Verification"],
+    [
+        (
+            "Invisible Bottleneck",
+            "198 of 240 take at least one second.",
+            "B has no slow requests. Keep ten slots and finish the export at 9,600 ms.",
+        ),
+        (
+            "The Slowest 1%",
+            "P99 is 900 ms. Ten of 1,000 take 5,900 ms.",
+            "Pin the pricing call. Cache the lookup and confirm a 900 ms maximum.",
+        ),
+        (
+            "The Missing Span",
+            "4,200 ms hidden inside Inventory.",
+            "Restore parent context, then fix pricing. The 5 s request falls to 900 ms.",
+        ),
+        (
+            "The Butterfly Effect",
+            "Repeated scans drive P95 to 8,986 ms.",
+            "Index the stock scan. Confirm no retries and P95 of 980 ms.",
+        ),
+        (
+            "Black Friday: Blindspot",
+            "5,000 arrivals. Full signals cost 485 credits.",
+            "At 15% head sampling retain all three clues for 82 credits. The repaired run uses 71 credits and P99 is 220 ms.",
+        ),
+    ],
+    [29, 29, 42],
+    size=8.7,
+)
+note(
+    "Expert acceptance",
+    "Diagnose all three causes. Finish the export, remove slow pricing and retries, keep errors below 1%, P95 below 500 ms and P99 below 1 s. Use at most 100 monitoring credits per run.",
+)
+end("Trace model tests", "../tests/tracing.test.mjs")
+
+page(
+    "23   /   Technical contract",
     "Data and execution boundaries",
     "Each surface owns a different kind of evidence. A link, a project and a report have different lifetimes and should stay distinguishable.",
 )
@@ -1227,7 +1320,7 @@ table(
         (
             "Studio project",
             "Local version 1 design with JSON import and export.",
-            "Store scaling, cluster, broker and Saga settings. Validate imports and retain version 1 compatibility.",
+            "Save scaling, cluster, broker, Saga and monitoring settings. Validate version 1 imports.",
         ),
         (
             "Incident report",
@@ -1239,7 +1332,7 @@ table(
 )
 head("Simulation invariants")
 body(
-    "Consistency, Event and Saga Labs process timed events in milliseconds. Earlier replays use 100 ms steps. Keep outcomes reproducible, independent of node position, with stable shopper IDs."
+    "Consistency, Event, Saga and guided Trace Labs use milliseconds. Earlier replays use 100 ms ticks. Keep outcomes reproducible, independent of node position, with stable shopper IDs."
 )
 body(
     "An intervention changes future decisions. Existing work and running timers retain their history. Resolve simultaneous tests as a batch. Ignore stale observations when deciding whether a newly opened circuit may close."
@@ -1251,7 +1344,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "22   /   Nonfunctional requirements",
+    "24   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -1271,7 +1364,7 @@ table(
         (
             "NFR-03",
             "Bound incident execution.",
-            "Cap retries at 1,000, recovery and routing at 2,000, scaling at 2,480, and consistency, events and Sagas at 500 each.",
+            "Up to 5,000 traces, 2,480 scaling arrivals, 2,000 for routing or recovery, 1,000 for retries and 500 in other labs.",
         ),
         (
             "NFR-04",
@@ -1307,7 +1400,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "23   /   Product validation",
+    "25   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -1357,7 +1450,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "24   /   Delivery",
+    "26   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -1398,7 +1491,7 @@ body(
 body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
-body("04   Verify queue repairs, saved policies, missing credits and excess refunds.")
+body("04   Verify queues, refunds, saved monitors, BR-1042 latency and trace exports.")
 note(
     "Rollback and support",
     "If published assets fail, restore the prior build as a unit. Preserve version 1 project compatibility. Ask for a minimal synthetic design, browser version, steps and expected result. Do not request sensitive production data.",
@@ -1406,7 +1499,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "25   /   Roadmap and governance",
+    "27   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -1432,7 +1525,7 @@ body(
     "Misleading precision. Keep models visibly labeled and retain verified fixtures. Decide whether each future scenario needs a calibration exercise or only a qualitative lesson."
 )
 body(
-    "Correctness. A closed stock count can hide invalid receipts. Always compare the order log with the initial inventory. Check unique shipments and compare refund receipts with posted credits."
+    "Correctness. A closed stock count can hide invalid receipts. Always compare the order log with the initial inventory. Recheck refunds against credits. Look for rare slow traces even when P99 is low."
 )
 body(
     "Interaction complexity. Test whether users can distinguish the current policy from a pending change. Test whether learners can distinguish starting from ready, and explain the 34.4 extra credits spent to serve 588 more shoppers."
@@ -1442,8 +1535,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.5 adds Phase 3.9 and supersedes the Phase 3.8 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.6 adds Phase 3.10 and supersedes the Phase 3.9 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 26
+assert n == 28
 c.save()

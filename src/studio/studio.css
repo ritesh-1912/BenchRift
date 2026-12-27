@@ -968,3 +968,19 @@
 .sg-launch .fl-symbol {
   background: var(--tint);
 }
+.rs-lessons .tr-launch {
+  grid-column: 1/-1;
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--blue) 12%, var(--panel)),
+    var(--panel) 60%,
+    var(--tint)
+  );
+}
+.tr-launch small,
+.tr-launch .fl-symbol {
+  color: var(--blue);
+}
+.tr-launch .fl-symbol {
+  background: color-mix(in srgb, var(--blue) 12%, var(--panel));
+}

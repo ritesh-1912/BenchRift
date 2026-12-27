@@ -1,3 +1,4 @@
+import { checkTracing } from './tracing.mjs'
 import { checkSaga } from './saga.mjs'
 import { checkMessaging } from './messaging.mjs'
 import { checkConsistency } from './consistency.mjs'
@@ -220,6 +221,7 @@ try {
   await checkConsistency(page, switchTheme)
   await checkMessaging(page, switchTheme)
   await checkSaga(page, switchTheme)
+  await checkTracing(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

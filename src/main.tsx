@@ -395,6 +395,12 @@ function App() {
                   run reconciliation. Try a protected replay. Open Saga Lab on an API server or
                   worker to save your workflow.
                 </p>
+                <h3>Investigate a slow request</h3>
+                <p>
+                  Open The Invisible Bottleneck. Follow BR-1042, enable spans in the lens and
+                  inspect the connections. Pin the evidence you find, test a cause and compare a
+                  repair. Select a component in a connected Studio design to open Trace Lab.
+                </p>
                 <h3>Keep a copy</h3>
                 <p>
                   Studio saves projects in this browser. Export a JSON file to move a project to

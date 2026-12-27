@@ -1,3 +1,4 @@
+import { validMonitor, type Monitor } from './instrument.ts'
 import { validSaga, type Setup } from './saga.ts'
 import { validBroker, type Broker } from './messaging.ts'
 import { validCluster, type Cluster } from './consistency.ts'
@@ -25,6 +26,7 @@ export type Part = {
   hits: number
   buffer: number
   outage: boolean
+  monitor?: Monitor
   saga?: Setup
   broker?: Broker
   cluster?: Cluster
@@ -174,6 +176,7 @@ export function parseProject(json: string): Project {
         !integer(n.hits, 0, 100) ||
         !integer(n.buffer, 1, 500) ||
         typeof n.outage !== 'boolean' ||
+        (n.monitor !== undefined && !validMonitor(n.monitor)) ||
         (n.saga !== undefined && (!['api', 'worker'].includes(n.kind) || !validSaga(n.saga))) ||
         (n.broker !== undefined && (n.kind !== 'queue' || !validBroker(n.broker))) ||
         (n.cluster !== undefined && (n.kind !== 'db' || !validCluster(n.cluster))) ||

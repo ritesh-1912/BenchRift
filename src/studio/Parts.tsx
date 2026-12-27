@@ -1,5 +1,6 @@
 import { useState, useEffect, type CSSProperties } from 'react'
 import {
+  Activity,
   Workflow,
   Monitor,
   Server,
@@ -282,6 +283,7 @@ export function Range({
   )
 }
 type InspectorProps = {
+  observe?: (id: string) => void
   saga?: (id: string) => void
   broker?: (id: string) => void
   cluster?: (id: string) => void
@@ -298,6 +300,7 @@ type InspectorProps = {
   insert: (k: Kind, w: Wire) => void
 }
 export function Inspector({
+  observe,
   saga,
   broker,
   cluster,
@@ -389,6 +392,17 @@ export function Inspector({
             />
           </div>
           <p>{hints[n.kind]}</p>
+          {observe && (
+            <>
+              <button className="btn" onClick={() => observe(selected)}>
+                <Activity />
+                Trace Lab
+              </button>
+              {n.monitor && (
+                <small>Trace sampling · {n.monitor.traces ? n.monitor.rate : 0}%</small>
+              )}
+            </>
+          )}
           {saga && ['worker', 'api'].includes(n.kind) && (
             <>
               <button className="btn" onClick={() => saga(selected)}>

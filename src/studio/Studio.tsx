@@ -34,6 +34,7 @@ import '@xyflow/react/dist/style.css'
 import './studio.css'
 import './storm.css'
 
+const TraceLab = lazy(() => import('./TraceLab'))
 const SagaLab = lazy(() => import('./SagaLab'))
 
 function Preview({ type }: { type: Template }) {
@@ -82,6 +83,14 @@ export default function Studio({ id }: { id?: string }) {
     save(id, project)
     location.hash = 'studio/' + id
   }
+  if (id === 'invisible-bottleneck')
+    return (
+      <TraceLab
+        exit={() => {
+          location.hash = 'studio'
+        }}
+      />
+    )
   if (id === 'phantom-refund')
     return (
       <SagaLab
@@ -216,6 +225,21 @@ export default function Studio({ id }: { id?: string }) {
         ))}
       </div>
       <div className="rs-lessons">
+        <a className="fl-launch tr-launch" href="#studio/invisible-bottleneck">
+          <span className="fl-symbol">
+            <Activity />
+          </span>
+          <span>
+            <small>Trace Lab · Observability</small>
+            <strong>The Invisible Bottleneck</strong>
+            <span>
+              Every health check passes. Follow an eight-second checkout and find the missing time.
+            </span>
+          </span>
+          <b>
+            Start investigation <ArrowUpRight />
+          </b>
+        </a>
         <a className="fl-launch sg-launch" href="#studio/phantom-refund">
           <span className="fl-symbol">
             <Workflow />
