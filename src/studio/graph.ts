@@ -1,3 +1,4 @@
+import { validPolicy, type Policy } from './admission.ts'
 import { validMonitor, type Monitor } from './instrument.ts'
 import { validSaga, type Setup } from './saga.ts'
 import { validBroker, type Broker } from './messaging.ts'
@@ -13,6 +14,8 @@ export const names = {
   queue: 'Message queue',
   worker: 'Worker',
   reply: 'Response',
+  gateway: 'API gateway',
+  limiter: 'Rate limiter',
 }
 export type Kind = keyof typeof names
 export const kinds = Object.keys(names) as Kind[]
@@ -26,13 +29,14 @@ export type Part = {
   hits: number
   buffer: number
   outage: boolean
+  protection?: Policy
   monitor?: Monitor
   saga?: Setup
   broker?: Broker
   cluster?: Cluster
   scaling?: Group
 }
-export type Port = 'out' | 'hit' | 'miss'
+export type Port = 'out' | 'catalog' | 'checkout' | 'hit' | 'miss'
 export type Wire = { from: string; to: string; port: Port }
 export type Graph = { name: string; parts: Part[]; wires: Wire[] }
 export const traffic = {
@@ -67,7 +71,13 @@ export function wire(a: Part, b: Part, port: Port = 'out'): Wire {
   return { from: a.id, to: b.id, port }
 }
 export function ports(k: Kind): Port[] {
-  return k === 'reply' ? [] : k === 'cache' ? ['hit', 'miss'] : ['out']
+  return k === 'gateway'
+    ? ['catalog', 'checkout']
+    : k === 'reply'
+      ? []
+      : k === 'cache'
+        ? ['hit', 'miss']
+        : ['out']
 }
 
 export function connectionError(g: Graph, w: Wire) {
@@ -123,7 +133,11 @@ export function insert(g: Graph, w: Wire, n: Part): Graph {
   const a = g.parts.find((p) => p.id === w.from)!,
     b = g.parts.find((p) => p.id === w.to)!
   const next = { ...g, parts: [...g.parts, n], wires: g.wires.filter((e) => e !== w) }
-  const links = [wire(a, n, w.port), wire(n, b, n.kind === 'cache' ? 'miss' : 'out')]
+  const links = [
+    wire(a, n, w.port),
+    wire(n, b, n.kind === 'gateway' ? 'catalog' : n.kind === 'cache' ? 'miss' : 'out'),
+  ]
+  if (n.kind === 'gateway') links.push(wire(n, b, 'checkout'))
   const reply = g.parts.find((p) => p.kind === 'reply')
   if (n.kind === 'cache' && reply) links.push(wire(n, reply, 'hit'))
   for (const l of links) {
@@ -176,6 +190,8 @@ export function parseProject(json: string): Project {
         !integer(n.hits, 0, 100) ||
         !integer(n.buffer, 1, 500) ||
         typeof n.outage !== 'boolean' ||
+        (n.protection !== undefined &&
+          (!['gateway', 'limiter'].includes(n.kind) || !validPolicy(n.protection))) ||
         (n.monitor !== undefined && !validMonitor(n.monitor)) ||
         (n.saga !== undefined && (!['api', 'worker'].includes(n.kind) || !validSaga(n.saga))) ||
         (n.broker !== undefined && (n.kind !== 'queue' || !validBroker(n.broker))) ||

@@ -47,6 +47,10 @@ Select an API server or worker and open **Saga Lab**. Choose how services coordi
 
 Select any component in a connected design and open **Trace Lab**. Change which components record metrics, logs and spans. Try a fault on a processing component in B and compare boosted recovery in C. **Save monitoring to design** stores component settings with the project. The board has a separate local save. [The Invisible Bottleneck](invisible-bottleneck.md) explains span timing, sampling and the five guided challenges.
 
+## Protect the entrance
+
+Insert an **API gateway** on the link from Shoppers to Search API. Both outputs initially connect to Search API. You can reconnect one to a separate server or add a **Rate limiter** to a single route. Open **Traffic Lab** on either component to compare policies using the traffic arriving there. **Save policy to design** keeps your draft and returns to Studio. [The Uninvited Traffic](uninvited-traffic.md) explains which rules carry into the full graph.
+
 ## Draw your own route
 
 Choose **Blank project**. Add **Client**, **API server** and **Response**. Drag a line from each right-hand output dot to the next input. On a phone, tap a component in the scrolling library to place it, select the sending component in the inspector and choose **Connect to…**. Use **Zoom to selected component** to read a small card and **Fit design** to see the whole route again.
@@ -62,6 +66,8 @@ Drag a **Database** onto the line from API server to Response. Studio makes room
 | Load balancer | Takes turns sending requests to at least two servers, workers or databases. Try **Split traffic**. |
 | Message queue | Holds work temporarily. Arrivals beyond its limit are dropped before processing. Try **Order processing**. |
 | Worker | Processes jobs in arrival order. |
+| API gateway | Routes catalog and checkout calls through separate outputs. |
+| Rate limiter | Paces or refuses calls according to a saved admission policy. |
 | Response | Counts successful completions. |
 
 Use **Undo** and **Redo** while editing. Select a line to disconnect it, or select a component to remove it along with its lines. You can also rename the project at the top of the editor.

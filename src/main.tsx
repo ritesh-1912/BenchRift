@@ -401,6 +401,13 @@ function App() {
                   inspect the connections. Pin the evidence you find, test a cause and compare a
                   repair. Select a component in a connected Studio design to open Trace Lab.
                 </p>
+                <h3>Protect checkout</h3>
+                <p>
+                  Open The Uninvited Traffic in Studio. Compare a shared cap with a limit for each
+                  client. Inspect the same shopper in both runs, then slow admissions when the
+                  database backs up. In your own design, insert an API gateway or rate limiter to
+                  open Traffic Lab.
+                </p>
                 <h3>Keep a copy</h3>
                 <p>
                   Studio saves projects in this browser. Export a JSON file to move a project to

@@ -1,4 +1,5 @@
 import type { Router } from './routing.ts'
+import { isOrder } from './admission.ts'
 import { Breaker, type Protection, type Decision } from './breaker.ts'
 import { arrivals, ordered, type Run, type Stats, type Trace } from './engine.ts'
 import { problems, processing, wireId, type Graph, type Load } from './graph.ts'
@@ -347,7 +348,10 @@ export function storm(
           } else wasted++
           continue
         }
-        let next = out[0]
+        let next =
+          n.kind === 'gateway'
+            ? out.find((w) => w.port === (isOrder(a.id) ? 'checkout' : 'catalog'))!
+            : out[0]
         if (n.kind === 'balance')
           next = (typeof routed === 'object' ? routed : undefined) ?? out[(s.sent - 1) % out.length]
         if (n.kind === 'cache') {

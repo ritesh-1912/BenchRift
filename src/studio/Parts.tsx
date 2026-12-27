@@ -1,6 +1,7 @@
 import { useState, useEffect, type CSSProperties } from 'react'
 import {
   Activity,
+  Gauge,
   Workflow,
   Monitor,
   Server,
@@ -36,6 +37,8 @@ import {
 import type { Stats } from './engine'
 
 const icons = {
+  gateway: ShieldCheck,
+  limiter: Gauge,
   client: Monitor,
   api: Server,
   cache: Layers3,
@@ -46,6 +49,8 @@ const icons = {
   reply: Send,
 }
 const colors = {
+  gateway: 'purple',
+  limiter: 'scan',
   client: 'blue',
   api: 'purple',
   cache: 'cache',
@@ -56,6 +61,8 @@ const colors = {
   reply: 'cache',
 }
 const hints = {
+  gateway: 'Route catalog and checkout calls separately. Use Traffic Lab to configure protection.',
+  limiter: 'Check request allowances before sending work onward. Open Traffic Lab to set a rule.',
   client: 'Starts each request in the traffic pattern.',
   api: 'Handles requests before passing them on.',
   cache: 'A hit returns a saved price. A miss needs a fresh lookup.',
@@ -143,7 +150,11 @@ export function Block({
                 ? 'Traffic source'
                 : n.kind === 'reply'
                   ? 'Completed'
-                  : 'Round robin'))
+                  : n.kind === 'balance'
+                    ? 'Round robin'
+                    : n.protection?.enabled
+                      ? n.protection.global + ' / sec'
+                      : 'Open'))
   return (
     <div
       className={
@@ -208,10 +219,10 @@ export function Block({
           key={p}
           type="source"
           id={p}
-          position={p === 'miss' ? Position.Bottom : Position.Right}
+          position={p === 'miss' || p === 'checkout' ? Position.Bottom : Position.Right}
           title={p}
         >
-          {cache && <span>{p}</span>}
+          {(cache || n.kind === 'gateway') && <span>{p}</span>}
         </Handle>
       ))}
     </div>
@@ -283,6 +294,7 @@ export function Range({
   )
 }
 type InspectorProps = {
+  trafficLab?: (id: string) => void
   observe?: (id: string) => void
   saga?: (id: string) => void
   broker?: (id: string) => void
@@ -300,6 +312,7 @@ type InspectorProps = {
   insert: (k: Kind, w: Wire) => void
 }
 export function Inspector({
+  trafficLab,
   observe,
   saga,
   broker,
@@ -392,6 +405,28 @@ export function Inspector({
             />
           </div>
           <p>{hints[n.kind]}</p>
+          {trafficLab && ['gateway', 'limiter'].includes(n.kind) && (
+            <>
+              <button className="btn" onClick={() => trafficLab(selected)}>
+                <Gauge />
+                Traffic Lab
+              </button>
+              <small>
+                {n.protection?.enabled ? 'Cap · ' + n.protection.global + '/s' : 'Open gateway'}
+              </small>
+            </>
+          )}
+          {(n.kind === 'gateway' || n.kind === 'limiter') && (
+            <Range
+              label="Lab service capacity"
+              unit="/s"
+              min={10}
+              max={500}
+              step={10}
+              value={n.rate}
+              change={(rate) => edit({ ...n, rate })}
+            />
+          )}
           {observe && (
             <>
               <button className="btn" onClick={() => observe(selected)}>

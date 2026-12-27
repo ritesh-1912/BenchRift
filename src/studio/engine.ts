@@ -1,3 +1,4 @@
+import { StudioGate, isOrder } from './admission.ts'
 import { problems, processing, wireId, type Load, type Graph, type Part } from './graph.ts'
 
 export const saleEnd = 10
@@ -89,6 +90,11 @@ export function simulate(g: Graph, load: Load, incident?: Incident): Run {
       throw Error('Choose a valid incident and time range.')
   }
   const nodes = ordered(g)
+  const gates = new Map(
+    nodes
+      .filter((n) => n.kind === 'gateway' || n.kind === 'limiter')
+      .map((n) => [n.id, new StudioGate(n.protection)]),
+  )
   const outputs = new Map(nodes.map((n) => [n.id, g.wires.filter((w) => w.from === n.id)]))
   const timeline = arrivals(load)
   const frames: Frame[] = [],
@@ -165,7 +171,22 @@ export function simulate(g: Graph, load: Load, incident?: Incident): Run {
         slots = Math.floor((elapsed * slots) / 2) - Math.floor(((elapsed - 1) * slots) / 2)
       }
       if (target && incident.boost && tick > stop && processing(n.kind)) slots *= 2
-      for (const id of s.waiting.splice(0, slots)) {
+      const gate = gates.get(n.id)
+      const batch = s.waiting.splice(0, slots)
+      const decisions = gate?.decide(
+        batch,
+        tick - 1,
+        outs.reduce((max, w) => Math.max(max, stats[w.to].waiting.length), 0),
+      )
+      if (decisions) {
+        s.waiting.push(...decisions.wait)
+        for (const id of decisions.drop) {
+          requests[id - 1].dropped = tick
+          dropped++
+          s.dropped++
+        }
+      }
+      for (const id of decisions?.send ?? batch) {
         const req = requests[id - 1],
           visit = req.visits.at(-1)!
         visit.exit = tick
@@ -176,6 +197,8 @@ export function simulate(g: Graph, load: Load, incident?: Incident): Run {
           continue
         }
         let out = outs[0]
+        if (n.kind === 'gateway')
+          out = outs.find((w) => w.port === (isOrder(id) ? 'checkout' : 'catalog'))!
         if (n.kind === 'balance') out = outs[(s.sent - 1) % outs.length]
         if (n.kind === 'cache') {
           const hit =

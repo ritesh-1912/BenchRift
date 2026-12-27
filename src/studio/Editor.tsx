@@ -29,6 +29,7 @@ import { save, download } from './projects'
 import { maxGraphs, problems, type Project, type Graph } from './graph'
 import { simulate, saleEnd, frameAt } from './engine'
 
+const TrafficLab = lazy(() => import('./TrafficLab'))
 const TraceLab = lazy(() => import('./TraceLab'))
 const SagaLab = lazy(() => import('./SagaLab'))
 
@@ -40,6 +41,7 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
   const [past, undoStack] = useState<Snapshot[]>([]),
     [future, redoStack] = useState<Snapshot[]>([])
   const [saved, status] = useState(true)
+  const [entrance, inspectTraffic] = useState('')
   const [monitor, observe] = useState('')
   const [workflow, saga] = useState('')
   const [queue, broker] = useState('')
@@ -118,6 +120,20 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
     if (tick >= saleEnd) setTick(0)
     play(true)
   }
+  if (entrance)
+    return (
+      <TrafficLab
+        design={{ g, target: entrance, load: project.load }}
+        save={(protection) => {
+          inspectTraffic('')
+          replace({
+            ...g,
+            parts: g.parts.map((n) => (n.id === entrance ? { ...n, protection } : n)),
+          })
+        }}
+        exit={() => inspectTraffic('')}
+      />
+    )
   if (monitor)
     return (
       <TraceLab
@@ -319,6 +335,15 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
           <Diagram
             key={index}
             {...{ g, playing, issues, tick }}
+            trafficLab={
+              issues.length
+                ? undefined
+                : (id) => {
+                    play(false)
+                    inspectTraffic(id)
+                    window.scrollTo(0, 0)
+                  }
+            }
             observe={
               issues.length
                 ? undefined

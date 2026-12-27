@@ -1,3 +1,4 @@
+import { checkTraffic } from './traffic.mjs'
 import { checkTracing } from './tracing.mjs'
 import { checkSaga } from './saga.mjs'
 import { checkMessaging } from './messaging.mjs'
@@ -222,6 +223,7 @@ try {
   await checkMessaging(page, switchTheme)
   await checkSaga(page, switchTheme)
   await checkTracing(page, switchTheme)
+  await checkTraffic(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

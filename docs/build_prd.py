@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.10")
+c.setTitle("Benchrift | Product requirements | Phase 3.11")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.10", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.11", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0310    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0311    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -208,6 +208,7 @@ def picture(file, caption, height=166):
         "last-pair.png": 0.24,
         "missing-order.png": 0.349,
         "phantom-refund.png": 0.358,
+        "uninvited-traffic.png": 352 / h,
         "invisible-bottleneck.png": 780 / h,
         "retry-storm.png": 0.598,
     }[file]
@@ -218,6 +219,7 @@ def picture(file, caption, height=166):
     # Exclude the side controls when enlarging the map or waterfall.
     left, span = {
         "phantom-refund.png": (64, 934),
+        "uninvited-traffic.png": (64, 942),
         "invisible-bottleneck.png": (64, 942),
     }.get(file, (0, w))
     scale = U / span
@@ -245,7 +247,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Choose a search strategy, measure local lookups, then test an architecture for speed, resilience, cost, inventory, delivery, recovery and observability.",
+    "Choose a search strategy, measure local lookups, then test an architecture for speed, resilience, cost, inventory, delivery, observability and traffic control.",
     M,
     247,
     U - 36,
@@ -268,35 +270,35 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# BR-1042. Bars share an 8-second scale.
+# Share of checkouts on time, matched on the same original arrivals.
 for i, (key, at, tint) in enumerate(
     [
-        ("Checkout A", 8000, "#B6A1FF"),
-        ("Pool wait", 7500, "#FFAF88"),
-        ("Checkout B", 900, "#53D6B5"),
+        ("A   Open", 6570, "#B6A1FF"),
+        ("B   Global", 16140, "#FFAF88"),
+        ("C   Balanced", 31500, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 85
-    width = round((U - 85) * at / 8000)
+    width = round((U - 85) * at / 31500)
     rect(x, yy, U - 85, 16, "#292C46", 3)
     rect(x, yy, width, 16, tint, 3)
-    label(x + 6, yy + 3, f"{at:,} ms", 8, INK, "B")
+    label(x + 6, yy + 3, f"{at/31500:.2%}", 8, INK, "B")
 label(
     M,
     580,
-    "The Invisible Bottleneck   /   Releasing the connection before upload saves 7,100 ms.",
+    "The Uninvited Traffic   /   Share of 31,500 checkouts served within 500 ms.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0310  /  v1.6"),
-        ("Scope", "Phases 1 through 3.10"),
+        ("Document", "BR-PRD-0311  /  v1.7"),
+        ("Scope", "Phases 1 through 3.11"),
         ("Status", "For review"),
-        ("Revision", "27 December 2026"),
+        ("Revision", "28 December 2026"),
     ]
 ):
     x = M + (i % 2) * 258
@@ -319,7 +321,7 @@ body(
     "Keep the learning path free and browser-based. Connect a familiar price lookup to a real local measurement, then to an editable architecture and guided outage. A user should leave with an explanation they can reproduce."
 )
 body(
-    "Phase 3.10 adds Trace Lab. Can learners explain an eight-second checkout and verify their fix? See pages 22 and 23. Public hosting remains a separate decision."
+    "Phase 3.11 adds Traffic Lab. Can learners protect checkout with fixed capacity? See pages 24 and 25. Public hosting remains a separate decision."
 )
 table(
     ["Responsibility", "Review expectation"],
@@ -334,7 +336,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.6 adds trace criteria. No approval or user study is assumed. Refresh after each change to a model or release gate.",
+            "Revision 1.7 adds traffic controls. No approval or user study is assumed. Refresh after each change to a model or release gate.",
         ),
     ],
     [27, 73],
@@ -352,15 +354,16 @@ for a, b, dest in [
     ("Event Lab and The Missing Order", "18 - 19", 18),
     ("Saga Lab and The Phantom Refund", "20 - 21", 20),
     ("Trace Lab and The Invisible Bottleneck", "22 - 23", 22),
-    ("Data, quality and operating constraints", "24 - 25", 24),
-    ("Success criteria and release plan", "26 - 27", 26),
-    ("Roadmap, risks and open decisions", "28", 28),
+    ("Traffic Lab and The Uninvited Traffic", "24 - 25", 24),
+    ("Data, quality and operating constraints", "26 - 27", 26),
+    ("Success criteria and release plan", "28 - 29", 28),
+    ("Roadmap, risks and open decisions", "30", 30),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
-    link(M, y - 3, U, 19, dest)
+    link(M, y - 3, U, 18, dest)
     rect(M, y + 16, U, 0.6, LINE)
-    y += 19
+    y += 18
 end("Project vision", "vision.md")
 
 page(
@@ -409,7 +412,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 28 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 30 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -1291,7 +1294,103 @@ note(
 end("Trace model tests", "../tests/tracing.test.mjs")
 
 page(
-    "23   /   Technical contract",
+    "23   /   Phase 3.11     •     Rate limiting and backpressure",
+    "Traffic Lab",
+    "Help learners protect checkout under overload. They should be able to explain why a smaller queue can still leave customers without service.",
+)
+req(
+    [
+        (
+            "TF-01",
+            "Inspect a sale from normal traffic through recovery.",
+            "Pause at 5.1 s. Separate live counts from full-run outcomes. Link the traffic map, chart, step controls and selected request.",
+        ),
+        (
+            "TF-02",
+            "Compare five rate limiting algorithms on identical inputs.",
+            "Show fixed and sliding counters, a sliding log, token bucket and leaky bucket. Display client use, admitted calls and the configured limit.",
+        ),
+        (
+            "TF-03",
+            "Prioritize checkout and respond to slower service.",
+            "Apply shared, client and endpoint limits. Support reserved slots, lending, bounded waits, concurrency caps, feedback and optional work shedding.",
+        ),
+        (
+            "TF-04",
+            "Follow a shopper through refusals and retries.",
+            "Connect the storefront to decision history and Trace Lab spans. Honor configured retry advice, backoff, jitter and budgets. Count each shopper once.",
+        ),
+        (
+            "TF-05",
+            "Compare policies against the same original arrivals.",
+            "Keep A intact. Replace B and C independently. Include the selected journey and evidence in JSON and printable reports. Check all five challenge goals.",
+        ),
+        (
+            "TF-06",
+            "Add protection to a saved Studio design.",
+            "Route checkout and catalog through a gateway or limit one route. Replay local arrivals. Validate policies on JSON import and restore settings on reload.",
+        ),
+    ]
+)
+note(
+    "Operating boundary",
+    "Run synthetic traffic in a browser worker with 100 ms steps. Ten identical lanes share capacity equally in guided incidents. Studio uses one lane at the selected component. The full graph applies admission rules. Timed retries and challenge scoring stay in Traffic Lab.",
+)
+end("Traffic Lab walkthrough", "uninvited-traffic.md")
+
+page(
+    "24   /   Reference experiment     •     Phase 3.11",
+    "The Uninvited Traffic",
+    "At five seconds, demand rises from 2,000 to 46,500 calls per second before retries. Capacity is 5,000/s and briefly falls to 2,000/s from 13 to 14 seconds.",
+)
+picture(
+    "uninvited-traffic.png",
+    "At 5.1 s, 8,300 calls are waiting. The map shows rates per second for this 100 ms step.",
+    139,
+)
+body(
+    "BR-1507 arrives at 5,100 ms. It waits 900 ms and takes 100 ms to serve. A shared cap makes this checkout fast, yet just 51.24% finish on time. Balanced protects all 31,500 checkouts and serves 98.46% of browsing requests."
+)
+table(
+    ["Experiment", "Evidence in A", "Reference result"],
+    [
+        (
+            "Uninvited Traffic",
+            "6,570 on time. Peak line of 50,000.",
+            "Balanced uses 40% reservation and four tokens per second per client. No queue.",
+        ),
+        (
+            "Boundary Burst",
+            "20 calls cross a reset in 100 ms.",
+            "A sliding log caps the rolling second at 10 calls for client 1.",
+        ),
+        (
+            "Never-Ending Queue",
+            "Peak line of 2,500 as service slows.",
+            "Backpressure limits admission for one second. All checkouts finish on time.",
+        ),
+        (
+            "Rejection Storm",
+            "Extra attempts reach 77.13% of arrivals.",
+            "Budget 40 retries per tick with jitter and backoff. Extra attempts fall to 1.44%.",
+        ),
+        (
+            "Black Friday",
+            "735,000 original calls compete for capacity.",
+            "Balanced gives a 100 ms checkout P95, 1% lost shoppers and 2.3 s recovery.",
+        ),
+    ],
+    [29, 29, 42],
+    size=8.7,
+)
+note(
+    "Expert acceptance",
+    "At least 99% of checkouts within 500 ms, at least 95% of browsing served, checkout P95 up to 500 ms, peak queue up to 500, less than 2% lost shoppers and recovery within five seconds.",
+)
+end("Traffic model tests", "../tests/traffic.test.mjs")
+
+page(
+    "25   /   Technical contract",
     "Data and execution boundaries",
     "Each surface owns a different kind of evidence. A link, a project and a report have different lifetimes and should stay distinguishable.",
 )
@@ -1320,7 +1419,7 @@ table(
         (
             "Studio project",
             "Local version 1 design with JSON import and export.",
-            "Save scaling, cluster, broker, Saga and monitoring settings. Validate version 1 imports.",
+            "Save scaling, cluster, broker, Saga, traffic and monitoring rules. Validate imports.",
         ),
         (
             "Incident report",
@@ -1332,7 +1431,7 @@ table(
 )
 head("Simulation invariants")
 body(
-    "Consistency, Event, Saga and guided Trace Labs use milliseconds. Earlier replays use 100 ms ticks. Keep outcomes reproducible, independent of node position, with stable shopper IDs."
+    "Consistency, Event, Saga and guided Trace Labs use milliseconds. Traffic Lab and earlier replays use 100 ms ticks. Keep outcomes reproducible, independent of node position, with stable shopper IDs."
 )
 body(
     "An intervention changes future decisions. Existing work and running timers retain their history. Resolve simultaneous tests as a batch. Ignore stale observations when deciding whether a newly opened circuit may close."
@@ -1344,7 +1443,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "24   /   Nonfunctional requirements",
+    "26   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -1364,7 +1463,7 @@ table(
         (
             "NFR-03",
             "Bound incident execution.",
-            "Up to 5,000 traces, 2,480 scaling arrivals, 2,000 for routing or recovery, 1,000 for retries and 500 in other labs.",
+            "Up to 735,000 Traffic Lab arrivals, 5,000 traces, 2,480 scaling arrivals, 2,000 for routing or recovery and 1,000 for retries.",
         ),
         (
             "NFR-04",
@@ -1400,7 +1499,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "25   /   Product validation",
+    "27   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -1450,7 +1549,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "26   /   Delivery",
+    "28   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -1491,7 +1590,9 @@ body(
 body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
-body("04   Verify queues, refunds, saved monitors, BR-1042 latency and trace exports.")
+body(
+    "04   Verify queues, refunds, traces, BR-1507 timing, saved gateway rules and reports."
+)
 note(
     "Rollback and support",
     "If published assets fail, restore the prior build as a unit. Preserve version 1 project compatibility. Ask for a minimal synthetic design, browser version, steps and expected result. Do not request sensitive production data.",
@@ -1499,7 +1600,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "27   /   Roadmap and governance",
+    "29   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -1535,8 +1636,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.6 adds Phase 3.10 and supersedes the Phase 3.9 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.7 adds Phase 3.11 and supersedes the Phase 3.10 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 28
+assert n == 30
 c.save()

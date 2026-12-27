@@ -34,6 +34,7 @@ import '@xyflow/react/dist/style.css'
 import './studio.css'
 import './storm.css'
 
+const TrafficLab = lazy(() => import('./TrafficLab'))
 const TraceLab = lazy(() => import('./TraceLab'))
 const SagaLab = lazy(() => import('./SagaLab'))
 
@@ -83,6 +84,14 @@ export default function Studio({ id }: { id?: string }) {
     save(id, project)
     location.hash = 'studio/' + id
   }
+  if (id === 'uninvited-traffic')
+    return (
+      <TrafficLab
+        exit={() => {
+          location.hash = 'studio'
+        }}
+      />
+    )
   if (id === 'invisible-bottleneck')
     return (
       <TraceLab
@@ -225,6 +234,22 @@ export default function Studio({ id }: { id?: string }) {
         ))}
       </div>
       <div className="rs-lessons">
+        <a className="fl-launch tr-launch" href="#studio/uninvited-traffic">
+          <span className="fl-symbol">
+            <ShieldCheck />
+          </span>
+          <span>
+            <small>Traffic Lab · API protection</small>
+            <strong>The Uninvited Traffic</strong>
+            <span>
+              Keep checkout open while automated clients compete for the same 5,000 slots per
+              second.
+            </span>
+          </span>
+          <b>
+            Control traffic <ArrowUpRight />
+          </b>
+        </a>
         <a className="fl-launch tr-launch" href="#studio/invisible-bottleneck">
           <span className="fl-symbol">
             <Activity />

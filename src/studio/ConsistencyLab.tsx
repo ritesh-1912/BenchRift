@@ -64,7 +64,7 @@ const writeHelp = {
   lock: 'Hold the row for 40 ms. Competing checkouts wait their turn.',
 }
 
-function Shoe() {
+export function Shoe() {
   return (
     <svg className="lp-shoe" viewBox="0 0 106 61" aria-hidden="true">
       <path

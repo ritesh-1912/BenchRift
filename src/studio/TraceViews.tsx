@@ -145,7 +145,7 @@ export function Waterfall({
   compact = false,
   scale,
 }: {
-  scope: Scope
+  scope: Pick<Scope, 'r' | 'list' | 't' | 'pick' | 'selected' | 'pin' | 'lens'>
   compact?: boolean
   scale?: number
 }) {

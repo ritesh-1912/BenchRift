@@ -120,6 +120,7 @@ const nodeTypes = { block: Block }
 const fit = { padding: { x: '5%', y: 58 }, maxZoom: 1.15 } as const
 type Props = {
   g: Graph
+  trafficLab?: (id: string) => void
   observe?: (id: string) => void
   saga?: (id: string) => void
   broker?: (id: string) => void
@@ -157,6 +158,7 @@ export function Diagram(props: Props) {
   )
 }
 function Board({
+  trafficLab,
   observe,
   saga,
   broker,
@@ -275,7 +277,7 @@ function Board({
       retry: lab?.retry?.id === n.id ? lab.retry : undefined,
       incident: lab && n.id === lab.target ? lab : undefined,
       trace: !!path?.some((v) => v.part === n.id),
-      top: links.some((w) => w.port === 'miss' && w.to === n.id),
+      top: links.some((w) => (w.port === 'miss' || w.port === 'checkout') && w.to === n.id),
     },
   }))
   const edges = links.map((w) => {
@@ -490,6 +492,7 @@ function Board({
             }
           }}
           {...{
+            trafficLab,
             observe,
             saga,
             broker,
