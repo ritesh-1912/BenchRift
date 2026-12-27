@@ -4,7 +4,7 @@
 
 Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, run real DuckDB-Wasm product lookups on your device in **Benchmark**, follow the same shopper through two designs in **Canvas**, or build and compare your own architectures in **Studio**.
 
-[Product requirements (PDF)](output/pdf/Benchrift-PRD.pdf) · [The Domino Effect walkthrough](docs/domino-effect.md) · [False Recovery walkthrough](docs/false-recovery.md) · [Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
+[Product requirements (PDF)](output/pdf/Benchrift-PRD.pdf) · [The Midnight Drop walkthrough](docs/midnight-drop.md) · [The Domino Effect walkthrough](docs/domino-effect.md) · [False Recovery walkthrough](docs/false-recovery.md) · [Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
 
 ![Benchrift search playground with three latency curves and workload controls](docs/playground.png)
 
@@ -59,6 +59,14 @@ In **Studio → The Domino Effect**, select **Run incident**. At 1,200 ms, fork 
 
 ![The Domino Effect with three replicas and a routing decision for request 148](docs/domino-effect.png)
 
+## Scale for a midnight launch
+
+Open **Studio → The Midnight Drop**, enable **Challenge** and select **Start drop**. At midnight, choose **Rewind & pre-warm**. Watch four more servers become ready in time for the sale. Resume through the lull, follow shopper #313 and compare the cost of meeting a 500 ms deadline. To save your own settings, select a connected load balancer and open **Auto Scaling Group**.
+
+[Try five scaling strategies and read the simulated bill](docs/midnight-drop.md)
+
+![The Midnight Drop with two ready servers and four starting](docs/midnight-drop.png)
+
 ## Your first Playground experiment
 
 1. Start with one million products, 700 searches per second and a 150 ms average latency target. Select **Indexed search** to see why caching can be faster but unnecessary.
@@ -99,4 +107,4 @@ The production output is a static site with relative asset paths. Repository pus
 
 ## Product requirements
 
-The [18-page PRD](output/pdf/Benchrift-PRD.pdf) covers the learning journey, acceptance criteria, operating limits, release checks and proposed roadmap through Phase 3.5. To regenerate the PDF after editing [its source](docs/build_prd.py), run `python3 docs/build_prd.py` with ReportLab 4 available. Only document generation uses Python.
+The [20-page PRD](output/pdf/Benchrift-PRD.pdf) covers the learning journey, acceptance criteria, operating limits, release checks and proposed roadmap through Phase 3.6. To regenerate the PDF after editing [its source](docs/build_prd.py), run `python3 docs/build_prd.py` with ReportLab 4 available. Only document generation uses Python.

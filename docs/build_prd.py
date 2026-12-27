@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.5")
+c.setTitle("Benchrift | Product requirements | Phase 3.6")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.5", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.6", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-035    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-036    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -207,6 +207,7 @@ def picture(file, caption, height=166):
         "studio.png": 0.19,
         "false-recovery.png": 0.267,
         "domino-effect.png": 0.228,
+        "midnight-drop.png": 0.233,
         "retry-storm.png": 0.598,
     }[file]
     c.saveState()
@@ -235,7 +236,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Choose a search strategy, measure local lookups, then watch an architecture fail and recover under the same traffic.",
+    "Choose a search strategy, measure local lookups, then replay a failure or a launch with a fixed infrastructure budget.",
     M,
     247,
     U - 36,
@@ -258,34 +259,33 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# The first four seconds in the verified capacity-aware intervention.
+# Each column represents one quarter second of the ten-second drop.
 for i, (key, col, values) in enumerate(
     [
-        ("Replica A", "#94B1FF", "4444444444440000000000000000000112334444"),
-        ("Replica B", "#53D6B5", "4444444444448888888888888888888777666666"),
-        ("Replica C", "#B6A1FF", "4444444444444444444444444444444443332222"),
+        ("Demand", "#B6A1FF", [80] * 12 + [300] * 12 + [80] * 4 + [240] * 4 + [80] * 8),
+        ("Fixed", "#94B1FF", [120] * 40),
+        ("Scheduled", "#53D6B5", [120] * 12 + [360] * 26 + [120] * 2),
     ]
 ):
     assert len(values) == 40
     label(M, 483 + i * 27, key, 9.5, "#E3E5F4", "B")
     for j, value in enumerate(values):
-        h = int(value) * 2
+        h = value / 360 * 16
         x = M + 76 + j * 10.8
         rect(x, 481 + i * 27, 9, 16, "#353952", 1.8)
-        if h:
-            rect(x, 497 + i * 27 - h, 9, h, col, 1.8)
+        rect(x, 497 + i * 27 - h, 9, h, col, 1.8)
 label(
     M,
     572,
-    "The Domino Effect   /   Assigned lookups per 100 ms   /   Capacity-aware from 1,200 ms",
+    "The Midnight Drop   /   Demand and ready capacity in requests per second   /   10 seconds",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-035  /  v1.1"),
-        ("Scope", "Phases 1 through 3.5"),
+        ("Document", "BR-PRD-036  /  v1.2"),
+        ("Scope", "Phases 1 through 3.6"),
         ("Status", "For review"),
         ("Revision", "27 December 2026"),
     ]
@@ -310,7 +310,7 @@ body(
     "Keep the learning path free and browser-based. Connect a familiar price lookup to a real local measurement, then to an editable architecture and guided outage. A user should leave with an explanation they can reproduce."
 )
 body(
-    "Phase 3.5 adds automatic failover. Review how delayed health checks affect routing, and why equal traffic can overload a smaller replica. Use the acceptance examples on pages 12 and 13 to check this release. Public hosting remains a separate decision."
+    "Phase 3.6 adds auto scaling. Can the learner meet a response deadline within a fixed budget? Check the launch timing, queue and cost examples on pages 14 and 15. Public hosting remains a separate decision."
 )
 table(
     ["Responsibility", "Review expectation"],
@@ -325,7 +325,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.1 adds routing criteria. No approval or user study is assumed. Refresh after each change to a model or release gate.",
+            "Revision 1.2 adds scaling criteria. No approval or user study is assumed. Refresh after each change to a model or release gate.",
         ),
     ],
     [27, 73],
@@ -338,15 +338,16 @@ for a, b, dest in [
     ("Failure Lab and Retry Storm", "08 - 09", 8),
     ("Circuit breakers and the reference incident", "10 - 11", 10),
     ("Automatic failover and The Domino Effect", "12 - 13", 12),
-    ("Data, quality and operating constraints", "14 - 15", 14),
-    ("Success criteria and release plan", "16 - 17", 16),
-    ("Roadmap, risks and open decisions", "18", 18),
+    ("Auto scaling and The Midnight Drop", "14 - 15", 14),
+    ("Data, quality and operating constraints", "16 - 17", 16),
+    ("Success criteria and release plan", "18 - 19", 18),
+    ("Roadmap, risks and open decisions", "20", 20),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
     link(M, y - 3, U, 22, dest)
     rect(M, y + 19, U, 0.6, LINE)
-    y += 25
+    y += 23
 end("Project vision", "vision.md")
 
 page(
@@ -395,7 +396,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 18 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 20 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -832,7 +833,85 @@ note(
 end("Routing model tests", "../tests/routing.test.mjs")
 
 page(
-    "13   /   Technical contract",
+    "13   /   Phase 3.6     •     Elastic infrastructure",
+    "Auto scaling groups",
+    "Let a learner grow and shrink capacity around a sale, explain the timing and defend the extra cost with a replay.",
+)
+req(
+    [
+        (
+            "AS-01",
+            "Configure a group on a Studio load balancer.",
+            "Start with the selected replica’s rate and up to eight identical servers. Save a group on the design, undo it or reopen it after JSON import. Preserve older projects.",
+        ),
+        (
+            "AS-02",
+            "Choose how to scale.",
+            "Offer fixed capacity, threshold, target tracking, queue length and scheduled scaling. Combine a scheduled minimum with each reactive strategy. Count pending orders once.",
+        ),
+        (
+            "AS-03",
+            "Show the life of a server.",
+            "Animate orders, startup, readiness, load and draining. Only ready servers accept work. Exclude draining servers immediately and finish assigned calls before removal.",
+        ),
+        (
+            "AS-04",
+            "Explain and change a decision.",
+            "Show the reason to add, hold or drain. Respect bounds, startup delay and scale-in cooldown. Allow manual edits. Fork at the playhead or apply from the start.",
+        ),
+        (
+            "AS-05",
+            "Balance demand, service and spending.",
+            "Vary both waves, processing rate, waiting limit and budget. Account for ready, starting and draining time. Include refused work among misses. A budget scores the run without stopping it.",
+        ),
+        (
+            "AS-06",
+            "Compare equivalent workloads.",
+            "Link the clock, capacity chart, queue, server history and shopper traces. Identify the first different action or outcome. Export settings, events, snapshots, jobs and full results as JSON.",
+        ),
+    ]
+)
+note(
+    "Scope and free operation",
+    "Isolate one group with a shared queue. Simulate capacity and credits locally. Downstream limits, outages, retries and real provider prices are outside this experiment.",
+)
+end("Scaling walkthrough", "midnight-drop.md")
+
+page(
+    "14   /   Reference experiment     •     Phase 3.6",
+    "The Midnight Drop",
+    "Can six servers be ready at midnight, absorb a second wave and return to two within 56 credits?",
+)
+picture(
+    "midnight-drop.png",
+    "Four new servers are starting. Only the two original servers can still take work.",
+    140,
+)
+body(
+    "Start at 23:59:57 with two servers at 60/s each. Send 80/s for three seconds, 300/s for three, 80/s for one, 240/s for one and 80/s for two. Fork two seconds before midnight. Allow 2 s to start and 1.5 s of lower demand to scale in."
+)
+table(
+    ["Policy", "On time", "Missed", "Peak line", "Credits"],
+    [
+        ("Fixed at two", "1,032", "588", "90", "20.2"),
+        ("Threshold", "1,272", "348", "90", "44.1"),
+        ("Target at 85%", "1,350", "270", "90", "46.6"),
+        ("Queue at 24", "1,248", "372", "90", "41.4"),
+        ("Scheduled to six", "1,620", "0", "0", "54.6"),
+    ],
+    [35, 17, 16, 16, 16],
+)
+body(
+    "Shopper #313 arrives 200 ms after midnight. With fixed capacity the wait leaves too little time for a 200 ms reply. Scheduled capacity serves the shopper immediately and replies in 200 ms. It costs 8 credits to start, 46.2 ready and 0.4 to drain."
+)
+note(
+    "Challenge acceptance",
+    "Serve at least 98% of 1,620 within 500 ms. Use at most eight servers and 56 credits. End with two ready, no pending servers and no work lost on shutdown. One credit buys one server-second through the last reply.",
+)
+end("Scaling model tests", "../tests/scaling.test.mjs")
+
+page(
+    "15   /   Technical contract",
     "Data and execution boundaries",
     "Each surface owns a different kind of evidence. A link, a project and a report have different lifetimes and should stay distinguishable.",
 )
@@ -861,12 +940,12 @@ table(
         (
             "Studio project",
             "Local version 1 design with JSON import and export.",
-            "Save edits on this browser. Copy a file to move across devices. Treat names and imported content as user input.",
+            "Save edits and explicit scaling settings in this browser. Validate imports and keep design files portable.",
         ),
         (
             "Incident report",
             "Temporary history with a downloadable JSON summary.",
-            "Keep incident controls out of the saved project. Reports are evidence exports. Studio imports design files only.",
+            "Keep replay history temporary. Reports are evidence exports. Studio imports design files only.",
         ),
     ],
     [22, 35, 43],
@@ -885,7 +964,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "14   /   Nonfunctional requirements",
+    "16   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -905,7 +984,7 @@ table(
         (
             "NFR-03",
             "Bound incident execution.",
-            "At 10-500 arrivals/s, cap Retry Storm at 1,000 shoppers and both recovery and failover at 2,000. Flag pending work at 10 s.",
+            "Cap arrivals at 1,000 for retries, 2,000 for recovery or routing and 2,480 for scaling.",
         ),
         (
             "NFR-04",
@@ -932,7 +1011,7 @@ table(
 )
 head("Hosting readiness")
 body(
-    "Publish only compiled assets after host verification. The Wasm file is about 36 MB before compression. Verify file-size limits, MIME type, caching, cold downloads and route links. Measure delivery cost before inviting wider traffic."
+    "Check limits, MIME type, caching, bandwidth and deep links before publishing. The Wasm file is about 36 MB before compression."
 )
 note(
     "Release boundary",
@@ -941,7 +1020,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "15   /   Product validation",
+    "17   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -991,7 +1070,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "16   /   Delivery",
+    "18   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -1030,7 +1109,7 @@ body(
     "02   Follow #87, compare a fork and repair a broken Studio connection. Export the design, import it into a clean profile and confirm its traffic settings."
 )
 body(
-    "03   Reproduce each incident fixture. Test both recovery choices, saved prices, retries and routing for #148. Rewind and compare the JSON against the screen."
+    "03   Reproduce the incidents. Verify recovery, retries and route #148. Trace #313 across both scaling runs and reconcile the 54.6 credits with the JSON."
 )
 note(
     "Rollback and support",
@@ -1039,7 +1118,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "17   /   Roadmap and governance",
+    "19   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -1047,11 +1126,6 @@ head("Proposed roadmap  /  no delivery dates committed")
 table(
     ["Candidate", "Learning outcome", "Dependency or decision gate"],
     [
-        (
-            "3.6   Scaling",
-            "Compare adding capacity with controlling demand.",
-            "Model startup delay, cooldown and an explicit resource budget.",
-        ),
         (
             "3.7   Consistency",
             "Explain why two copies might return different prices.",
@@ -1078,15 +1152,15 @@ body(
     "Stale information. The demo permits saved product prices only on eligible lookup paths. Define acceptable age and business rules before adding another fallback, especially for inventory or checkout."
 )
 body(
-    "Interaction complexity. Test whether users can distinguish the current policy from a pending change. Verify that learners can explain why a healthy replica still has a queue, then trace the same lookup on both routes."
+    "Interaction complexity. Test whether users can distinguish the current policy from a pending change. Test whether learners can distinguish starting from ready, and explain the 34.4 extra credits spent to serve 588 more shoppers."
 )
 body(
     "Public access. Select a static host after measuring bandwidth. Decide which browsers to support and whether moderated studies answer the learning questions before proposing analytics."
 )
 note(
     "Change control",
-    "Revision 1.1 adds Phase 3.5 and supersedes the Phase 3.4 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.2 adds Phase 3.6 and supersedes the Phase 3.5 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 18
+assert n == 20
 c.save()
