@@ -1,3 +1,4 @@
+import { Breaker, type Protection, type Decision } from './breaker.ts'
 import { arrivals, ordered, type Run, type Stats, type Trace } from './engine.ts'
 import { problems, processing, wireId, type Graph, type Load } from './graph.ts'
 
@@ -32,6 +33,7 @@ export type Attempt = Trace & {
   enqueued?: number
   timeoutAt?: number
   winner?: boolean
+  line?: string
 }
 type Shopper = {
   id: number
@@ -39,8 +41,12 @@ type Shopper = {
   attempts: Attempt[]
   finish?: number
   expired?: number
+  fallback?: number
 }
 export type StormFrame = Run['frames'][number] & {
+  guard?: ReturnType<Breaker['snapshot']>
+  cached: number
+  fastErrors: number
   retries: number
   retryQueue: number
   queuedAttempts: { id: number; number: number }[]
@@ -49,7 +55,12 @@ export type StormFrame = Run['frames'][number] & {
   wasted: number
   inFlight: number
 }
-export type StormRun = { frames: StormFrame[]; shoppers: Shopper[]; truncated: boolean }
+export type StormRun = {
+  decisions: Decision[]
+  frames: StormFrame[]
+  shoppers: Shopper[]
+  truncated: boolean
+}
 type Event =
   | { type: 'arrival'; count: number }
   | { type: 'deadline'; shopper: Shopper }
@@ -106,6 +117,7 @@ export function storm(
   policy: Policy,
   branch?: Intervention,
   healthy = false,
+  protection?: Protection,
 ): StormRun {
   const { target, source, start, end, deadline } = scenario
   const issue = problems(g)[0]
@@ -121,6 +133,11 @@ export function storm(
     (branch && (!within(branch.at, 0, maxTicks - 1) || !valid(branch.policy)))
   )
     throw Error('Invalid incident timing, component or retry policy.')
+  const gate = protection && new Breaker(g, protection, target)
+  const flash = protection?.flash
+  const duration = flash ? 40 : arrivalEnd
+  let cached = 0,
+    fastErrors = 0
   const nodes = ordered(g)
   const outputs = new Map(nodes.map((n) => [n.id, g.wires.filter((w) => w.from === n.id)]))
   const queues: Record<string, Attempt[]> = Object.fromEntries(nodes.map((n) => [n.id, []]))
@@ -134,7 +151,7 @@ export function storm(
     shoppers: Shopper[] = []
   const calendar = new Schedule()
   const pattern = arrivals(load)
-  for (let t = 0; t < arrivalEnd; t++) calendar.add(t, { type: 'arrival', count: pattern[t % 10] })
+  for (let t = 0; t < duration; t++) calendar.add(t, { type: 'arrival', count: pattern[t % 10] })
   let retries = 0,
     timeOuts = 0,
     complete = 0,
@@ -160,6 +177,9 @@ export function storm(
     }
     frames.push({
       stats: snapshotStats,
+      guard: gate?.snapshot(frames.length),
+      cached,
+      fastErrors,
       flow,
       arrived: shoppers.length,
       complete,
@@ -174,13 +194,27 @@ export function storm(
       inFlight,
     })
   }
+  gate?.begin(0)
   snapshot()
   for (let t = 0; t < maxTicks; t++) {
     const rule = branch && t >= branch.at ? branch.policy : policy
-    const outage = !healthy && t >= start && t < end
+    const outage = !healthy && t >= start && t < end && !(flash && t === 9)
+    const denied = new Map<Shopper, boolean>()
     let used = 0
     flow = {}
-    function enter(id: string, a: Attempt) {
+    function enter(id: string, a: Attempt, line?: string) {
+      if (id === target) {
+        a.line = line
+        if (gate && gate.plan.edge === line && !gate.admit(a, t)) {
+          a.dropped = t + 1
+          inFlight--
+          const shopper = shoppers[a.id - 1]
+          // Synthetic stale price exists for three out of four product IDs.
+          denied.set(shopper, gate.rule.cached && a.id % 4 !== 0)
+          return
+        }
+      }
+      if (line && (gate || a.number === 1)) flow[line] = (flow[line] ?? 0) + 1
       queues[id].push(a)
       stats[id].received++
       a.visits.push({ part: id, entry: t + 1 })
@@ -193,7 +227,11 @@ export function storm(
       const a: Attempt = { id: s.id, number: s.attempts.length + 1, arrival: t, visits: [] }
       s.attempts.push(a)
       inFlight++
-      enter(a.number === 1 ? nodes[0].id : target, a)
+      enter(
+        a.number === 1 ? nodes[0].id : target,
+        a,
+        a.number === 1 ? undefined : s.attempts[0].line,
+      )
     }
     // Each bucket handles timers at the start and deadlines at the end
     // of one interval. Existing timers survive a fork.
@@ -213,7 +251,7 @@ export function storm(
       if (event.type !== 'timeout' && event.type !== 'retry') continue
       const a = event.attempt,
         s = shoppers[a.id - 1]
-      if (s.finish || s.expired) continue
+      if (s.finish || s.expired || s.fallback) continue
       if (event.type === 'timeout') {
         a.timeoutAt = t
         timeOuts++
@@ -245,8 +283,20 @@ export function storm(
         s = stats[n.id],
         out = outputs.get(n.id)!
       s.offline = outage && n.id === source
+      // In False Recovery the service refuses new calls during the outage.
+      // Retry Storm retains its original queued outage behavior.
+      if (flash && s.offline) {
+        for (const a of q.splice(0)) {
+          gate?.answer(a, false)
+          a.dropped = t + 1
+          s.dropped++
+          inFlight--
+          if (!rule.max || a.number > rule.max) denied.set(shoppers[a.id - 1], false)
+        }
+      }
       if (n.kind === 'queue' && q.length > n.buffer) {
         for (const a of q.splice(n.buffer)) {
+          if (n.id === target) gate?.answer(a, false)
           a.dropped = t + 1
           s.dropped++
           inFlight--
@@ -255,6 +305,7 @@ export function storm(
       const slots =
         s.offline && processing(n.kind) ? 0 : processing(n.kind) ? n.rate / 10 : q.length
       for (const a of q.splice(0, slots)) {
+        if (n.id === target) gate?.answer(a, true)
         const v = a.visits.at(-1)!
         v.exit = t + 1
         s.sent++
@@ -262,7 +313,7 @@ export function storm(
           const shopper = shoppers[a.id - 1]
           a.finish = t + 1
           inFlight--
-          if (!shopper.finish && !shopper.expired) {
+          if (!shopper.finish && !shopper.expired && !shopper.fallback) {
             shopper.finish = t + 1
             complete++
             a.winner = true
@@ -279,25 +330,47 @@ export function storm(
           next = out.find((w) => w.port === (hit ? 'hit' : 'miss'))!
         }
         v.via = wireId(next)
-        flow[v.via] = (flow[v.via] ?? 0) + 1
-        enter(next.to, a)
+        enter(next.to, a, v.via)
+      }
+    }
+    gate?.finish(t + 1)
+    for (const [s, stale] of denied) {
+      if (s.finish || s.expired || s.fallback) continue
+      if (stale) {
+        s.fallback = t + 1
+        cached++
+      } else if (s.attempts.every((a) => a.dropped)) {
+        s.expired = t + 1
+        dropped++
+        fastErrors++
       }
     }
     for (const event of due) {
-      if (event.type === 'deadline' && !event.shopper.finish) {
+      if (
+        event.type === 'deadline' &&
+        !event.shopper.finish &&
+        !event.shopper.expired &&
+        !event.shopper.fallback
+      ) {
         event.shopper.expired = t + 1
         dropped++
       }
     }
+    gate?.begin(t + 1)
     snapshot()
     if (
-      t + 1 >= Math.max(arrivalEnd, end) &&
+      t + 1 >= Math.max(duration, end) &&
       inFlight === 0 &&
-      complete + dropped === shoppers.length
+      complete + cached + dropped === shoppers.length
     )
       break
   }
-  return { frames, shoppers, truncated: inFlight > 0 || complete + dropped < shoppers.length }
+  return {
+    frames,
+    shoppers,
+    decisions: gate?.events ?? [],
+    truncated: inFlight > 0 || complete + cached + dropped < shoppers.length,
+  }
 }
 export const milliseconds = (t: number) => t * 100 + ' ms'
 export function summary(run: StormRun) {
