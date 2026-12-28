@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.15")
+c.setTitle("Benchrift | Product requirements | Phase 3.16")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.15", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.16", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0315    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0316    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -210,6 +210,7 @@ def picture(file, caption, height=166):
         "phantom-refund.png": 0.358,
         "uninvited-traffic.png": 352 / h,
         "vanishing-cache.png": 607 / h,
+        "double-booking.png": 525 / h,
         "two-kings.png": 530 / h,
         "overloaded-shard.png": 648 / h,
         "great-reshuffle.png": 594 / h,
@@ -225,6 +226,7 @@ def picture(file, caption, height=166):
         "phantom-refund.png": (64, 934),
         "uninvited-traffic.png": (64, 942),
         "vanishing-cache.png": (64, 1252),
+        "double-booking.png": (64, 942),
         "two-kings.png": (64, 942),
         "overloaded-shard.png": (64, 942),
         "great-reshuffle.png": (64, 942),
@@ -255,7 +257,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Choose a search strategy, measure local lookups, then test an architecture for speed, resilience, cost, inventory, delivery, observability, traffic control, data freshness, routing, migration and consensus.",
+    "Choose a search strategy, measure local lookups, then test an architecture for speed, resilience, cost, inventory, delivery, observability, traffic control, data freshness, routing, migration, consensus and concurrency.",
     M,
     247,
     U - 36,
@@ -278,33 +280,34 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Courier dispatches for BR-1042 during the Black Friday incident.
+# Extra tickets in the default 10,000-customer sale.
 for i, (key, at, tint) in enumerate(
     [
-        ("A   Local", 5, "#B6A1FF"),
-        ("B   Majority", 4, "#FFAF88"),
-        ("C   Resilient", 1, "#53D6B5"),
+        ("A   Timed", 43, "#B6A1FF"),
+        ("B   Atomic", 41, "#FFAF88"),
+        ("C   Protected", 0, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 85
-    width = round((U - 85) * at / 5)
+    width = round((U - 85) * at / 45)
     rect(x, yy, U - 85, 16, "#292C46", 3)
-    rect(x, yy, width, 16, tint, 3)
-    label(x + 6, yy + 3, str(at), 8, INK, "B")
+    if width:
+        rect(x, yy, width, 16, tint, 3)
+    label(x + 6, yy + 3, str(at), 8, INK if at else WHITE, "B")
 label(
     M,
     580,
-    "Consensus Lab   /   Dispatches for one order during Black Friday. Only one pickup is needed.",
+    "Concurrency Lab   /   Extra tickets in the simulated sale to 10,000 fans. Fewer is better.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0315  /  v1.11"),
-        ("Scope", "Phases 1 through 3.15"),
+        ("Document", "BR-PRD-0316  /  v1.12"),
+        ("Scope", "Phases 1 through 3.16"),
         ("Status", "For review"),
         ("Revision", "28 December 2026"),
     ]
@@ -326,10 +329,10 @@ page(
 )
 head("Product decision")
 body(
-    "Keep the learning path free and browser-based. Connect a familiar price lookup to a real local measurement, then to an editable architecture and guided outage. A user should leave with an explanation they can reproduce."
+    "Keep the browser experience free. Start with a price lookup, measure it locally and use an editable architecture to reproduce an outage."
 )
 body(
-    "Phase 3.15 explores consensus. How can two couriers leave for one order even when all the logs agree? See pages 32 and 33. Public hosting remains a separate decision."
+    "Phase 3.16 asks how one seat can have two tickets. See pages 34 and 35. Public hosting remains a separate decision."
 )
 table(
     ["Responsibility", "Review expectation"],
@@ -344,7 +347,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.11 adds Consensus Lab and election checks. No approval or user study is assumed. Refresh after each change to a model or release gate.",
+            "Revision 1.12 adds Concurrency Lab and local booking checks. No approval or user study is assumed.",
         ),
     ],
     [27, 73],
@@ -367,9 +370,10 @@ for a, b, dest in [
     ("Routing and The Great Reshuffle", "28 - 29", 28),
     ("Shard Lab and The Overloaded Shard", "30 - 31", 30),
     ("Consensus Lab and The Two Kings", "32 - 33", 32),
-    ("Data, quality and operating constraints", "34 - 35", 34),
-    ("Success criteria and release plan", "36 - 37", 36),
-    ("Roadmap, risks and open decisions", "38", 38),
+    ("Concurrency Lab and The Double Booking", "34 - 35", 34),
+    ("Data, quality and operating constraints", "36 - 37", 36),
+    ("Success criteria and release plan", "38 - 39", 38),
+    ("Roadmap, risks and open decisions", "40", 40),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
@@ -424,7 +428,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 38 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 40 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -1739,7 +1743,100 @@ note(
 end("Consensus model tests", "../tests/kings.test.mjs")
 
 page(
-    "33   /   Technical contract",
+    "33   /   Phase 3.16     •     Distributed locking and concurrency control",
+    "Concurrency Lab",
+    "Two fans can each hold a ticket even though the database shows one owner. Learners should locate the conflicting operations, protect a booking and explain why a repeated charge requires a separate check.",
+)
+req(
+    [
+        (
+            "BK-01",
+            "Follow a seat and both customers through checkout.",
+            "Synchronize the arena, architecture, race timeline, holds and receipts. Count owners, tickets and charges separately. A pair receives two tickets for one payment.",
+        ),
+        (
+            "BK-02",
+            "Change the order of operations and find a failing schedule.",
+            "Move reads, payments and writes with a pointer or keyboard. Keep dependencies intact. Search up to 40 timings on one seat and replay a failure. State the search limit.",
+        ),
+        (
+            "BK-03",
+            "Compare seven ways to handle concurrent access.",
+            "Offer unprotected writes, local mutexes, atomic claims, row locks, version checks, timed locks and protected leases. Reject expired tokens at storage in the protected mode.",
+        ),
+        (
+            "BK-04",
+            "Diagnose a circular wait and recover without selling half a pair.",
+            "Show who holds each seat, wait direction and time remaining. Allow ordered acquisition, rollback, timeouts and retries. Support up to 16 scheduled disruptions.",
+        ),
+        (
+            "BK-05",
+            "Verify the storage rule using real local queries.",
+            "Run two DuckDB connections with either first writer. Verify conditional updates, version checks, unique tickets, conflicting writes and rollback. Label measured timings separately.",
+        ),
+        (
+            "BK-06",
+            "Compare three runs and reuse a policy in Studio.",
+            "Keep prior events through a fork. Offer five challenges, free play, JSON and print. Sample database or shard arrivals. Save and validate policies independently of incident history.",
+        ),
+    ]
+)
+note(
+    "Operating boundary",
+    "A browser worker simulates five seconds for the pair or 30 seconds for the sale. Expirations precede writes on the same tick. The model captures payment and issues tickets together. It never contacts a payment provider.",
+)
+end("Concurrency Lab walkthrough", "double-booking.md")
+
+page(
+    "34   /   Reference experiment     •     Phase 3.16",
+    "The Double Booking",
+    "Asha and Dev read version 17 of H12 at 0 and 50 ms. Pause at 190 ms. Asha writes at 200 ms. Dev replaces her name at 250 ms. Both leave with a ticket.",
+)
+picture(
+    "double-booking.png",
+    "Rift Arena at 190 ms. The striped seat has two contenders and no owner. Select it to follow either buyer.",
+    230,
+)
+table(
+    ["Incident", "Original", "Acceptance check"],
+    [
+        (
+            "The Double Booking",
+            "Two tickets and two charges for H12.",
+            "An atomic claim issues one ticket and captures one payment.",
+        ),
+        (
+            "The Invisible Lock",
+            "Three servers use independent locks.",
+            "Keep one ticket with at least two servers. Reducing the fleet to one only hides the race.",
+        ),
+        (
+            "The Expired Promise",
+            "Token 41 expires at 300 ms. Asha returns at 450 ms.",
+            "Dev writes with token 42 at 350 ms. Reject the late write and keep Dev’s ticket.",
+        ),
+        (
+            "The Deadlock",
+            "At 50 ms both buyers wait for each other.",
+            "Acquire H11 before H12. Complete one pair, charge once and release both rows.",
+        ),
+        (
+            "The Ticket War",
+            "10,000 buyers. Timed locks issue 43 extra tickets. Atomic claims issue 41 extra.",
+            "Sell at least 900 seats with zero excess tickets, duplicate charges, unfinished requests or abandoned holds.",
+        ),
+    ],
+    [27, 30, 43],
+    size=8.5,
+)
+note(
+    "Reference sale",
+    "The protected preset sells 961 seats with 961 tickets and 941 charges. It blocks 39 repeats and rejects 12 stale writes. The simulated P95 is 270 ms across successful checkouts. A group pays once.",
+)
+end("Booking model tests", "../tests/booking.test.mjs")
+
+page(
+    "35   /   Technical contract",
     "Data and execution boundaries",
     "Each surface owns a different kind of evidence. A link, a project and a report have different lifetimes and should stay distinguishable.",
 )
@@ -1768,7 +1865,7 @@ table(
         (
             "Studio project",
             "Local version 1 design with JSON import and export.",
-            "Save component policies including consensus settings. Validate project imports.",
+            "Save component policies including booking and consensus settings. Validate project imports.",
         ),
         (
             "Incident report",
@@ -1780,7 +1877,7 @@ table(
 )
 head("Simulation invariants")
 body(
-    "Consensus runs in 25 ms steps. Shards, traffic and routing use 100 ms. Other labs can use millisecond events. Keep outcomes reproducible with stable IDs, independent of node position."
+    "Bookings run in 10 ms steps and consensus in 25 ms steps. Shards, traffic and routing use 100 ms. Other labs can use millisecond events. Keep outcomes reproducible with stable IDs, independent of node position."
 )
 body(
     "An intervention changes future decisions. Existing work and running timers retain their history. Resolve simultaneous tests as a batch. Ignore stale observations when deciding whether a newly opened circuit may close."
@@ -1792,7 +1889,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "34   /   Nonfunctional requirements",
+    "36   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -1812,7 +1909,7 @@ table(
         (
             "NFR-03",
             "Bound incident execution.",
-            "Traffic 735k, shards 72k, reshuffle 30k, cache 14,900, traces 5k, scaling 2,480, failover and recovery 2k, retries 1k.",
+            "Traffic 735k, shards 72k, reshuffle 30k, cache 14,900, bookings 10k, traces 5k, scaling 2,480, failover and recovery 2k, retries 1k.",
         ),
         (
             "NFR-04",
@@ -1848,7 +1945,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "35   /   Product validation",
+    "37   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -1898,7 +1995,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "36   /   Delivery",
+    "38   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -1940,7 +2037,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Verify queues, refunds, traces, BR-1507, saved policies and reports. Check stale fills, BR-6901, SQL replay, elections and BR-1042 dispatches."
+    "04   Verify queues, refunds, traces, BR-1507, saved policies and reports. Check stale fills, BR-6901, elections, BR-1042 dispatches, H12 tickets and SQL replay."
 )
 note(
     "Rollback and support",
@@ -1949,7 +2046,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "37   /   Roadmap and governance",
+    "39   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -1985,8 +2082,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.11 adds Phase 3.15 and supersedes the Phase 3.14 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.12 adds Phase 3.16 and supersedes the Phase 3.15 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 38
+assert n == 40
 c.save()

@@ -38,6 +38,7 @@ Does it help someone choose, explain or revisit an engineering decision? A singl
 - **Phase 3.13 · load balancing, service discovery and consistent hashing.** [The Great Reshuffle](great-reshuffle.md) follows 10,000 products as servers join or leave. Compare seven strategies, investigate two routers with different server lists and explain why fewer moves can lead to longer queues.
 - **Phase 3.14 · database partitioning, sharding and rebalancing.** [The Overloaded Shard](overloaded-shard.md) follows one confirmed order through a change of owner. Move customer groups, recover interrupted transfers and verify a copied table in local DuckDB.
 - **Phase 3.15 · distributed consensus and leader election.** [The Two Kings](two-kings.md) follows BR-1042 to the courier service. Compare two leaders’ viewpoints, investigate conflicting logs and prevent duplicate dispatches during a network split.
+- **Phase 3.16 · distributed locking and concurrency control.** [The Double Booking](double-booking.md) follows two buyers competing for H12. Investigate a race, a stale lock and a deadlock, then protect a 10,000-customer sale and verify conditional writes with local SQL.
 
 The [product requirements](../output/pdf/Benchrift-PRD.pdf) define the acceptance checks and proposed roadmap.
 - **Future · local repository runner.** With explicit permission, use a selected revision and generate competing patches in separate environments. Keep the test criteria outside agent control. Show changes, failed checks and reproducible reports. Require review before applying a patch.

@@ -1,4 +1,4 @@
-import { Crown, Layers3, Workflow } from 'lucide-react'
+import { Ticket, Crown, Layers3, Workflow } from 'lucide-react'
 import './messaging.css'
 import { PackageOpen } from 'lucide-react'
 import { ConsistencyLab } from './ConsistencyLab'
@@ -35,6 +35,7 @@ import './studio.css'
 import './storm.css'
 
 const EventLab = lazy(() => import('./EventLab').then((m) => ({ default: m.EventLab })))
+const BookingLab = lazy(() => import('./BookingLab'))
 const ConsensusLab = lazy(() => import('./ConsensusLab'))
 const ShardLab = lazy(() => import('./ShardLab'))
 const ReshuffleLab = lazy(() => import('./ReshuffleLab'))
@@ -89,6 +90,14 @@ export default function Studio({ id }: { id?: string }) {
     save(id, project)
     location.hash = 'studio/' + id
   }
+  if (id === 'double-booking')
+    return (
+      <BookingLab
+        exit={() => {
+          location.hash = 'studio'
+        }}
+      />
+    )
   if (id === 'two-kings')
     return (
       <ConsensusLab
@@ -271,6 +280,21 @@ export default function Studio({ id }: { id?: string }) {
         ))}
       </div>
       <div className="rs-lessons">
+        <a className="fl-launch lp-launch" href="#studio/double-booking">
+          <span className="fl-symbol">
+            <Ticket />
+          </span>
+          <span>
+            <small>Concurrency Lab · Distributed locks</small>
+            <strong>The Double Booking</strong>
+            <span>
+              Two tickets for seat H12. Move a checkout on the timeline and catch the race.
+            </span>
+          </span>
+          <b>
+            Explore bookings <ArrowUpRight />
+          </b>
+        </a>
         <a className="fl-launch" href="#studio/two-kings">
           <span className="fl-symbol">
             <Crown />

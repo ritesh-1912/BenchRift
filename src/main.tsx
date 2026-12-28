@@ -431,6 +431,11 @@ function App() {
                   Open The Two Kings in Studio. Compare what A and C know after the split. Check the
                   votes, then replay with majority approval before sending a courier.
                 </p>
+                <h3>Investigate a booking race</h3>
+                <p>
+                  Open The Double Booking. Compare two tickets with the seat record. Change
+                  operation timing, inspect locks or run a real local SQL check.
+                </p>
                 <h3>Keep a copy</h3>
                 <p>
                   Studio saves projects in this browser. Export a JSON file to move a project to

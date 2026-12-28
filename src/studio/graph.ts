@@ -1,3 +1,4 @@
+import { validBooking, type Policy as BookingPolicy } from './bookingPlan.ts'
 import { validRules, type Rules } from './council.ts'
 import { validShard, type Config as ShardConfig } from './shardPlan.ts'
 import { validPlan, type Plan, layout, preset, position } from './placement.ts'
@@ -45,6 +46,7 @@ export type Part = {
   hits: number
   buffer: number
   outage: boolean
+  booking?: BookingPolicy
   consensus?: Rules
   partitioning?: ShardConfig
   distribution?: Plan
@@ -239,6 +241,7 @@ export function parseProject(json: string): Project {
         !integer(n.hits, 0, 100) ||
         !integer(n.buffer, 1, 500) ||
         typeof n.outage !== 'boolean' ||
+        (n.booking !== undefined && (!voterTarget(n.kind) || !validBooking(n.booking))) ||
         (n.consensus !== undefined && (!voterTarget(n.kind) || !validRules(n.consensus))) ||
         (n.partitioning !== undefined && (!shardTarget(n.kind) || !validShard(n.partitioning))) ||
         (n.distribution !== undefined && (!hubKind(n.kind) || !validPlan(n.distribution))) ||

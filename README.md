@@ -4,7 +4,7 @@
 
 Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, run real DuckDB-Wasm product lookups on your device in **Benchmark**, follow the same shopper through two designs in **Canvas**, or build and compare your own architectures in **Studio**.
 
-[Product requirements (PDF)](output/pdf/Benchrift-PRD.pdf) · [The Two Kings walkthrough](docs/two-kings.md) · [The Overloaded Shard walkthrough](docs/overloaded-shard.md) · [The Great Reshuffle walkthrough](docs/great-reshuffle.md) · [The Vanishing Cache walkthrough](docs/vanishing-cache.md) · [The Uninvited Traffic walkthrough](docs/uninvited-traffic.md) · [The Invisible Bottleneck walkthrough](docs/invisible-bottleneck.md) · [The Phantom Refund walkthrough](docs/phantom-refund.md) · [The Missing Order walkthrough](docs/missing-order.md) · [The Last Pair walkthrough](docs/last-pair.md) · [The Midnight Drop walkthrough](docs/midnight-drop.md) · [The Domino Effect walkthrough](docs/domino-effect.md) · [False Recovery walkthrough](docs/false-recovery.md) · [Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
+[Product requirements (PDF)](output/pdf/Benchrift-PRD.pdf) · [The Double Booking walkthrough](docs/double-booking.md) · [The Two Kings walkthrough](docs/two-kings.md) · [The Overloaded Shard walkthrough](docs/overloaded-shard.md) · [The Great Reshuffle walkthrough](docs/great-reshuffle.md) · [The Vanishing Cache walkthrough](docs/vanishing-cache.md) · [The Uninvited Traffic walkthrough](docs/uninvited-traffic.md) · [The Invisible Bottleneck walkthrough](docs/invisible-bottleneck.md) · [The Phantom Refund walkthrough](docs/phantom-refund.md) · [The Missing Order walkthrough](docs/missing-order.md) · [The Last Pair walkthrough](docs/last-pair.md) · [The Midnight Drop walkthrough](docs/midnight-drop.md) · [The Domino Effect walkthrough](docs/domino-effect.md) · [False Recovery walkthrough](docs/false-recovery.md) · [Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
 
 ![Benchrift search playground with three latency curves and workload controls](docs/playground.png)
 
@@ -123,6 +123,14 @@ Open **Studio → The Great Reshuffle**. At 4,600 ms the East router knows about
 
 ![The Great Reshuffle showing which products change servers](docs/great-reshuffle.png)
 
+## Stop two buyers booking the same seat
+
+Open **Studio → The Double Booking**. Pause at 190 ms and step forward twice. Why do Asha and Dev both have tickets for H12 when the database shows one owner? Change their timing, compare seven strategies and prevent duplicate orders during a 10,000-customer sale. Use **SQL Lab** to check conditional writes and rollback with two local DuckDB connections.
+
+[Concurrency Lab walkthrough and reference results](docs/double-booking.md)
+
+![Two buyers competing for concert seat H12 in the Concurrency Lab](docs/double-booking.png)
+
 ## Investigate a split vote
 
 Open **Studio → The Two Kings**. Switch between A and C after the network breaks, inspect the votes and follow Asha’s order to the courier service. Rewind and try a majority commit before dispatch. The [Consensus Lab walkthrough](docs/two-kings.md) explains the five challenges and how to experiment with your own network.
@@ -171,4 +179,4 @@ The production output is a static site with relative asset paths. Repository pus
 
 ## Product requirements
 
-The [38-page PRD](output/pdf/Benchrift-PRD.pdf) covers the learning journey, acceptance criteria, operating limits, release checks and proposed roadmap through Phase 3.15. To regenerate the PDF after editing [its source](docs/build_prd.py), run `python3 docs/build_prd.py` with ReportLab 4 available. Only document generation uses Python.
+The [40-page PRD](output/pdf/Benchrift-PRD.pdf) covers the learning journey, acceptance criteria, operating limits, release checks and proposed roadmap through Phase 3.16. To regenerate the PDF after editing [its source](docs/build_prd.py), run `python3 docs/build_prd.py` with ReportLab 4 available. Only document generation uses Python.

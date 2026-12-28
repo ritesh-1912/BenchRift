@@ -29,6 +29,7 @@ import { maxGraphs, problems, type Project, type Graph } from './graph'
 import { simulate, saleEnd, frameAt } from './engine'
 
 const EventLab = lazy(() => import('./EventLab').then((m) => ({ default: m.EventLab })))
+const BookingLab = lazy(() => import('./BookingLab'))
 const ConsensusLab = lazy(() => import('./ConsensusLab'))
 const ShardLab = lazy(() => import('./ShardLab'))
 const ReshuffleLab = lazy(() => import('./ReshuffleLab'))
@@ -45,6 +46,7 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
   const [past, undoStack] = useState<Snapshot[]>([]),
     [future, redoStack] = useState<Snapshot[]>([])
   const [saved, status] = useState(true)
+  const [bookingId, openBooking] = useState('')
   const [voterId, openVoter] = useState('')
   const [shardId, openShard] = useState('')
   const [routerId, openRouter] = useState('')
@@ -128,6 +130,20 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
     if (tick >= saleEnd) setTick(0)
     play(true)
   }
+  if (bookingId)
+    return (
+      <BookingLab
+        design={{ g, load: project.load, target: bookingId }}
+        exit={() => openBooking('')}
+        save={(booking) => {
+          openBooking('')
+          replace({
+            ...g,
+            parts: g.parts.map((n) => (n.id === bookingId ? { ...n, booking } : n)),
+          })
+        }}
+      />
+    )
   if (voterId)
     return (
       <ConsensusLab
@@ -396,6 +412,15 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
           <Diagram
             key={index}
             {...{ g, playing, issues, tick }}
+            bookingLab={
+              issues.length
+                ? undefined
+                : (id) => {
+                    play(false)
+                    openBooking(id)
+                    window.scrollTo(0, 0)
+                  }
+            }
             councilLab={
               issues.length
                 ? undefined

@@ -1,5 +1,6 @@
 import { useState, useEffect, type CSSProperties } from 'react'
 import {
+  Ticket,
   Crown,
   Activity,
   Gauge,
@@ -349,6 +350,7 @@ export function Range({
   )
 }
 type InspectorProps = {
+  bookingLab?: (id: string) => void
   councilLab?: (id: string) => void
   shardLab?: (id: string) => void
   reshuffle?: (id: string) => void
@@ -371,6 +373,7 @@ type InspectorProps = {
   insert: (k: Kind, w: Wire) => void
 }
 export function Inspector({
+  bookingLab,
   councilLab,
   shardLab,
   reshuffle,
@@ -542,6 +545,19 @@ export function Inspector({
                 <p>
                   Saved broker · {n.broker.traffic.orders} orders · {n.broker.policy.workers}{' '}
                   workers per queue
+                </p>
+              )}
+            </>
+          )}
+          {bookingLab && voterTarget(n.kind) && (
+            <>
+              <button className="btn" onClick={() => bookingLab(n.id)}>
+                <Ticket />
+                Concurrency Lab
+              </button>
+              {n.booking && (
+                <p>
+                  {n.booking.servers} servers · {n.booking.method}
                 </p>
               )}
             </>
