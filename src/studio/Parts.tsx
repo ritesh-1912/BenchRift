@@ -1,5 +1,6 @@
 import { useState, useEffect, type CSSProperties } from 'react'
 import {
+  Crown,
   Activity,
   Gauge,
   Workflow,
@@ -21,6 +22,7 @@ import {
 } from 'lucide-react'
 import { useUpdateNodeInternals, Handle, Position, type Node, type NodeProps } from '@xyflow/react'
 import {
+  voterTarget,
   shardTarget,
   shardControl,
   hubKind,
@@ -347,6 +349,7 @@ export function Range({
   )
 }
 type InspectorProps = {
+  councilLab?: (id: string) => void
   shardLab?: (id: string) => void
   reshuffle?: (id: string) => void
   cacheLab?: (id: string) => void
@@ -368,6 +371,7 @@ type InspectorProps = {
   insert: (k: Kind, w: Wire) => void
 }
 export function Inspector({
+  councilLab,
   shardLab,
   reshuffle,
   cacheLab,
@@ -538,6 +542,19 @@ export function Inspector({
                 <p>
                   Saved broker · {n.broker.traffic.orders} orders · {n.broker.policy.workers}{' '}
                   workers per queue
+                </p>
+              )}
+            </>
+          )}
+          {councilLab && voterTarget(n.kind) && (
+            <>
+              <button className="btn" onClick={() => councilLab(n.id)}>
+                <Crown />
+                Consensus Lab
+              </button>
+              {n.consensus && (
+                <p>
+                  {n.consensus.size} voters · {n.consensus.majority ? 'Majority' : 'Local approval'}
                 </p>
               )}
             </>

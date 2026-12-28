@@ -69,6 +69,10 @@ Create **Client → Shard router → Sharded database cluster → Response**, or
 
 Choose **Save shard policy** to keep the settings on that component. Ordinary Studio replay uses the cluster’s total capacity. The per-shard queues, data moves and fault schedule run inside Shard Lab. For a guided incident with Asha’s order, open [The Overloaded Shard](overloaded-shard.md) in the gallery.
 
+## Elect a leader
+
+Select a **Database** or **Sharded database cluster** on a valid route and open **Consensus Lab**. Reuse one second of arrivals for 25 simulated seconds. Configure three to nine voters, cut a link and inspect the election. **Save consensus policy** stores the settings for the next time you open this component’s lab. Regular Studio replay uses the component’s aggregate capacity. For the guided version, open [The Two Kings](two-kings.md) in the gallery.
+
 ## Draw your own route
 
 Choose **Blank project**. Add **Client**, **API server** and **Response**. Drag a line from each right-hand output dot to the next input. On a phone, tap a component in the scrolling library to place it, select the sending component in the inspector and choose **Connect to…**. Use **Zoom to selected component** to read a small card and **Fit design** to see the whole route again.

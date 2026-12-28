@@ -1,0 +1,394 @@
+.kg {
+  --gold: #f5c86d;
+}
+.light .kg {
+  --gold: #885100;
+}
+.kg .lp-stats {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.kg-violet {
+  color: var(--purple);
+}
+.kg .lp-controls {
+  padding: 17px;
+  background: linear-gradient(var(--tint), transparent 285px);
+}
+.kg .lp-controls .btn {
+  flex: 1;
+  padding-inline: 6px;
+}
+.kg .lp-controls > .btn {
+  flex: none;
+}
+.kg .lp-controls .lp-tabs button {
+  padding-inline: 4px;
+}
+.kg .lp-controls select,
+.kg .lp-field {
+  width: 100%;
+}
+.kg .lp-stage {
+  container-type: inline-size;
+}
+.kg-branches,
+.kg-tabs {
+  border-bottom: 1px solid var(--edge);
+}
+.kg-tabs label {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--purple);
+}
+.kg select {
+  max-width: 100%;
+}
+.kg .kg-tabs select {
+  width: auto;
+}
+.kg-between,
+.kg-event {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.kg-field {
+  padding: 16px 20px 12px;
+  background:
+    radial-gradient(var(--st-dot) 0.8px, transparent 1px) center / 17px 17px,
+    radial-gradient(ellipse at 25% 50%, var(--tint), transparent 65%),
+    var(--st-surface);
+}
+.kg-map {
+  position: relative;
+  isolation: isolate;
+}
+.kg-links {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.kg-line {
+  cursor: pointer;
+  color: var(--rail);
+}
+.kg-wire {
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.kg-line.live {
+  color: color-mix(in srgb, var(--purple) 72%, var(--edge));
+}
+.kg-line.broken {
+  color: var(--fl-red);
+  stroke-dasharray: 5 7;
+}
+.kg-line.one {
+  color: var(--gold);
+  stroke-dasharray: 2 6;
+}
+.kg-line:hover {
+  color: var(--text);
+  opacity: 1;
+}
+.kg-line:hover .kg-wire {
+  stroke-width: 3;
+}
+.kg-pulse {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kg-field[data-playing='true'] .kg-pulse {
+    display: block;
+  }
+}
+.kg-wall {
+  position: absolute;
+  height: 100%;
+  left: 50%;
+  border-left: 1px dashed var(--fl-red);
+  display: grid;
+  align-items: center;
+  z-index: 1;
+  pointer-events: none;
+}
+.kg-wall span {
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 50px;
+  color: var(--fl-red);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  font: 12px Mono;
+}
+.kg .kg-server {
+  --tone: var(--blue);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 128px;
+  min-height: 77px;
+  touch-action: none;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  border-radius: 14px;
+  cursor: grab;
+  user-select: none;
+}
+.kg .kg-server,
+.kg .kg-server[aria-pressed='true'] {
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--tone) 59%, var(--edge));
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--tone) 12%, var(--panel)),
+    var(--panel)
+  );
+}
+.kg-server.Leader {
+  --tone: var(--gold);
+}
+.kg-server.Candidate {
+  --tone: var(--purple);
+}
+.kg-server.Offline,
+.kg-server.Frozen {
+  --tone: var(--fl-red);
+}
+.kg .kg-server.faded {
+  border-style: dashed;
+  background: var(--panel);
+  --tone: var(--sub);
+}
+.kg .kg-server:active {
+  cursor: grabbing;
+}
+.kg .kg-server:is([aria-pressed='true'], :hover) {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 18%, transparent);
+  z-index: 2;
+  outline: 1px solid var(--tone);
+}
+.kg-server span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12px;
+}
+.kg-server svg,
+.kg-server b {
+  color: var(--tone);
+}
+.kg-server svg {
+  width: 17px;
+  height: 17px;
+}
+.kg-server b {
+  font: 600 15px Mono;
+}
+.kg-server small {
+  font: 11px Mono;
+}
+.kg-pad,
+.kg-draft,
+.kg-receipt {
+  display: grid;
+  gap: 12px;
+  padding: 19px 21px;
+  border-top: 1px solid var(--edge);
+  min-width: 0;
+}
+.kg-pad > * {
+  min-width: 0;
+}
+.kg-pad h2 svg,
+.kg-pad summary {
+  color: var(--purple);
+}
+.kg-draft,
+.kg-receipt {
+  background: var(--tint);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 14px;
+  gap: 9px;
+}
+.kg-receipt strong,
+.kg-score {
+  font-size: 20px;
+  letter-spacing: -0.4px;
+}
+.kg-check {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 12px;
+  min-height: 22px;
+}
+.kg-check input {
+  flex: none;
+}
+.kg-values {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.kg-values > div {
+  display: grid;
+  gap: 5px;
+}
+.kg-values strong {
+  font: 500 16px Mono;
+}
+.kg-events {
+  max-height: 216px;
+  overflow: auto;
+  display: grid;
+  gap: 3px;
+}
+.kg .kg-event {
+  justify-content: flex-start;
+  text-align: left;
+  line-height: 1.5;
+  border: 1px solid var(--edge);
+  padding: 10px;
+  border-radius: 8px;
+}
+.kg-event span {
+  flex: 1;
+  min-width: 125px;
+}
+.kg-event small:first-child {
+  min-width: 77px;
+  font: 11px Mono;
+}
+.kg-event:hover {
+  background: var(--tint);
+}
+.kg-bar {
+  display: flex;
+  gap: 6px;
+}
+.kg-bar span {
+  flex: 1;
+  border-radius: 5px;
+  height: 9px;
+  background: var(--rail);
+}
+.kg-bar .yes {
+  background: var(--cache);
+}
+.kg-ballot {
+  padding: 11px;
+  border-bottom: 1px solid var(--edge);
+}
+.kg-ballot summary {
+  cursor: pointer;
+}
+.kg-ballot p {
+  margin-top: 10px;
+}
+.kg-matrix {
+  display: grid;
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+  font: 12px Mono;
+}
+.kg-matrix button {
+  border: 1px solid var(--edge);
+  padding: 12px 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font: 12px Mono;
+}
+.kg-done {
+  color: var(--cache);
+  background: color-mix(in srgb, var(--cache) 7%, var(--panel));
+}
+.kg-wait {
+  color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 8%, var(--panel));
+}
+.kg-caption {
+  margin-top: 12px;
+}
+.kg .kg-report {
+  width: min(670px, 96vw);
+}
+.kg .kg-report p {
+  margin: 12px 0;
+}
+@container (max-width:620px) {
+  .kg .kg-server {
+    width: 116px;
+  }
+  .kg .kg-field,
+  .kg .kg-pad {
+    padding: 14px 10px;
+  }
+  .kg .kg-values {
+    grid-template-columns: 1fr 1fr;
+  }
+  .kg .kg-tabs label {
+    margin-left: 0;
+  }
+  .kg .kg-matrix {
+    gap: 3px;
+  }
+}
+@media (max-width: 650px) {
+  .kg .lp-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+  .kg .kg-report {
+    padding: 11px;
+  }
+  .kg .kg-report table {
+    font-size: 11px;
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+  }
+  .kg .kg-report :is(td, th) {
+    padding: 6px 2px;
+  }
+  .kg .kg-report tr > :first-child {
+    width: 38%;
+  }
+  .kg .lp-stats > div {
+    padding: 0 8px;
+  }
+  .kg .lp-controls {
+    padding: 13px;
+  }
+  .kg .lp-guide .lp-row > span {
+    flex-basis: 70%;
+  }
+  .kg .fl-title h1 {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+}
+.kg .kg-map svg.kg-links {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: auto;
+}
+.kg-line line {
+  pointer-events: stroke;
+}
+.kg-line:hover line:first-child {
+  stroke-dasharray: none;
+}
+.kg .kg-map .kg-line line:first-child {
+  stroke-dasharray: none;
+}

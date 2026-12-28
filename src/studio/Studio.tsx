@@ -1,4 +1,4 @@
-import { Layers3, Workflow } from 'lucide-react'
+import { Crown, Layers3, Workflow } from 'lucide-react'
 import './messaging.css'
 import { PackageOpen } from 'lucide-react'
 import { ConsistencyLab } from './ConsistencyLab'
@@ -35,6 +35,7 @@ import './studio.css'
 import './storm.css'
 
 const EventLab = lazy(() => import('./EventLab').then((m) => ({ default: m.EventLab })))
+const ConsensusLab = lazy(() => import('./ConsensusLab'))
 const ShardLab = lazy(() => import('./ShardLab'))
 const ReshuffleLab = lazy(() => import('./ReshuffleLab'))
 const CacheLab = lazy(() => import('./CacheLab'))
@@ -88,6 +89,14 @@ export default function Studio({ id }: { id?: string }) {
     save(id, project)
     location.hash = 'studio/' + id
   }
+  if (id === 'two-kings')
+    return (
+      <ConsensusLab
+        exit={() => {
+          location.hash = 'studio'
+        }}
+      />
+    )
   if (id === 'overloaded-shard')
     return (
       <ShardLab
@@ -262,6 +271,21 @@ export default function Studio({ id }: { id?: string }) {
         ))}
       </div>
       <div className="rs-lessons">
+        <a className="fl-launch" href="#studio/two-kings">
+          <span className="fl-symbol">
+            <Crown />
+          </span>
+          <span>
+            <small>Consensus Lab · Leader election</small>
+            <strong>The Two Kings</strong>
+            <span>
+              Two leaders, one order. Break the network and keep a second courier from leaving.
+            </span>
+          </span>
+          <b>
+            Explore consensus <ArrowUpRight />
+          </b>
+        </a>
         <a className="fl-launch ca-launch" href="#studio/overloaded-shard">
           <span className="fl-symbol">
             <Database />

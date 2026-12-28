@@ -426,6 +426,11 @@ function App() {
                   a write pause with live change capture. SQL Lab measures a separate local
                   experiment.
                 </p>
+                <h3>Elect a leader</h3>
+                <p>
+                  Open The Two Kings in Studio. Compare what A and C know after the split. Check the
+                  votes, then replay with majority approval before sending a courier.
+                </p>
                 <h3>Keep a copy</h3>
                 <p>
                   Studio saves projects in this browser. Export a JSON file to move a project to

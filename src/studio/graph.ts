@@ -1,3 +1,4 @@
+import { validRules, type Rules } from './council.ts'
 import { validShard, type Config as ShardConfig } from './shardPlan.ts'
 import { validPlan, type Plan, layout, preset, position } from './placement.ts'
 import { validCache, type CachePolicy } from './cachePolicy.ts'
@@ -44,6 +45,7 @@ export type Part = {
   hits: number
   buffer: number
   outage: boolean
+  consensus?: Rules
   partitioning?: ShardConfig
   distribution?: Plan
   caching?: CachePolicy
@@ -57,6 +59,7 @@ export type Part = {
 export const cacheKind = (k: Kind) => ['cache', 'local', 'shared'].includes(k)
 export const hubKind = (k: Kind) => ['balance', 'hash', 'pool'].includes(k)
 export const routeControl = (k: Kind) => k === 'registry' || k === 'checker'
+export const voterTarget = (k: Kind) => k === 'db' || k === 'sharded'
 export const shardTarget = (k: Kind) => k === 'db' || k === 'sharded' || k === 'shardRouter'
 export const shardControl = (k: Kind) => k === 'mover' || k === 'cdc'
 export const controlKind = (k: Kind) =>
@@ -236,6 +239,7 @@ export function parseProject(json: string): Project {
         !integer(n.hits, 0, 100) ||
         !integer(n.buffer, 1, 500) ||
         typeof n.outage !== 'boolean' ||
+        (n.consensus !== undefined && (!voterTarget(n.kind) || !validRules(n.consensus))) ||
         (n.partitioning !== undefined && (!shardTarget(n.kind) || !validShard(n.partitioning))) ||
         (n.distribution !== undefined && (!hubKind(n.kind) || !validPlan(n.distribution))) ||
         (n.caching !== undefined && (!cacheKind(n.kind) || !validCache(n.caching))) ||
