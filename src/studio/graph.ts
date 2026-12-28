@@ -1,3 +1,4 @@
+import { validPlan, type Plan, layout, preset, position } from './placement.ts'
 import { validCache, type CachePolicy } from './cachePolicy.ts'
 import { validPolicy, type Policy } from './admission.ts'
 import { validMonitor, type Monitor } from './instrument.ts'
@@ -21,6 +22,10 @@ export const names = {
   shared: 'Shared cache',
   channel: 'Invalidation channel',
   coordinator: 'Refresh coordinator',
+  hash: 'Consistent hash router',
+  pool: 'Server pool',
+  registry: 'Service registry',
+  checker: 'Health checker',
 }
 export type Kind = keyof typeof names
 export const kinds = Object.keys(names) as Kind[]
@@ -34,6 +39,7 @@ export type Part = {
   hits: number
   buffer: number
   outage: boolean
+  distribution?: Plan
   caching?: CachePolicy
   protection?: Policy
   monitor?: Monitor
@@ -43,7 +49,9 @@ export type Part = {
   scaling?: Group
 }
 export const cacheKind = (k: Kind) => ['cache', 'local', 'shared'].includes(k)
-export const controlKind = (k: Kind) => k === 'channel' || k === 'coordinator'
+export const hubKind = (k: Kind) => ['balance', 'hash', 'pool'].includes(k)
+export const routeControl = (k: Kind) => k === 'registry' || k === 'checker'
+export const controlKind = (k: Kind) => routeControl(k) || k === 'channel' || k === 'coordinator'
 export type Port = 'control' | 'out' | 'catalog' | 'checkout' | 'hit' | 'miss'
 export type Wire = { from: string; to: string; port: Port }
 export type Graph = { name: string; parts: Part[]; wires: Wire[] }
@@ -98,19 +106,25 @@ export function connectionError(g: Graph, w: Wire) {
   if (a === b) return 'A component cannot send a request to itself.'
   if (b.kind === 'client' || !ports(a.kind).includes(w.port))
     return 'Connect an output to an input.'
-  if (controlKind(b.kind) || (w.port === 'control' && !cacheKind(b.kind)))
-    return 'Connect a control output to a cache.'
+  if (controlKind(b.kind)) return 'A control component only sends signals.'
+  if (w.port === 'control') {
+    if (routeControl(a.kind) && !hubKind(b.kind))
+      return 'Connect to a router, server pool or load balancer.'
+    if (!routeControl(a.kind) && !cacheKind(b.kind)) return 'Connect a control output to a cache.'
+  }
   if (w.port === 'hit' && b.kind !== 'reply')
     return 'A cache hit already has the answer. Connect Hit to a Response.'
   if (w.port === 'miss' && b.kind === 'reply')
     return 'A miss needs a lookup. Connect Miss to a database or server.'
-  if (a.kind === 'balance' && !['db', 'api', 'worker'].includes(b.kind))
+  if (hubKind(a.kind) && !['db', 'api', 'worker'].includes(b.kind))
     return 'Split traffic between servers, workers or databases.'
   if (a.kind === 'client' && b.kind === 'reply')
     return 'Add a processing step between the client and response.'
   const outgoing = g.wires.filter((e) => e.from === a.id && e.port === w.port)
   if (outgoing.some((e) => e.to === b.id)) return 'These ports are already connected.'
-  if (outgoing.length && a.kind !== 'balance')
+  if (['hash', 'pool'].includes(a.kind) && outgoing.length >= 6)
+    return 'A routing pool supports up to six servers.'
+  if (outgoing.length && !hubKind(a.kind))
     return 'This output is in use. Select the line to insert a component or remove it first.'
   const pending = [b.id],
     seen = new Set<string>()
@@ -139,7 +153,7 @@ export function problems(g: Graph): string[] {
     for (const port of ports(n.kind))
       if (!outputs.some((w) => w.port === port))
         list.push('Connect ' + n.name + '’s ' + (port === 'out' ? 'output' : port + ' path') + '.')
-    if (n.kind === 'balance' && outputs.length === 1)
+    if (hubKind(n.kind) && outputs.length === 1)
       list.push('Give ' + n.name + ' a second destination to split traffic.')
   }
   return list
@@ -147,7 +161,7 @@ export function problems(g: Graph): string[] {
 
 export function insert(g: Graph, w: Wire, n: Part): Graph {
   if (w.port === 'control' || controlKind(n.kind))
-    throw Error('Connect control components directly to a cache.')
+    throw Error('Connect controls directly to their target.')
   const a = g.parts.find((p) => p.id === w.from)!,
     b = g.parts.find((p) => p.id === w.to)!
   const next = { ...g, parts: [...g.parts, n], wires: g.wires.filter((e) => e !== w) }
@@ -208,6 +222,7 @@ export function parseProject(json: string): Project {
         !integer(n.hits, 0, 100) ||
         !integer(n.buffer, 1, 500) ||
         typeof n.outage !== 'boolean' ||
+        (n.distribution !== undefined && (!hubKind(n.kind) || !validPlan(n.distribution))) ||
         (n.caching !== undefined && (!cacheKind(n.kind) || !validCache(n.caching))) ||
         (n.protection !== undefined &&
           (!['gateway', 'limiter'].includes(n.kind) || !validPolicy(n.protection))) ||
@@ -232,7 +247,7 @@ export function parseProject(json: string): Project {
 
 // Copy one destination and its downstream connection in a single undoable edit.
 export function addReplica(g: Graph, group: string, source: string): Graph {
-  const hub = g.parts.find((p) => p.id === group && p.kind === 'balance')
+  const hub = g.parts.find((p) => p.id === group && hubKind(p.kind))
   const sample = g.parts.find((p) => p.id === source)
   if (!hub || !sample || !g.wires.some((w) => w.from === group && w.to === source))
     throw Error('Choose a connected destination to copy.')
@@ -255,4 +270,17 @@ export function addReplica(g: Graph, group: string, source: string): Graph {
     next.wires.push(link)
   }
   return next
+}
+
+// The ordinary graph has fixed membership. Richer discovery experiments replay
+// the arrivals at a chosen hub without changing the rest of the design.
+export function staticRoutes(g: Graph) {
+  const tables = new Map<string, Int8Array>()
+  for (const n of g.parts)
+    if (n.kind === 'hash') {
+      const count = g.wires.filter((w) => w.from === n.id).length
+      const p = n.distribution ?? preset(0, 2)
+      tables.set(n.id, layout({ ...p, method: 'Consistent hashing' }, (1 << count) - 1).owners)
+    }
+  return (id: string, shopper: number) => tables.get(id)![position(shopper) % 10000]
 }

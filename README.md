@@ -4,7 +4,7 @@
 
 Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, run real DuckDB-Wasm product lookups on your device in **Benchmark**, follow the same shopper through two designs in **Canvas**, or build and compare your own architectures in **Studio**.
 
-[Product requirements (PDF)](output/pdf/Benchrift-PRD.pdf) · [The Vanishing Cache walkthrough](docs/vanishing-cache.md) · [The Uninvited Traffic walkthrough](docs/uninvited-traffic.md) · [The Invisible Bottleneck walkthrough](docs/invisible-bottleneck.md) · [The Phantom Refund walkthrough](docs/phantom-refund.md) · [The Missing Order walkthrough](docs/missing-order.md) · [The Last Pair walkthrough](docs/last-pair.md) · [The Midnight Drop walkthrough](docs/midnight-drop.md) · [The Domino Effect walkthrough](docs/domino-effect.md) · [False Recovery walkthrough](docs/false-recovery.md) · [Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
+[Product requirements (PDF)](output/pdf/Benchrift-PRD.pdf) · [The Great Reshuffle walkthrough](docs/great-reshuffle.md) · [The Vanishing Cache walkthrough](docs/vanishing-cache.md) · [The Uninvited Traffic walkthrough](docs/uninvited-traffic.md) · [The Invisible Bottleneck walkthrough](docs/invisible-bottleneck.md) · [The Phantom Refund walkthrough](docs/phantom-refund.md) · [The Missing Order walkthrough](docs/missing-order.md) · [The Last Pair walkthrough](docs/last-pair.md) · [The Midnight Drop walkthrough](docs/midnight-drop.md) · [The Domino Effect walkthrough](docs/domino-effect.md) · [False Recovery walkthrough](docs/false-recovery.md) · [Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
 
 ![Benchrift search playground with three latency curves and workload controls](docs/playground.png)
 
@@ -115,6 +115,14 @@ Open **Studio → The Vanishing Cache**. A thousand people want the same shoe ju
 
 ![Cache memory and pending reads during the midnight rush](docs/vanishing-cache.png)
 
+## Add a server in The Great Reshuffle
+
+Open **Studio → The Great Reshuffle**. At 4,600 ms the East router knows about a fourth server and West still sees three. Follow SKU-1042 and discover why a healthy new server can cause a database queue. Replay the same 17,250 shoppers with a ring, then vary the number of positions per server.
+
+[Explore the five routing investigations](docs/great-reshuffle.md) covering service discovery, consistent hashing, hot products and recovery. Compare seven routing strategies or replay traffic from your own Studio design.
+
+![The Great Reshuffle showing which products change servers](docs/great-reshuffle.png)
+
 ## Your first Playground experiment
 
 1. Start with one million products, 700 searches per second and a 150 ms average latency target. Select **Indexed search** to see why caching can be faster but unnecessary.
@@ -155,4 +163,4 @@ The production output is a static site with relative asset paths. Repository pus
 
 ## Product requirements
 
-The [32-page PRD](output/pdf/Benchrift-PRD.pdf) covers the learning journey, acceptance criteria, operating limits, release checks and proposed roadmap through Phase 3.12. To regenerate the PDF after editing [its source](docs/build_prd.py), run `python3 docs/build_prd.py` with ReportLab 4 available. Only document generation uses Python.
+The [34-page PRD](output/pdf/Benchrift-PRD.pdf) covers the learning journey, acceptance criteria, operating limits, release checks and proposed roadmap through Phase 3.13. To regenerate the PDF after editing [its source](docs/build_prd.py), run `python3 docs/build_prd.py` with ReportLab 4 available. Only document generation uses Python.

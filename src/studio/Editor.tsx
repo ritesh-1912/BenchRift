@@ -1,4 +1,3 @@
-import { EventLab } from './EventLab'
 import { basic, missing } from './messaging'
 import { ConsistencyLab } from './ConsistencyLab'
 import { ScalingLab } from './ScalingLab'
@@ -29,6 +28,8 @@ import { save, download } from './projects'
 import { maxGraphs, problems, type Project, type Graph } from './graph'
 import { simulate, saleEnd, frameAt } from './engine'
 
+const EventLab = lazy(() => import('./EventLab').then((m) => ({ default: m.EventLab })))
+const ReshuffleLab = lazy(() => import('./ReshuffleLab'))
 const CacheLab = lazy(() => import('./CacheLab'))
 const TrafficLab = lazy(() => import('./TrafficLab'))
 const TraceLab = lazy(() => import('./TraceLab'))
@@ -42,6 +43,7 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
   const [past, undoStack] = useState<Snapshot[]>([]),
     [future, redoStack] = useState<Snapshot[]>([])
   const [saved, status] = useState(true)
+  const [routerId, openRouter] = useState('')
   const [cacheId, openCache] = useState('')
   const [entrance, inspectTraffic] = useState('')
   const [monitor, observe] = useState('')
@@ -122,6 +124,20 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
     if (tick >= saleEnd) setTick(0)
     play(true)
   }
+  if (routerId)
+    return (
+      <ReshuffleLab
+        design={{ g, load: project.load, target: routerId }}
+        exit={() => openRouter('')}
+        save={(distribution) => {
+          openRouter('')
+          replace({
+            ...g,
+            parts: g.parts.map((n) => (n.id === routerId ? { ...n, distribution } : n)),
+          })
+        }}
+      />
+    )
   if (cacheId)
     return (
       <CacheLab
@@ -348,6 +364,15 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
           <Diagram
             key={index}
             {...{ g, playing, issues, tick }}
+            reshuffle={
+              issues.length
+                ? undefined
+                : (id) => {
+                    play(false)
+                    openRouter(id)
+                    window.scrollTo(0, 0)
+                  }
+            }
             cacheLab={
               issues.length
                 ? undefined

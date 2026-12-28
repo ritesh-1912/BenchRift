@@ -21,6 +21,8 @@ import {
 } from 'lucide-react'
 import { useUpdateNodeInternals, Handle, Position, type Node, type NodeProps } from '@xyflow/react'
 import {
+  hubKind,
+  routeControl,
   cacheKind,
   controlKind,
   names,
@@ -41,6 +43,10 @@ import type { Stats } from './engine'
 const icons = {
   local: Layers3,
   shared: Database,
+  hash: Network,
+  pool: Server,
+  registry: ListOrdered,
+  checker: Activity,
   channel: Send,
   coordinator: ShieldCheck,
   gateway: ShieldCheck,
@@ -57,6 +63,10 @@ const icons = {
 const colors = {
   local: 'cache',
   shared: 'cache',
+  hash: 'purple',
+  pool: 'cache',
+  registry: 'blue',
+  checker: 'scan',
   channel: 'blue',
   coordinator: 'purple',
   gateway: 'purple',
@@ -74,6 +84,10 @@ const hints = {
   local:
     'A per-server copy. Open Cache Lab to investigate keys. Ordinary replay uses the hit rate.',
   shared: 'A shared copy across servers. Open Cache Lab to test expiration and refreshes.',
+  hash: 'Consistent hashing in ordinary replay. Open The Great Reshuffle to test other policies.',
+  pool: 'Connect two to six servers. The pool takes turns in ordinary replay.',
+  registry: 'Connect to a routing component to start with change notifications.',
+  checker: 'Connect to a routing component for 100 ms local health checks.',
   channel: 'Connect Control to a cache. Its Cache Lab starts with event invalidation enabled.',
   coordinator: 'Connect Control to a cache to coordinate refreshes in its Cache Lab.',
   gateway: 'Route catalog and checkout calls separately. Use Traffic Lab to configure protection.',
@@ -165,13 +179,17 @@ export function Block({
                 ? 'Traffic source'
                 : n.kind === 'reply'
                   ? 'Completed'
-                  : n.kind === 'balance'
-                    ? 'Round robin'
-                    : controlKind(n.kind)
-                      ? 'Cache Lab control'
-                      : n.protection?.enabled
-                        ? n.protection.global + ' / sec'
-                        : 'Open'))
+                  : n.kind === 'hash'
+                    ? 'Consistent hashing'
+                    : hubKind(n.kind)
+                      ? 'Round robin'
+                      : controlKind(n.kind)
+                        ? routeControl(n.kind)
+                          ? 'Discovery control'
+                          : 'Cache Lab control'
+                        : n.protection?.enabled
+                          ? n.protection.global + ' / sec'
+                          : 'Open'))
   return (
     <div
       className={
@@ -311,6 +329,7 @@ export function Range({
   )
 }
 type InspectorProps = {
+  reshuffle?: (id: string) => void
   cacheLab?: (id: string) => void
   trafficLab?: (id: string) => void
   observe?: (id: string) => void
@@ -330,6 +349,7 @@ type InspectorProps = {
   insert: (k: Kind, w: Wire) => void
 }
 export function Inspector({
+  reshuffle,
   cacheLab,
   trafficLab,
   observe,
@@ -367,7 +387,7 @@ export function Inspector({
             {name(e.to)}
           </button>
         ))}
-        {(!links.length || n.kind === 'balance') && (
+        {(!links.length || hubKind(n.kind)) && (
           <select
             aria-label={'Connect ' + port}
             value=""
@@ -556,15 +576,27 @@ export function Inspector({
               change={(hits) => edit({ ...n, hits })}
             />
           )}
-          {n.kind === 'balance' && sample && (
+          {hubKind(n.kind) && sample && (
             <>
-              {route && (
+              {reshuffle && choices.length <= 6 && (
+                <button className="btn" onClick={() => reshuffle(n.id)}>
+                  <Workflow />
+                  The Great Reshuffle
+                </button>
+              )}
+              {choices.length > 6 && <p>Choose up to six destinations for The Great Reshuffle.</p>}
+              {n.distribution && <p>Lab plan · {n.distribution.method}</p>}
+            </>
+          )}
+          {hubKind(n.kind) && sample && (
+            <>
+              {n.kind === 'balance' && route && (
                 <button className="btn primary" onClick={() => route(selected)}>
                   <Network />
                   Automatic failover
                 </button>
               )}
-              {scale && (
+              {n.kind === 'balance' && scale && (
                 <button className="btn" onClick={() => scale(selected, sample)}>
                   Auto Scaling Group
                 </button>

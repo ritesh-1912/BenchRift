@@ -1,5 +1,5 @@
 import { Layers3, Workflow } from 'lucide-react'
-import { EventLab } from './EventLab'
+import './messaging.css'
 import { PackageOpen } from 'lucide-react'
 import { ConsistencyLab } from './ConsistencyLab'
 import { Database } from 'lucide-react'
@@ -34,6 +34,8 @@ import '@xyflow/react/dist/style.css'
 import './studio.css'
 import './storm.css'
 
+const EventLab = lazy(() => import('./EventLab').then((m) => ({ default: m.EventLab })))
+const ReshuffleLab = lazy(() => import('./ReshuffleLab'))
 const CacheLab = lazy(() => import('./CacheLab'))
 const TrafficLab = lazy(() => import('./TrafficLab'))
 const TraceLab = lazy(() => import('./TraceLab'))
@@ -85,6 +87,14 @@ export default function Studio({ id }: { id?: string }) {
     save(id, project)
     location.hash = 'studio/' + id
   }
+  if (id === 'great-reshuffle')
+    return (
+      <ReshuffleLab
+        exit={() => {
+          location.hash = 'studio'
+        }}
+      />
+    )
   if (id === 'vanishing-cache')
     return (
       <CacheLab
@@ -243,6 +253,21 @@ export default function Studio({ id }: { id?: string }) {
         ))}
       </div>
       <div className="rs-lessons">
+        <a className="fl-launch" href="#studio/great-reshuffle">
+          <span className="fl-symbol">
+            <Network />
+          </span>
+          <span>
+            <small>Routing Lab · Service discovery</small>
+            <strong>The Great Reshuffle</strong>
+            <span>
+              Add a server during a sale. Find out why moving products can slow down the store.
+            </span>
+          </span>
+          <b>
+            Explore routing <ArrowUpRight />
+          </b>
+        </a>
         <a className="fl-launch ca-launch" href="#studio/vanishing-cache">
           <span className="fl-symbol">
             <Layers3 />

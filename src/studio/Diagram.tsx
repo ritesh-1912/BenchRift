@@ -121,6 +121,7 @@ const nodeTypes = { block: Block }
 const fit = { padding: { x: '5%', y: 58 }, maxZoom: 1.15 } as const
 type Props = {
   g: Graph
+  reshuffle?: (id: string) => void
   cacheLab?: (id: string) => void
   trafficLab?: (id: string) => void
   observe?: (id: string) => void
@@ -160,6 +161,7 @@ export function Diagram(props: Props) {
   )
 }
 function Board({
+  reshuffle,
   cacheLab,
   trafficLab,
   observe,
@@ -497,6 +499,7 @@ function Board({
             }
           }}
           {...{
+            reshuffle,
             cacheLab,
             trafficLab,
             observe,

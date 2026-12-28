@@ -57,6 +57,12 @@ Open **Cache Lab** on a price, local or shared cache. The lab replays the traffi
 
 For two layers, connect **Local cache → Miss** to **Shared cache**. Connect both Hit outputs to Response and the shared Miss output to the database. Draw a control connection from an **Invalidation channel** or **Refresh coordinator** to a cache, then open its lab. These controls carry update signals or coordinate reads without creating shopper traffic. For preset arrivals, open [The Vanishing Cache](vanishing-cache.md) from Studio.
 
+## Test how product ownership changes
+
+Select **Load balancer**, **Server pool** or **Consistent hash router** with two to six connected destinations. Open **The Great Reshuffle** to replay traffic reaching that component. Each connected server, worker or database supplies its capacity. The lab models each destination as a server with its own cache and a common backing database. Schedule membership changes under **Servers**. A small Studio workload may finish before a new server is ready.
+
+**Save routing to design** stores the routing settings. A connected **Service registry** starts the lab with push updates. A **Health checker** enables 100 ms local probes. These control wires carry no shoppers. Ordinary Studio runs the original graph with fixed destinations. The hash router uses consistent hashing with its saved positions and weights. Load balancers and pools use round robin. [The Great Reshuffle walkthrough](great-reshuffle.md) explains the five guided incidents.
+
 ## Draw your own route
 
 Choose **Blank project**. Add **Client**, **API server** and **Response**. Drag a line from each right-hand output dot to the next input. On a phone, tap a component in the scrolling library to place it, select the sending component in the inspector and choose **Connect to…**. Use **Zoom to selected component** to read a small card and **Fit design** to see the whole route again.
@@ -67,6 +73,10 @@ Drag a **Database** onto the line from API server to Response. Studio makes room
 | --- | --- |
 | Client | Introduces the requests according to the selected pattern. |
 | API server | Accepts work up to its capacity. Extra requests wait. |
+| Consistent hash router | Sends each product to its next clockwise server. |
+| Server pool | Groups two to six destinations for traffic distribution. |
+| Service registry | Sends membership updates to a routing component in the lab. |
+| Health checker | Checks a routing component’s destinations in the lab. |
 | Price cache | Sends hits to Response and misses down the lookup path. |
 | Local cache | Keeps a copy on each server in Cache Lab. |
 | Shared cache | Lets several servers use a common copy. |

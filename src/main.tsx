@@ -414,6 +414,12 @@ function App() {
                   one shared refresh with independent queries. Try The Wrong Price to see how fast
                   replies can contain an old price.
                 </p>
+                <h3>Why did another server slow us down?</h3>
+                <p>
+                  Start The Great Reshuffle in Studio. Add Server D and choose Router split. Switch
+                  between East and West to see how two traffic routers can disagree. Follow
+                  SKU-1042, then try Ring and Optimized with the same shoppers.
+                </p>
                 <h3>Keep a copy</h3>
                 <p>
                   Studio saves projects in this browser. Export a JSON file to move a project to

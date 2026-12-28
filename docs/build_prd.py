@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.12")
+c.setTitle("Benchrift | Product requirements | Phase 3.13")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.12", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.13", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0312    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0313    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -210,6 +210,7 @@ def picture(file, caption, height=166):
         "phantom-refund.png": 0.358,
         "uninvited-traffic.png": 352 / h,
         "vanishing-cache.png": 607 / h,
+        "great-reshuffle.png": 594 / h,
         "invisible-bottleneck.png": 780 / h,
         "retry-storm.png": 0.598,
     }[file]
@@ -222,6 +223,7 @@ def picture(file, caption, height=166):
         "phantom-refund.png": (64, 934),
         "uninvited-traffic.png": (64, 942),
         "vanishing-cache.png": (64, 1252),
+        "great-reshuffle.png": (64, 942),
         "invisible-bottleneck.png": (64, 942),
     }.get(file, (0, w))
     scale = U / span
@@ -249,7 +251,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Choose a search strategy, measure local lookups, then test an architecture for speed, resilience, cost, inventory, delivery, observability, traffic control and data freshness.",
+    "Choose a search strategy, measure local lookups, then test an architecture for speed, resilience, cost, inventory, delivery, observability, traffic control, data freshness and routing.",
     M,
     247,
     U - 36,
@@ -272,33 +274,33 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Share of fresh hits, matched on the same original arrivals.
+# Share of products that keep the same primary owner, matched on the same original arrivals.
 for i, (key, at, tint) in enumerate(
     [
-        ("A   Original", 5677, "#B6A1FF"),
-        ("B   Shared", 12611, "#FFAF88"),
-        ("C   Protected", 14898, "#53D6B5"),
+        ("A   Modulo", 2551, "#B6A1FF"),
+        ("B   Ring", 8476, "#FFAF88"),
+        ("C   Optimized", 7529, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 85
-    width = round((U - 85) * at / 14900)
+    width = round((U - 85) * at / 10000)
     rect(x, yy, U - 85, 16, "#292C46", 3)
     rect(x, yy, width, 16, tint, 3)
-    label(x + 6, yy + 3, f"{at/14900:.2%}", 8, INK, "B")
+    label(x + 6, yy + 3, f"{at/10000:.2%}", 8, INK, "B")
 label(
     M,
     580,
-    "The Vanishing Cache   /   Fresh cache hits across 14,900 simulated arrivals.",
+    "The Great Reshuffle   /   Share of 10,000 products that keep their original server.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0312  /  v1.8"),
-        ("Scope", "Phases 1 through 3.12"),
+        ("Document", "BR-PRD-0313  /  v1.9"),
+        ("Scope", "Phases 1 through 3.13"),
         ("Status", "For review"),
         ("Revision", "28 December 2026"),
     ]
@@ -323,7 +325,7 @@ body(
     "Keep the learning path free and browser-based. Connect a familiar price lookup to a real local measurement, then to an editable architecture and guided outage. A user should leave with an explanation they can reproduce."
 )
 body(
-    "Phase 3.12 adds Cache Lab. How can learners stop a stampede and keep prices current? See pages 26 and 27. Public hosting remains a separate decision."
+    "Phase 3.13 explores routing. Why can adding a server slow the store down? See pages 28 and 29. Public hosting remains a separate decision."
 )
 table(
     ["Responsibility", "Review expectation"],
@@ -338,7 +340,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.8 adds caching and invalidation. No approval or user study is assumed. Refresh after each change to a model or release gate.",
+            "Revision 1.9 adds service discovery and hashing. No approval or user study is assumed. Refresh after each change to a model or release gate.",
         ),
     ],
     [27, 73],
@@ -358,15 +360,16 @@ for a, b, dest in [
     ("Trace Lab and The Invisible Bottleneck", "22 - 23", 22),
     ("Traffic Lab and The Uninvited Traffic", "24 - 25", 24),
     ("Cache Lab and The Vanishing Cache", "26 - 27", 26),
-    ("Data, quality and operating constraints", "28 - 29", 28),
-    ("Success criteria and release plan", "30 - 31", 30),
-    ("Roadmap, risks and open decisions", "32", 32),
+    ("Routing and The Great Reshuffle", "28 - 29", 28),
+    ("Data, quality and operating constraints", "30 - 31", 30),
+    ("Success criteria and release plan", "32 - 33", 32),
+    ("Roadmap, risks and open decisions", "34", 34),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
-    link(M, y - 3, U, 17, dest)
-    rect(M, y + 15, U, 0.6, LINE)
-    y += 17
+    link(M, y - 3, U, 16, dest)
+    rect(M, y + 14, U, 0.6, LINE)
+    y += 16
 end("Project vision", "vision.md")
 
 page(
@@ -415,7 +418,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 32 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 34 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -1489,7 +1492,81 @@ note(
 end("Cache model tests", "../tests/cache.test.mjs")
 
 page(
-    "27   /   Technical contract",
+    "27   /   Phase 3.13     •     Load balancing and service discovery",
+    "Routing and consistent hashing",
+    "A store adds a healthy server during a sale. Learners should explain why the database queue grows, identify a changed destination and choose a routing strategy that keeps work balanced.",
+)
+req(
+    [
+        (
+            "RH-01",
+            "Inspect a single product across the architecture, ring, movement grid and trace.",
+            "At 4,600 ms, East and West disagree on 7,449 products in A. Choose SKU-1042. Show the original owner, current destination and database wait for a matching request.",
+        ),
+        (
+            "RH-02",
+            "Compare stable ownership with decisions made on each request.",
+            "Support modulo, consistent and rendezvous hashing, round robin with or without weights, least connections and power of two. Omit ownership totals for dynamic policies.",
+        ),
+        (
+            "RH-03",
+            "Preview changes before starting the next experiment.",
+            "Vary weights and 1 to 256 virtual positions per unit of weight. Move a marker by dragging or using its slider. Keep unaffected keys on their owners when a new ring member joins.",
+        ),
+        (
+            "RH-04",
+            "Separate real server health from the directory and two independent router views.",
+            "Model startup, registration, heartbeats, push or polling, delivery delay and local checks. Reject obsolete updates. Compare a crash with a planned drain and allow one stale-route retry.",
+        ),
+        (
+            "RH-05",
+            "Explain how an even distribution of products can still overload one server.",
+            "Direct 40% of the sale traffic to SKU-1042. Compare one copy with extra copies and a load-aware choice. Track each server queue and the shared database backlog.",
+        ),
+        (
+            "RH-06",
+            "Keep the baseline, compare two alternatives and reuse a Studio design.",
+            "Run five guided investigations and an unscored sandbox. Save validated routing settings to a design. Export a JSON report with selected visits and offer a printable comparison.",
+        ),
+    ]
+)
+note(
+    "Operating boundary",
+    "The browser worker models 10,000 products, up to six servers and 12 scheduled events. Each 100 ms step respects server and database capacity. A 5 ms memory hit and a 100 ms database read are simulated. No external service receives traffic.",
+)
+end("Routing walkthrough", "great-reshuffle.md")
+
+page(
+    "28   /   Reference experiment     •     Phase 3.13",
+    "The Great Reshuffle",
+    "Replay 17,250 arrivals. Server D starts at 4 s and registers at 4.5 s. In A, East learns first. Shopper BR-6901 moves from C to D and needs 100 ms. With the ring, C answers in 5 ms.",
+)
+picture(
+    "great-reshuffle.png",
+    "Run B at 4,600 ms. The highlighted arc switches to D. The inner band preserves original ownership.",
+    240,
+)
+table(
+    ["Plan", "Keys moved", "Peak reads/s", "P95", "On time"],
+    [
+        ("A   Modulo", "7,449", "1,474", "2,000 ms", "67.79%"),
+        ("B   One position", "1,524", "321", "205 ms", "100%"),
+        ("C   Optimized", "2,471", "509", "100 ms", "100%"),
+    ],
+    [29, 18, 20, 17, 16],
+    size=8.7,
+)
+body(
+    "B leaves D with 39.04% fewer keys than an equal share. C uses 64 positions per server, faster discovery and gradual admission. It makes 2,441 database reads against B’s 1,473 but cuts the peak server queue from 230 to six."
+)
+note(
+    "Acceptance",
+    "Move under 35% of keys. Keep ownership within 20% of equal and demand at or below 1,000 reads per second. Serve at least 99% within 500 ms with no failures. Also test a ghost server, an uneven ring, a popular product and simultaneous failures.",
+)
+end("Routing model tests", "../tests/reshuffle.test.mjs")
+
+page(
+    "29   /   Technical contract",
     "Data and execution boundaries",
     "Each surface owns a different kind of evidence. A link, a project and a report have different lifetimes and should stay distinguishable.",
 )
@@ -1518,7 +1595,7 @@ table(
         (
             "Studio project",
             "Local version 1 design with JSON import and export.",
-            "Save scaling, cluster, broker, Saga, traffic, cache and monitoring rules. Validate imports.",
+            "Save scaling, routing, cluster, broker, Saga, traffic, cache and monitoring rules. Validate imports.",
         ),
         (
             "Incident report",
@@ -1530,7 +1607,7 @@ table(
 )
 head("Simulation invariants")
 body(
-    "Consistency, Event, Saga, Cache and guided Trace Labs use milliseconds. Traffic Lab and earlier replays use 100 ms ticks. Keep outcomes reproducible, independent of node position, with stable shopper IDs."
+    "Consistency, Event, Saga, Cache and guided Trace Labs use milliseconds. Traffic Lab, routing and earlier replays use 100 ms ticks. Keep outcomes reproducible, independent of node position, with stable shopper IDs."
 )
 body(
     "An intervention changes future decisions. Existing work and running timers retain their history. Resolve simultaneous tests as a batch. Ignore stale observations when deciding whether a newly opened circuit may close."
@@ -1542,7 +1619,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "28   /   Nonfunctional requirements",
+    "30   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -1562,7 +1639,7 @@ table(
         (
             "NFR-03",
             "Bound incident execution.",
-            "Traffic 735k, cache 14,900 visits or 10k keys, traces 5k, scaling 2,480, routing or recovery 2k, retries 1k.",
+            "Traffic 735k, reshuffle 30k, cache 14,900, traces 5k, scaling 2,480, failover and recovery 2k, retries 1k.",
         ),
         (
             "NFR-04",
@@ -1598,7 +1675,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "29   /   Product validation",
+    "31   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -1648,7 +1725,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "30   /   Delivery",
+    "32   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -1690,7 +1767,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Verify queues, refunds, traces, BR-1507 timing, saved gateway rules and reports. Trace BR-2000, compare all three read counts and test a late price update."
+    "04   Verify queues, refunds, traces, BR-1507, saved policies and reports. Check BR-2000, stale fills, BR-6901 and the router split at 4,600 ms."
 )
 note(
     "Rollback and support",
@@ -1699,7 +1776,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "31   /   Roadmap and governance",
+    "33   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -1735,8 +1812,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.8 adds Phase 3.12 and supersedes the Phase 3.11 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.9 adds Phase 3.13 and supersedes the Phase 3.12 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 32
+assert n == 34
 c.save()

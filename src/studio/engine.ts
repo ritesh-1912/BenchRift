@@ -1,3 +1,4 @@
+import { staticRoutes } from './graph.ts'
 import { StudioGate, isOrder } from './admission.ts'
 import {
   cacheKind,
@@ -105,6 +106,7 @@ export function simulate(g: Graph, load: Load, incident?: Incident): Run {
       .filter((n) => n.kind === 'gateway' || n.kind === 'limiter')
       .map((n) => [n.id, new StudioGate(n.protection)]),
   )
+  const shard = staticRoutes(g)
   const outputs = new Map(nodes.map((n) => [n.id, g.wires.filter((w) => w.from === n.id)]))
   const timeline = arrivals(load)
   const frames: Frame[] = [],
@@ -209,7 +211,8 @@ export function simulate(g: Graph, load: Load, incident?: Incident): Run {
         let out = outs[0]
         if (n.kind === 'gateway')
           out = outs.find((w) => w.port === (isOrder(id) ? 'checkout' : 'catalog'))!
-        if (n.kind === 'balance') out = outs[(s.sent - 1) % outs.length]
+        if (n.kind === 'hash') out = outs[shard(n.id, id)]
+        if (n.kind === 'balance' || n.kind === 'pool') out = outs[(s.sent - 1) % outs.length]
         if (cacheKind(n.kind)) {
           const hit =
             !(failed && incident.mode === 'bypass') &&

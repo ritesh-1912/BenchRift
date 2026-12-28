@@ -1,3 +1,4 @@
+import { staticRoutes } from './graph.ts'
 import { cacheKind } from './graph.ts'
 import type { Router } from './routing.ts'
 import { isOrder } from './admission.ts'
@@ -143,6 +144,7 @@ export function storm(
   let cached = 0,
     fastErrors = 0
   const nodes = ordered(g)
+  const shard = staticRoutes(g)
   const outputs = new Map(nodes.map((n) => [n.id, g.wires.filter((w) => w.from === n.id)]))
   const queues: Record<string, Attempt[]> = Object.fromEntries(nodes.map((n) => [n.id, []]))
   const stats: Record<string, Stats> = Object.fromEntries(
@@ -353,7 +355,8 @@ export function storm(
           n.kind === 'gateway'
             ? out.find((w) => w.port === (isOrder(a.id) ? 'checkout' : 'catalog'))!
             : out[0]
-        if (n.kind === 'balance')
+        if (n.kind === 'hash') next = out[shard(n.id, a.id)]
+        if (n.kind === 'balance' || n.kind === 'pool')
           next = (typeof routed === 'object' ? routed : undefined) ?? out[(s.sent - 1) % out.length]
         if (cacheKind(n.kind)) {
           const hit =
