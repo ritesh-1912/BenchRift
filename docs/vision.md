@@ -40,6 +40,7 @@ Does it help someone choose, explain or revisit an engineering decision? A singl
 - **Phase 3.15 · distributed consensus and leader election.** [The Two Kings](two-kings.md) follows BR-1042 to the courier service. Compare two leaders’ viewpoints, investigate conflicting logs and prevent duplicate dispatches during a network split.
 - **Phase 3.16 · distributed locking and concurrency control.** [The Double Booking](double-booking.md) follows two buyers competing for H12. Investigate a race, a stale lock and a deadlock, then protect a 10,000-customer sale and verify conditional writes with local SQL.
 - **Phase 3.17 · idempotency and duplicate prevention.** [The Double Charge](double-charge.md) follows a lost payment reply from Asha’s wallet to the provider. Recover an uncertain debit, test exactly-once effects under repeated deliveries and protect a 10,000-order sale.
+- **Phase 3.18 · multi-region architecture, disaster recovery and geo-replication.** [The Continental Blackout](continental-blackout.md) follows a confirmed order through a regional outage. Verify a remote copy, prevent conflicting sales, recover checkout and bring the original site back safely.
 
 The [product requirements](../output/pdf/Benchrift-PRD.pdf) define the acceptance checks and proposed roadmap.
 - **Future · local repository runner.** With explicit permission, use a selected revision and generate competing patches in separate environments. Keep the test criteria outside agent control. Show changes, failed checks and reproducible reports. Require review before applying a patch.

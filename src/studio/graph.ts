@@ -1,3 +1,4 @@
+import { validRegional, type RegionalPolicy } from './regionPlan.ts'
 import { validPayment, type PaymentRules } from './chargePlan.ts'
 import { validBooking, type Policy as BookingPolicy } from './bookingPlan.ts'
 import { validRules, type Rules } from './council.ts'
@@ -47,6 +48,7 @@ export type Part = {
   hits: number
   buffer: number
   outage: boolean
+  regional?: RegionalPolicy
   payment?: PaymentRules
   booking?: BookingPolicy
   consensus?: Rules
@@ -243,6 +245,10 @@ export function parseProject(json: string): Project {
         !integer(n.hits, 0, 100) ||
         !integer(n.buffer, 1, 500) ||
         typeof n.outage !== 'boolean' ||
+        (n.regional !== undefined &&
+          (!['api', 'db', 'gateway', 'sharded'].includes(n.kind) ||
+            !validRegional(n.regional) ||
+            n.regional.sites.length !== 4)) ||
         (n.payment !== undefined &&
           (!['api', 'worker'].includes(n.kind) || !validPayment(n.payment))) ||
         (n.booking !== undefined && (!voterTarget(n.kind) || !validBooking(n.booking))) ||

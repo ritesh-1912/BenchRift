@@ -441,6 +441,12 @@ function App() {
                   Open The Double Charge. Follow the wallet debit, compare the payment keys in
                   Request DNA and reconcile an uncertain payment before retrying.
                 </p>
+                <h3>Recover an entire region</h3>
+                <p>
+                  Open The Continental Blackout. Pause at the outage and inspect BR-1042 in the
+                  Order passport. Verify the newest copy before promoting a region and returning
+                  traffic to Mumbai.
+                </p>
                 <h3>Keep a copy</h3>
                 <p>
                   Studio saves projects in this browser. Export a JSON file to move a project to

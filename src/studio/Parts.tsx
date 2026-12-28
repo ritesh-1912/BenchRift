@@ -1,5 +1,6 @@
 import { useState, useEffect, type CSSProperties } from 'react'
 import {
+  Globe2,
   CreditCard,
   Ticket,
   Crown,
@@ -351,6 +352,7 @@ export function Range({
   )
 }
 type InspectorProps = {
+  regionLab?: (id: string) => void
   chargeLab?: (id: string) => void
   bookingLab?: (id: string) => void
   councilLab?: (id: string) => void
@@ -375,6 +377,7 @@ type InspectorProps = {
   insert: (k: Kind, w: Wire) => void
 }
 export function Inspector({
+  regionLab,
   chargeLab,
   bookingLab,
   councilLab,
@@ -527,6 +530,15 @@ export function Inspector({
               {n.monitor && (
                 <small>Trace sampling · {n.monitor.traces ? n.monitor.rate : 0}%</small>
               )}
+            </>
+          )}
+          {regionLab && ['api', 'db', 'gateway', 'sharded'].includes(n.kind) && (
+            <>
+              <button className="btn" onClick={() => regionLab(n.id)}>
+                <Globe2 />
+                Global Resilience Lab
+              </button>
+              {n.regional && <small>Regions · {n.regional.architecture}</small>}
             </>
           )}
           {chargeLab && ['worker', 'api'].includes(n.kind) && (

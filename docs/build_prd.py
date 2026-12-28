@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.17")
+c.setTitle("Benchrift | Product requirements | Phase 3.18")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.17", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.18", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0317    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0318    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -210,6 +210,7 @@ def picture(file, caption, height=166):
         "phantom-refund.png": 0.358,
         "uninvited-traffic.png": 352 / h,
         "vanishing-cache.png": 607 / h,
+        "continental-blackout.png": 589 / h,
         "double-charge.png": 526 / h,
         "double-booking.png": 525 / h,
         "two-kings.png": 530 / h,
@@ -227,6 +228,7 @@ def picture(file, caption, height=166):
         "phantom-refund.png": (64, 934),
         "uninvited-traffic.png": (64, 942),
         "vanishing-cache.png": (64, 1252),
+        "continental-blackout.png": (64, 942),
         "double-charge.png": (64, 942),
         "double-booking.png": (64, 942),
         "two-kings.png": (64, 942),
@@ -282,34 +284,34 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Duplicate debits in the default 10,000-order sale.
+# Longest checkout interruption in The Continental Blackout.
 for i, (key, at, tint) in enumerate(
     [
-        ("A   Original", 4007, "#B6A1FF"),
-        ("B   Local", 4007, "#FFAF88"),
-        ("C   Protected", 0, "#53D6B5"),
+        ("A   Original", 35, "#B6A1FF"),
+        ("B   Fast", 5.3, "#FFAF88"),
+        ("C   Protected", 8, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 85
-    width = round((U - 85) * at / 4200)
+    width = round((U - 85) * at / 36)
     rect(x, yy, U - 85, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
-    label(x + 6, yy + 3, f"{at:,}", 8, INK if at else WHITE, "B")
+    label(x + 6, yy + 3, f"{at} s", 8, INK if at else WHITE, "B")
 label(
     M,
     580,
-    "Idempotency Lab   /   Duplicate debits in the simulated sale of 10,000 tickets. Fewer is better.",
+    "The Continental Blackout   /   Longest checkout outage. B reopens with 82 confirmed orders missing.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0317  /  v1.13"),
-        ("Scope", "Phases 1 through 3.17"),
+        ("Document", "BR-PRD-0318  /  v1.14"),
+        ("Scope", "Phases 1 through 3.18"),
         ("Status", "For review"),
         ("Revision", "28 December 2026"),
     ]
@@ -334,7 +336,7 @@ body(
     "Keep the browser experience free. Start with a price lookup, measure it locally and use an editable architecture to reproduce an outage."
 )
 body(
-    "Phase 3.17 asks how one purchase can cause two debits. See pages 36 and 37. Public hosting remains a separate decision."
+    "Phase 3.18 asks when another region can safely take orders. See pages 38 and 39. Public hosting remains a separate decision."
 )
 table(
     ["Responsibility", "Review expectation"],
@@ -349,7 +351,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.13 adds Idempotency Lab and payment checks. No approval or user study is assumed.",
+            "Revision 1.14 adds regional recovery and replication checks. No approval or user study is assumed.",
         ),
     ],
     [27, 73],
@@ -374,15 +376,16 @@ for a, b, dest in [
     ("Consensus Lab and The Two Kings", "32 - 33", 32),
     ("Concurrency Lab and The Double Booking", "34 - 35", 34),
     ("Idempotency Lab and The Double Charge", "36 - 37", 36),
-    ("Data, quality and operating constraints", "38 - 39", 38),
-    ("Success criteria and release plan", "40 - 41", 40),
-    ("Roadmap, risks and open decisions", "42", 42),
+    ("Regional recovery and The Continental Blackout", "38 - 39", 38),
+    ("Data, quality and operating constraints", "40 - 41", 40),
+    ("Success criteria and release plan", "42 - 43", 42),
+    ("Roadmap, risks and open decisions", "44", 44),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
-    link(M, y - 3, U, 14, dest)
+    link(M, y - 2, U, 13, dest)
     rect(M, y + 12, U, 0.6, LINE)
-    y += 14
+    y += 13
 end("Project vision", "vision.md")
 
 page(
@@ -431,7 +434,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 42 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 44 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -1932,7 +1935,100 @@ note(
 end("Payment model tests", "../tests/charge.test.mjs")
 
 page(
-    "37   /   Technical contract",
+    "37   /   Phase 3.18     •     Multi-region architecture and disaster recovery",
+    "Global Resilience Lab",
+    "A customer has a receipt. The nearest standby has no matching order. Learners must choose when to switch sites, protect the purchase and bring the original region back into service.",
+)
+req(
+    [
+        (
+            "RG-01",
+            "Investigate one failure from five views.",
+            "Synchronize the world map, architecture, replication, order passport and recovery views. Pause at the decision point. Support keyboard selection, event stepping and replay.",
+        ),
+        (
+            "RG-02",
+            "Trace confirmed purchases across independent copies.",
+            "Locate BR-1042 at each site. Show the age and size of a gap before promotion. Distinguish unreachable orders, permanent loss and records recoverable from a snapshot or peer.",
+        ),
+        (
+            "RG-03",
+            "Compare recovery time, data safety and capacity.",
+            "Offer six architectures and seven routing policies. Vary zones, servers, bandwidth, delays, detection time and DNS caching. Compare recovery objectives and peak credits.",
+        ),
+        (
+            "RG-04",
+            "Recover without allowing two sites to sell the same seat.",
+            "For a protected switch, require a connected majority and a complete copy. Fence the old writer. Copy missing batches before verified failback and shift traffic over ten seconds.",
+        ),
+        (
+            "RG-05",
+            "Experiment without rewriting history.",
+            "Support up to 32 timed actions, live interventions and a surprise drill. A fork applies protection after the selected instant. Keep the baseline and all earlier confirmations intact.",
+        ),
+        (
+            "RG-06",
+            "Compare outcomes and reuse a plan.",
+            "Export A/B/C inputs, events, downtime windows and results as JSON. Offer print. Save a validated policy on a Studio API, gateway, database or sharded database. Keep custom runs unscored.",
+        ),
+    ]
+)
+note(
+    "Operating boundary",
+    "The browser simulates 90 seconds in 100 ms steps. Active-active spreads traffic while one database accepts writes. Protected confirmation assumes an immediate remote acknowledgement from a current replica. Credits are fictional. No cloud account, map API or live payment is required.",
+)
+end("Regional recovery walkthrough", "continental-blackout.md")
+
+page(
+    "38   /   Reference experiment     •     Phase 3.18",
+    "The Continental Blackout",
+    "Singapore stops copying at 18 s. Asha buys H12 at 24 s. Mumbai goes offline at 25 s. At the pause, Singapore holds 195 of 277 confirmed purchases.",
+)
+picture(
+    "continental-blackout.png",
+    "At 30 s, 81 missing orders are recoverable. One remains in Mumbai.",
+    242,
+)
+table(
+    ["Incident", "Original design", "Protected acceptance check"],
+    [
+        (
+            "Continental Blackout",
+            "Checkout stops for 35 s.",
+            "Resume in 8 s with every order. Fast takes 5.3 s but lacks 82 orders.",
+        ),
+        (
+            "Missing Continent",
+            "Singapore lacks H12.",
+            "Copy BR-1042 before the switch. Retain every confirmed purchase.",
+        ),
+        (
+            "Divided World",
+            "Two sites sell H12.",
+            "Fence the isolated writer. Record zero conflicts.",
+        ),
+        (
+            "Dangerous Comeback",
+            "Mumbai lacks 243 orders at switch.",
+            "Catch up before moving writes to Mumbai. Keep checkout open.",
+        ),
+        (
+            "Global Meltdown",
+            "250 duplicate payments.",
+            "25,000 purchases. Outages of 5.4 s and 3.1 s. All browsing served. Peak of 606 credits.",
+        ),
+    ],
+    [27, 30, 43],
+    size=8.5,
+)
+note(
+    "Scoring",
+    "Switch with no missing orders, duplicate charges or conflicts. Allow 15 s per outage and 650 credits. The sale requires two switches, at least 99% browsing success and all purchases confirmed.",
+)
+end("Regional model tests", "../tests/regions.test.mjs")
+
+page(
+    "39   /   Technical contract",
     "Data and execution boundaries",
     "Each surface owns a different kind of evidence. A link, a project and a report have different lifetimes and should stay distinguishable.",
 )
@@ -1961,7 +2057,7 @@ table(
         (
             "Studio project",
             "Local version 1 design with JSON import and export.",
-            "Save payment, booking and consensus policies. Validate imported projects.",
+            "Save regional, payment, booking and consensus policies. Validate project imports.",
         ),
         (
             "Incident report",
@@ -1973,7 +2069,7 @@ table(
 )
 head("Simulation invariants")
 body(
-    "Payments and bookings use 10 ms steps. Consensus uses 25 ms. Shards, traffic and routing use 100 ms. Other labs can use millisecond events. Keep outcomes reproducible with stable IDs, independent of node position."
+    "Payments and bookings use 10 ms steps. Consensus uses 25 ms. Regions, shards, traffic and routing use 100 ms. Other labs can use millisecond events. Keep outcomes reproducible with stable IDs, independent of node position."
 )
 body(
     "An intervention changes future decisions. Existing work and running timers retain their history. Resolve simultaneous tests as a batch. Ignore stale observations when deciding whether a newly opened circuit may close."
@@ -1985,7 +2081,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "38   /   Nonfunctional requirements",
+    "40   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -2005,7 +2101,7 @@ table(
         (
             "NFR-03",
             "Bound incident execution.",
-            "Traffic 735k, shards 72k, reshuffle 30k, cache 14,900, bookings and payments 10k, traces 5k, scaling 2,480, failover and recovery 2k, retries 1k.",
+            "Traffic 735k, regions 100k, shards 72k, routing 30k, cache 14.9k, seats and payments 10k, traces 5k, scaling 2,480, recovery 2k, retries 1k.",
         ),
         (
             "NFR-04",
@@ -2041,7 +2137,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "39   /   Product validation",
+    "41   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -2091,7 +2187,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "40   /   Delivery",
+    "42   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -2133,7 +2229,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Verify queues, refunds, traces, BR-1507, saved policies and reports. Check stale fills, BR-6901, elections, dispatches, H12 tickets, duplicate debits and SQL."
+    "04   Verify queues, refunds, traces, BR-1507, saved policies and reports. Check stale fills, BR-6901, elections, dispatches, H12 tickets, duplicate debits, regional failback and SQL."
 )
 note(
     "Rollback and support",
@@ -2142,7 +2238,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "41   /   Roadmap and governance",
+    "43   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -2178,8 +2274,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.13 adds Phase 3.17 and supersedes the Phase 3.16 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.14 adds Phase 3.18 and supersedes the Phase 3.17 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 42
+assert n == 44
 c.save()

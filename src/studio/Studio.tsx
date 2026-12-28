@@ -1,4 +1,4 @@
-import { CreditCard, Ticket, Crown, Layers3, Workflow } from 'lucide-react'
+import { Globe2, CreditCard, Ticket, Crown, Layers3, Workflow } from 'lucide-react'
 import './messaging.css'
 import { PackageOpen } from 'lucide-react'
 import { ConsistencyLab } from './ConsistencyLab'
@@ -35,6 +35,7 @@ import './storm.css'
 
 const Editor = lazy(() => import('./Editor').then((m) => ({ default: m.Editor })))
 const EventLab = lazy(() => import('./EventLab').then((m) => ({ default: m.EventLab })))
+const RegionLab = lazy(() => import('./RegionLab'))
 const ChargeLab = lazy(() => import('./ChargeLab'))
 const BookingLab = lazy(() => import('./BookingLab'))
 const ConsensusLab = lazy(() => import('./ConsensusLab'))
@@ -91,6 +92,14 @@ export default function Studio({ id }: { id?: string }) {
     save(id, project)
     location.hash = 'studio/' + id
   }
+  if (id === 'continental-blackout')
+    return (
+      <RegionLab
+        exit={() => {
+          location.hash = 'studio'
+        }}
+      />
+    )
   if (id === 'double-charge')
     return (
       <ChargeLab
@@ -289,6 +298,21 @@ export default function Studio({ id }: { id?: string }) {
         ))}
       </div>
       <div className="rs-lessons">
+        <a className="fl-launch lp-launch" href="#studio/continental-blackout">
+          <span className="fl-symbol">
+            <Globe2 />
+          </span>
+          <span>
+            <small>Global Resilience Lab · Geo-replication</small>
+            <strong>The Continental Blackout</strong>
+            <span>
+              Mumbai goes dark. Find Asha’s order, move checkout and bring the region back safely.
+            </span>
+          </span>
+          <b>
+            Explore regions <ArrowUpRight />
+          </b>
+        </a>
         <a className="fl-launch" href="#studio/double-charge">
           <span className="fl-symbol">
             <CreditCard />

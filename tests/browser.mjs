@@ -1,3 +1,4 @@
+import { checkRegions } from './regions.mjs'
 import { checkCharge } from './charge.mjs'
 import { checkBooking } from './booking.mjs'
 import { checkKings } from './kings.mjs'
@@ -236,6 +237,7 @@ try {
   await checkKings(page, switchTheme)
   await checkBooking(page, switchTheme)
   await checkCharge(page, switchTheme)
+  await checkRegions(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

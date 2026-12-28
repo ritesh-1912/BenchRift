@@ -4,7 +4,7 @@
 
 Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, run real DuckDB-Wasm product lookups on your device in **Benchmark**, follow the same shopper through two designs in **Canvas**, or build and compare your own architectures in **Studio**.
 
-[Product requirements (PDF)](output/pdf/Benchrift-PRD.pdf) · [The Double Charge walkthrough](docs/double-charge.md) · [The Double Booking walkthrough](docs/double-booking.md) · [The Two Kings walkthrough](docs/two-kings.md) · [The Overloaded Shard walkthrough](docs/overloaded-shard.md) · [The Great Reshuffle walkthrough](docs/great-reshuffle.md) · [The Vanishing Cache walkthrough](docs/vanishing-cache.md) · [The Uninvited Traffic walkthrough](docs/uninvited-traffic.md) · [The Invisible Bottleneck walkthrough](docs/invisible-bottleneck.md) · [The Phantom Refund walkthrough](docs/phantom-refund.md) · [The Missing Order walkthrough](docs/missing-order.md) · [The Last Pair walkthrough](docs/last-pair.md) · [The Midnight Drop walkthrough](docs/midnight-drop.md) · [The Domino Effect walkthrough](docs/domino-effect.md) · [False Recovery walkthrough](docs/false-recovery.md) · [Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
+[Product requirements (PDF)](output/pdf/Benchrift-PRD.pdf) · [The Continental Blackout walkthrough](docs/continental-blackout.md) · [The Double Charge walkthrough](docs/double-charge.md) · [The Double Booking walkthrough](docs/double-booking.md) · [The Two Kings walkthrough](docs/two-kings.md) · [The Overloaded Shard walkthrough](docs/overloaded-shard.md) · [The Great Reshuffle walkthrough](docs/great-reshuffle.md) · [The Vanishing Cache walkthrough](docs/vanishing-cache.md) · [The Uninvited Traffic walkthrough](docs/uninvited-traffic.md) · [The Invisible Bottleneck walkthrough](docs/invisible-bottleneck.md) · [The Phantom Refund walkthrough](docs/phantom-refund.md) · [The Missing Order walkthrough](docs/missing-order.md) · [The Last Pair walkthrough](docs/last-pair.md) · [The Midnight Drop walkthrough](docs/midnight-drop.md) · [The Domino Effect walkthrough](docs/domino-effect.md) · [False Recovery walkthrough](docs/false-recovery.md) · [Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
 
 ![Benchrift search playground with three latency curves and workload controls](docs/playground.png)
 
@@ -123,6 +123,14 @@ Open **Studio → The Great Reshuffle**. At 4,600 ms the East router knows about
 
 ![The Great Reshuffle showing which products change servers](docs/great-reshuffle.png)
 
+## Recover from a regional blackout
+
+Open **Studio → The Continental Blackout**. Follow Asha’s receipt across the map when Mumbai goes offline. Inspect Singapore’s missing orders before moving checkout. Compare a fast switch with a protected one and bring Mumbai back safely. Try five guided challenges and a six-region sale with 100,000 simulated customers. The map, traffic and recovery model run locally.
+
+[Global Resilience Lab walkthrough and example results](docs/continental-blackout.md)
+
+![The Continental Blackout at the decision point in Global Resilience Lab](docs/continental-blackout.png)
+
 ## Prevent a double charge
 
 Open **Studio → The Double Charge**. At the 500 ms pause, checkout has timed out but the wallet shows a debit. Follow the payment through Request DNA, recover the lost reply and compare seven ways to handle retries. Check your answer with two real local DuckDB connections.
@@ -187,4 +195,4 @@ The production output is a static site with relative asset paths. Repository pus
 
 ## Product requirements
 
-The [42-page PRD](output/pdf/Benchrift-PRD.pdf) covers the learning journey, acceptance criteria, operating limits, release checks and proposed roadmap through Phase 3.17. To regenerate the PDF after editing [its source](docs/build_prd.py), run `python3 docs/build_prd.py` with ReportLab 4 available. Only document generation uses Python.
+The [44-page PRD](output/pdf/Benchrift-PRD.pdf) covers the learning journey, acceptance criteria, operating limits, release checks and proposed roadmap through Phase 3.18. To regenerate the PDF after editing [its source](docs/build_prd.py), run `python3 docs/build_prd.py` with ReportLab 4 available. Only document generation uses Python.

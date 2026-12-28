@@ -83,6 +83,12 @@ To use your own traffic, select a database or shard cluster and open **Concurren
 
 Open **The Double Charge** to see why a successful payment can appear to fail. Select a bank entry to follow its attempt. Reconcile it in **Money ledger** or compare strategies in **Policy**. Select an API server or worker in a design and open **Idempotency Lab** to use its traffic. Save the draft policy on that component. Reports and live interventions stay separate. See the [five investigations](double-charge.md).
 
+## Recover a region
+
+Open [The Continental Blackout](continental-blackout.md) and find BR-1042 in **Order passport**. Compare the standby’s history with the missing orders in **Promotion preview**. Try **Fast** in B and **Protected** in C. Select **Compare outcomes** for recovery times, copy gaps and peak credits.
+
+For your own traffic, select an API server, gateway, database or sharded database cluster. Open **Global Resilience Lab** to repeat one second of component arrivals for 90 seconds. **Save regional policy** stores the draft on this component. Export your report separately.
+
 ## Draw your own route
 
 Choose **Blank project**. Add **Client**, **API server** and **Response**. Drag a line from each right-hand output dot to the next input. On a phone, tap a component in the scrolling library to place it, select the sending component in the inspector and choose **Connect to…**. Use **Zoom to selected component** to read a small card and **Fit design** to see the whole route again.
