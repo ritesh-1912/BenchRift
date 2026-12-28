@@ -1,3 +1,4 @@
+import { checkShard } from './shard.mjs'
 import { checkReshuffle } from './reshuffle.mjs'
 import { checkCache } from './cache.mjs'
 import { checkTraffic } from './traffic.mjs'
@@ -228,6 +229,7 @@ try {
   await checkTraffic(page, switchTheme)
   await checkCache(page, switchTheme)
   await checkReshuffle(page, switchTheme)
+  await checkShard(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

@@ -29,6 +29,7 @@ import { maxGraphs, problems, type Project, type Graph } from './graph'
 import { simulate, saleEnd, frameAt } from './engine'
 
 const EventLab = lazy(() => import('./EventLab').then((m) => ({ default: m.EventLab })))
+const ShardLab = lazy(() => import('./ShardLab'))
 const ReshuffleLab = lazy(() => import('./ReshuffleLab'))
 const CacheLab = lazy(() => import('./CacheLab'))
 const TrafficLab = lazy(() => import('./TrafficLab'))
@@ -43,6 +44,7 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
   const [past, undoStack] = useState<Snapshot[]>([]),
     [future, redoStack] = useState<Snapshot[]>([])
   const [saved, status] = useState(true)
+  const [shardId, openShard] = useState('')
   const [routerId, openRouter] = useState('')
   const [cacheId, openCache] = useState('')
   const [entrance, inspectTraffic] = useState('')
@@ -124,6 +126,20 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
     if (tick >= saleEnd) setTick(0)
     play(true)
   }
+  if (shardId)
+    return (
+      <ShardLab
+        design={{ g, load: project.load, target: shardId }}
+        exit={() => openShard('')}
+        save={(partitioning) => {
+          openShard('')
+          replace({
+            ...g,
+            parts: g.parts.map((n) => (n.id === shardId ? { ...n, partitioning } : n)),
+          })
+        }}
+      />
+    )
   if (routerId)
     return (
       <ReshuffleLab
@@ -364,6 +380,15 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
           <Diagram
             key={index}
             {...{ g, playing, issues, tick }}
+            shardLab={
+              issues.length
+                ? undefined
+                : (id) => {
+                    play(false)
+                    openShard(id)
+                    window.scrollTo(0, 0)
+                  }
+            }
             reshuffle={
               issues.length
                 ? undefined

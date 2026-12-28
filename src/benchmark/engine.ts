@@ -39,8 +39,6 @@ async function measure(
   update: (p: Progress) => void,
   signal: AbortSignal,
 ): Promise<Report> {
-  await db.instantiate(wasmUrl)
-  signal.throwIfAborted()
   const engine = await db.getVersion()
   const conn = await db.connect()
   update({ label: 'Building the catalog and index', completed: 0 })
@@ -118,6 +116,13 @@ export async function benchmark(
   signal: AbortSignal,
 ) {
   validate(config)
+  return localDatabase(signal, (db) => measure(db, config, update, signal))
+}
+
+export async function localDatabase<T>(
+  signal: AbortSignal,
+  run: (db: duckdb.AsyncDuckDB) => Promise<T>,
+) {
   signal.throwIfAborted()
   const worker = new Worker(workerUrl)
   const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), worker)
@@ -131,7 +136,13 @@ export async function benchmark(
         { signal: stop.signal },
       )
     })
-    return await Promise.race([measure(db, config, update, signal), interrupted])
+    return await Promise.race([
+      db.instantiate(wasmUrl).then(() => {
+        signal.throwIfAborted()
+        return run(db)
+      }),
+      interrupted,
+    ])
   } finally {
     stop.abort()
     await db.terminate()

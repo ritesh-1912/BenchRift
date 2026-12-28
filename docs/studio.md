@@ -63,6 +63,12 @@ Select **Load balancer**, **Server pool** or **Consistent hash router** with two
 
 **Save routing to design** stores the routing settings. A connected **Service registry** starts the lab with push updates. A **Health checker** enables 100 ms local probes. These control wires carry no shoppers. Ordinary Studio runs the original graph with fixed destinations. The hash router uses consistent hashing with its saved positions and weights. Load balancers and pools use round robin. [The Great Reshuffle walkthrough](great-reshuffle.md) explains the five guided incidents.
 
+## Move customer groups between databases
+
+Create **Client → Shard router → Sharded database cluster → Response**, or select an existing **Database**. Open **Shard Lab** from the component inspector. The lab repeats one second of traffic reaching the selected component for 30 seconds. A **Migration worker** connected to that component enables checkpoints and two workers. A **Change capture stream** starts the lab with Live CDC, verification and stale writer protection.
+
+Choose **Save shard policy** to keep the settings on that component. Ordinary Studio replay uses the cluster’s total capacity. The per-shard queues, data moves and fault schedule run inside Shard Lab. For a guided incident with Asha’s order, open [The Overloaded Shard](overloaded-shard.md) in the gallery.
+
 ## Draw your own route
 
 Choose **Blank project**. Add **Client**, **API server** and **Response**. Drag a line from each right-hand output dot to the next input. On a phone, tap a component in the scrolling library to place it, select the sending component in the inspector and choose **Connect to…**. Use **Zoom to selected component** to read a small card and **Fit design** to see the whole route again.
@@ -73,6 +79,10 @@ Drag a **Database** onto the line from API server to Response. Studio makes room
 | --- | --- |
 | Client | Introduces the requests according to the selected pattern. |
 | API server | Accepts work up to its capacity. Extra requests wait. |
+| Shard router | Directs shoppers to a database or sharded cluster. |
+| Sharded database cluster | Processes traffic with a shared rate in Studio. Inspect individual shards in Shard Lab. |
+| Migration worker | A control wire enables two copy workers and checkpoints in Shard Lab. |
+| Change capture stream | A control wire enables live change replay and verification in Shard Lab. |
 | Consistent hash router | Sends each product to its next clockwise server. |
 | Server pool | Groups two to six destinations for traffic distribution. |
 | Service registry | Sends membership updates to a routing component in the lab. |

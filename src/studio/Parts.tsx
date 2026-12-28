@@ -21,6 +21,8 @@ import {
 } from 'lucide-react'
 import { useUpdateNodeInternals, Handle, Position, type Node, type NodeProps } from '@xyflow/react'
 import {
+  shardTarget,
+  shardControl,
   hubKind,
   routeControl,
   cacheKind,
@@ -43,6 +45,10 @@ import type { Stats } from './engine'
 const icons = {
   local: Layers3,
   shared: Database,
+  shardRouter: Network,
+  sharded: Database,
+  mover: Cpu,
+  cdc: Activity,
   hash: Network,
   pool: Server,
   registry: ListOrdered,
@@ -63,6 +69,10 @@ const icons = {
 const colors = {
   local: 'cache',
   shared: 'cache',
+  shardRouter: 'blue',
+  sharded: 'purple',
+  mover: 'scan',
+  cdc: 'cache',
   hash: 'purple',
   pool: 'cache',
   registry: 'blue',
@@ -84,6 +94,10 @@ const hints = {
   local:
     'A per-server copy. Open Cache Lab to investigate keys. Ordinary replay uses the hit rate.',
   shared: 'A shared copy across servers. Open Cache Lab to test expiration and refreshes.',
+  shardRouter: 'Routes to a cluster. Open Shard Lab to choose how customer groups are placed.',
+  sharded: 'A cluster with one total rate in Studio. Open Shard Lab to inspect each shard.',
+  mover: 'Connect Control to a shard router or database for checkpointed migration.',
+  cdc: 'Connect Control to a shard router or database to start with live change capture.',
   hash: 'Consistent hashing in ordinary replay. Open The Great Reshuffle to test other policies.',
   pool: 'Connect two to six servers. The pool takes turns in ordinary replay.',
   registry: 'Connect to a routing component to start with change notifications.',
@@ -181,15 +195,19 @@ export function Block({
                   ? 'Completed'
                   : n.kind === 'hash'
                     ? 'Consistent hashing'
-                    : hubKind(n.kind)
-                      ? 'Round robin'
-                      : controlKind(n.kind)
-                        ? routeControl(n.kind)
-                          ? 'Discovery control'
-                          : 'Cache Lab control'
-                        : n.protection?.enabled
-                          ? n.protection.global + ' / sec'
-                          : 'Open'))
+                    : n.kind === 'shardRouter'
+                      ? 'Shard directory'
+                      : hubKind(n.kind)
+                        ? 'Round robin'
+                        : controlKind(n.kind)
+                          ? shardControl(n.kind)
+                            ? 'Migration control'
+                            : routeControl(n.kind)
+                              ? 'Discovery control'
+                              : 'Cache Lab control'
+                          : n.protection?.enabled
+                            ? n.protection.global + ' / sec'
+                            : 'Open'))
   return (
     <div
       className={
@@ -329,6 +347,7 @@ export function Range({
   )
 }
 type InspectorProps = {
+  shardLab?: (id: string) => void
   reshuffle?: (id: string) => void
   cacheLab?: (id: string) => void
   trafficLab?: (id: string) => void
@@ -349,6 +368,7 @@ type InspectorProps = {
   insert: (k: Kind, w: Wire) => void
 }
 export function Inspector({
+  shardLab,
   reshuffle,
   cacheLab,
   trafficLab,
@@ -518,6 +538,19 @@ export function Inspector({
                 <p>
                   Saved broker · {n.broker.traffic.orders} orders · {n.broker.policy.workers}{' '}
                   workers per queue
+                </p>
+              )}
+            </>
+          )}
+          {shardLab && shardTarget(n.kind) && (
+            <>
+              <button className="btn" onClick={() => shardLab(n.id)}>
+                <Database />
+                Shard Lab
+              </button>
+              {n.partitioning && (
+                <p>
+                  {n.partitioning.shards} shards · {n.partitioning.mode}
                 </p>
               )}
             </>

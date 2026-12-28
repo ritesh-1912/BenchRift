@@ -420,6 +420,12 @@ function App() {
                   between East and West to see how two traffic routers can disagree. Follow
                   SKU-1042, then try Ring and Optimized with the same shoppers.
                 </p>
+                <h3>Move live customer records</h3>
+                <p>
+                  Open The Overloaded Shard. Follow Asha’s order while group 42 moves, then compare
+                  a write pause with live change capture. SQL Lab measures a separate local
+                  experiment.
+                </p>
                 <h3>Keep a copy</h3>
                 <p>
                   Studio saves projects in this browser. Export a JSON file to move a project to

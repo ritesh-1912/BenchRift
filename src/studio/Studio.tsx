@@ -35,6 +35,7 @@ import './studio.css'
 import './storm.css'
 
 const EventLab = lazy(() => import('./EventLab').then((m) => ({ default: m.EventLab })))
+const ShardLab = lazy(() => import('./ShardLab'))
 const ReshuffleLab = lazy(() => import('./ReshuffleLab'))
 const CacheLab = lazy(() => import('./CacheLab'))
 const TrafficLab = lazy(() => import('./TrafficLab'))
@@ -87,6 +88,14 @@ export default function Studio({ id }: { id?: string }) {
     save(id, project)
     location.hash = 'studio/' + id
   }
+  if (id === 'overloaded-shard')
+    return (
+      <ShardLab
+        exit={() => {
+          location.hash = 'studio'
+        }}
+      />
+    )
   if (id === 'great-reshuffle')
     return (
       <ReshuffleLab
@@ -253,6 +262,21 @@ export default function Studio({ id }: { id?: string }) {
         ))}
       </div>
       <div className="rs-lessons">
+        <a className="fl-launch ca-launch" href="#studio/overloaded-shard">
+          <span className="fl-symbol">
+            <Database />
+          </span>
+          <span>
+            <small>Shard Lab · Live migration</small>
+            <strong>The Overloaded Shard</strong>
+            <span>
+              Move a busy customer group while the store is open. Keep every confirmed order.
+            </span>
+          </span>
+          <b>
+            Explore shards <ArrowUpRight />
+          </b>
+        </a>
         <a className="fl-launch" href="#studio/great-reshuffle">
           <span className="fl-symbol">
             <Network />

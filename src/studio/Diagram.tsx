@@ -121,6 +121,7 @@ const nodeTypes = { block: Block }
 const fit = { padding: { x: '5%', y: 58 }, maxZoom: 1.15 } as const
 type Props = {
   g: Graph
+  shardLab?: (id: string) => void
   reshuffle?: (id: string) => void
   cacheLab?: (id: string) => void
   trafficLab?: (id: string) => void
@@ -161,6 +162,7 @@ export function Diagram(props: Props) {
   )
 }
 function Board({
+  shardLab,
   reshuffle,
   cacheLab,
   trafficLab,
@@ -499,6 +501,7 @@ function Board({
             }
           }}
           {...{
+            shardLab,
             reshuffle,
             cacheLab,
             trafficLab,

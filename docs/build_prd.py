@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.13")
+c.setTitle("Benchrift | Product requirements | Phase 3.14")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.13", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.14", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0313    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0314    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -210,6 +210,7 @@ def picture(file, caption, height=166):
         "phantom-refund.png": 0.358,
         "uninvited-traffic.png": 352 / h,
         "vanishing-cache.png": 607 / h,
+        "overloaded-shard.png": 648 / h,
         "great-reshuffle.png": 594 / h,
         "invisible-bottleneck.png": 780 / h,
         "retry-storm.png": 0.598,
@@ -223,6 +224,7 @@ def picture(file, caption, height=166):
         "phantom-refund.png": (64, 934),
         "uninvited-traffic.png": (64, 942),
         "vanishing-cache.png": (64, 1252),
+        "overloaded-shard.png": (64, 942),
         "great-reshuffle.png": (64, 942),
         "invisible-bottleneck.png": (64, 942),
     }.get(file, (0, w))
@@ -251,7 +253,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Choose a search strategy, measure local lookups, then test an architecture for speed, resilience, cost, inventory, delivery, observability, traffic control, data freshness and routing.",
+    "Choose a search strategy, measure local lookups, then test an architecture for speed, resilience, cost, inventory, delivery, observability, traffic control, data freshness, routing and safe migration.",
     M,
     247,
     U - 36,
@@ -274,33 +276,33 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Share of products that keep the same primary owner, matched on the same original arrivals.
+# P95 for completed replies under the same simulated demand.
 for i, (key, at, tint) in enumerate(
     [
-        ("A   Modulo", 2551, "#B6A1FF"),
-        ("B   Ring", 8476, "#FFAF88"),
-        ("C   Optimized", 7529, "#53D6B5"),
+        ("A   Unsafe", 810, "#B6A1FF"),
+        ("B   Paused", 710, "#FFAF88"),
+        ("C   Live CDC", 1510, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 85
-    width = round((U - 85) * at / 10000)
+    width = round((U - 85) * at / 1600)
     rect(x, yy, U - 85, 16, "#292C46", 3)
     rect(x, yy, width, 16, tint, 3)
-    label(x + 6, yy + 3, f"{at/10000:.2%}", 8, INK, "B")
+    label(x + 6, yy + 3, f"{at:,} ms", 8, INK, "B")
 label(
     M,
     580,
-    "The Great Reshuffle   /   Share of 10,000 products that keep their original server.",
+    "The Overloaded Shard   /   P95 reply time for 54,000 simulated requests. Only A loses writes.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0313  /  v1.9"),
-        ("Scope", "Phases 1 through 3.13"),
+        ("Document", "BR-PRD-0314  /  v1.10"),
+        ("Scope", "Phases 1 through 3.14"),
         ("Status", "For review"),
         ("Revision", "28 December 2026"),
     ]
@@ -325,7 +327,7 @@ body(
     "Keep the learning path free and browser-based. Connect a familiar price lookup to a real local measurement, then to an editable architecture and guided outage. A user should leave with an explanation they can reproduce."
 )
 body(
-    "Phase 3.13 explores routing. Why can adding a server slow the store down? See pages 28 and 29. Public hosting remains a separate decision."
+    "Phase 3.14 explores sharding. How can a confirmed order disappear when the load improves? See pages 30 and 31. Public hosting remains a separate decision."
 )
 table(
     ["Responsibility", "Review expectation"],
@@ -340,7 +342,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.9 adds service discovery and hashing. No approval or user study is assumed. Refresh after each change to a model or release gate.",
+            "Revision 1.10 adds Shard Lab and local SQL checks. No approval or user study is assumed. Refresh after each change to a model or release gate.",
         ),
     ],
     [27, 73],
@@ -361,15 +363,16 @@ for a, b, dest in [
     ("Traffic Lab and The Uninvited Traffic", "24 - 25", 24),
     ("Cache Lab and The Vanishing Cache", "26 - 27", 26),
     ("Routing and The Great Reshuffle", "28 - 29", 28),
-    ("Data, quality and operating constraints", "30 - 31", 30),
-    ("Success criteria and release plan", "32 - 33", 32),
-    ("Roadmap, risks and open decisions", "34", 34),
+    ("Shard Lab and The Overloaded Shard", "30 - 31", 30),
+    ("Data, quality and operating constraints", "32 - 33", 32),
+    ("Success criteria and release plan", "34 - 35", 34),
+    ("Roadmap, risks and open decisions", "36", 36),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
-    link(M, y - 3, U, 16, dest)
-    rect(M, y + 14, U, 0.6, LINE)
-    y += 16
+    link(M, y - 3, U, 15, dest)
+    rect(M, y + 13, U, 0.6, LINE)
+    y += 15
 end("Project vision", "vision.md")
 
 page(
@@ -418,7 +421,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 34 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 36 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -1566,7 +1569,81 @@ note(
 end("Routing model tests", "../tests/reshuffle.test.mjs")
 
 page(
-    "29   /   Technical contract",
+    "29   /   Phase 3.14     •     Database partitioning and migration",
+    "Shard Lab",
+    "A busy group can overload a database with plenty of free space. Learners should locate that group, move it safely and prove that a confirmed order is still visible.",
+)
+req(
+    [
+        (
+            "SH-01",
+            "Compare space, traffic and pending changes on a shared timeline.",
+            "Show 100 groups on two to six shards. Drag or select to preview demand. Split or merge halves. Move several groups from one source.",
+        ),
+        (
+            "SH-02",
+            "Explore placement rules and the cost of asking every shard.",
+            "Compare directory, range, hash, consistent hash and hybrid placement. Test a regional promotion. On customer reports, targeting the owner reduces requests per report from three to one.",
+        ),
+        (
+            "SH-03",
+            "Compare a direct switch, paused writes, live change capture and dual writes.",
+            "Respect storage, bandwidth, batch size and queue pressure. Show the snapshot, replay lag, write pause, ownership switch and retirement. Verification must block missing or duplicate changes.",
+        ),
+        (
+            "SH-04",
+            "Find one confirmed order before and after a switch. Recover interrupted moves.",
+            "Trace BR-1042 across both copies. Test worker restarts, outages, delayed or repeated changes and stale routing. Reconcile before rollback. Block rollback after cleanup.",
+        ),
+        (
+            "SH-05",
+            "Check the difference between a simulated cluster and a measured local table.",
+            "Test three DuckDB lookup paths on 10k, 100k or 1M rows. Detect missing and stale versions. Replay to zero differences. Export timings separately.",
+        ),
+        (
+            "SH-06",
+            "Keep the original run, try two alternatives and reuse a Studio component.",
+            "Provide five investigations, free play, a printable report and JSON export. Repeat the selected component’s arrivals. Support migration and change capture controls. Validate saved policies on import.",
+        ),
+    ]
+)
+note(
+    "Operating boundary",
+    "Model 30 seconds in 100 ms steps. Track base rows as ranges and moving groups’ changes individually. SQL runs separately in one disposable local database. Both labs are free.",
+)
+end("Shard Lab walkthrough", "overloaded-shard.md")
+
+page(
+    "30   /   Reference experiment     •     Phase 3.14",
+    "The Overloaded Shard",
+    "Shard A receives 1,200 requests per second and can serve 800. Group 42 holds 1% of the rows but accounts for 500 requests per second. Moving it to B balances demand at 700, 700 and 400.",
+)
+picture(
+    "overloaded-shard.png",
+    "At 2,400 ms, A confirms Asha’s order. The snapshot is 75% copied and predates that order.",
+    227,
+)
+table(
+    ["Plan", "Switch", "Pause", "Missing writes", "P95"],
+    [
+        ("A   Copy and switch", "2,900 ms", "0 ms", "183", "810 ms"),
+        ("B   Pause writes", "3,100 ms", "2,200 ms", "0", "710 ms"),
+        ("C   Live capture", "4,800 ms", "200 ms", "0", "1,510 ms"),
+    ],
+    [28, 18, 17, 20, 17],
+    size=8.7,
+)
+body(
+    "A switches without the later writes. B holds new writes during the copy. C records them and catches up before switching. C keeps writes available longer than B but leaves a larger queue. P95 covers completed replies across the full 30 seconds."
+)
+note(
+    "Acceptance",
+    "Move group 42 within eight seconds of the 1,000 ms start. Keep demand below 90% per shard, drain the queues and preserve every confirmed change. Serve at least 99% of arrivals in the final three seconds within 500 ms. B and C both pass.",
+)
+end("Migration model tests", "../tests/shard.test.mjs")
+
+page(
+    "31   /   Technical contract",
     "Data and execution boundaries",
     "Each surface owns a different kind of evidence. A link, a project and a report have different lifetimes and should stay distinguishable.",
 )
@@ -1595,7 +1672,7 @@ table(
         (
             "Studio project",
             "Local version 1 design with JSON import and export.",
-            "Save scaling, routing, cluster, broker, Saga, traffic, cache and monitoring rules. Validate imports.",
+            "Save scaling, routing, shard, cluster, broker, Saga, traffic, cache and trace rules. Validate imports.",
         ),
         (
             "Incident report",
@@ -1619,7 +1696,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "30   /   Nonfunctional requirements",
+    "32   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -1639,7 +1716,7 @@ table(
         (
             "NFR-03",
             "Bound incident execution.",
-            "Traffic 735k, reshuffle 30k, cache 14,900, traces 5k, scaling 2,480, failover and recovery 2k, retries 1k.",
+            "Traffic 735k, shards 72k, reshuffle 30k, cache 14,900, traces 5k, scaling 2,480, failover and recovery 2k, retries 1k.",
         ),
         (
             "NFR-04",
@@ -1675,7 +1752,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "31   /   Product validation",
+    "33   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -1725,7 +1802,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "32   /   Delivery",
+    "34   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -1767,7 +1844,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Verify queues, refunds, traces, BR-1507, saved policies and reports. Check BR-2000, stale fills, BR-6901 and the router split at 4,600 ms."
+    "04   Verify queues, refunds, traces, BR-1507, saved policies and reports. Check BR-2000, stale fills, BR-6901, the router split, BR-1042 and SQL replay."
 )
 note(
     "Rollback and support",
@@ -1776,7 +1853,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "33   /   Roadmap and governance",
+    "35   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -1812,8 +1889,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.9 adds Phase 3.13 and supersedes the Phase 3.12 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.10 adds Phase 3.14 and supersedes the Phase 3.13 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 34
+assert n == 36
 c.save()

@@ -1,3 +1,4 @@
+import { validShard, type Config as ShardConfig } from './shardPlan.ts'
 import { validPlan, type Plan, layout, preset, position } from './placement.ts'
 import { validCache, type CachePolicy } from './cachePolicy.ts'
 import { validPolicy, type Policy } from './admission.ts'
@@ -22,6 +23,10 @@ export const names = {
   shared: 'Shared cache',
   channel: 'Invalidation channel',
   coordinator: 'Refresh coordinator',
+  shardRouter: 'Shard router',
+  sharded: 'Sharded database cluster',
+  mover: 'Migration worker',
+  cdc: 'Change capture stream',
   hash: 'Consistent hash router',
   pool: 'Server pool',
   registry: 'Service registry',
@@ -39,6 +44,7 @@ export type Part = {
   hits: number
   buffer: number
   outage: boolean
+  partitioning?: ShardConfig
   distribution?: Plan
   caching?: CachePolicy
   protection?: Policy
@@ -51,7 +57,10 @@ export type Part = {
 export const cacheKind = (k: Kind) => ['cache', 'local', 'shared'].includes(k)
 export const hubKind = (k: Kind) => ['balance', 'hash', 'pool'].includes(k)
 export const routeControl = (k: Kind) => k === 'registry' || k === 'checker'
-export const controlKind = (k: Kind) => routeControl(k) || k === 'channel' || k === 'coordinator'
+export const shardTarget = (k: Kind) => k === 'db' || k === 'sharded' || k === 'shardRouter'
+export const shardControl = (k: Kind) => k === 'mover' || k === 'cdc'
+export const controlKind = (k: Kind) =>
+  shardControl(k) || routeControl(k) || k === 'channel' || k === 'coordinator'
 export type Port = 'control' | 'out' | 'catalog' | 'checkout' | 'hit' | 'miss'
 export type Wire = { from: string; to: string; port: Port }
 export type Graph = { name: string; parts: Part[]; wires: Wire[] }
@@ -69,7 +78,7 @@ export const maxParts = 30,
 export const uid = () => crypto.randomUUID()
 export const wireId = (w: Wire) => [w.from, w.port, w.to].join(':')
 export const maxRate = (k: Kind) => (k === 'api' ? 1000 : 500)
-export const processing = (k: Kind) => ['api', 'db', 'queue', 'worker'].includes(k)
+export const processing = (k: Kind) => ['api', 'db', 'queue', 'worker', 'sharded'].includes(k)
 export function part(kind: Kind, x: number, y: number, name = names[kind]): Part {
   return {
     id: uid(),
@@ -77,7 +86,7 @@ export function part(kind: Kind, x: number, y: number, name = names[kind]): Part
     x,
     y,
     name,
-    rate: kind === 'db' ? 80 : kind === 'worker' ? 60 : 200,
+    rate: kind === 'sharded' ? 500 : kind === 'db' ? 80 : kind === 'worker' ? 60 : 200,
     hits: 65,
     buffer: 50,
     outage: false,
@@ -108,15 +117,20 @@ export function connectionError(g: Graph, w: Wire) {
     return 'Connect an output to an input.'
   if (controlKind(b.kind)) return 'A control component only sends signals.'
   if (w.port === 'control') {
+    if (shardControl(a.kind) && !shardTarget(b.kind))
+      return 'Connect a migration control to a shard router or database.'
     if (routeControl(a.kind) && !hubKind(b.kind))
       return 'Connect to a router, server pool or load balancer.'
-    if (!routeControl(a.kind) && !cacheKind(b.kind)) return 'Connect a control output to a cache.'
+    if (!shardControl(a.kind) && !routeControl(a.kind) && !cacheKind(b.kind))
+      return 'Connect a control output to a cache.'
   }
+  if (a.kind === 'shardRouter' && !['sharded', 'db'].includes(b.kind))
+    return 'Connect the shard router to a database cluster.'
   if (w.port === 'hit' && b.kind !== 'reply')
     return 'A cache hit already has the answer. Connect Hit to a Response.'
   if (w.port === 'miss' && b.kind === 'reply')
     return 'A miss needs a lookup. Connect Miss to a database or server.'
-  if (hubKind(a.kind) && !['db', 'api', 'worker'].includes(b.kind))
+  if (hubKind(a.kind) && !['db', 'sharded', 'api', 'worker'].includes(b.kind))
     return 'Split traffic between servers, workers or databases.'
   if (a.kind === 'client' && b.kind === 'reply')
     return 'Add a processing step between the client and response.'
@@ -222,6 +236,7 @@ export function parseProject(json: string): Project {
         !integer(n.hits, 0, 100) ||
         !integer(n.buffer, 1, 500) ||
         typeof n.outage !== 'boolean' ||
+        (n.partitioning !== undefined && (!shardTarget(n.kind) || !validShard(n.partitioning))) ||
         (n.distribution !== undefined && (!hubKind(n.kind) || !validPlan(n.distribution))) ||
         (n.caching !== undefined && (!cacheKind(n.kind) || !validCache(n.caching))) ||
         (n.protection !== undefined &&
