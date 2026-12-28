@@ -1,4 +1,4 @@
-import { Workflow } from 'lucide-react'
+import { Layers3, Workflow } from 'lucide-react'
 import { EventLab } from './EventLab'
 import { PackageOpen } from 'lucide-react'
 import { ConsistencyLab } from './ConsistencyLab'
@@ -34,6 +34,7 @@ import '@xyflow/react/dist/style.css'
 import './studio.css'
 import './storm.css'
 
+const CacheLab = lazy(() => import('./CacheLab'))
 const TrafficLab = lazy(() => import('./TrafficLab'))
 const TraceLab = lazy(() => import('./TraceLab'))
 const SagaLab = lazy(() => import('./SagaLab'))
@@ -84,6 +85,14 @@ export default function Studio({ id }: { id?: string }) {
     save(id, project)
     location.hash = 'studio/' + id
   }
+  if (id === 'vanishing-cache')
+    return (
+      <CacheLab
+        exit={() => {
+          location.hash = 'studio'
+        }}
+      />
+    )
   if (id === 'uninvited-traffic')
     return (
       <TrafficLab
@@ -234,6 +243,22 @@ export default function Studio({ id }: { id?: string }) {
         ))}
       </div>
       <div className="rs-lessons">
+        <a className="fl-launch ca-launch" href="#studio/vanishing-cache">
+          <span className="fl-symbol">
+            <Layers3 />
+          </span>
+          <span>
+            <small>Cache Lab · Data freshness</small>
+            <strong>The Vanishing Cache</strong>
+            <span>
+              A thousand shoppers, one expired price. Stop the rush and keep every checkout
+              accurate.
+            </span>
+          </span>
+          <b>
+            Explore memory <ArrowUpRight />
+          </b>
+        </a>
         <a className="fl-launch tr-launch" href="#studio/uninvited-traffic">
           <span className="fl-symbol">
             <ShieldCheck />

@@ -52,10 +52,12 @@ async function measure(
     throw new Error('DuckDB did not confirm both access paths. No comparison was recorded.')
 
   // This cache is an application-side snapshot. Misses use the indexed table.
+  const filling = performance.now()
   const cache = new Map<number, Product>()
   for (const { hot, sku } of workload(config, 0)) {
     if (hot) cache.set(sku, await lookup(conn, true, sku))
   }
+  const prefillMs = performance.now() - filling
   const samples: Samples = { scan: [], index: [], cache: [] }
   let checked = 0,
     cacheHits = 0,
@@ -101,6 +103,7 @@ async function measure(
     created: new Date().toISOString(),
     plans,
     setupMs,
+    prefillMs,
     samples,
     cacheHits,
     checked,

@@ -1,3 +1,4 @@
+import { checkCache } from './cache.mjs'
 import { checkTraffic } from './traffic.mjs'
 import { checkTracing } from './tracing.mjs'
 import { checkSaga } from './saga.mjs'
@@ -224,6 +225,7 @@ try {
   await checkSaga(page, switchTheme)
   await checkTracing(page, switchTheme)
   await checkTraffic(page, switchTheme)
+  await checkCache(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

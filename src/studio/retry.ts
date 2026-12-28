@@ -1,3 +1,4 @@
+import { cacheKind } from './graph.ts'
 import type { Router } from './routing.ts'
 import { isOrder } from './admission.ts'
 import { Breaker, type Protection, type Decision } from './breaker.ts'
@@ -96,7 +97,7 @@ export function scenarioFor(g: Graph): Scenario {
   const nodes = g.parts.filter((n) => processing(n.kind))
   const target = nodes.find((n) => n.kind === 'db') ?? nodes.at(-1)
   if (!target) throw Error('Add a processing component before running Retry Storm.')
-  const source = g.parts.find((n) => n.kind === 'cache') ?? target
+  const source = g.parts.find((n) => cacheKind(n.kind)) ?? target
   return { source: source.id, target: target.id, start: 4, end: 14, deadline: 5 }
 }
 export function policyName(p: Policy) {
@@ -131,7 +132,7 @@ export function storm(
     !within(end, start + 1, 30) ||
     !within(deadline, 2, 10) ||
     !g.parts.some((n) => n.id === target && (router ? n.kind === 'balance' : processing(n.kind))) ||
-    !g.parts.some((n) => n.id === source && (processing(n.kind) || n.kind === 'cache')) ||
+    !g.parts.some((n) => n.id === source && (processing(n.kind) || cacheKind(n.kind))) ||
     !valid(policy) ||
     (branch && (!within(branch.at, 0, maxTicks - 1) || !valid(branch.policy)))
   )
@@ -354,7 +355,7 @@ export function storm(
             : out[0]
         if (n.kind === 'balance')
           next = (typeof routed === 'object' ? routed : undefined) ?? out[(s.sent - 1) % out.length]
-        if (n.kind === 'cache') {
+        if (cacheKind(n.kind)) {
           const hit =
             !s.offline &&
             Math.floor((s.sent * n.hits) / 100) > Math.floor(((s.sent - 1) * n.hits) / 100)
@@ -442,8 +443,8 @@ export function chain(
   }
   add(
     setup.start,
-    source.kind === 'cache' ? 'Cache offline' : 'Service down',
-    source.kind === 'cache'
+    cacheKind(source.kind) ? 'Cache offline' : 'Service down',
+    cacheKind(source.kind)
       ? source.name + ' sends all lookups through its miss path.'
       : source.name + ' stops processing. Incoming work waits.',
   )

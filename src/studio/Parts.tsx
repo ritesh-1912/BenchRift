@@ -21,6 +21,8 @@ import {
 } from 'lucide-react'
 import { useUpdateNodeInternals, Handle, Position, type Node, type NodeProps } from '@xyflow/react'
 import {
+  cacheKind,
+  controlKind,
   names,
   maxRate,
   kinds,
@@ -37,6 +39,10 @@ import {
 import type { Stats } from './engine'
 
 const icons = {
+  local: Layers3,
+  shared: Database,
+  channel: Send,
+  coordinator: ShieldCheck,
   gateway: ShieldCheck,
   limiter: Gauge,
   client: Monitor,
@@ -49,6 +55,10 @@ const icons = {
   reply: Send,
 }
 const colors = {
+  local: 'cache',
+  shared: 'cache',
+  channel: 'blue',
+  coordinator: 'purple',
   gateway: 'purple',
   limiter: 'scan',
   client: 'blue',
@@ -61,6 +71,11 @@ const colors = {
   reply: 'cache',
 }
 const hints = {
+  local:
+    'A per-server copy. Open Cache Lab to investigate keys. Ordinary replay uses the hit rate.',
+  shared: 'A shared copy across servers. Open Cache Lab to test expiration and refreshes.',
+  channel: 'Connect Control to a cache. Its Cache Lab starts with event invalidation enabled.',
+  coordinator: 'Connect Control to a cache to coordinate refreshes in its Cache Lab.',
   gateway: 'Route catalog and checkout calls separately. Use Traffic Lab to configure protection.',
   limiter: 'Check request allowances before sending work onward. Open Traffic Lab to set a rule.',
   client: 'Starts each request in the traffic pattern.',
@@ -132,7 +147,7 @@ export function Block({
   useEffect(() => {
     refresh(n.id)
   }, [top, n.id, refresh])
-  const cache = n.kind === 'cache'
+  const cache = cacheKind(n.kind)
   const active = incident?.state === 'Active'
   const boosted = incident?.boost && ['Restored', 'Catching up'].includes(incident.state)
   const subtitle = member
@@ -152,9 +167,11 @@ export function Block({
                   ? 'Completed'
                   : n.kind === 'balance'
                     ? 'Round robin'
-                    : n.protection?.enabled
-                      ? n.protection.global + ' / sec'
-                      : 'Open'))
+                    : controlKind(n.kind)
+                      ? 'Cache Lab control'
+                      : n.protection?.enabled
+                        ? n.protection.global + ' / sec'
+                        : 'Open'))
   return (
     <div
       className={
@@ -166,7 +183,7 @@ export function Block({
       }
       style={tint(n.kind)}
     >
-      {n.kind !== 'client' && (
+      {n.kind !== 'client' && !controlKind(n.kind) && (
         <Handle type="target" id="in" position={top ? Position.Top : Position.Left} />
       )}
       <div>
@@ -294,6 +311,7 @@ export function Range({
   )
 }
 type InspectorProps = {
+  cacheLab?: (id: string) => void
   trafficLab?: (id: string) => void
   observe?: (id: string) => void
   saga?: (id: string) => void
@@ -312,6 +330,7 @@ type InspectorProps = {
   insert: (k: Kind, w: Wire) => void
 }
 export function Inspector({
+  cacheLab,
   trafficLab,
   observe,
   saga,
@@ -405,6 +424,28 @@ export function Inspector({
             />
           </div>
           <p>{hints[n.kind]}</p>
+          {cacheLab && cacheKind(n.kind) && (
+            <>
+              <button className="btn" onClick={() => cacheLab(n.id)}>
+                <Layers3 />
+                Cache Lab
+              </button>
+              <Range
+                label="Lab database capacity"
+                unit="/s"
+                min={10}
+                max={500}
+                step={10}
+                value={n.rate}
+                change={(rate) => edit({ ...n, rate })}
+              />
+              {n.caching && (
+                <small>
+                  Lab · {n.caching.eviction} · {n.caching.ttl} ms
+                </small>
+              )}
+            </>
+          )}
           {trafficLab && ['gateway', 'limiter'].includes(n.kind) && (
             <>
               <button className="btn" onClick={() => trafficLab(selected)}>
@@ -505,7 +546,7 @@ export function Inspector({
               </label>
             </>
           )}
-          {n.kind === 'cache' && (
+          {cacheKind(n.kind) && (
             <Range
               label="Cache hit rate"
               unit="%"
@@ -564,23 +605,29 @@ export function Inspector({
               Add circuit breaker
             </button>
           )}
-          <p>Insert a step on this connection. A new cache sends hits straight to the response.</p>
-          <select
-            aria-label="Insert component"
-            value={kind}
-            onChange={(e) => setKind(e.target.value as Kind)}
-          >
-            {kinds
-              .filter((k) => k !== 'reply' && k !== 'client')
-              .map((k) => (
-                <option key={k} value={k}>
-                  {names[k]}
-                </option>
-              ))}
-          </select>
-          <button className="btn" onClick={() => insert(kind, w)}>
-            Insert on line
-          </button>
+          {w.port !== 'control' && (
+            <>
+              <p>
+                Insert a step on this connection. A new cache sends hits straight to the response.
+              </p>
+              <select
+                aria-label="Insert component"
+                value={kind}
+                onChange={(e) => setKind(e.target.value as Kind)}
+              >
+                {kinds
+                  .filter((k) => k !== 'reply' && k !== 'client' && !controlKind(k))
+                  .map((k) => (
+                    <option key={k} value={k}>
+                      {names[k]}
+                    </option>
+                  ))}
+              </select>
+              <button className="btn" onClick={() => insert(kind, w)}>
+                Insert on line
+              </button>
+            </>
+          )}
           <button className="st-remove" onClick={() => remove(selected)}>
             <Unplug />
             Disconnect

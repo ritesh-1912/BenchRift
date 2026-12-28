@@ -51,6 +51,12 @@ Select any component in a connected design and open **Trace Lab**. Change which 
 
 Insert an **API gateway** on the link from Shoppers to Search API. Both outputs initially connect to Search API. You can reconnect one to a separate server or add a **Rate limiter** to a single route. Open **Traffic Lab** on either component to compare policies using the traffic arriving there. **Save policy to design** keeps your draft and returns to Studio. [The Uninvited Traffic](uninvited-traffic.md) explains which rules carry into the full graph.
 
+## Inspect a cache
+
+Open **Cache Lab** on a price, local or shared cache. The lab replays the traffic that reaches this component using individual products. The hit percentage controls how many products start in memory. **Save cache to design** saves the draft rules for the next lab session. Ordinary Studio playback keeps the percentage-based routing.
+
+For two layers, connect **Local cache → Miss** to **Shared cache**. Connect both Hit outputs to Response and the shared Miss output to the database. Draw a control connection from an **Invalidation channel** or **Refresh coordinator** to a cache, then open its lab. These controls carry update signals or coordinate reads without creating shopper traffic. For preset arrivals, open [The Vanishing Cache](vanishing-cache.md) from Studio.
+
 ## Draw your own route
 
 Choose **Blank project**. Add **Client**, **API server** and **Response**. Drag a line from each right-hand output dot to the next input. On a phone, tap a component in the scrolling library to place it, select the sending component in the inspector and choose **Connect to…**. Use **Zoom to selected component** to read a small card and **Fit design** to see the whole route again.
@@ -62,6 +68,10 @@ Drag a **Database** onto the line from API server to Response. Studio makes room
 | Client | Introduces the requests according to the selected pattern. |
 | API server | Accepts work up to its capacity. Extra requests wait. |
 | Price cache | Sends hits to Response and misses down the lookup path. |
+| Local cache | Keeps a copy on each server in Cache Lab. |
+| Shared cache | Lets several servers use a common copy. |
+| Invalidation channel | Tells a cache to discard an old version after a change. |
+| Refresh coordinator | Lets servers wait for a common refresh while a lease lasts. |
 | Database | Finishes a limited number of lookups each step. |
 | Load balancer | Takes turns sending requests to at least two servers, workers or databases. Try **Split traffic**. |
 | Message queue | Holds work temporarily. Arrivals beyond its limit are dropped before processing. Try **Order processing**. |

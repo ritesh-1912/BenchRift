@@ -1,0 +1,522 @@
+.ca.tr .lp-stats {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.ca .lp-stats b {
+  font-size: clamp(16px, 1.5vw, 21px);
+}
+.ca .lp-controls {
+  background: linear-gradient(var(--tint), transparent 235px);
+  padding: 17px;
+}
+.ca .lp-controls h2 {
+  overflow-wrap: anywhere;
+}
+.ca.tr .lp-controls .lp-tabs button {
+  padding-inline: 4px;
+}
+.ca .lp-controls .btn {
+  flex: 1;
+  padding-inline: 6px;
+  font-size: 12px;
+}
+.ca-apply,
+.ca-stack,
+.ca-measure:not([hidden]) {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.ca-apply {
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+}
+.ca-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.ca-measure table {
+  width: 100%;
+  font: 12px Mono;
+}
+.ca-measure td:last-child {
+  text-align: right;
+  color: var(--cache);
+}
+.ca-pad {
+  padding: 17px 20px;
+  min-width: 0;
+}
+.ca .lp-stage {
+  container-type: inline-size;
+}
+.ca-path {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6%;
+  padding: 21px 3%;
+  border-top: 1px solid var(--edge);
+  background:
+    radial-gradient(var(--st-dot) 0.9px, transparent 1px) center/16px 16px,
+    radial-gradient(ellipse at 60% 100%, var(--tint), transparent 70%),
+    var(--st-surface);
+}
+.ca-path button {
+  padding: 12px 4px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  font-weight: 550;
+  border-radius: 10px;
+  border: 1px solid var(--rail);
+  background: var(--panel);
+  box-shadow: 0 4px 14px #0000000b;
+}
+.ca-path small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+}
+.ca-path svg,
+.ca-pad h2 svg {
+  color: var(--purple);
+  width: 18px;
+}
+.ca-path button:nth-child(3) {
+  border-color: var(--cache);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--cache) 10%, transparent);
+}
+.ca-path button:nth-child(3) svg {
+  color: var(--cache);
+}
+.ca-path button:not(:last-child):after {
+  content: '';
+  width: 31%;
+  position: absolute;
+  left: 100%;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--purple) 0 6px, transparent 6px 12px);
+}
+.ca .hot {
+  border-color: var(--scan);
+  color: var(--scan);
+}
+.ca-path button:hover,
+.ca-copies button:enabled:hover,
+.ca-log button:hover {
+  border-color: var(--purple);
+}
+.ca-memory {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(185px, 26%);
+  background: var(--st-surface);
+}
+.ca-memory > .ca-pad:first-child {
+  display: grid;
+  gap: 12px;
+}
+.ca-gridbar h2 {
+  margin-right: auto;
+}
+.ca :is(.ca-gridbar, .ca-act, .ca-stack) select {
+  width: auto;
+  max-width: 100%;
+  height: 31px;
+  font-size: 12px;
+}
+.ca-cells {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 5px;
+  align-self: start;
+}
+.ca [data-state='Fresh'] {
+  --ink: var(--cache);
+}
+.ca [data-state='Expiring'] {
+  --ink: var(--scan);
+}
+.ca [data-state='Expired'] {
+  --ink: var(--fl-red);
+}
+.ca [data-state='Stale'] {
+  --ink: var(--fl-red);
+}
+.ca [data-state='Loading'] {
+  --ink: var(--purple);
+}
+.ca [data-state='Empty'] {
+  --ink: var(--sub);
+}
+.ca [data-state] {
+  background-color: color-mix(in srgb, var(--ink) 12%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--ink) 38%, transparent);
+  border-radius: 5px;
+  color: var(--ink);
+}
+.ca [data-state='Empty'] {
+  background-color: var(--panel);
+  border-style: dashed;
+}
+.ca [data-state='Expired'] {
+  text-decoration: line-through;
+}
+.ca [data-state='Expiring'] {
+  border-bottom: 2px solid var(--ink);
+}
+.ca [data-state='Loading'],
+.ca [data-state='Stale'] {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 4px,
+    color-mix(in srgb, var(--ink) 12%, transparent) 4px 6px
+  );
+}
+.ca-cells button {
+  min-width: 0;
+  height: 28px;
+  font: 500 11px Mono;
+  color: var(--text);
+}
+.ca-cells button:hover,
+.ca-cells button[aria-pressed='true'] {
+  outline: 2px solid var(--purple);
+  outline-offset: 1px;
+}
+.ca-key {
+  display: flex;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+.ca-key small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+}
+.ca-key i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+.ca-pages form {
+  margin-left: auto;
+}
+.ca form input {
+  width: 87px;
+  font: 12px Mono;
+  height: 31px;
+  border: 1px solid var(--rail);
+  border-radius: 6px;
+  color: var(--text);
+  padding-inline: 7px;
+  background: var(--panel);
+}
+.ca-item {
+  border-left: 1px solid var(--edge);
+  background: linear-gradient(160deg, var(--tint), transparent), var(--panel);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+.ca-item > strong {
+  font: 500 25px Mono;
+}
+.ca-meter {
+  height: 5px;
+  border-radius: 8px;
+  background: var(--rail);
+  overflow: hidden;
+  margin: 6px 0;
+}
+.ca-meter i {
+  display: block;
+  height: 100%;
+  background: var(--purple);
+}
+.ca-item dl {
+  font-size: 12px;
+  display: grid;
+  gap: 11px;
+  margin: 10px 0 17px;
+}
+.ca-item dl div {
+  display: flex;
+  gap: 5px;
+  justify-content: space-between;
+}
+.ca-item dt {
+  color: var(--sub);
+}
+.ca-item dd {
+  margin: 0;
+  font: 11px Mono;
+}
+.ca-act {
+  border-block: 1px solid var(--edge);
+  padding: 10px 20px;
+}
+.ca-act small:first-child {
+  font: 12px Mono;
+  color: var(--purple);
+  margin-right: auto;
+}
+.ca-trend {
+  padding: 13px 20px 0;
+}
+.ca-trend button {
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--sub);
+  border-radius: 6px;
+}
+.ca-trend small {
+  margin-left: auto;
+}
+.ca-bars {
+  height: 56px;
+  display: flex;
+  align-items: end;
+  gap: 1px;
+  position: relative;
+  background: linear-gradient(transparent 93%, var(--edge) 93%) 0 0/100% 33%;
+  margin-top: 8px;
+  cursor: crosshair;
+}
+.ca-bars i {
+  flex: 1;
+  min-height: 1px;
+  background: linear-gradient(var(--purple), color-mix(in srgb, var(--purple) 40%, transparent));
+  border-radius: 2px;
+}
+.ca-bars em {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid var(--text);
+}
+.ca-info p:empty {
+  display: none;
+}
+.ca-info p[role='status'] {
+  color: var(--purple);
+}
+.ca-copies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 9px;
+}
+.ca-copies button,
+.ca-shopcard {
+  border-radius: 11px;
+  background: var(--st-surface);
+  border: 1px solid var(--rail);
+  padding: 12px;
+  display: grid;
+  gap: 7px;
+}
+.ca-copies button:disabled {
+  opacity: 1;
+}
+.ca-copies strong {
+  font: 500 17px Mono;
+}
+.ca-log {
+  display: grid;
+  gap: 6px;
+}
+.ca-log button {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr 1.65fr;
+  text-align: left;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  gap: 9px;
+  font-size: 12px;
+  padding: 10px;
+}
+.ca-log button b {
+  font: 12px Mono;
+}
+.ca-shop {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.ca-shopcard {
+  background: linear-gradient(135deg, var(--tint), transparent), var(--st-surface);
+  padding: 18px;
+  gap: 16px;
+}
+.ca-shopcard .lp-product {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ca-shopcard .lp-product strong {
+  font-size: 20px;
+}
+.ca-report table {
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+.ca-report th:first-child {
+  width: 32%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ca[data-playing='true'] .ca-path button:after {
+    animation: ca-flow 1s linear infinite;
+  }
+  .ca[data-playing='true'] .ca-meter i {
+    transition: width 0.08s linear;
+  }
+  .ca[data-playing='true'] [data-state='Loading'] {
+    animation: ca-flow 1.4s linear infinite;
+  }
+}
+@keyframes ca-flow {
+  to {
+    background-position: 36px 0;
+  }
+}
+@container (max-width:720px) {
+  .ca-path button {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .ca-memory {
+    grid-template-columns: 1fr;
+  }
+  .ca-item {
+    border-left: 0;
+    border-top: 1px solid var(--edge);
+  }
+  .ca-item dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 25px;
+    margin: 4px 0;
+  }
+  .ca-item > strong {
+    font-size: 19px;
+  }
+  .ca-cells {
+    gap: 4px;
+  }
+  .ca-cells button {
+    font-size: 10px;
+  }
+}
+@container (max-width:510px) {
+  .ca-pad,
+  .ca-act,
+  .ca-trend {
+    padding-inline: 12px;
+  }
+  .ca-path {
+    gap: 3%;
+    padding: 12px 2%;
+  }
+  .ca-path button {
+    font-size: 11px;
+    padding: 7px 1px;
+  }
+  .ca-path button:not(:last-child):after {
+    width: 14%;
+  }
+  .ca-path small {
+    font-size: 10px;
+  }
+  .ca-gridbar h2 {
+    width: 100%;
+  }
+  .ca-cells {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .ca-cells button {
+    height: 32px;
+  }
+  .ca-item dl,
+  .ca-shop {
+    grid-template-columns: 1fr;
+  }
+  .ca-item dl {
+    gap: 6px;
+  }
+  .ca-log button {
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .ca-log button span:last-child {
+    grid-column: 1/-1;
+  }
+  .ca-trend small {
+    margin-left: 0;
+  }
+  .ca-trend button {
+    font-size: 11px;
+    padding: 4px;
+  }
+  .ca-pages form {
+    margin-left: 0;
+  }
+}
+@media (max-width: 940px) {
+  .ca.tr .lp-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 0;
+  }
+  .ca .lp-controls {
+    border-top: 1px solid var(--edge);
+    border-left: 0;
+  }
+}
+@media (max-width: 600px) {
+  .ca.tr .lp-stats b {
+    font-size: 14px;
+  }
+  .ca.tr .lp-stats > div {
+    padding: 0 8px;
+  }
+  .ca .lp-row {
+    gap: 6px;
+  }
+  .ca .lp-tabs button {
+    padding: 6px;
+  }
+  .ca .lp-controls {
+    padding: 12px;
+  }
+  .ca .ca-report th,
+  .ca .ca-report td {
+    font-size: 11px;
+    padding: 6px 2px;
+  }
+}
+.ca .lp-guide {
+  margin-top: 0;
+}
+.ca .lp-transport {
+  padding-block: 8px;
+}
+.ca .lp-guide {
+  padding-block: 9px;
+}
+.light .ca .ca-cells button:not([aria-pressed='true']) {
+  color: var(--text);
+}
+.ca-cells button[data-state='Expired'] {
+  text-decoration: none;
+  border-style: dashed;
+}
+.ca .ca-cells button[aria-pressed='true'] {
+  border-color: var(--purple);
+  color: var(--text);
+}
+.ca .ca-item dl {
+  gap: 10px;
+}

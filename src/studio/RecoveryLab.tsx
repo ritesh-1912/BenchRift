@@ -1,3 +1,4 @@
+import { cacheKind } from './graph.ts'
 import { useState, useMemo, useEffect } from 'react'
 import {
   Activity,
@@ -316,7 +317,7 @@ export function RecoveryLab({
                   )
                 },
                 state: phase,
-                fault: source.kind === 'cache' ? 'Bypassed' : 'Offline',
+                fault: cacheKind(source.kind) ? 'Bypassed' : 'Offline',
                 boost: false,
                 retry: retries.max
                   ? {

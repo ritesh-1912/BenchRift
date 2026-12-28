@@ -1,3 +1,4 @@
+import { cacheKind } from './graph.ts'
 import { RecoveryLab } from './RecoveryLab'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -94,7 +95,7 @@ export function RetryStorm({ graph: g, load, guided, exit }: Props) {
   const current = active && clock >= active.at ? active.policy : policy
   const locked =
     guided &&
-    setup.source === g.parts.find((p) => p.kind === 'cache')?.id &&
+    setup.source === g.parts.find((p) => cacheKind(p.kind))?.id &&
     setup.start === 4 &&
     setup.end === 14 &&
     setup.deadline === 5 &&
@@ -225,7 +226,7 @@ export function RetryStorm({ graph: g, load, guided, exit }: Props) {
               ms(setup.deadline) +
               ' to get an answer.'
             : clock < setup.end
-              ? (source.kind === 'cache'
+              ? (cacheKind(source.kind)
                   ? 'The cache is unavailable. All lookups take the miss path.'
                   : 'Processing has stopped at ' + source.name + '.') + ' Watch the waiting line.'
               : frame.waiting
@@ -368,7 +369,7 @@ export function RetryStorm({ graph: g, load, guided, exit }: Props) {
                 target: source.id,
                 select: inspect,
                 state,
-                fault: source.kind === 'cache' ? 'Bypassed' : 'Offline',
+                fault: cacheKind(source.kind) ? 'Bypassed' : 'Offline',
                 boost: false,
                 retry: {
                   id: target.id,
@@ -580,7 +581,7 @@ export function RetryStorm({ graph: g, load, guided, exit }: Props) {
                   onChange={(e) => reset({ ...setup, source: e.target.value }, policy)}
                 >
                   {g.parts
-                    .filter((n) => processing(n.kind) || n.kind === 'cache')
+                    .filter((n) => processing(n.kind) || cacheKind(n.kind))
                     .map((n) => (
                       <option value={n.id} key={n.id}>
                         {n.name}

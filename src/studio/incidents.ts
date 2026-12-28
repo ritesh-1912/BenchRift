@@ -1,3 +1,4 @@
+import { cacheKind } from './graph.ts'
 import { simulate, frameAt, saleEnd, type Run, type Incident } from './engine.ts'
 import { processing, type Part, type Graph, type Load } from './graph.ts'
 
@@ -11,7 +12,7 @@ export const faults = {
   ],
 } as const
 export function modes(n: Part): Incident['mode'][] {
-  if (n.kind === 'cache') return ['bypass']
+  if (cacheKind(n.kind)) return ['bypass']
   if (n.kind === 'queue') return ['outage', 'slow', 'overflow']
   return processing(n.kind) ? ['outage', 'slow'] : []
 }

@@ -1,3 +1,4 @@
+import { cacheKind } from './graph.ts'
 import { useState, useEffect, useRef } from 'react'
 import {
   ReactFlow,
@@ -120,6 +121,7 @@ const nodeTypes = { block: Block }
 const fit = { padding: { x: '5%', y: 58 }, maxZoom: 1.15 } as const
 type Props = {
   g: Graph
+  cacheLab?: (id: string) => void
   trafficLab?: (id: string) => void
   observe?: (id: string) => void
   saga?: (id: string) => void
@@ -158,6 +160,7 @@ export function Diagram(props: Props) {
   )
 }
 function Board({
+  cacheLab,
   trafficLab,
   observe,
   saga,
@@ -176,7 +179,7 @@ function Board({
   tick,
 }: Props) {
   const [picked, select] = useState(
-    () => g.parts.find((n) => n.kind === 'cache')?.id ?? g.parts[1]?.id ?? '',
+    () => g.parts.find((n) => cacheKind(n.kind))?.id ?? g.parts[1]?.id ?? '',
   )
   const selected = lab?.target ?? picked
   const [message, inform] = useState('')
@@ -319,11 +322,13 @@ function Board({
             ? 'var(--purple)'
             : pressure
               ? 'var(--scan)'
-              : w.port === 'hit'
-                ? 'var(--cache)'
-                : w.port === 'miss'
-                  ? 'var(--scan)'
-                  : 'var(--st-wire)'
+              : w.port === 'control'
+                ? 'var(--purple)'
+                : w.port === 'hit'
+                  ? 'var(--cache)'
+                  : w.port === 'miss'
+                    ? 'var(--scan)'
+                    : 'var(--st-wire)'
     return {
       id,
       source: w.from,
@@ -492,6 +497,7 @@ function Board({
             }
           }}
           {...{
+            cacheLab,
             trafficLab,
             observe,
             saga,

@@ -12,6 +12,7 @@ export type Report = {
   plans: { scan: string; index: string }
   engine: string
   created: string
+  prefillMs: number
   setupMs: number
   cacheHits: number
   checked: number

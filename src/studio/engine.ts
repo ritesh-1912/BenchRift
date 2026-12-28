@@ -1,5 +1,13 @@
 import { StudioGate, isOrder } from './admission.ts'
-import { problems, processing, wireId, type Load, type Graph, type Part } from './graph.ts'
+import {
+  cacheKind,
+  problems,
+  processing,
+  wireId,
+  type Load,
+  type Graph,
+  type Part,
+} from './graph.ts'
 
 export const saleEnd = 10
 export type Stats = {
@@ -47,7 +55,9 @@ export function arrivals(load: Load) {
 // Processing every upstream node before its destinations lets a request cross
 // multiple stages in the same 100 ms interval without depending on screen order.
 export function ordered(g: Graph) {
-  const pending = new Set(g.parts)
+  const pending = new Set(
+    [...g.parts].sort((a, b) => Number(b.kind === 'client') - Number(a.kind === 'client')),
+  )
   const result: Part[] = []
   while (pending.size) {
     const ready = [...pending].find(
@@ -78,7 +88,7 @@ export function simulate(g: Graph, load: Load, incident?: Incident): Run {
     const allowed =
       n &&
       ((processing(n.kind) && (mode === 'outage' || mode === 'slow')) ||
-        (mode === 'bypass' && n.kind === 'cache') ||
+        (mode === 'bypass' && cacheKind(n.kind)) ||
         (mode === 'overflow' && n.kind === 'queue'))
     if (
       !allowed ||
@@ -200,7 +210,7 @@ export function simulate(g: Graph, load: Load, incident?: Incident): Run {
         if (n.kind === 'gateway')
           out = outs.find((w) => w.port === (isOrder(id) ? 'checkout' : 'catalog'))!
         if (n.kind === 'balance') out = outs[(s.sent - 1) % outs.length]
-        if (n.kind === 'cache') {
+        if (cacheKind(n.kind)) {
           const hit =
             !(failed && incident.mode === 'bypass') &&
             Math.floor((s.sent * n.hits) / 100) > Math.floor(((s.sent - 1) * n.hits) / 100)

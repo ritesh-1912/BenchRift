@@ -408,6 +408,12 @@ function App() {
                   database backs up. In your own design, insert an API gateway or rate limiter to
                   open Traffic Lab.
                 </p>
+                <h3>Follow a cached price</h3>
+                <p>
+                  Open The Vanishing Cache in Studio. Pause at midnight, follow SKU-1042 and compare
+                  one shared refresh with independent queries. Try The Wrong Price to see how fast
+                  replies can contain an old price.
+                </p>
                 <h3>Keep a copy</h3>
                 <p>
                   Studio saves projects in this browser. Export a JSON file to move a project to

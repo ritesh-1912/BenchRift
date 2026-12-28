@@ -1,3 +1,4 @@
+import { validCache, type CachePolicy } from './cachePolicy.ts'
 import { validPolicy, type Policy } from './admission.ts'
 import { validMonitor, type Monitor } from './instrument.ts'
 import { validSaga, type Setup } from './saga.ts'
@@ -16,6 +17,10 @@ export const names = {
   reply: 'Response',
   gateway: 'API gateway',
   limiter: 'Rate limiter',
+  local: 'Local cache',
+  shared: 'Shared cache',
+  channel: 'Invalidation channel',
+  coordinator: 'Refresh coordinator',
 }
 export type Kind = keyof typeof names
 export const kinds = Object.keys(names) as Kind[]
@@ -29,6 +34,7 @@ export type Part = {
   hits: number
   buffer: number
   outage: boolean
+  caching?: CachePolicy
   protection?: Policy
   monitor?: Monitor
   saga?: Setup
@@ -36,7 +42,9 @@ export type Part = {
   cluster?: Cluster
   scaling?: Group
 }
-export type Port = 'out' | 'catalog' | 'checkout' | 'hit' | 'miss'
+export const cacheKind = (k: Kind) => ['cache', 'local', 'shared'].includes(k)
+export const controlKind = (k: Kind) => k === 'channel' || k === 'coordinator'
+export type Port = 'control' | 'out' | 'catalog' | 'checkout' | 'hit' | 'miss'
 export type Wire = { from: string; to: string; port: Port }
 export type Graph = { name: string; parts: Part[]; wires: Wire[] }
 export const traffic = {
@@ -71,13 +79,15 @@ export function wire(a: Part, b: Part, port: Port = 'out'): Wire {
   return { from: a.id, to: b.id, port }
 }
 export function ports(k: Kind): Port[] {
-  return k === 'gateway'
-    ? ['catalog', 'checkout']
-    : k === 'reply'
-      ? []
-      : k === 'cache'
-        ? ['hit', 'miss']
-        : ['out']
+  return controlKind(k)
+    ? ['control']
+    : k === 'gateway'
+      ? ['catalog', 'checkout']
+      : k === 'reply'
+        ? []
+        : cacheKind(k)
+          ? ['hit', 'miss']
+          : ['out']
 }
 
 export function connectionError(g: Graph, w: Wire) {
@@ -88,6 +98,8 @@ export function connectionError(g: Graph, w: Wire) {
   if (a === b) return 'A component cannot send a request to itself.'
   if (b.kind === 'client' || !ports(a.kind).includes(w.port))
     return 'Connect an output to an input.'
+  if (controlKind(b.kind) || (w.port === 'control' && !cacheKind(b.kind)))
+    return 'Connect a control output to a cache.'
   if (w.port === 'hit' && b.kind !== 'reply')
     return 'A cache hit already has the answer. Connect Hit to a Response.'
   if (w.port === 'miss' && b.kind === 'reply')
@@ -117,7 +129,11 @@ export function problems(g: Graph): string[] {
   if (!g.parts.some((n) => n.kind === 'reply'))
     list.push('Add a Response to collect finished requests.')
   for (const n of g.parts) {
-    if (n.kind !== 'client' && !g.wires.some((w) => w.to === n.id))
+    if (
+      n.kind !== 'client' &&
+      !controlKind(n.kind) &&
+      !g.wires.some((w) => w.to === n.id && w.port !== 'control')
+    )
       list.push(n.name + ' needs an incoming connection.')
     const outputs = g.wires.filter((w) => w.from === n.id)
     for (const port of ports(n.kind))
@@ -130,16 +146,18 @@ export function problems(g: Graph): string[] {
 }
 
 export function insert(g: Graph, w: Wire, n: Part): Graph {
+  if (w.port === 'control' || controlKind(n.kind))
+    throw Error('Connect control components directly to a cache.')
   const a = g.parts.find((p) => p.id === w.from)!,
     b = g.parts.find((p) => p.id === w.to)!
   const next = { ...g, parts: [...g.parts, n], wires: g.wires.filter((e) => e !== w) }
   const links = [
     wire(a, n, w.port),
-    wire(n, b, n.kind === 'gateway' ? 'catalog' : n.kind === 'cache' ? 'miss' : 'out'),
+    wire(n, b, n.kind === 'gateway' ? 'catalog' : cacheKind(n.kind) ? 'miss' : 'out'),
   ]
   if (n.kind === 'gateway') links.push(wire(n, b, 'checkout'))
   const reply = g.parts.find((p) => p.kind === 'reply')
-  if (n.kind === 'cache' && reply) links.push(wire(n, reply, 'hit'))
+  if (cacheKind(n.kind) && reply) links.push(wire(n, reply, 'hit'))
   for (const l of links) {
     const message = connectionError(next, l)
     if (message) throw new Error(message)
@@ -190,6 +208,7 @@ export function parseProject(json: string): Project {
         !integer(n.hits, 0, 100) ||
         !integer(n.buffer, 1, 500) ||
         typeof n.outage !== 'boolean' ||
+        (n.caching !== undefined && (!cacheKind(n.kind) || !validCache(n.caching))) ||
         (n.protection !== undefined &&
           (!['gateway', 'limiter'].includes(n.kind) || !validPolicy(n.protection))) ||
         (n.monitor !== undefined && !validMonitor(n.monitor)) ||

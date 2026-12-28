@@ -984,3 +984,18 @@
 .tr-launch .fl-symbol {
   background: color-mix(in srgb, var(--blue) 12%, var(--panel));
 }
+.rs-lessons .ca-launch {
+  background: linear-gradient(
+    130deg,
+    color-mix(in srgb, var(--cache) 10%, var(--panel)),
+    var(--panel) 60%,
+    var(--tint)
+  );
+}
+.ca-launch small,
+.ca-launch .fl-symbol {
+  color: var(--cache);
+}
+.ca-launch .fl-symbol {
+  background: color-mix(in srgb, var(--cache) 10%, transparent);
+}
