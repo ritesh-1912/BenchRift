@@ -79,6 +79,10 @@ Open **The Double Booking** in Studio. Use **Race timeline** to see when both bu
 
 To use your own traffic, select a database or shard cluster and open **Concurrency Lab**. The lab repeats a one-second arrival pattern for 20 seconds. Save a booking policy on that component and export your comparison separately. See [the full experiment](double-booking.md) for all five challenges.
 
+## Investigate an uncertain payment
+
+Open **The Double Charge** to see why a successful payment can appear to fail. Select a bank entry to follow its attempt. Reconcile it in **Money ledger** or compare strategies in **Policy**. Select an API server or worker in a design and open **Idempotency Lab** to use its traffic. Save the draft policy on that component. Reports and live interventions stay separate. See the [five investigations](double-charge.md).
+
 ## Draw your own route
 
 Choose **Blank project**. Add **Client**, **API server** and **Response**. Drag a line from each right-hand output dot to the next input. On a phone, tap a component in the scrolling library to place it, select the sending component in the inspector and choose **Connect to…**. Use **Zoom to selected component** to read a small card and **Fit design** to see the whole route again.

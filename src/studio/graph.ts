@@ -1,3 +1,4 @@
+import { validPayment, type PaymentRules } from './chargePlan.ts'
 import { validBooking, type Policy as BookingPolicy } from './bookingPlan.ts'
 import { validRules, type Rules } from './council.ts'
 import { validShard, type Config as ShardConfig } from './shardPlan.ts'
@@ -46,6 +47,7 @@ export type Part = {
   hits: number
   buffer: number
   outage: boolean
+  payment?: PaymentRules
   booking?: BookingPolicy
   consensus?: Rules
   partitioning?: ShardConfig
@@ -241,6 +243,8 @@ export function parseProject(json: string): Project {
         !integer(n.hits, 0, 100) ||
         !integer(n.buffer, 1, 500) ||
         typeof n.outage !== 'boolean' ||
+        (n.payment !== undefined &&
+          (!['api', 'worker'].includes(n.kind) || !validPayment(n.payment))) ||
         (n.booking !== undefined && (!voterTarget(n.kind) || !validBooking(n.booking))) ||
         (n.consensus !== undefined && (!voterTarget(n.kind) || !validRules(n.consensus))) ||
         (n.partitioning !== undefined && (!shardTarget(n.kind) || !validShard(n.partitioning))) ||

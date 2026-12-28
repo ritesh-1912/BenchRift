@@ -1,3 +1,4 @@
+import { checkCharge } from './charge.mjs'
 import { checkBooking } from './booking.mjs'
 import { checkKings } from './kings.mjs'
 import { checkShard } from './shard.mjs'
@@ -234,6 +235,7 @@ try {
   await checkShard(page, switchTheme)
   await checkKings(page, switchTheme)
   await checkBooking(page, switchTheme)
+  await checkCharge(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

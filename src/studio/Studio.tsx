@@ -1,4 +1,4 @@
-import { Ticket, Crown, Layers3, Workflow } from 'lucide-react'
+import { CreditCard, Ticket, Crown, Layers3, Workflow } from 'lucide-react'
 import './messaging.css'
 import { PackageOpen } from 'lucide-react'
 import { ConsistencyLab } from './ConsistencyLab'
@@ -28,13 +28,14 @@ import { parseProject, uid, type Project } from './graph'
 import { recent, read, save, remove, download } from './projects'
 import { FailureLab } from './FailureLab'
 import { RetryStorm } from './RetryStorm'
-import { Editor } from './Editor'
 import { Glyph } from './Parts'
 import '@xyflow/react/dist/style.css'
 import './studio.css'
 import './storm.css'
 
+const Editor = lazy(() => import('./Editor').then((m) => ({ default: m.Editor })))
 const EventLab = lazy(() => import('./EventLab').then((m) => ({ default: m.EventLab })))
+const ChargeLab = lazy(() => import('./ChargeLab'))
 const BookingLab = lazy(() => import('./BookingLab'))
 const ConsensusLab = lazy(() => import('./ConsensusLab'))
 const ShardLab = lazy(() => import('./ShardLab'))
@@ -90,6 +91,14 @@ export default function Studio({ id }: { id?: string }) {
     save(id, project)
     location.hash = 'studio/' + id
   }
+  if (id === 'double-charge')
+    return (
+      <ChargeLab
+        exit={() => {
+          location.hash = 'studio'
+        }}
+      />
+    )
   if (id === 'double-booking')
     return (
       <BookingLab
@@ -280,6 +289,21 @@ export default function Studio({ id }: { id?: string }) {
         ))}
       </div>
       <div className="rs-lessons">
+        <a className="fl-launch" href="#studio/double-charge">
+          <span className="fl-symbol">
+            <CreditCard />
+          </span>
+          <span>
+            <small>Idempotency Lab · Safe retries</small>
+            <strong>The Double Charge</strong>
+            <span>
+              A payment succeeds but its reply disappears. Trace the retry and protect the customer.
+            </span>
+          </span>
+          <b>
+            Trace payment <ArrowUpRight />
+          </b>
+        </a>
         <a className="fl-launch lp-launch" href="#studio/double-booking">
           <span className="fl-symbol">
             <Ticket />

@@ -436,6 +436,11 @@ function App() {
                   Open The Double Booking. Compare two tickets with the seat record. Change
                   operation timing, inspect locks or run a real local SQL check.
                 </p>
+                <h3>Investigate a double charge</h3>
+                <p>
+                  Open The Double Charge. Follow the wallet debit, compare the payment keys in
+                  Request DNA and reconcile an uncertain payment before retrying.
+                </p>
                 <h3>Keep a copy</h3>
                 <p>
                   Studio saves projects in this browser. Export a JSON file to move a project to
