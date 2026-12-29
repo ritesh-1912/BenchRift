@@ -252,7 +252,13 @@ export default function Interviews({ route }: { route: string }) {
                   <Clock3 />{' '}
                   {mode === 0 && !timed ? 'Self-paced' : mode === 2 ? '25 min' : '45 min'}
                 </span>
-                <span>Maya · Local interviewer</span>
+                {chosen === 0 ? (
+                  <a href="#review" style={{ textDecoration: 'underline' }}>
+                    600-Credit Challenge
+                  </a>
+                ) : (
+                  <span>Maya · Local interviewer</span>
+                )}
               </div>
             </div>
             {chosen === 0 ? (

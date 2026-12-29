@@ -51,6 +51,13 @@ try {
   }
   const count = await page.locator('.my-ai').count()
   console.log('Validated questions', count)
+  await page.getByRole('link', { name: 'Review', exact: true }).click()
+  await click('AI follow-up')
+  const question = page.locator('.ar-ai')
+  await question.waitFor({ timeout: 30000 })
+  console.log('Architecture review', await question.innerText())
+  if (!(await page.locator('.ar-stats').innerText()).includes('7 / 10'))
+    throw Error('AI changed review results.')
   await click('On-device AI · Maya settings')
   await click('Turn off AI')
   await click('Clear model cache')

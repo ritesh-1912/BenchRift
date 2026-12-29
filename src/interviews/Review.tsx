@@ -36,6 +36,11 @@ export function Review({ x, again }: { x: Session; again: (entry?: Entry) => voi
           Interview history
         </a>
         <div className="iv-row">
+          {x.caseId === 0 && (
+            <a href={'#review/interview/' + x.id} className="btn">
+              Review architecture
+            </a>
+          )}
           <button
             className="btn"
             onClick={() =>

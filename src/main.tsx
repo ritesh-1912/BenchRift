@@ -2,6 +2,7 @@ import { lazy, Suspense, useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   MessagesSquare,
+  ScanSearch,
   FlaskConical,
   Workflow,
   PanelsTopLeft,
@@ -35,6 +36,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Review = lazy(() => import('./review/Review'))
 const Interviews = lazy(() => import('./interviews/Interviews'))
 const Studio = lazy(() => import('./studio/Studio'))
 const titles = {
@@ -75,6 +77,7 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
+  const review = route.split('/')[0] === '#review'
   const interviews = route.split('/')[0] === '#interviews'
   const studio = route.split('/')[0] === '#studio'
   const bench = route === '#benchmark'
@@ -152,7 +155,7 @@ function App() {
           <nav>
             <a
               href="#playground"
-              aria-current={bench || canvas || studio || interviews ? undefined : 'page'}
+              aria-current={bench || canvas || studio || interviews || review ? undefined : 'page'}
             >
               <FlaskConical />
               Playground
@@ -172,6 +175,10 @@ function App() {
             <a href="#interviews" aria-current={interviews ? 'page' : undefined}>
               <MessagesSquare />
               Interviews
+            </a>
+            <a href="#review" aria-current={review ? 'page' : undefined}>
+              <ScanSearch />
+              Review
             </a>
             <button onClick={() => open('saved')}>
               <Bookmark />
@@ -206,6 +213,11 @@ function App() {
         </div>
       </header>
       <Benchmark active={bench} input={input} guide={() => open('guide')} />
+      {review && (
+        <Suspense fallback={<p className="wrap">Opening review…</p>}>
+          <Review key={route} route={route} />
+        </Suspense>
+      )}
       {interviews && (
         <Suspense fallback={<p className="wrap">Opening Interview Room…</p>}>
           <Interviews key={route} route={route} />
@@ -217,7 +229,11 @@ function App() {
         </Suspense>
       )}
       {canvas && <Canvas key={route} blocked={!!modal} guide={() => open('guide')} />}
-      <main id="playground" className="wrap" hidden={bench || canvas || studio || interviews}>
+      <main
+        id="playground"
+        className="wrap"
+        hidden={bench || canvas || studio || interviews || review}
+      >
         <div className="intro">
           <div>
             <div className="title">
@@ -324,22 +340,40 @@ function App() {
       {modal && (
         <Modal
           title={
-            modal === 'guide' && interviews
-              ? 'Interview Room guide'
-              : modal === 'guide' && studio
-                ? 'Studio guide'
-                : modal === 'guide' && canvas
-                  ? 'Canvas guide'
-                  : modal === 'guide' && bench
-                    ? 'Benchmark guide'
-                    : titles[modal]
+            modal === 'guide' && review
+              ? 'Architecture review guide'
+              : modal === 'guide' && interviews
+                ? 'Interview Room guide'
+                : modal === 'guide' && studio
+                  ? 'Studio guide'
+                  : modal === 'guide' && canvas
+                    ? 'Canvas guide'
+                    : modal === 'guide' && bench
+                      ? 'Benchmark guide'
+                      : titles[modal]
           }
           wide={modal === 'graph'}
           close={() => open(null)}
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (interviews ? (
+            (review ? (
+              <div className="prose">
+                <p>
+                  Serve a million concert fans on 600 steady credits. Move the cache slider to see
+                  how more reads reach storage when fewer answers are ready.
+                </p>
+                <p>
+                  Find alternatives tests many sizes on your device. Preview one, reject individual
+                  changes and compare ten checks. P95 is how long 95% of successful reads take or
+                  less.
+                </p>
+                <p>
+                  Verify runs a separate local SQL check for a seat called H12. Save a fork to keep
+                  a copy in this browser. You can export a report and import it from History.
+                </p>
+              </div>
+            ) : interviews ? (
               <div className="prose">
                 <h3>Start with the problem</h3>
                 <p>
@@ -541,7 +575,8 @@ function App() {
                   <button
                     onClick={() => {
                       change(run.input)
-                      if (bench || canvas || studio || interviews) location.hash = 'playground'
+                      if (bench || canvas || studio || interviews || review)
+                        location.hash = 'playground'
                       open(null)
                     }}
                   >

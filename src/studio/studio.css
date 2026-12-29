@@ -284,6 +284,7 @@
   font-size: 12px;
 }
 .st-toolbar > div {
+  flex-wrap: wrap;
   margin-left: auto;
 }
 .st-tabs {

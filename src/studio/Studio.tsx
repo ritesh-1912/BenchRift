@@ -259,6 +259,9 @@ export default function Studio({ id }: { id?: string }) {
           <p>Design a system, replay traffic and see where requests slow down.</p>
         </div>
         <div className="actions">
+          <a href="#review" className="btn">
+            Architecture review
+          </a>
           <input
             type="file"
             accept=".json,application/json"

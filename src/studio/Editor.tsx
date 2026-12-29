@@ -367,6 +367,11 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
             <Download />
             Export JSON
           </button>
+          {saved && !compare && (
+            <a className="btn" href={'#review/studio/' + id + '/' + index}>
+              Review design
+            </a>
+          )}
           {!compare && (
             <button className="btn primary" disabled={!run} title={issues[0]} onClick={toggle}>
               {playing ? (

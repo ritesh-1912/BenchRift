@@ -1150,8 +1150,8 @@ summary {
     padding-bottom: 5px;
   }
 }
-/* Leave room for the interview workspace in the shared navigation. */
-@media (min-width: 981px) and (max-width: 1250px) {
+/* Shared navigation, including Interviews and Review */
+@media (min-width: 1041px) and (max-width: 1460px) {
   .bar {
     gap: 20px;
   }
@@ -1160,26 +1160,48 @@ summary {
     font-size: 13px;
   }
 }
-@media (min-width: 761px) and (max-width: 1040px) {
+@media (min-width: 761px) and (max-width: 1140px) {
   nav svg {
     display: none;
   }
   nav {
-    gap: 10px;
     flex: 1;
+    gap: 8px;
     justify-content: space-between;
+    font-size: 12px;
+  }
+  .bar {
+    gap: 15px;
   }
 }
-@media (max-width: 480px) {
+@media (max-width: 760px) {
+  nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
   nav a,
   nav button {
-    width: auto;
-    flex: 1 0 24%;
+    width: 100%;
+    justify-content: center;
     height: 36px;
     font-size: 12px;
   }
-  nav a:nth-child(n + 5),
-  nav button {
-    flex-basis: 32%;
+  nav svg {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 830px) {
+  .bar {
+    gap: 9px;
+  }
+  .bar .brand {
+    font-size: 19px;
+  }
+  .bar nav {
+    gap: 5px;
+  }
+  .bar nav small {
+    display: none;
   }
 }

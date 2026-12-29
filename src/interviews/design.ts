@@ -141,6 +141,20 @@ export const signature = (d: Setup, c: Claims) =>
     c,
   ])
 type Batch = { read: number; write: number; stored: boolean; served: boolean; ms: number }
+export function componentCost(n: Part, p: Setup['fleet'], billed = 1) {
+  if (controlKind(n.kind)) return 0
+  const db = isDb(n),
+    cache = cacheKind(n.kind)
+  return n.kind === 'api' || n.kind === 'worker'
+    ? Math.ceil(p.servers * 5 * billed)
+    : db
+      ? Math.ceil(p.shards * 35 * billed)
+      : cache
+        ? 45
+        : n.kind === 'client' || n.kind === 'reply'
+          ? 0
+          : 10
+}
 export function verify(s: Scenario, d: Setup, c: Claims, test: number) {
   const { graph: g, fleet: p } = d
   const issue = issues(g)[0]
@@ -153,8 +167,14 @@ export function verify(s: Scenario, d: Setup, c: Claims, test: number) {
     workers = p.servers * scale,
     billed = 1 + (scale - 1) / 12
   const batches = new Map<string, Batch[]>()
-  const rows: { name: string; demand: number; cap: number | null; dropped: number; id: string }[] =
-    []
+  const rows: {
+    name: string
+    demand: number
+    cap: number | null
+    dropped: number
+    id: string
+    serviceMs: number
+  }[] = []
   const times: { ms: number; read: number }[] = []
   let accepted = 0,
     completed = 0,
@@ -182,17 +202,12 @@ export function verify(s: Scenario, d: Setup, c: Claims, test: number) {
               ? n.rate * 100
               : Infinity
     const ratio = demand ? Math.min(1, cap / demand) : 1
-    cost +=
-      n.kind === 'api' || n.kind === 'worker'
-        ? Math.ceil(p.servers * 5 * billed)
-        : db
-          ? Math.ceil(p.shards * 35 * billed)
-          : cache
-            ? 45
-            : n.kind === 'client' || n.kind === 'reply'
-              ? 0
-              : 10
+    cost += componentCost(n, p, billed)
+    const serviceMs =
+      (db ? (d.schema.index ? 40 : 180) : cache ? 8 : n.kind === 'api' ? 35 : 10) +
+      (cap && Number.isFinite(cap) ? Math.round(60 * Math.min(demand / cap, 1) ** 3) : 0)
     rows.push({
+      serviceMs,
       name: n.name,
       id: n.id,
       demand: Math.round(demand),
@@ -205,10 +220,7 @@ export function verify(s: Scenario, d: Setup, c: Claims, test: number) {
         w = job.write * ratio
       const stored = job.stored || db,
         served = job.served || n.kind === 'api' || n.kind === 'worker'
-      const ms =
-        job.ms +
-        (db ? (d.schema.index ? 40 : 180) : cache ? 8 : n.kind === 'api' ? 35 : 10) +
-        (cap && Number.isFinite(cap) ? Math.round(60 * Math.min(demand / cap, 1) ** 3) : 0)
+      const ms = job.ms + serviceMs
       if (n.kind === 'reply') {
         if (r && served) {
           completed += r

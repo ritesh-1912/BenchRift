@@ -1,0 +1,617 @@
+.ar {
+  --bad: #ff808b;
+  --wash: color-mix(in srgb, var(--panel) 48%, var(--bg));
+  padding: 30px 0 50px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.light .ar {
+  --bad: #b6223e;
+  --scan: #af4105;
+  --cache: #00715f;
+}
+.ar,
+.ar-stack,
+.ar-side,
+.ar-pad,
+.ar-note,
+.ar-inspection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ar :is(h1, h2) {
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+.ar h1 {
+  font-size: clamp(25px, 3vw, 34px);
+  margin: 6px 0;
+}
+.ar h2 {
+  font-size: 20px;
+  gap: 9px;
+}
+.ar :is(p, small) {
+  color: var(--sub);
+  line-height: 1.55;
+  font-size: 13px;
+}
+.ar small {
+  display: block;
+  font-size: 12px;
+}
+.ar :is(.btn, .icon) {
+  max-width: 100%;
+}
+.ar .btn {
+  font-size: 13px;
+  min-height: 38px;
+  height: auto;
+  padding: 8px 14px;
+}
+.ar .primary {
+  background: linear-gradient(#7650e5, #633bd5);
+  border-color: #8969ff;
+  color: white;
+}
+.ar :disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ar-line,
+.ar-actions,
+.ar-tabs,
+.ar-kicker,
+.ar-side > .ar-line > b,
+.ar-mapbar > b,
+.ar-good,
+.ar-warn,
+.ar-bad,
+.ar-compare {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.ar-line {
+  justify-content: space-between;
+}
+.ar-kicker {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--purple);
+  font-weight: 700;
+}
+.ar-intro {
+  margin-bottom: 4px;
+}
+.ar-intro > div:first-child {
+  flex: 1 1 430px;
+}
+.ar-link {
+  color: var(--purple);
+  font-weight: 570;
+  font-size: 13px;
+  padding: 4px 0;
+  align-self: flex-start;
+}
+.ar-actions .ar-link,
+.ar-line .ar-link {
+  align-self: center;
+}
+.ar-link:hover,
+.ar-tabs button:hover {
+  color: var(--text);
+}
+.ar-stats,
+.ar-layout,
+.ar-options,
+.ar-config {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.ar-stats > div,
+.ar-card,
+.ar-notice {
+  border-radius: 15px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  min-width: 0;
+}
+.ar-stats > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 19px;
+}
+.ar-stats b {
+  font-size: 23px;
+  letter-spacing: -0.04em;
+  line-height: 1.45;
+}
+.ar-stats em {
+  font-size: 16px;
+  color: var(--sub);
+  font-style: normal;
+}
+.ar-ring,
+.ar-ring > span,
+.ar-stats > div > svg {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 600 16px Mono;
+  color: var(--purple);
+}
+.ar-ring > span {
+  width: 42px;
+  height: 42px;
+  background: var(--panel);
+}
+.ar-stats > div > svg {
+  padding: 12px;
+  background: var(--tint);
+  border-radius: 14px;
+}
+.ar-stats > div:nth-child(3) > svg {
+  color: var(--scan);
+  background: color-mix(in srgb, var(--scan) 10%, transparent);
+}
+.ar-stats > div:last-child > svg {
+  color: var(--cache);
+  background: color-mix(in srgb, var(--cache) 10%, transparent);
+}
+.ar .ar-good {
+  color: var(--cache);
+}
+.ar .ar-bad {
+  color: var(--bad);
+}
+.ar .ar-warn {
+  color: var(--scan);
+}
+.ar-tabs {
+  gap: 6px;
+  border-bottom: 1px solid var(--edge);
+  padding: 0 0 8px;
+  color: var(--sub);
+  font-size: 13px;
+}
+.ar-tabs button,
+.ar-sensitivity button {
+  border-radius: 8px;
+  padding: 9px 13px;
+}
+.ar button[aria-pressed='true']:is(.ar-tabs button, .ar-sensitivity button) {
+  background: var(--tint);
+  color: var(--purple);
+  font-weight: 650;
+}
+.ar-tabs span {
+  margin-left: auto;
+  font: 12px Mono;
+}
+.ar-notice,
+.ar-note {
+  background: var(--tint);
+  padding: 14px;
+  border-radius: 10px;
+}
+.ar-layout {
+  grid-template-columns: minmax(0, 1fr) 366px;
+  gap: 18px;
+  align-items: start;
+}
+.ar-stack,
+.ar-actions,
+.ar-config label,
+.ar-line > * {
+  min-width: 0;
+}
+.ar-pad,
+.ar-side {
+  padding: 21px;
+}
+.ar-mapbar {
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--edge);
+}
+.ar-mapbar svg,
+.ar-side > .ar-line > b svg {
+  color: var(--purple);
+}
+.ar-map {
+  overflow: auto;
+  max-height: 430px;
+  background: radial-gradient(ellipse at 50% 35%, var(--tint), transparent 70%), var(--bg);
+}
+.ar-map > svg,
+.ar-plot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ar-map svg svg {
+  width: 19px;
+  height: 19px;
+}
+.ar-node,
+.ar-bars i,
+.ar-plot circle,
+.ar summary {
+  cursor: pointer;
+}
+.ar-node:hover > rect:last-of-type,
+.ar-node:focus > rect:last-of-type {
+  stroke: var(--text);
+}
+@keyframes ar-flow {
+  to {
+    stroke-dashoffset: -42;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ar-moving {
+    animation: ar-flow 1.6s linear infinite;
+  }
+}
+.ar-inspection {
+  padding: 15px 21px;
+  gap: 7px;
+  border-block: 1px solid var(--edge);
+  background: var(--wash);
+}
+.ar-inspection progress {
+  height: 7px;
+  width: 100%;
+  accent-color: var(--purple);
+}
+.ar label {
+  font-size: 13px;
+  color: var(--sub);
+}
+.ar-sensitivity {
+  gap: 9px;
+  padding-top: 13px;
+}
+.ar-sensitivity button {
+  font-size: 12px;
+  padding: 7px 11px;
+}
+.ar-sensitivity p {
+  color: var(--text);
+  font: 13px/1.5 Mono;
+}
+.ar-range {
+  display: block;
+  accent-color: var(--accent);
+  width: 100%;
+  margin: 9px 0 0;
+  cursor: pointer;
+}
+.ar-side {
+  gap: 13px;
+}
+.ar-side .iv {
+  padding: 0;
+}
+.ar-findings {
+  display: grid;
+  gap: 6px;
+}
+.ar-findings button {
+  display: grid;
+  grid-template-columns: 65px 1fr 16px;
+  justify-items: start;
+  text-align: left;
+  font-size: 13px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  padding: 11px 8px;
+  background: var(--wash);
+}
+.ar-findings button:hover,
+.ar-answer:hover {
+  border-color: var(--purple);
+}
+.ar-findings button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+.ar-findings svg {
+  color: var(--sub);
+  width: 15px;
+}
+.ar-level {
+  color: var(--sub);
+  font-size: 11px;
+  font-weight: 650;
+  padding: 4px 6px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  border-radius: 6px;
+}
+.ar-level.High,
+.ar-level.Critical {
+  color: var(--bad);
+}
+.ar-level.Warning {
+  color: var(--scan);
+}
+.ar-note {
+  gap: 10px;
+}
+.ar-note small {
+  color: var(--purple);
+  font-weight: 600;
+}
+.ar-note p,
+.ar .ar-ai {
+  color: var(--text);
+}
+.ar-answer {
+  font-size: 13px;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  padding: 8px;
+  border-radius: 8px;
+}
+.ar summary {
+  font-weight: 600;
+}
+.ar details[open] > summary {
+  margin-bottom: 15px;
+}
+.ar details[open] p + p {
+  margin-top: 5px;
+}
+.ar-category,
+.ar-changes > div,
+.ar-results details,
+.ar article + article:not(.ar-card) {
+  padding-top: 12px;
+  border-top: 1px solid var(--edge);
+  margin-top: 12px;
+}
+.ar-results details {
+  margin: 0;
+}
+.ar-results summary {
+  display: grid;
+  grid-template-columns: 1fr 80px 80px;
+  align-items: center;
+  gap: 12px;
+}
+.ar-compare > div {
+  padding: 12px;
+  background: var(--tint);
+  border-radius: 10px;
+  flex: 1;
+}
+.ar-compare small {
+  color: var(--purple);
+  margin-bottom: 4px;
+}
+.ar code {
+  display: block;
+  font: 12px/1.5 Mono;
+  white-space: pre-wrap;
+  padding: 10px;
+  background: var(--wash);
+}
+.ar-bars {
+  display: flex;
+  align-items: end;
+  height: 98px;
+  gap: 3px;
+}
+.ar-bars i {
+  flex: 1;
+  border-radius: 4px;
+}
+.ar-query {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ar-query input {
+  flex: 1 1 350px;
+  min-width: 0;
+}
+.ar-config {
+  grid-template-columns: repeat(auto-fit, minmax(min(164px, 100%), 1fr));
+  align-items: center;
+  gap: 12px;
+}
+.ar-config label {
+  display: block;
+}
+.ar
+  :is(
+    .ar-query input,
+    .ar-config input[type='number'],
+    select:not(.br-studio *),
+    input[type='file']
+  ) {
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 9px 12px;
+  border: 1px solid var(--edge);
+  font: 13px Geist;
+  max-width: 100%;
+}
+.ar :is(.ar-config input[type='number'], input[type='file']) {
+  margin-top: 6px;
+  width: 100%;
+  display: block;
+}
+.ar input[type='checkbox'] {
+  accent-color: var(--accent);
+  margin-right: 7px;
+  vertical-align: middle;
+}
+.ar input::placeholder {
+  color: var(--muted);
+}
+.ar-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ar-options article:first-child {
+  border-color: var(--accent);
+}
+.ar-options article {
+  gap: 10px;
+}
+.ar-options h2 {
+  font-size: 24px;
+}
+.ar-options button {
+  margin-top: auto;
+}
+.ar-plot {
+  max-width: 850px;
+  margin: auto;
+}
+#ar-proposal {
+  scroll-margin: 12px;
+}
+.ar-print > p {
+  padding: 15px;
+}
+.ar-foot {
+  color: var(--sub);
+  font-size: 12px;
+}
+@media (max-width: 1090px) {
+  .ar-layout {
+    grid-template-columns: 1fr;
+  }
+  .ar-stats > div {
+    gap: 9px;
+    padding: 11px;
+  }
+  .ar-findings {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 890px) {
+  .ar-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ar-options {
+    grid-template-columns: 1fr;
+  }
+  .ar-tabs span {
+    display: none;
+  }
+}
+@media (max-width: 660px) {
+  .ar {
+    padding-top: 20px;
+  }
+  .ar-layout,
+  .ar-config,
+  .ar-stats {
+    gap: 9px;
+  }
+  .ar-side,
+  .ar-pad,
+  .ar-inspection {
+    padding: 14px;
+  }
+  .ar-findings {
+    grid-template-columns: 1fr;
+  }
+  .ar-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .ar-tabs button {
+    padding: 8px 2px;
+  }
+  .ar-stats > div > svg,
+  .ar-ring {
+    display: none;
+  }
+  .ar-stats b {
+    font-size: 20px;
+  }
+  .ar-results summary {
+    font-size: 13px;
+    grid-template-columns: 1fr 47px 47px;
+    gap: 6px;
+  }
+  .ar-results summary span {
+    gap: 2px;
+  }
+  .ar-mapbar {
+    padding: 10px;
+  }
+  .ar-line .ar-actions {
+    flex-wrap: wrap;
+  }
+  .ar-intro .btn {
+    font-size: 12px;
+    padding: 9px;
+    gap: 5px;
+  }
+  .ar-intro .btn svg {
+    width: 14px;
+  }
+  .ar-sensitivity p {
+    font-size: 12px;
+  }
+}
+@media print {
+  .app:has(.ar) {
+    --text: black;
+    --panel: white;
+    --bg: white;
+    --edge: #ccc;
+    --sub: #333;
+    --purple: #5936ae;
+    --bad: #a22;
+    --cache: #16654c;
+    --scan: #a42;
+    color-scheme: light;
+  }
+  .app:has(.ar) :is(header, footer, .ar-tabs, .ar-actions, .ar-foot, button) {
+    display: none;
+  }
+  .ar {
+    width: 100%;
+    padding: 0;
+  }
+  .ar-results details,
+  .ar-card:not(.ar-results):has(> .ar-line > h2),
+  .ar article,
+  .ar-print,
+  .ar-stats {
+    break-inside: avoid;
+  }
+  .ar-print .ar-map {
+    max-height: none;
+  }
+  .ar-print .ar-map > svg {
+    min-width: 0 !important;
+  }
+  .ar-stats > div > svg,
+  .ar-ring {
+    display: none;
+  }
+  .ar-results {
+    display: block;
+  }
+  .ar-results details {
+    padding-block: 8px;
+  }
+}
+.ar input.ar-range {
+  background: linear-gradient(var(--rail), var(--rail)) center / 100% 5px no-repeat;
+}

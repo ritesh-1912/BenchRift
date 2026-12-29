@@ -44,6 +44,7 @@ Does it help someone choose, explain or revisit an engineering decision? A singl
 - **Phase 3.19 · chaos engineering and resilience testing.** [The Perfect Storm](perfect-storm.md) combines timed failures in one sale. Predict the impact, isolate a trigger, repair the design and test it across multiple seeds.
 - **Phase 3.20 · system design interviews.** [The Million Fan Rush](million-fan-rush.md) asks learners to clarify a ticket sale, size a service, draw its request paths and test competing seat claims. Defend two decisions, review the evidence and retry a saved design. Local rules keep five scenarios and three practice formats free.
 - **Phase 3.21 · Maya Intelligence.** [Challenge your design](maya-intelligence.md) in The Million Fan Rush. Predict what happens, inspect SQL or simulation evidence and defend the trade-off. Optional on-device AI asks follow-ups. Benchrift calculates the score.
+- **Phase 3.22 · Architecture Review.** [Take The 600-Credit Challenge](600-credit-challenge.md). Find the bottleneck with Maya, compare affordable alternatives, reject individual edits and verify ten checks. Save a fork and explain what the extra capacity buys.
 
 The [product requirements](../output/pdf/Benchrift-PRD.pdf) define the acceptance checks and proposed roadmap.
 - **Future · local repository runner.** With explicit permission, use a selected revision and generate competing patches in separate environments. Keep the test criteria outside agent control. Show changes, failed checks and reproducible reports. Require review before applying a patch.
