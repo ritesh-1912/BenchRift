@@ -1,3 +1,4 @@
+import { Setup, Profile } from './maya/Setup'
 import { useState, useEffect } from 'react'
 import {
   ArrowLeft,
@@ -22,6 +23,7 @@ import { Review } from './Review'
 import '@xyflow/react/dist/style.css'
 import '../studio/studio.css'
 import './interview.css'
+import './maya/maya.css'
 
 const symbols = [Ticket, Link2, Truck, MessagesSquare, Tv]
 const descriptions = [
@@ -153,6 +155,7 @@ export default function Interviews({ route }: { route: string }) {
             All scenarios
           </a>
           <h2>Interview history</h2>
+          <Profile history={list} />
           {done.length > 0 && (
             <div className="iv-box">
               <div className="iv-line">
@@ -260,6 +263,7 @@ export default function Interviews({ route }: { route: string }) {
               </div>
             )}
           </div>
+          {chosen === 0 && <Setup />}
           <div className="iv-homegrid">
             <section>
               <h2>Choose a scenario</h2>

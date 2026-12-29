@@ -16,6 +16,7 @@ import { cacheKind, type Part } from '../studio/graph.ts'
 export type Note = { target: string; choice: string; risk: string; mitigation: string }
 export type Entry = { label: string; at: number; design: Setup; claim: Claims; stage: number }
 export type Session = {
+  maya?: import('./maya/coach.ts').Memory
   id: string
   caseId: number
   mode: number
@@ -41,6 +42,7 @@ export type Session = {
   apiTests: { index: number; status: number; key: string }[]
   sql?: {
     key: string
+    count?: number
     label: string
     steps: { sql: string; result: string; ms: number; label: string; connection: string }[]
   }
@@ -134,8 +136,9 @@ export function follow(n: Part, s: Scenario) {
     return 'Which state must be shared if a request reaches a different server?'
   return 'What failure can ' + n.name + ' introduce, and how will you contain it?'
 }
+export const attempts = (x: Session) => x.proofs.length + (x.maya?.findings?.length ?? 0)
 export function recordTest(x: Session, test: number) {
-  if (x.mode === 2 && x.proofs.length >= 10)
+  if (x.mode === 2 && attempts(x) >= 10)
     throw Error('The ten challenge tests are used. Defend the results or finish.')
   const s = cases[x.caseId],
     proof = verify(s, x.design, x.claim, test)

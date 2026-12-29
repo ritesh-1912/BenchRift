@@ -89,6 +89,7 @@ export async function runSQL(caseId: number, d: Setup, signal: AbortSignal) {
     await a.close()
     await b.close()
     return {
+      count: Number(count),
       label:
         'DuckDB ' +
         version +

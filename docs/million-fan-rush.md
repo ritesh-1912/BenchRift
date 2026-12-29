@@ -6,6 +6,8 @@ Open **Interviews → The Million Fan Rush → Guided practice → Start intervi
 
 ![Interview Room with a ticket for H12, five scenarios and three ways to practise](interviews.png)
 
+For optional on-device follow-ups, prediction experiments and learning history, see [Maya Intelligence](maya-intelligence.md).
+
 ## Choose a format
 
 | Format | How it works |

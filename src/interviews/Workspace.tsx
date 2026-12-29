@@ -1,3 +1,4 @@
+import { coach } from './maya/coach'
 import { useState, useEffect, useRef } from 'react'
 import {
   Database,
@@ -23,7 +24,7 @@ import {
   contract,
   protocols,
 } from './design'
-import { ask, mark, follow, say, recordTest, apiKey, schemaKey } from './session'
+import { attempts, ask, mark, follow, say, recordTest, apiKey, schemaKey } from './session'
 import type { Work } from './Room'
 
 export function Requirements({ x, put }: Work) {
@@ -55,7 +56,11 @@ export function Requirements({ x, put }: Work) {
               <p>{reply}</p>
             </article>
           ) : x.mode === 0 ? (
-            <button className="iv-question" key={name} onClick={() => put(ask(x, q))}>
+            <button
+              className="iv-question"
+              key={name}
+              onClick={() => put(x.caseId === 0 ? coach(x, q) : ask(x, q))}
+            >
               <small>{name}</small>
               <span>
                 {q}
@@ -586,7 +591,7 @@ export function Verification({ x, put }: Work) {
     last = [...x.proofs].reverse().find((v) => v.test === round),
     blocked = issues(x.design.graph)[0]
   const stale = last && last.signature !== signature(x.design, x.claim)
-  const cap = x.mode === 2 && x.proofs.length >= 10
+  const cap = x.mode === 2 && attempts(x) >= 10
   const pick = (n: number) => {
     test(n)
     fail('')
@@ -655,7 +660,7 @@ export function Verification({ x, put }: Work) {
           Run verification
         </button>
         <small>
-          {x.proofs.length} {x.mode === 2 ? '/ 10' : 'recorded'} tests
+          {attempts(x)} {x.mode === 2 ? '/ 10' : 'recorded'} tests
         </small>
       </div>
       {(error || blocked || cap) && (

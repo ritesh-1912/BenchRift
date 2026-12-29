@@ -1,0 +1,264 @@
+.my-entry,
+.my-lab,
+.my-evidence,
+.my-memory,
+.my-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 15px;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--purple) 35%, var(--edge));
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--purple) 9%, var(--panel)),
+    var(--panel)
+  );
+  width: 100%;
+}
+.my-entry,
+.my-facts span,
+.my-head {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.my-entry .iv-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+}
+.my-emblem {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--tint);
+  color: var(--purple);
+}
+.my-entry b,
+.my-head b,
+.my-memory b {
+  font-size: 15px;
+}
+.iv .my-dialog {
+  width: min(480px, 92vw);
+  padding: 24px;
+}
+.my-dialog .iv-row,
+.my-dialog > small,
+.my-dialog [role='status'] {
+  margin-top: 14px;
+}
+.my-dialog [role='status'] {
+  font-size: 13px;
+  color: var(--purple);
+}
+.my-dialog p svg {
+  display: inline;
+  vertical-align: middle;
+  width: 16px;
+  color: var(--purple);
+}
+.my-facts span {
+  display: flex;
+  font-size: 13px;
+}
+.my-facts {
+  gap: 12px;
+}
+.my-profile[open] summary {
+  margin-bottom: 15px;
+}
+.my-profile .iv-grid,
+.my-profile .iv-row {
+  margin-top: 14px;
+}
+.my-profile label {
+  display: grid;
+  gap: 6px;
+}
+.iv .my-panel {
+  height: clamp(620px, 80vh, 880px);
+  gap: 12px;
+  padding: 15px;
+  min-width: 0;
+}
+@media (min-width: 1101px) {
+  .iv-body:has(.my-panel) {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+}
+.my-head .iv-row {
+  gap: 10px;
+}
+.my-head .icon[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--purple);
+}
+.my-head .iv-avatar {
+  width: 39px;
+  height: 39px;
+  border: 2px solid var(--panel);
+  box-shadow: 0 0 0 1px var(--purple);
+}
+.my-state {
+  display: flex;
+  gap: 6px;
+  margin-top: 3px;
+  color: var(--sub);
+  font-size: 12px;
+}
+.my-state svg,
+.my-tools svg,
+.my-evidence svg {
+  width: 14px;
+  height: 14px;
+}
+.my-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--purple);
+}
+.my-dot.active {
+  background: var(--cache);
+}
+.my-panel .iv-convo {
+  gap: 10px;
+  padding: 12px 3px 4px 1px;
+  overscroll-behavior: contain;
+}
+.my-panel .iv-convo > * {
+  flex-shrink: 0;
+}
+.my-panel .iv-convo .my-ai {
+  border-color: var(--purple);
+}
+.my-panel .iv-convo > div {
+  padding: 9px 12px;
+}
+.my-panel .my-lab .iv-link {
+  font-size: 12px;
+  align-self: start;
+}
+.my-lab .iv-kicker,
+.my-recap .iv-kicker {
+  margin: 0;
+}
+.my-lab > b {
+  font-size: 17px;
+  letter-spacing: -0.03em;
+}
+.my-predict {
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+  font-weight: 550;
+  font-size: 13px;
+}
+.my-lab .my-vote {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.my-vote button,
+.my-tools button {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+.my-vote [aria-pressed='true'],
+.my-vote button:hover,
+.my-tools button:hover {
+  border-color: var(--purple);
+  color: var(--purple);
+  background: var(--tint);
+}
+.my-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.my-tools button {
+  padding: 6px 8px;
+  font-size: 12px;
+  gap: 5px;
+}
+.my-tools button:first-child {
+  color: var(--purple);
+}
+.iv .my-panel form textarea {
+  min-height: 58px;
+  height: 65px;
+  font-size: 14px;
+  resize: vertical;
+  max-height: 145px;
+}
+.my-panel .iv-line .icon {
+  width: 27px;
+  height: 27px;
+}
+.my-evidence .iv-row {
+  color: var(--purple);
+  font-size: 12px;
+  gap: 7px;
+}
+.my-evidence p {
+  margin: 0;
+}
+.my-memory {
+  background: var(--panel);
+  border-color: var(--edge);
+}
+.my-memory > p {
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--edge);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .my-pulse {
+    animation: my-glow 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes my-glow {
+    to {
+      box-shadow:
+        0 0 0 4px var(--tint),
+        0 0 22px var(--purple);
+    }
+  }
+  .my-lab,
+  .my-evidence,
+  .my-ai {
+    animation: my-in 0.23s ease-out;
+  }
+  @keyframes my-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}
+@media (max-width: 900px) {
+  .iv .my-panel {
+    height: clamp(555px, 75dvh, 700px);
+    padding: 12px;
+  }
+  .my-dialog {
+    font-size: 14px;
+  }
+}
+@media (max-width: 580px) {
+  .my-entry .btn {
+    width: 100%;
+  }
+  .iv .my-panel form textarea {
+    font-size: 16px;
+  }
+  .iv .my-dialog {
+    padding: 16px;
+  }
+}

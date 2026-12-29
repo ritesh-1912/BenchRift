@@ -1,3 +1,4 @@
+import { Panel } from './maya/Panel'
 import { useState, useEffect, useRef } from 'react'
 import {
   ArrowLeft,
@@ -147,7 +148,7 @@ export function Room({ initial, end }: { initial: Session; end: (x: Session) => 
     }
     const timer = setInterval(tick, 500)
     const key = (e: KeyboardEvent) => {
-      if (dialog.current?.open) return
+      if (document.querySelector('dialog[open]')) return
       if (e.key === 'Escape') wide(false)
       if (!live.current.paused && e.altKey && /^[1-7]$/.test(e.key)) {
         e.preventDefault()
@@ -297,7 +298,12 @@ export function Room({ initial, end }: { initial: Session; end: (x: Session) => 
                 )}
               </div>
             </section>
-            {chat && <Conversation x={x} put={put} />}
+            {chat &&
+              (x.caseId === 0 ? (
+                <Panel x={x} put={put} go={go} />
+              ) : (
+                <Conversation x={x} put={put} />
+              ))}
           </div>
           <details className="iv-scratch">
             <summary>Scratchpad · private notes</summary>

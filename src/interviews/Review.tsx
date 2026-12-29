@@ -1,6 +1,17 @@
+import { Recap } from './maya/Panel'
+import { coaching } from './maya/coach'
 import { useState } from 'react'
 import { ArrowLeft, Download, Printer, RotateCcw, GitFork, ChevronRight } from 'lucide-react'
-import { assess, areas, elapsed, lessons, weights, type Session, type Entry } from './session'
+import {
+  assess,
+  areas,
+  attempts,
+  elapsed,
+  lessons,
+  weights,
+  type Session,
+  type Entry,
+} from './session'
 import { cases, fmt, modes, stages, tests, time } from './cases'
 import { signature, issues } from './design'
 import { downloadJSON } from '../studio/projects'
@@ -34,6 +45,7 @@ export function Review({ x, again }: { x: Session; again: (entry?: Entry) => voi
                   simulated: true,
                   scenario: s.name,
                   session: x,
+                  coaching: x.caseId === 0 ? coaching(x) : undefined,
                   assessment: { ...result, areas, weights },
                 },
                 'benchrift-interview-' + s.id,
@@ -58,7 +70,7 @@ export function Review({ x, again }: { x: Session; again: (entry?: Entry) => voi
           <div className="iv-kicker">Interview assessment</div>
           <h1>{s.name}</h1>
           <p>
-            {modes[x.mode]} · {time(elapsed(x))} · {x.hintCount} hints · {x.proofs.length} tests
+            {modes[x.mode]} · {time(elapsed(x))} · {x.hintCount} hints · {attempts(x)} tests
           </p>
           <b className={result.verified ? 'iv-good' : 'iv-warn'}>
             {result.critical.length
@@ -78,6 +90,7 @@ export function Review({ x, again }: { x: Session; again: (entry?: Entry) => voi
           </div>
         </div>
       </div>
+      {x.caseId === 0 && <Recap x={x} />}
       <div className="iv-homegrid">
         <section className="iv-box">
           <h2>Skill breakdown</h2>
@@ -130,7 +143,7 @@ export function Review({ x, again }: { x: Session; again: (entry?: Entry) => voi
           </div>
           <div className="iv-box">
             <h2>Verification history</h2>
-            {!x.proofs.length && <p>No claims tested. Try the opening load first.</p>}
+            {!x.proofs.length && <p>No Verify results yet. Try the opening load first.</p>}
             {x.proofs.map((v, i) => (
               <details key={i}>
                 <summary>

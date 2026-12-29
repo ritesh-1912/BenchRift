@@ -343,8 +343,10 @@ function App() {
               <div className="prose">
                 <h3>Start with the problem</h3>
                 <p>
-                  Ask Maya about users, traffic and failure rules. The local interviewer recognizes
-                  topics. Use Defend to document trade-offs that need human judgment.
+                  Ask Maya about users, traffic and failure rules. In The Million Fan Rush, select
+                  Challenge my design and predict a result. Enable local AI for optional follow-up
+                  questions. Scores come from Benchrift. Explore your learning profile in Interview
+                  history.
                 </p>
                 <h3>Test a design</h3>
                 <p>

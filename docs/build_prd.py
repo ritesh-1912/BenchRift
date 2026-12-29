@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.20")
+c.setTitle("Benchrift | Product requirements | Phase 3.21")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.20", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.21", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0320    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0321    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -210,6 +210,7 @@ def picture(file, caption, height=166):
         "phantom-refund.png": 0.358,
         "uninvited-traffic.png": 352 / h,
         "vanishing-cache.png": 607 / h,
+        "maya-intelligence.png": 445 / h,
         "million-fan-rush.png": 624 / h,
         "perfect-storm.png": 383 / h,
         "continental-blackout.png": 589 / h,
@@ -230,6 +231,7 @@ def picture(file, caption, height=166):
         "phantom-refund.png": (64, 934),
         "uninvited-traffic.png": (64, 942),
         "vanishing-cache.png": (64, 1252),
+        "maya-intelligence.png": (96, 1258),
         "million-fan-rush.png": (89, 666),
         "perfect-storm.png": (64, 942),
         "continental-blackout.png": (64, 942),
@@ -265,7 +267,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Measure local lookups, design a service and watch it respond to failures. In Interview Room, explain how you would keep a ticket sale fair when a million fans arrive.",
+    "Measure a lookup, design a service and watch it respond to failures. In Interview Room, predict what happens when two fans claim one seat. Ask Maya to challenge your reasoning.",
     M,
     247,
     U - 36,
@@ -314,8 +316,8 @@ label(
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0320  /  v1.16"),
-        ("Scope", "Phases 1 through 3.20"),
+        ("Document", "BR-PRD-0321  /  v1.17"),
+        ("Scope", "Phases 1 through 3.21"),
         ("Status", "For review"),
         ("Revision", "29 December 2026"),
     ]
@@ -336,10 +338,8 @@ page(
     "Can a new developer explain why a system fails, try one repair and defend the trade-off with evidence?",
 )
 head("Product decision")
-body("Keep Benchrift free. Measure a lookup locally, then test a design under stress.")
-body(
-    "Phase 3.20 adds Interview Room on pages 42 and 43. Hosting is a separate decision."
-)
+body("Keep practice free. Measure a lookup and test a design locally.")
+body("Phase 3.21 adds Maya Intelligence on pages 44 and 45.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -349,11 +349,11 @@ table(
         ),
         (
             "Engineering & QA",
-            "Verify the model, user journeys, exports and browser constraints. The maintainer can cover these roles.",
+            "Check the model, user journeys, exports and browser support.",
         ),
         (
             "Review status",
-            "Revision 1.16 adds Interview Room and five scenarios. No approval or user study is assumed.",
+            "Revision 1.17 adds on-device follow-up questions. No approval or user study is assumed.",
         ),
     ],
     [27, 73],
@@ -381,9 +381,10 @@ for a, b, dest in [
     ("Regional recovery and The Continental Blackout", "38 - 39", 38),
     ("Chaos Lab and The Perfect Storm", "40 - 41", 40),
     ("Interview Room and The Million Fan Rush", "42 - 43", 42),
-    ("Data, quality and operating constraints", "44 - 45", 44),
-    ("Success criteria and release plan", "46 - 47", 46),
-    ("Roadmap, risks and open decisions", "48", 48),
+    ("Maya Intelligence and prediction checks", "44 - 45", 44),
+    ("Data, quality and operating constraints", "46 - 47", 46),
+    ("Success criteria and release plan", "48 - 49", 48),
+    ("Roadmap, risks and open decisions", "50", 50),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
@@ -441,7 +442,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 48 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 50 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -2168,7 +2169,7 @@ req(
 )
 note(
     "Assessment boundary",
-    "Maya uses free local rules. The score checks actions and documentation. Human review is needed to assess reasoning.",
+    "Scoring uses local rules. Optional AI follow-ups never change the score. Ask a person to assess reasoning.",
 )
 end("Interview Room walkthrough", "million-fan-rush.md")
 
@@ -2226,7 +2227,100 @@ note(
 end("Interview model tests", "../tests/interviews.test.mjs")
 
 page(
-    "43   /   Technical contract",
+    "43   /   Phase 3.21     •     On-device interview coaching",
+    "Maya Intelligence",
+    "Can a learner make a claim about a design and revise it after seeing evidence? Start with The Million Fan Rush. All five prediction checks must work without an AI download.",
+)
+req(
+    [
+        (
+            "MY-01",
+            "Choose local AI or standard Maya.",
+            "Check WebGPU and show estimated storage, download size and memory needs. Download only after explicit enablement. Offer progress, cancel, retry, turn off and clear cache.",
+        ),
+        (
+            "MY-02",
+            "Ask a relevant follow-up.",
+            "Use the current claim, diagram, settings and evidence. Accept one short, relevant question. Keep the standard prompt on an error, duplicate or unsuitable reply. Discard late responses.",
+        ),
+        (
+            "MY-03",
+            "Match the interview format.",
+            "Offer plain language in guided practice. Hold explanations until review in timed modes. Count Maya checks and Verify together against the ten challenge runs.",
+        ),
+        (
+            "MY-04",
+            "Predict and test without editing the design.",
+            "Preview a specific experiment and require a yes or no prediction. Run only on request. Separate measured SQL from modeled results. Mark prior evidence when the design changes.",
+        ),
+        (
+            "MY-05",
+            "Carry context into the defense.",
+            "Show recent statements, decisions and checks. Ask three defense questions. Keep predictions and coaching separate from the engineering grade. Export the review as JSON.",
+        ),
+        (
+            "MY-06",
+            "Keep learning history and speech optional.",
+            "Ask before using past reviews for averages. Allow export, reset and removal. Offer local English speech when supported. Require a click for dictation and a separate send action.",
+        ),
+    ]
+)
+note(
+    "Model boundary",
+    "Run Qwen 2.5 0.5B in a WebLLM worker. A generated question can be wrong. Only application code runs tests, reports figures and calculates points. Keep typing available on every device.",
+)
+end("Maya Intelligence walkthrough", "maya-intelligence.md")
+
+page(
+    "44   /   Reference experiment     •     Phase 3.21",
+    "Predict before testing",
+    "Predict one active claim for H12. Run SQL, explain why the prediction failed and repeat with a unique constraint. Keep the first result in memory.",
+)
+picture(
+    "maya-intelligence.png",
+    "Select a prediction to enable the experiment. The database settings on the left determine the outcome.",
+    184,
+)
+table(
+    ["Experiment", "Candidate action", "Acceptance evidence"],
+    [
+        (
+            "Seat ownership",
+            "Let Asha and Dev both read an open seat.",
+            "DuckDB shows two claims before protection and one with a unique key. Release unpaid holds after five simulated minutes.",
+        ),
+        (
+            "Duplicate payment",
+            "Repeat the same confirmation key.",
+            "Count two effects before protection and one after enabling reuse of the original result.",
+        ),
+        (
+            "Cache hit rate",
+            "Use 75 API servers, three partitions and 90% hits. Preview 70%.",
+            "The copy serves 82,857 reads and 2,142 writes per second. The original hit rate stays at 90%.",
+        ),
+        (
+            "Double reads",
+            "Double the opening read peak only.",
+            "Offer 200,000 reads and 5,000 writes per second at default targets. A prediction cannot certify a Verify round.",
+        ),
+        (
+            "Regional recovery",
+            "Start a standby eight seconds behind.",
+            "Early promotion risks 40,000 writes. Verified promotion takes 12 seconds with zero modeled exposure.",
+        ),
+    ],
+    [24, 31, 45],
+    size=8.5,
+)
+note(
+    "Release checks",
+    "Open a fresh session with no AI network requests. Confirm standard coaching still works without WebGPU. Separately opt in, inspect a generated question and clear the cache. Check dark and light themes, keyboard access, saved evidence and narrow screens.",
+)
+end("Maya acceptance tests", "../tests/maya.test.mjs")
+
+page(
+    "45   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -2284,7 +2378,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "44   /   Nonfunctional requirements",
+    "46   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -2294,7 +2388,7 @@ table(
         (
             "NFR-01",
             "Operate without a paid runtime service.",
-            "Use same-origin assets. Require no external database, API key or telemetry.",
+            "Keep core assets local. Ask before fetching AI files. No API key or telemetry.",
         ),
         (
             "NFR-02",
@@ -2338,7 +2432,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "45   /   Product validation",
+    "47   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -2388,7 +2482,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "46   /   Delivery",
+    "48   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -2430,7 +2524,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Resume an interview, verify a design, export and branch."
+    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Test Maya offline, SQL, AI fallback, export and replay."
 )
 note(
     "Rollback and support",
@@ -2439,7 +2533,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "47   /   Roadmap and governance",
+    "49   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -2475,8 +2569,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.16 adds Phase 3.20 and supersedes the Phase 3.19 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.17 adds Phase 3.21 and supersedes the Phase 3.20 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 48
+assert n == 50
 c.save()

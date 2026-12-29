@@ -4,7 +4,7 @@
 
 Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, run real DuckDB-Wasm product lookups on your device in **Benchmark**, follow the same shopper through two designs in **Canvas**, build your own architecture in **Studio**, or defend your design in **Interviews**.
 
-[Product requirements (PDF)](output/pdf/Benchrift-PRD.pdf) · [Interview Room walkthrough](docs/million-fan-rush.md) · [The Perfect Storm walkthrough](docs/perfect-storm.md) · [The Continental Blackout walkthrough](docs/continental-blackout.md) · [The Double Charge walkthrough](docs/double-charge.md) · [The Double Booking walkthrough](docs/double-booking.md) · [The Two Kings walkthrough](docs/two-kings.md) · [The Overloaded Shard walkthrough](docs/overloaded-shard.md) · [The Great Reshuffle walkthrough](docs/great-reshuffle.md) · [The Vanishing Cache walkthrough](docs/vanishing-cache.md) · [The Uninvited Traffic walkthrough](docs/uninvited-traffic.md) · [The Invisible Bottleneck walkthrough](docs/invisible-bottleneck.md) · [The Phantom Refund walkthrough](docs/phantom-refund.md) · [The Missing Order walkthrough](docs/missing-order.md) · [The Last Pair walkthrough](docs/last-pair.md) · [The Midnight Drop walkthrough](docs/midnight-drop.md) · [The Domino Effect walkthrough](docs/domino-effect.md) · [False Recovery walkthrough](docs/false-recovery.md) · [Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
+[Product requirements (PDF)](output/pdf/Benchrift-PRD.pdf) · [Maya Intelligence](docs/maya-intelligence.md) · [Interview Room walkthrough](docs/million-fan-rush.md) · [The Perfect Storm walkthrough](docs/perfect-storm.md) · [The Continental Blackout walkthrough](docs/continental-blackout.md) · [The Double Charge walkthrough](docs/double-charge.md) · [The Double Booking walkthrough](docs/double-booking.md) · [The Two Kings walkthrough](docs/two-kings.md) · [The Overloaded Shard walkthrough](docs/overloaded-shard.md) · [The Great Reshuffle walkthrough](docs/great-reshuffle.md) · [The Vanishing Cache walkthrough](docs/vanishing-cache.md) · [The Uninvited Traffic walkthrough](docs/uninvited-traffic.md) · [The Invisible Bottleneck walkthrough](docs/invisible-bottleneck.md) · [The Phantom Refund walkthrough](docs/phantom-refund.md) · [The Missing Order walkthrough](docs/missing-order.md) · [The Last Pair walkthrough](docs/last-pair.md) · [The Midnight Drop walkthrough](docs/midnight-drop.md) · [The Domino Effect walkthrough](docs/domino-effect.md) · [False Recovery walkthrough](docs/false-recovery.md) · [Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
 
 ![Benchrift search playground with three latency curves and workload controls](docs/playground.png)
 
@@ -23,9 +23,17 @@ Open the local URL printed by Vite. No accounts, keys or paid services are neede
 
 Open **Interviews → The Million Fan Rush**. One million fans want 20,000 seats. Ask Maya about the workload, sketch a design and use DuckDB to see what happens when two fans claim H12. Test a traffic spike, a lost payment reply and a budget cut. Review your decisions and try a different design from any recorded step.
 
-Choose guided practice, a 45-minute mock or a 25-minute challenge. The interviewer uses local rules. Traffic, costs and API calls are simulated. Learn how to reproduce the results in the [beginner walkthrough](docs/million-fan-rush.md).
+Choose guided practice, a 45-minute mock or a 25-minute challenge. Standard Maya runs locally. Optional on-device AI can ask follow-up questions in The Million Fan Rush. Traffic, costs and API calls are simulated. Learn how to reproduce the results in the [beginner walkthrough](docs/million-fan-rush.md).
 
 ![Interview Room scenario selection and practice formats](docs/interviews.png)
+
+## Challenge a design with Maya
+
+Tell Maya “My system can never double book H12.” Predict an outcome, run the local SQL race and check your assumptions against two competing writes. Try a payment retry, a lower cache hit rate, doubled read traffic or a regional outage. Review the results in Interview memory.
+
+All five checks work without AI. **Set up local AI** offers optional follow-up questions on WebGPU devices. Enabling it downloads about 300 MB from Hugging Face and GitHub. Inference runs on the device and does not change scoring. See the [guide to Maya](docs/maya-intelligence.md) for setup, privacy and examples.
+
+![Maya asking for a prediction before a real seat reservation check](docs/maya-intelligence.png)
 
 ## Build a system in Studio
 
@@ -205,10 +213,10 @@ Select **Canvas** and press **Replay**. The simulation pauses one second into a 
 
 ## What the results mean
 
-Playground uses illustrative mathematical curves. Benchmark measures exact product ID lookups, one at a time, using synthetic data. Local measurements cannot establish server capacity or validate the simulated limits. AI agents and hosted execution are future work.
+Playground uses illustrative mathematical curves. Benchmark measures exact product ID lookups, one at a time, using synthetic data. Local measurements cannot establish server capacity or validate the simulated limits. Maya uses an optional local model. Hosted execution is future work.
 
 The production output is a static site with relative asset paths. Repository pushes alone do not publish it. Deploy only the generated `dist/` folder to a static host when ready.
 
 ## Product requirements
 
-The [48-page PRD](output/pdf/Benchrift-PRD.pdf) covers the learning journey, acceptance criteria, operating limits, release checks and proposed roadmap through Phase 3.20. To regenerate the PDF after editing [its source](docs/build_prd.py), run `python3 docs/build_prd.py` with ReportLab 4 available. Only document generation uses Python.
+The [50-page PRD](output/pdf/Benchrift-PRD.pdf) covers the learning journey, acceptance criteria, operating limits, release checks and proposed roadmap through Phase 3.21. To regenerate the PDF after editing [its source](docs/build_prd.py), run `python3 docs/build_prd.py` with ReportLab 4 available. Only document generation uses Python.
