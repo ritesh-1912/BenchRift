@@ -2,9 +2,9 @@
 
 **Which search strategy fits today, and when will it stop meeting our goal?**
 
-Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, run real DuckDB-Wasm product lookups on your device in **Benchmark**, follow the same shopper through two designs in **Canvas**, build your own architecture in **Studio**, defend your design in **Interviews**, generate a ticket service in **Architect** and compare repairs in **Review**.
+Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, run real DuckDB-Wasm product lookups on your device in **Benchmark**, follow the same shopper through two designs in **Canvas**, build your own architecture in **Studio**, defend your design in **Interviews**, design a link or ticket service in **Architect** and compare repairs in **Review**.
 
-[Product requirements (PDF)](output/pdf/Benchrift-PRD.pdf) · [The Blank Canvas Challenge](docs/blank-canvas.md) · [Architecture Review](docs/600-credit-challenge.md) · [Maya Intelligence](docs/maya-intelligence.md) · [Interview Room walkthrough](docs/million-fan-rush.md) · [The Perfect Storm walkthrough](docs/perfect-storm.md) · [The Continental Blackout walkthrough](docs/continental-blackout.md) · [The Double Charge walkthrough](docs/double-charge.md) · [The Double Booking walkthrough](docs/double-booking.md) · [The Two Kings walkthrough](docs/two-kings.md) · [The Overloaded Shard walkthrough](docs/overloaded-shard.md) · [The Great Reshuffle walkthrough](docs/great-reshuffle.md) · [The Vanishing Cache walkthrough](docs/vanishing-cache.md) · [The Uninvited Traffic walkthrough](docs/uninvited-traffic.md) · [The Invisible Bottleneck walkthrough](docs/invisible-bottleneck.md) · [The Phantom Refund walkthrough](docs/phantom-refund.md) · [The Missing Order walkthrough](docs/missing-order.md) · [The Last Pair walkthrough](docs/last-pair.md) · [The Midnight Drop walkthrough](docs/midnight-drop.md) · [The Domino Effect walkthrough](docs/domino-effect.md) · [False Recovery walkthrough](docs/false-recovery.md) · [Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
+[Product requirements (PDF)](output/pdf/Benchrift-PRD.pdf) · [Architecture Playground](docs/billion-link.md) · [The Blank Canvas Challenge](docs/blank-canvas.md) · [Architecture Review](docs/600-credit-challenge.md) · [Maya Intelligence](docs/maya-intelligence.md) · [Interview Room walkthrough](docs/million-fan-rush.md) · [The Perfect Storm walkthrough](docs/perfect-storm.md) · [The Continental Blackout walkthrough](docs/continental-blackout.md) · [The Double Charge walkthrough](docs/double-charge.md) · [The Double Booking walkthrough](docs/double-booking.md) · [The Two Kings walkthrough](docs/two-kings.md) · [The Overloaded Shard walkthrough](docs/overloaded-shard.md) · [The Great Reshuffle walkthrough](docs/great-reshuffle.md) · [The Vanishing Cache walkthrough](docs/vanishing-cache.md) · [The Uninvited Traffic walkthrough](docs/uninvited-traffic.md) · [The Invisible Bottleneck walkthrough](docs/invisible-bottleneck.md) · [The Phantom Refund walkthrough](docs/phantom-refund.md) · [The Missing Order walkthrough](docs/missing-order.md) · [The Last Pair walkthrough](docs/last-pair.md) · [The Midnight Drop walkthrough](docs/midnight-drop.md) · [The Domino Effect walkthrough](docs/domino-effect.md) · [False Recovery walkthrough](docs/false-recovery.md) · [Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
 
 ![Benchrift search playground with three latency curves and workload controls](docs/playground.png)
 
@@ -19,9 +19,17 @@ npm run dev
 
 Open the local URL printed by Vite. No accounts, keys or paid services are needed. All fonts and computation are local. To stop the server, press Control+C in its terminal.
 
+## Design a service for a billion links
+
+Open **Architect → URL Shortener → Start guided missions**. Create a short code, handle a viral surge, expire a campaign, race two writers in DuckDB and keep writes running during an outage. Predict which design survives a cache failure and compare them on the same clock. The billion-link workload uses simulated totals. No destination is contacted.
+
+[Walk through The One-Billion-Link Challenge](docs/billion-link.md)
+
+![Architecture Playground with two live labs and five comparison profiles](docs/architecture-playground.png)
+
 ## Generate an architecture from a ticket brief
 
-Open **Architect** and choose **Start challenge**. Estimate opening traffic, confirm the contract and replay five architecture decisions. Select a service, preview a change or edit a copy. Test a colder cache, compare costs, run the local seat experiment and defend a passing design. Standard planning is free and runs locally. Optional on-device AI suggests read paths and asks follow-up questions.
+Open **Architect → Ticket Booking** and choose **Start challenge**. Estimate opening traffic, confirm the contract and replay five architecture decisions. Select a service, preview a change or edit a copy. Test a colder cache, compare costs, run the local seat experiment and defend a passing design. Standard planning is free and runs locally. Optional on-device AI suggests read paths and asks follow-up questions.
 
 [Walk through The Blank Canvas Challenge](docs/blank-canvas.md)
 
@@ -235,4 +243,4 @@ The production output is a static site with relative asset paths. Repository pus
 
 ## Product requirements
 
-The [54-page PRD](output/pdf/Benchrift-PRD.pdf) covers the learning journey, acceptance criteria, operating limits, release checks and proposed roadmap through Phase 3.23. To regenerate the PDF after editing [its source](docs/build_prd.py), run `python3 docs/build_prd.py` with ReportLab 4 available. Only document generation uses Python.
+The [56-page PRD](output/pdf/Benchrift-PRD.pdf) covers the learning journey, acceptance criteria, operating limits, release checks and proposed roadmap through Phase 3.24. To regenerate the PDF after editing [its source](docs/build_prd.py), run `python3 docs/build_prd.py` with ReportLab 4 available. Only document generation uses Python.

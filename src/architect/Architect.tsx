@@ -25,7 +25,7 @@ import { Brief, Maya } from './Brief'
 import { Compare, Editor, Scenarios, SearchPanel } from './Experiments'
 import { Defense, Journal } from './Journal'
 import { inspect, describe, remove, request, type Proposal } from './planner'
-import { persist } from './library'
+import { persist, restore } from './library'
 import { append, lineage, official, type Book, type Entry } from './journey'
 import '@xyflow/react/dist/style.css'
 import '../studio/studio.css'
@@ -35,8 +35,11 @@ import '../review/review.css'
 import './architect.css'
 
 const pages = ['Design', 'Edit', 'Test', 'Optimize', 'Defend', 'Journal']
-export default function Architect() {
-  const [initial, load] = useState<{ b: Book; play: boolean }>()
+export default function Architect({ id, prompt }: { id?: string; prompt?: string }) {
+  const [initial, load] = useState<{ b: Book; play: boolean } | undefined>(() => {
+    const b = id && restore().find((v) => v.id === id)
+    return b ? { b, play: false } : undefined
+  })
   function open(b: Book, play: boolean) {
     load({ b, play })
     window.scrollTo(0, 0)
@@ -53,7 +56,13 @@ export default function Architect() {
           }}
         />
       ) : (
-        <Brief open={open} />
+        <>
+          <a href="#architect" className="ar-link">
+            <ArrowLeft />
+            Architecture Playground
+          </a>
+          <Brief open={open} initialPrompt={prompt} />
+        </>
       )}
     </main>
   )

@@ -37,7 +37,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
-const Architect = lazy(() => import('./architect/Architect'))
+const Architect = lazy(() => import('./domains/Playground'))
 const Review = lazy(() => import('./review/Review'))
 const Interviews = lazy(() => import('./interviews/Interviews'))
 const Studio = lazy(() => import('./studio/Studio'))
@@ -79,7 +79,7 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
-  const architect = route === '#architect'
+  const architect = route.split('/')[0] === '#architect'
   const review = route.split('/')[0] === '#review'
   const interviews = route.split('/')[0] === '#interviews'
   const studio = route.split('/')[0] === '#studio'
@@ -224,7 +224,7 @@ function App() {
       <Benchmark active={bench} input={input} guide={() => open('guide')} />
       {architect && (
         <Suspense fallback={<p className="wrap">Opening Architect…</p>}>
-          <Architect />
+          <Architect route={route} />
         </Suspense>
       )}
       {review && (
@@ -373,7 +373,24 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (architect ? (
+            (architect && !route.startsWith('#architect/tickets') ? (
+              <div className="prose">
+                <p>
+                  Open URL Shortener or Ticket Booking. A short description can select the domain.
+                  Upcoming products have design profiles only.
+                </p>
+                <p>
+                  In the link lab, create a simulated link, preview a request and predict each
+                  failure. Change the controls and verify the mission against its fixed peak. The
+                  battle compares both designs at the same second.
+                </p>
+                <p>
+                  Links stay inside this browser. The one-billion-link workload is modeled. Run the
+                  collision experiment for real SQL evidence. Export your journal before clearing
+                  site data.
+                </p>
+              </div>
+            ) : architect ? (
               <div className="prose">
                 <p>
                   Start with a concert sale or describe your own ticket workload. Confirm traffic,

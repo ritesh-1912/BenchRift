@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.23")
+c.setTitle("Benchrift | Product requirements | Phase 3.24")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.23", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.24", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0323    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0324    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -211,6 +211,7 @@ def picture(file, caption, height=166):
         "uninvited-traffic.png": 352 / h,
         "vanishing-cache.png": 607 / h,
         "blank-canvas.png": 246 / h,
+        "billion-link.png": 617 / h,
         "600-credit-challenge.png": 460 / h,
         "maya-intelligence.png": 445 / h,
         "million-fan-rush.png": 624 / h,
@@ -234,6 +235,7 @@ def picture(file, caption, height=166):
         "uninvited-traffic.png": (64, 942),
         "vanishing-cache.png": (64, 1252),
         "blank-canvas.png": (50, 1340),
+        "billion-link.png": (50, 1340),
         "600-credit-challenge.png": (81, 894),
         "maya-intelligence.png": (96, 1258),
         "million-fan-rush.png": (89, 666),
@@ -271,7 +273,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Start with a brief for a concert ticket service. Watch Maya build a request path, test a million fans arriving in ten seconds and defend a design that fits 600 steady credits.",
+    "Design a service for a billion short links. Watch a campaign go viral, catch two writers claiming the same code and decide whether extra readers are worth 92 credits.",
     M,
     247,
     U - 36,
@@ -289,23 +291,23 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         "#B9A0FF",
         "B",
     )
-    label(xx + 13, 411, ["Architect", "Review", "Interviews"][k], 14, WHITE, "B")
+    label(xx + 13, 411, ["Architect", "Battle", "Journal"][k], 14, WHITE, "B")
     if k < 2:
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# The Blank Canvas Challenge compares steady costs.
+# The One-Billion-Link Challenge compares steady costs.
 for i, (key, at, tint) in enumerate(
     [
-        ("A   First path", 40, "#B6A1FF"),
-        ("B   Protected", 655, "#FFAF88"),
-        ("C   Balanced", 600, "#53D6B5"),
+        ("A   Starter", 145, "#B6A1FF"),
+        ("B   Cache", 305, "#FFAF88"),
+        ("C   Replicas", 397, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 85
-    width = round((U - 85) * at / 750)
+    width = round((U - 85) * at / 450)
     rect(x, yy, U - 85, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -313,15 +315,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The Blank Canvas Challenge   /   Steady credits. Only the balanced design passes all ten checks.",
+    "The One-Billion-Link Challenge   /   Steady credits. Both generated designs pass all five checks.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0323  /  v1.19"),
-        ("Scope", "Phases 1 through 3.23"),
+        ("Document", "BR-PRD-0324  /  v1.20"),
+        ("Scope", "Phases 1 through 3.24"),
         ("Status", "For review"),
         ("Revision", "29 December 2026"),
     ]
@@ -343,7 +345,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.23 adds Benchrift Architect on pages 48 and 49.")
+body("Phase 3.24 adds Architecture Playground on pages 50 and 51.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -357,7 +359,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.19 is pending review and learner testing.",
+            "Revision 1.20 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -388,15 +390,16 @@ for a, b, dest in [
     ("Maya Intelligence and prediction checks", "44 - 45", 44),
     ("Architecture Review and The 600-Credit Challenge", "46 - 47", 46),
     ("Architect and The Blank Canvas Challenge", "48 - 49", 48),
-    ("Data, quality and operating constraints", "50 - 51", 50),
-    ("Success criteria and release plan", "52 - 53", 52),
-    ("Roadmap, risks and open decisions", "54", 54),
+    ("Architecture Playground and the link challenge", "50 - 51", 50),
+    ("Data, quality and operating constraints", "52 - 53", 52),
+    ("Success criteria and release plan", "54 - 55", 54),
+    ("Roadmap, risks and open decisions", "56", 56),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
-    link(M, y - 2, U, 13, dest)
-    rect(M, y + 12, U, 0.6, LINE)
-    y += 13
+    link(M, y - 2, U, 12.5, dest)
+    rect(M, y + 11.6, U, 0.6, LINE)
+    y += 12.5
 end("Project vision", "vision.md")
 
 page(
@@ -448,7 +451,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 54 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 56 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -2491,12 +2494,105 @@ note(
 end("Architect acceptance tests", "../tests/architect.test.mjs")
 
 page(
-    "49   /   Technical contract",
+    "49   /   Phase 3.24     •     Multi-domain architecture generation",
+    "Architecture Playground",
+    "Help a first-time designer choose a product, build two approaches from the same brief and explain how a failure changes the customer experience.",
+)
+req(
+    [
+        (
+            "UL-01",
+            "Choose a domain by description, difficulty or saved work.",
+            "Open URL Shortener or Ticket Booking. Compare six priorities across seven profiles. Mark the other five as upcoming. Ask for one topic on ambiguous input.",
+        ),
+        (
+            "UL-02",
+            "Turn a link brief into a contract I can correct.",
+            "Label extracted, edited and suggested fields. Reject conflicting values and peaks below daily averages. Keep custom targets separate from the guided workload.",
+        ),
+        (
+            "UL-03",
+            "Generate a cache design and a replica design for the same traffic.",
+            "Show capacity, cost and five simulated checks. Keep standard generation local. Optional Maya may propose a route. Apply only the learner’s choice.",
+        ),
+        (
+            "UL-04",
+            "Follow a short code through a replay and see the result in a browser preview.",
+            "Inspect nodes by keyboard or pointer. Play, pause, seek and vary traffic. Show failures and stale redirects. Never contact a destination. Store at most 100 sample URLs per project.",
+        ),
+        (
+            "UL-05",
+            "Predict each failure and prove that a repair works.",
+            "Verify fixed loads independently of practice settings. Require a two-connection DuckDB result for duplicate prevention. Recheck the full design and SQL evidence before defense.",
+        ),
+        (
+            "UL-06",
+            "Compare both designs and explain the extra cost.",
+            "Match time, growth and faults. Prefer a pass, then lower cost, then lower P95. Keep 50 design snapshots. Reopen local work and export decisions in Markdown or a full JSON report.",
+        ),
+    ]
+)
+note(
+    "Evidence and privacy",
+    "The browser models traffic using counts. Only the small collision exercise runs SQL. JSON includes sample URLs and notes. Use synthetic data. A human evaluates the reasoning behind a defense.",
+)
+end("Architecture Playground walkthrough", "billion-link.md")
+
+page(
+    "50   /   Reference experiment     •     Phase 3.24",
+    "The One-Billion-Link Challenge",
+    "Add 1 million links and serve 100 million visits daily. Peak demand is 50,000 redirects and 500 creates per second. Keep P95 below 100 ms within 400 credits.",
+)
+picture(
+    "billion-link.png",
+    "At 90% cache hits, 45,000 visits skip storage. The store handles 5,000 misses and 500 new links each second.",
+    217,
+)
+table(
+    ["Mission", "Test condition", "Expected result"],
+    [
+        (
+            "First link",
+            "Reserve room for one more day of links.",
+            "Five Base62 positions fail. Six fit. Create and preview a 302 redirect.",
+        ),
+        (
+            "Viral link",
+            "One destination gets 80% of visits.",
+            "A single store drops 40,500 operations/s. A 90% hit rate cuts drops to zero.",
+        ),
+        (
+            "Expired campaign",
+            "Cache for 30 seconds. End the sale at 8 s.",
+            "A stale 302 becomes 410 when every hit checks the campaign deadline.",
+        ),
+        (
+            "Duplicate code",
+            "Both writers find abc123 available.",
+            "A unique constraint blocks the second claim. Retry with abc124. Verify two distinct codes.",
+        ),
+        (
+            "Global launch",
+            "Take the primary region offline at peak.",
+            "Standby protects writes. With edge routing, P95 is 66 ms for cache and 79 ms for replicas.",
+        ),
+    ],
+    [23, 32, 45],
+    size=8.6,
+)
+note(
+    "Battle acceptance test",
+    "At second 10 of Global launch, cache wins on cost, 305 versus 397 credits. Add a cache outage. The cheaper design drops 40,500 operations per second. Five extra readers keep the replica design within target.",
+)
+end("Short link acceptance tests", "../tests/links.test.mjs")
+
+page(
+    "51   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
 
-body("DuckDB-Wasm runs in a worker. Architect and Review use interview service rates.")
+body("DuckDB runs in a worker. Ticket and link projects use different capacity models.")
 table(
     ["Record", "Location and lifetime", "User contract"],
     [
@@ -2552,7 +2648,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "50   /   Nonfunctional requirements",
+    "52   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -2606,7 +2702,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "51   /   Product validation",
+    "53   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -2656,7 +2752,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "52   /   Delivery",
+    "54   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -2698,7 +2794,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Generate five stages, reject a change, verify 600 credits and restore a fork."
+    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Verify 600 credits. Race two link writers and compare a cache outage."
 )
 note(
     "Rollback and support",
@@ -2707,7 +2803,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "53   /   Roadmap and governance",
+    "55   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -2743,8 +2839,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.19 adds Phase 3.23 and supersedes the Phase 3.22 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.20 adds Phase 3.24 and supersedes the Phase 3.23 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 54
+assert n == 56
 c.save()

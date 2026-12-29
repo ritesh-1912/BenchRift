@@ -2,7 +2,7 @@
 
 A concert goes on sale tomorrow. A million fans will visit in ten seconds. The team has 600 steady credits, and two buyers must never leave with the same seat. Where would you put the money?
 
-Open **Architect** from Benchrift. If you're running the development server on the default port, [start here](http://127.0.0.1:5173/#architect). The guided challenge and editor run on your device without an account, model download or paid API.
+Open **Architect → Ticket Booking** from Benchrift. If you're running the development server on the default port, [start here](http://127.0.0.1:5173/#architect/tickets). The guided challenge and editor run on your device without an account, model download or paid API.
 
 ![Architect home with the guided sale, an empty canvas option and a box for a custom brief](architect.png)
 

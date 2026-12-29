@@ -42,9 +42,15 @@ export function Maya() {
     </div>
   )
 }
-export function Brief({ open }: { open: (b: Book, play: boolean) => void }) {
+export function Brief({
+  open,
+  initialPrompt,
+}: {
+  initialPrompt?: string
+  open: (b: Book, play: boolean) => void
+}) {
   const [mode, choose] = useState<Mode>('Guided'),
-    [prompt, type] = useState(''),
+    [prompt, type] = useState(initialPrompt ?? ''),
     [issue, warn] = useState(''),
     [contract, show] = useState(false)
   const [library, refresh] = useState(restore),
@@ -56,6 +62,9 @@ export function Brief({ open }: { open: (b: Book, play: boolean) => void }) {
     [advice, say] = useState('')
   const engine = useEngine()
   useEffect(() => () => stopQuestion(), [])
+  useEffect(() => {
+    if (initialPrompt) begin('Custom')
+  }, [])
   function begin(m: Mode) {
     const text = m === 'Custom' ? prompt : sample
     const { found, issue } = parse(text)

@@ -15,7 +15,10 @@ export async function checkArchitect(page, switchTheme) {
     )
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   }
-  const launch = () => page.getByRole('link', { name: 'Architect', exact: true }).click()
+  const launch = async () => {
+    await page.getByRole('link', { name: 'Architect', exact: true }).click()
+    await page.getByRole('link', { name: 'Open Ticket Booking' }).click()
+  }
   await launch()
   await see('Describe your own ticket service')
   await check()
