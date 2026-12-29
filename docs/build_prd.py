@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.19")
+c.setTitle("Benchrift | Product requirements | Phase 3.20")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.19", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.20", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0319    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0320    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -210,6 +210,7 @@ def picture(file, caption, height=166):
         "phantom-refund.png": 0.358,
         "uninvited-traffic.png": 352 / h,
         "vanishing-cache.png": 607 / h,
+        "million-fan-rush.png": 624 / h,
         "perfect-storm.png": 383 / h,
         "continental-blackout.png": 589 / h,
         "double-charge.png": 526 / h,
@@ -229,6 +230,7 @@ def picture(file, caption, height=166):
         "phantom-refund.png": (64, 934),
         "uninvited-traffic.png": (64, 942),
         "vanishing-cache.png": (64, 1252),
+        "million-fan-rush.png": (89, 666),
         "perfect-storm.png": (64, 942),
         "continental-blackout.png": (64, 942),
         "double-charge.png": (64, 942),
@@ -263,7 +265,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Choose a search strategy, measure local lookups, then test an architecture for speed, resilience, cost, inventory, delivery, observability, traffic control, data freshness, routing, migration, consensus, concurrency and safe retries.",
+    "Measure local lookups, design a service and watch it respond to failures. In Interview Room, explain how you would keep a ticket sale fair when a million fans arrive.",
     M,
     247,
     U - 36,
@@ -286,12 +288,12 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Completed requests out of 100,000, seed 42.
+# The Million Fan Rush with 100,000 reads and 5,000 writes per second.
 for i, (key, at, tint) in enumerate(
     [
-        ("A   Original", 29346, "#B6A1FF"),
-        ("B   Shielded", 100000, "#FFAF88"),
-        ("C   What if", 65487, "#53D6B5"),
+        ("A   Starter", 9523, "#B6A1FF"),
+        ("B   Larger fleet", 14285, "#FFAF88"),
+        ("C   With cache", 100000, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
@@ -305,15 +307,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The Perfect Storm   /   Completed requests including fallback pages. C removes only the cache outage.",
+    "The Million Fan Rush   /   Modeled reads served per second at peak. All three designs also handle writes.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0319  /  v1.15"),
-        ("Scope", "Phases 1 through 3.19"),
+        ("Document", "BR-PRD-0320  /  v1.16"),
+        ("Scope", "Phases 1 through 3.20"),
         ("Status", "For review"),
         ("Revision", "29 December 2026"),
     ]
@@ -336,7 +338,7 @@ page(
 head("Product decision")
 body("Keep Benchrift free. Measure a lookup locally, then test a design under stress.")
 body(
-    "Phase 3.19 tests a design under overlapping faults. See pages 40 and 41. Public hosting remains a separate decision."
+    "Phase 3.20 adds Interview Room on pages 42 and 43. Hosting is a separate decision."
 )
 table(
     ["Responsibility", "Review expectation"],
@@ -351,7 +353,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.15 adds Chaos Lab and resilience tests. No approval or user study is assumed.",
+            "Revision 1.16 adds Interview Room and five scenarios. No approval or user study is assumed.",
         ),
     ],
     [27, 73],
@@ -378,9 +380,10 @@ for a, b, dest in [
     ("Idempotency Lab and The Double Charge", "36 - 37", 36),
     ("Regional recovery and The Continental Blackout", "38 - 39", 38),
     ("Chaos Lab and The Perfect Storm", "40 - 41", 40),
-    ("Data, quality and operating constraints", "42 - 43", 42),
-    ("Success criteria and release plan", "44 - 45", 44),
-    ("Roadmap, risks and open decisions", "46", 46),
+    ("Interview Room and The Million Fan Rush", "42 - 43", 42),
+    ("Data, quality and operating constraints", "44 - 45", 44),
+    ("Success criteria and release plan", "46 - 47", 46),
+    ("Roadmap, risks and open decisions", "48", 48),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
@@ -429,13 +432,16 @@ body(
 body(
     "04   Open Failure Lab. Choose a recovery, compare it against the original, export the evidence and explain one disadvantage of the change."
 )
+body(
+    "05   Open Interviews. Ask about the sale, test a design and defend a trade-off. Branch from a recorded step to try a different decision."
+)
 note(
     "Scope boundary",
     "The current product uses synthetic data. Live traffic injection, production sizing, repository execution, accounts, collaboration and hosted AI agents are outside this release. A user can enter any module directly.",
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 46 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 48 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -2122,13 +2128,111 @@ note(
 end("Chaos model tests", "../tests/chaos.test.mjs")
 
 page(
-    "41   /   Technical contract",
+    "41   /   Phase 3.20     •     System design interviews",
+    "Interview Room",
+    "Can a learner turn an ambiguous brief into a working design, test its limits and defend a trade-off? Keep conversation, design and evidence together in one local session.",
+)
+req(
+    [
+        (
+            "IV-01",
+            "Offer five cases and three ways to practise.",
+            "Pause guided practice. Keep the 45-minute mock and 25-minute challenge running across reloads. Allow two hints and ten tests per challenge.",
+        ),
+        (
+            "IV-02",
+            "Clarify the problem and estimate size.",
+            "Maya matches questions to ten topics. Count each once and freeze credit on reveal. Check eight estimates within 2%. Show formulas in practice and apply combined demand to server count.",
+        ),
+        (
+            "IV-03",
+            "Build and explain the request path.",
+            "Edit and connect components. Route reads and writes separately. Report invalid wiring or missing storage. Offer contextual follow-ups and let learners record reasons, risks and alternatives by component.",
+        ),
+        (
+            "IV-04",
+            "Exercise contracts and constraints.",
+            "Check six local routes. Let a learner hold, confirm, release and retry. Show both DuckDB connections, statements and outcomes for the competing writes. Mark older schema evidence after a change.",
+        ),
+        (
+            "IV-05",
+            "Test a claim under pressure.",
+            "Show capacity, read latency, cost and recovery. Require six passes on the same design and targets. A weaker claim cannot relax the brief. Separate unresolved safety issues from the numerical score.",
+        ),
+        (
+            "IV-06",
+            "Review evidence and try again.",
+            "Explain nine score categories totaling 100. Suggest related lessons. Persist history locally. Replay up to 150 steps. Copy a design and its claims into fresh practice. Support print and JSON export.",
+        ),
+    ]
+)
+note(
+    "Assessment boundary",
+    "Maya uses free local rules. The score checks actions and documentation. Human review is needed to assess reasoning.",
+)
+end("Interview Room walkthrough", "million-fan-rush.md")
+
+page(
+    "42   /   Reference experiment     •     Phase 3.20",
+    "The Million Fan Rush",
+    "One million fans refresh every ten seconds. Model 100,000 reads and 5,000 writes per second for 20,000 seats. Allow five-minute holds and four tickets per customer.",
+)
+picture(
+    "million-fan-rush.png",
+    "Cache hits skip storage. Every write still reaches the database. Nodes show base rates.",
+    154,
+)
+table(
+    ["Check", "Experiment", "Acceptance evidence"],
+    [
+        (
+            "Opening load",
+            "Compare the three designs on the cover.",
+            "10 servers and 2 partitions serve 9,523 reads/s. At 75 and 3, direct lookup serves 14,285. Caching serves all 100,000 reads and 5,000 writes.",
+        ),
+        (
+            "Traffic spike",
+            "Multiply reads by five. Enable elastic capacity.",
+            "With 75 servers, 3 partitions, indexed lookups and a guarded standby, cost rises from 655 to 815 credits. Target read P95 is 300 ms.",
+        ),
+        (
+            "Concurrent writes",
+            "Asha and Dev both see H12 open.",
+            "DuckDB records two claims without protection. A unique constraint leaves one. Expiry releases the unpaid seat after 300 seconds.",
+        ),
+        (
+            "Lost reply",
+            "Retry payment with the same key.",
+            "Return the first receipt and count one effect. Reject a different key after confirmation.",
+        ),
+        (
+            "Regional outage",
+            "Singapore is eight seconds behind Mumbai.",
+            "Early reopening risks 40,000 writes. Waiting for catch-up takes 12 seconds, within the 15-second target.",
+        ),
+        (
+            "Budget cut",
+            "Cut 1,000 credits to 600.",
+            "With 60 servers and 3 partitions, cost falls to 580. Read P95 rises from 184 to 203 ms. Repeat all six tests.",
+        ),
+    ],
+    [23, 30, 47],
+    size=8.5,
+)
+note(
+    "What the test covers",
+    "Only SQL runs on a real database. Peak load is modeled. Discuss fairness, ticket limits and monthly uptime separately.",
+)
+end("Interview model tests", "../tests/interviews.test.mjs")
+
+page(
+    "43   /   Technical contract",
     "Data and execution boundaries",
-    "Each surface owns a different kind of evidence. A link, a project and a report have different lifetimes and should stay distinguishable.",
+    "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
 
 body(
-    "React and TypeScript render the experience. Vite packages a static site. The default calculator is synchronous. Benchmark runs DuckDB-Wasm in a worker. React Flow draws the Studio graph. Pure simulation functions produce replay snapshots."
+    "Vite packages a static React app. DuckDB-Wasm runs in a worker. Studio and Interviews share a graph editor and use separate models."
 )
 table(
     ["Record", "Location and lifetime", "User contract"],
@@ -2154,6 +2258,11 @@ table(
             "Save regional, payment, booking and consensus policies. Validate project imports.",
         ),
         (
+            "Interview",
+            "IndexedDB on this browser. Session memory if unavailable.",
+            "Resume or delete locally. Exported JSON includes the conversation and scratchpad.",
+        ),
+        (
             "Incident report",
             "Temporary history with a downloadable JSON summary.",
             "Keep replay history temporary. Reports are evidence exports. Studio imports design files only.",
@@ -2175,7 +2284,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "42   /   Nonfunctional requirements",
+    "44   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -2229,7 +2338,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "43   /   Product validation",
+    "45   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -2279,7 +2388,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "44   /   Delivery",
+    "46   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -2321,7 +2430,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Verify queues, refunds, traces, BR-1507, saved policies and reports. Check stale fills, BR-6901, elections, dispatches, H12, debits, failback, SQL and identical chaos replays."
+    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Resume an interview, verify a design, export and branch."
 )
 note(
     "Rollback and support",
@@ -2330,7 +2439,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "45   /   Roadmap and governance",
+    "47   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -2366,8 +2475,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.15 adds Phase 3.19 and supersedes the Phase 3.18 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.16 adds Phase 3.20 and supersedes the Phase 3.19 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 46
+assert n == 48
 c.save()

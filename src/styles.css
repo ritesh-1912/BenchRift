@@ -1150,3 +1150,36 @@ summary {
     padding-bottom: 5px;
   }
 }
+/* Leave room for the interview workspace in the shared navigation. */
+@media (min-width: 981px) and (max-width: 1250px) {
+  .bar {
+    gap: 20px;
+  }
+  nav {
+    gap: 15px;
+    font-size: 13px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  nav svg {
+    display: none;
+  }
+  nav {
+    gap: 10px;
+    flex: 1;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 480px) {
+  nav a,
+  nav button {
+    width: auto;
+    flex: 1 0 24%;
+    height: 36px;
+    font-size: 12px;
+  }
+  nav a:nth-child(n + 5),
+  nav button {
+    flex-basis: 32%;
+  }
+}

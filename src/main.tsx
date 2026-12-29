@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
+  MessagesSquare,
   FlaskConical,
   Workflow,
   PanelsTopLeft,
@@ -34,6 +35,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Interviews = lazy(() => import('./interviews/Interviews'))
 const Studio = lazy(() => import('./studio/Studio'))
 const titles = {
   ...names,
@@ -73,6 +75,7 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
+  const interviews = route.split('/')[0] === '#interviews'
   const studio = route.split('/')[0] === '#studio'
   const bench = route === '#benchmark'
   const canvas = route.split('?')[0] === '#canvas'
@@ -147,7 +150,10 @@ function App() {
             Benchrift
           </a>
           <nav>
-            <a href="#playground" aria-current={bench || canvas || studio ? undefined : 'page'}>
+            <a
+              href="#playground"
+              aria-current={bench || canvas || studio || interviews ? undefined : 'page'}
+            >
               <FlaskConical />
               Playground
             </a>
@@ -162,6 +168,10 @@ function App() {
             <a href="#studio" aria-current={studio ? 'page' : undefined}>
               <PanelsTopLeft />
               Studio
+            </a>
+            <a href="#interviews" aria-current={interviews ? 'page' : undefined}>
+              <MessagesSquare />
+              Interviews
             </a>
             <button onClick={() => open('saved')}>
               <Bookmark />
@@ -196,13 +206,18 @@ function App() {
         </div>
       </header>
       <Benchmark active={bench} input={input} guide={() => open('guide')} />
+      {interviews && (
+        <Suspense fallback={<p className="wrap">Opening Interview Room…</p>}>
+          <Interviews key={route} route={route} />
+        </Suspense>
+      )}
       {studio && (
         <Suspense fallback={<p className="wrap">Opening Studio…</p>}>
           <Studio key={route} id={route.split('/')[1]} />
         </Suspense>
       )}
       {canvas && <Canvas key={route} blocked={!!modal} guide={() => open('guide')} />}
-      <main id="playground" className="wrap" hidden={bench || canvas || studio}>
+      <main id="playground" className="wrap" hidden={bench || canvas || studio || interviews}>
         <div className="intro">
           <div>
             <div className="title">
@@ -309,20 +324,41 @@ function App() {
       {modal && (
         <Modal
           title={
-            modal === 'guide' && studio
-              ? 'Studio guide'
-              : modal === 'guide' && canvas
-                ? 'Canvas guide'
-                : modal === 'guide' && bench
-                  ? 'Benchmark guide'
-                  : titles[modal]
+            modal === 'guide' && interviews
+              ? 'Interview Room guide'
+              : modal === 'guide' && studio
+                ? 'Studio guide'
+                : modal === 'guide' && canvas
+                  ? 'Canvas guide'
+                  : modal === 'guide' && bench
+                    ? 'Benchmark guide'
+                    : titles[modal]
           }
           wide={modal === 'graph'}
           close={() => open(null)}
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (studio ? (
+            (interviews ? (
+              <div className="prose">
+                <h3>Start with the problem</h3>
+                <p>
+                  Ask Maya about users, traffic and failure rules. The local interviewer recognizes
+                  topics. Use Defend to document trade-offs that need human judgment.
+                </p>
+                <h3>Test a design</h3>
+                <p>
+                  Estimate demand, connect a route in Architecture, test your API and check the
+                  database rule. In Verify, compare the opening load with a surprise. Traffic and
+                  cost are modeled. The SQL exercise runs locally.
+                </p>
+                <h3>Keep your progress</h3>
+                <p>
+                  Practice can be paused. Mock and challenge clocks continue when you leave.
+                  Interviews save in this browser. Export your assessment before clearing site data.
+                </p>
+              </div>
+            ) : studio ? (
               <div className="prose">
                 <h3>Start with Flash Sale Replay</h3>
                 <p>
@@ -503,7 +539,7 @@ function App() {
                   <button
                     onClick={() => {
                       change(run.input)
-                      if (bench || canvas || studio) location.hash = 'playground'
+                      if (bench || canvas || studio || interviews) location.hash = 'playground'
                       open(null)
                     }}
                   >

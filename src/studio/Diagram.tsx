@@ -155,6 +155,7 @@ type Props = {
   frame?: Run['frames'][number]
   trace?: Trace
   playing: boolean
+  boardLabel?: string
   issues: string[]
   tick: number
 }
@@ -187,6 +188,7 @@ function Board({
   frame,
   trace,
   playing,
+  boardLabel,
   issues,
   tick,
 }: Props) {
@@ -467,6 +469,7 @@ function Board({
           )}
           {!lab &&
             (note ||
+              boardLabel ||
               (playing
                 ? 'Replaying · ' + (tick / 10).toFixed(1) + ' s'
                 : tick === 10
