@@ -1150,8 +1150,8 @@ summary {
     padding-bottom: 5px;
   }
 }
-/* Shared navigation, including Interviews and Review */
-@media (min-width: 1041px) and (max-width: 1460px) {
+/* Shared navigation, including Architect */
+@media (min-width: 1041px) and (max-width: 1600px) {
   .bar {
     gap: 20px;
   }
@@ -1160,7 +1160,7 @@ summary {
     font-size: 13px;
   }
 }
-@media (min-width: 761px) and (max-width: 1140px) {
+@media (min-width: 761px) and (max-width: 1260px) {
   nav svg {
     display: none;
   }
@@ -1177,7 +1177,7 @@ summary {
 @media (max-width: 760px) {
   nav {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0;
   }
   nav a,
@@ -1191,7 +1191,7 @@ summary {
     display: none;
   }
 }
-@media (min-width: 761px) and (max-width: 830px) {
+@media (min-width: 761px) and (max-width: 927px) {
   .bar {
     gap: 9px;
   }
@@ -1203,5 +1203,34 @@ summary {
   }
   .bar nav small {
     display: none;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 850px) {
+  .bar {
+    width: 97%;
+  }
+  .bar nav {
+    font-size: 11px;
+  }
+  .bar .brand img {
+    width: 24px;
+  }
+  .bar .utilities {
+    gap: 2px;
+  }
+}
+@media (min-width: 1601px) {
+  .bar {
+    gap: 32px;
+  }
+  .bar nav {
+    gap: 21px;
+  }
+}
+@media (max-width: 760px) {
+  .bar nav a,
+  .bar nav button {
+    height: 31px;
   }
 }

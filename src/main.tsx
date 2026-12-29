@@ -2,6 +2,7 @@ import { lazy, Suspense, useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   MessagesSquare,
+  PenTool,
   ScanSearch,
   FlaskConical,
   Workflow,
@@ -36,6 +37,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Architect = lazy(() => import('./architect/Architect'))
 const Review = lazy(() => import('./review/Review'))
 const Interviews = lazy(() => import('./interviews/Interviews'))
 const Studio = lazy(() => import('./studio/Studio'))
@@ -77,6 +79,7 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
+  const architect = route === '#architect'
   const review = route.split('/')[0] === '#review'
   const interviews = route.split('/')[0] === '#interviews'
   const studio = route.split('/')[0] === '#studio'
@@ -155,7 +158,9 @@ function App() {
           <nav>
             <a
               href="#playground"
-              aria-current={bench || canvas || studio || interviews || review ? undefined : 'page'}
+              aria-current={
+                bench || canvas || studio || interviews || review || architect ? undefined : 'page'
+              }
             >
               <FlaskConical />
               Playground
@@ -175,6 +180,10 @@ function App() {
             <a href="#interviews" aria-current={interviews ? 'page' : undefined}>
               <MessagesSquare />
               Interviews
+            </a>
+            <a href="#architect" aria-current={architect ? 'page' : undefined}>
+              <PenTool />
+              Architect
             </a>
             <a href="#review" aria-current={review ? 'page' : undefined}>
               <ScanSearch />
@@ -213,6 +222,11 @@ function App() {
         </div>
       </header>
       <Benchmark active={bench} input={input} guide={() => open('guide')} />
+      {architect && (
+        <Suspense fallback={<p className="wrap">Opening Architect…</p>}>
+          <Architect />
+        </Suspense>
+      )}
       {review && (
         <Suspense fallback={<p className="wrap">Opening review…</p>}>
           <Review key={route} route={route} />
@@ -232,7 +246,7 @@ function App() {
       <main
         id="playground"
         className="wrap"
-        hidden={bench || canvas || studio || interviews || review}
+        hidden={bench || canvas || studio || interviews || review || architect}
       >
         <div className="intro">
           <div>
@@ -340,24 +354,42 @@ function App() {
       {modal && (
         <Modal
           title={
-            modal === 'guide' && review
-              ? 'Architecture review guide'
-              : modal === 'guide' && interviews
-                ? 'Interview Room guide'
-                : modal === 'guide' && studio
-                  ? 'Studio guide'
-                  : modal === 'guide' && canvas
-                    ? 'Canvas guide'
-                    : modal === 'guide' && bench
-                      ? 'Benchmark guide'
-                      : titles[modal]
+            modal === 'guide' && architect
+              ? 'Architect guide'
+              : modal === 'guide' && review
+                ? 'Architecture review guide'
+                : modal === 'guide' && interviews
+                  ? 'Interview Room guide'
+                  : modal === 'guide' && studio
+                    ? 'Studio guide'
+                    : modal === 'guide' && canvas
+                      ? 'Canvas guide'
+                      : modal === 'guide' && bench
+                        ? 'Benchmark guide'
+                        : titles[modal]
           }
           wide={modal === 'graph'}
           close={() => open(null)}
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (review ? (
+            (architect ? (
+              <div className="prose">
+                <p>
+                  Start with a concert sale or describe your own ticket workload. Confirm traffic,
+                  budget and recovery targets. The optional local model can suggest a read path.
+                </p>
+                <p>
+                  Pause at a checkpoint. Click a service to see why it exists. Preview a change,
+                  reject individual fields or save it as a new branch. Test all ten checks before
+                  defending the design.
+                </p>
+                <p>
+                  Journal keeps your versions on this device. Export before clearing browser data.
+                  Credits and traffic are modeled. Only the seat test uses a real local database.
+                </p>
+              </div>
+            ) : review ? (
               <div className="prose">
                 <p>
                   Serve a million concert fans on 600 steady credits. Move the cache slider to see
@@ -575,7 +607,7 @@ function App() {
                   <button
                     onClick={() => {
                       change(run.input)
-                      if (bench || canvas || studio || interviews || review)
+                      if (bench || canvas || studio || interviews || review || architect)
                         location.hash = 'playground'
                       open(null)
                     }}

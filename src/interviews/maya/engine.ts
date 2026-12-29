@@ -77,7 +77,7 @@ export function startModel(clear = false) {
     fail()
   }
 }
-export function generate(context: string) {
+export function generate(context: string, type: 'ask' | 'pattern' = 'ask') {
   if (!worker || state.phase !== 'ready') return Promise.resolve('')
   const w = worker
   update('thinking')
@@ -85,7 +85,7 @@ export function generate(context: string) {
     pending = resolve
     timer = window.setTimeout(fail, 25000)
     try {
-      w.postMessage({ type: 'ask', context })
+      w.postMessage({ type, context })
     } catch {
       fail()
     }

@@ -1,3 +1,4 @@
+import { checkArchitect } from './architect.mjs'
 import { checkReview } from './review.mjs'
 import { checkMaya } from './maya.mjs'
 import { checkInterviews } from './interviews.mjs'
@@ -246,6 +247,7 @@ try {
   await checkInterviews(page, switchTheme)
   await checkMaya(page, switchTheme)
   await checkReview(page, switchTheme)
+  await checkArchitect(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

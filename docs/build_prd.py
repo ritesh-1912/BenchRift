@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.22")
+c.setTitle("Benchrift | Product requirements | Phase 3.23")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.22", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.23", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0322    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0323    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -210,6 +210,7 @@ def picture(file, caption, height=166):
         "phantom-refund.png": 0.358,
         "uninvited-traffic.png": 352 / h,
         "vanishing-cache.png": 607 / h,
+        "blank-canvas.png": 246 / h,
         "600-credit-challenge.png": 460 / h,
         "maya-intelligence.png": 445 / h,
         "million-fan-rush.png": 624 / h,
@@ -232,6 +233,7 @@ def picture(file, caption, height=166):
         "phantom-refund.png": (64, 934),
         "uninvited-traffic.png": (64, 942),
         "vanishing-cache.png": (64, 1252),
+        "blank-canvas.png": (50, 1340),
         "600-credit-challenge.png": (81, 894),
         "maya-intelligence.png": (96, 1258),
         "million-fan-rush.png": (89, 666),
@@ -269,7 +271,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Measure a lookup, design a service and test it under stress. Can you serve a million concert fans for 600 credits? Review the design with Maya, compare alternatives and defend the trade-off.",
+    "Start with a brief for a concert ticket service. Watch Maya build a request path, test a million fans arriving in ten seconds and defend a design that fits 600 steady credits.",
     M,
     247,
     U - 36,
@@ -282,21 +284,21 @@ for k, xx in enumerate([M, M + 180, M + 360]):
     label(
         xx + 13,
         383,
-        ["01     ESTIMATE", "02     MEASURE", "03     REPLAY"][k],
+        ["01     GENERATE", "02     TEST", "03     DEFEND"][k],
         8.5,
         "#B9A0FF",
         "B",
     )
-    label(xx + 13, 411, ["Playground", "Benchmark", "Studio"][k], 14, WHITE, "B")
+    label(xx + 13, 411, ["Architect", "Review", "Interviews"][k], 14, WHITE, "B")
     if k < 2:
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# The 600-Credit Challenge compares steady costs.
+# The Blank Canvas Challenge compares steady costs.
 for i, (key, at, tint) in enumerate(
     [
-        ("A   Original", 655, "#B6A1FF"),
-        ("B   Economy", 580, "#FFAF88"),
+        ("A   First path", 40, "#B6A1FF"),
+        ("B   Protected", 655, "#FFAF88"),
         ("C   Balanced", 600, "#53D6B5"),
     ]
 ):
@@ -311,15 +313,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The 600-Credit Challenge   /   Steady credits. Both alternatives pass all ten modeled checks.",
+    "The Blank Canvas Challenge   /   Steady credits. Only the balanced design passes all ten checks.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0322  /  v1.18"),
-        ("Scope", "Phases 1 through 3.22"),
+        ("Document", "BR-PRD-0323  /  v1.19"),
+        ("Scope", "Phases 1 through 3.23"),
         ("Status", "For review"),
         ("Revision", "29 December 2026"),
     ]
@@ -341,7 +343,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.22 adds Architecture Review on pages 46 and 47.")
+body("Phase 3.23 adds Benchrift Architect on pages 48 and 49.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -355,7 +357,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.18 is pending review and learner testing.",
+            "Revision 1.19 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -385,9 +387,10 @@ for a, b, dest in [
     ("Interview Room and The Million Fan Rush", "42 - 43", 42),
     ("Maya Intelligence and prediction checks", "44 - 45", 44),
     ("Architecture Review and The 600-Credit Challenge", "46 - 47", 46),
-    ("Data, quality and operating constraints", "48 - 49", 48),
-    ("Success criteria and release plan", "50 - 51", 50),
-    ("Roadmap, risks and open decisions", "52", 52),
+    ("Architect and The Blank Canvas Challenge", "48 - 49", 48),
+    ("Data, quality and operating constraints", "50 - 51", 50),
+    ("Success criteria and release plan", "52 - 53", 52),
+    ("Roadmap, risks and open decisions", "54", 54),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
@@ -445,7 +448,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 52 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 54 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -2406,12 +2409,94 @@ note(
 end("Architecture Review acceptance tests", "../tests/review.test.mjs")
 
 page(
-    "47   /   Technical contract",
+    "47   /   Phase 3.23     •     AI-assisted architecture generation",
+    "Benchrift Architect",
+    "Turn a ticket booking brief into a working diagram. Let learners question the generation process and test each decision against a fixed workload.",
+)
+req(
+    [
+        (
+            "AC-01",
+            "Start guided, describe a ticket sale or build manually.",
+            "Ask for missing traffic and budget inputs. Distinguish assumptions from confirmed and calculated values. Flag conflicts and unsupported domains.",
+        ),
+        (
+            "AC-02",
+            "Confirm a read path before building.",
+            "Offer cached or direct reads. Standard planning works locally. Opt-in AI can suggest a path. Test both choices and ignore invalid model output.",
+        ),
+        (
+            "AC-03",
+            "Watch the design evolve and inspect a service.",
+            "Generate five checkpoints. Pause, replay or jump ahead. Show why each component exists, when it appeared and what removal does.",
+        ),
+        (
+            "AC-04",
+            "Edit the diagram or request a change in words.",
+            "Preview before applying. Reject individual changes. Block incomplete paths. Fork changed targets and preserve earlier versions.",
+        ),
+        (
+            "AC-05",
+            "Challenge Maya with the same workload.",
+            "Compare versions. Test a colder cache, budget cut, double reads and a regional failure. Run the local H12 experiment per version.",
+        ),
+        (
+            "AC-06",
+            "Defend the result and take the evidence home.",
+            "Unlock seven prompts after ten passing checks. Save a decision journal. Export Markdown, JSON and print. Send copies to Review and Studio.",
+        ),
+    ]
+)
+head("Learning score")
+body(
+    "Allow 15 points each for requirements, sizing, correctness and failure handling, 20 for design choices and 10 each for cost and defense. Credit recorded answers for coverage. A person assesses their quality."
+)
+note(
+    "Scope and privacy",
+    "Keep the learning score separate from design health. Store projects, answers and prompts locally. A Studio copy contains the graph. Review also receives fleet settings and targets. No hosted execution is required.",
+)
+end("Architect walkthrough", "blank-canvas.md")
+
+page(
+    "48   /   Reference experiment     •     Phase 3.23",
+    "The Blank Canvas Challenge",
+    "One million fans arrive in ten seconds. Confirm 100,000 reads and 5,000 write attempts per second. Protect one contested seat and keep steady cost within 600 credits.",
+)
+picture(
+    "blank-canvas.png",
+    "Maya explains the recovery step. Inspect a service in the center and check the steady budget at right.",
+    195,
+)
+table(
+    ["Version", "Design change", "Credits", "Checks"],
+    [
+        ("V1", "One server and one database partition", "40", "1 / 10"),
+        ("V2", "Pool of 75 API servers", "410", "1 / 10"),
+        ("V3", "90% cache hits and three partitions", "525", "4 / 10"),
+        ("V4", "Unique seat claims and payment reuse", "525", "6 / 10"),
+        ("V5", "Verified standby and elastic scaling", "655", "7 / 10"),
+        ("Repair", "57 copies and four partitions", "600", "10 / 10"),
+    ],
+    [14, 54, 15, 17],
+    size=8.6,
+)
+head("Reproduce the decision")
+body(
+    "With 85% cache hits, storage receives 20,000 operations each second. V5 drops 5,000. Reject the fourth partition to see two checks fail. Restore it and verify the design. A burst costs 742 credits in total."
+)
+note(
+    "Acceptance boundary",
+    "Verify one active H12 claim in DuckDB. Save a branch, reopen it, and confirm the original stays intact. Change the budget to 480 in practice. This must not count as a guided win.",
+)
+end("Architect acceptance tests", "../tests/architect.test.mjs")
+
+page(
+    "49   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
 
-body("DuckDB-Wasm runs in a browser worker. Review uses interview service rates.")
+body("DuckDB-Wasm runs in a worker. Architect and Review use interview service rates.")
 table(
     ["Record", "Location and lifetime", "User contract"],
     [
@@ -2441,9 +2526,9 @@ table(
             "Resume or delete locally. Exported JSON includes the conversation and scratchpad.",
         ),
         (
-            "Review fork",
-            "Browser storage and versioned JSON.",
-            "Validate input, restore a new baseline and recompute results. Keep sources intact.",
+            "Review / Architect",
+            "Local forks, journals and JSON exports.",
+            "Keep source versions intact. Review accepts its own JSON. Architect restores local projects.",
         ),
         (
             "Incident report",
@@ -2467,7 +2552,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "48   /   Nonfunctional requirements",
+    "50   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -2521,7 +2606,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "49   /   Product validation",
+    "51   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -2571,7 +2656,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "50   /   Delivery",
+    "52   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -2613,7 +2698,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Compare 655 and 600 credits, reject a change and restore a fork."
+    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Generate five stages, reject a change, verify 600 credits and restore a fork."
 )
 note(
     "Rollback and support",
@@ -2622,7 +2707,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "51   /   Roadmap and governance",
+    "53   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -2658,8 +2743,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.18 adds Phase 3.22 and supersedes the Phase 3.21 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.19 adds Phase 3.23 and supersedes the Phase 3.22 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 52
+assert n == 54
 c.save()

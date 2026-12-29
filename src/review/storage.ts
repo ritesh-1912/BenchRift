@@ -14,6 +14,10 @@ export const challenge = (): File => ({
 export async function source(route: string): Promise<File> {
   const [, type, id, index] = route.split('/')
   if (!type) return challenge()
+  if (type === 'architect') {
+    const copy = snapshots().find((v) => v.id === id)
+    if (copy) return copy
+  }
   if (type === 'studio') {
     const project = read(id)?.project
     const graph = project?.graphs[+index]
