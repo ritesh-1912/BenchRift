@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.18")
+c.setTitle("Benchrift | Product requirements | Phase 3.19")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.18", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.19", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0318    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0319    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -210,6 +210,7 @@ def picture(file, caption, height=166):
         "phantom-refund.png": 0.358,
         "uninvited-traffic.png": 352 / h,
         "vanishing-cache.png": 607 / h,
+        "perfect-storm.png": 383 / h,
         "continental-blackout.png": 589 / h,
         "double-charge.png": 526 / h,
         "double-booking.png": 525 / h,
@@ -228,6 +229,7 @@ def picture(file, caption, height=166):
         "phantom-refund.png": (64, 934),
         "uninvited-traffic.png": (64, 942),
         "vanishing-cache.png": (64, 1252),
+        "perfect-storm.png": (64, 942),
         "continental-blackout.png": (64, 942),
         "double-charge.png": (64, 942),
         "double-booking.png": (64, 942),
@@ -284,36 +286,36 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Longest checkout interruption in The Continental Blackout.
+# Completed requests out of 100,000, seed 42.
 for i, (key, at, tint) in enumerate(
     [
-        ("A   Original", 35, "#B6A1FF"),
-        ("B   Fast", 5.3, "#FFAF88"),
-        ("C   Protected", 8, "#53D6B5"),
+        ("A   Original", 29346, "#B6A1FF"),
+        ("B   Shielded", 100000, "#FFAF88"),
+        ("C   What if", 65487, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 85
-    width = round((U - 85) * at / 36)
+    width = round((U - 85) * at / 100000)
     rect(x, yy, U - 85, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
-    label(x + 6, yy + 3, f"{at} s", 8, INK if at else WHITE, "B")
+    label(x + 6, yy + 3, f"{at:,}", 8, INK if at else WHITE, "B")
 label(
     M,
     580,
-    "The Continental Blackout   /   Longest checkout outage. B reopens with 82 confirmed orders missing.",
+    "The Perfect Storm   /   Completed requests including fallback pages. C removes only the cache outage.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0318  /  v1.14"),
-        ("Scope", "Phases 1 through 3.18"),
+        ("Document", "BR-PRD-0319  /  v1.15"),
+        ("Scope", "Phases 1 through 3.19"),
         ("Status", "For review"),
-        ("Revision", "28 December 2026"),
+        ("Revision", "29 December 2026"),
     ]
 ):
     x = M + (i % 2) * 258
@@ -332,11 +334,9 @@ page(
     "Can a new developer explain why a system fails, try one repair and defend the trade-off with evidence?",
 )
 head("Product decision")
+body("Keep Benchrift free. Measure a lookup locally, then test a design under stress.")
 body(
-    "Keep the browser experience free. Start with a price lookup, measure it locally and use an editable architecture to reproduce an outage."
-)
-body(
-    "Phase 3.18 asks when another region can safely take orders. See pages 38 and 39. Public hosting remains a separate decision."
+    "Phase 3.19 tests a design under overlapping faults. See pages 40 and 41. Public hosting remains a separate decision."
 )
 table(
     ["Responsibility", "Review expectation"],
@@ -351,7 +351,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.14 adds regional recovery and replication checks. No approval or user study is assumed.",
+            "Revision 1.15 adds Chaos Lab and resilience tests. No approval or user study is assumed.",
         ),
     ],
     [27, 73],
@@ -377,9 +377,10 @@ for a, b, dest in [
     ("Concurrency Lab and The Double Booking", "34 - 35", 34),
     ("Idempotency Lab and The Double Charge", "36 - 37", 36),
     ("Regional recovery and The Continental Blackout", "38 - 39", 38),
-    ("Data, quality and operating constraints", "40 - 41", 40),
-    ("Success criteria and release plan", "42 - 43", 42),
-    ("Roadmap, risks and open decisions", "44", 44),
+    ("Chaos Lab and The Perfect Storm", "40 - 41", 40),
+    ("Data, quality and operating constraints", "42 - 43", 42),
+    ("Success criteria and release plan", "44 - 45", 44),
+    ("Roadmap, risks and open decisions", "46", 46),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
@@ -434,7 +435,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 44 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 46 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -2028,7 +2029,100 @@ note(
 end("Regional model tests", "../tests/regions.test.mjs")
 
 page(
-    "39   /   Technical contract",
+    "39   /   Phase 3.19     •     Chaos engineering and resilience testing",
+    "Chaos Lab",
+    "Can learners predict how a service will fail, isolate the trigger and prove that their change works under the same load? Use the guided sale or a connected Studio design.",
+)
+req(
+    [
+        (
+            "CH-01",
+            "State a prediction and set safety limits.",
+            "Compare a prediction with each result. Set success, latency, recovery and credit targets. A safety stop clears faults next second and prevents a passing result.",
+        ),
+        (
+            "CH-02",
+            "Design a repeatable fault schedule.",
+            "Support 19 fault types and up to 24 timed faults. Drag to a compatible component. Move or resize tracks. Offer precise keyboard controls, local saves and validated JSON imports.",
+        ),
+        (
+            "CH-03",
+            "Trace impact from a symptom to its source.",
+            "Link the architecture, customer examples, charts, event log and blast radius. Separate local errors from downstream effects and count retries independently of arrivals.",
+        ),
+        (
+            "CH-04",
+            "Test a repair with a fair comparison.",
+            "Support 11 protections and up to 24 live changes. Preserve earlier history on a live repair. Remove selected faults with What If. Synchronize two runs on one clock.",
+        ),
+        (
+            "CH-05",
+            "Build evidence across five challenges.",
+            "Keep the diagnosis hidden until submission or reveal. Require three consecutive seeds in survival mode. Modified fault schedules, imports and custom traffic use free play.",
+        ),
+        (
+            "CH-06",
+            "Explain the score and export results.",
+            "Show all five score components, first error, service impact and fallback counts. Compare three runs. Support printable reports and JSON with inputs and event history.",
+        ),
+    ]
+)
+note(
+    "Operating boundary",
+    "Faults affect only the browser simulation. Use a worker, a 120-second horizon and at most 2,500 new arrivals per second. Customer IDs and a seed keep draws repeatable. A high score cannot override lost confirmations, duplicate payments, a safety stop or unverified recovery.",
+)
+end("Chaos Lab walkthrough", "perfect-storm.md")
+
+page(
+    "40   /   Reference experiment     •     Phase 3.19",
+    "The Perfect Storm",
+    "Seed 42 sends 100,000 customers through the sale. At 20 s, database demand jumps from 203 to 1,136 attempts per second. The next second adds 736 retries.",
+)
+picture(
+    "perfect-storm.png",
+    "At 42 seconds the cache is offline. The database receives 1,500 attempts and the API rejects excess work.",
+    175,
+)
+table(
+    ["Challenge", "Original evidence", "Acceptance check"],
+    [
+        (
+            "The Perfect Storm",
+            "29,346 completions. 13 confirmations lost.",
+            "With protection, complete all requests including 73,436 fallbacks. P95 is 455 ms. Removing only the cache outage gives 65,487 completions.",
+        ),
+        (
+            "Death by a Thousand Cuts",
+            "P95 rises to 2,415 ms.",
+            "Reduce P95 to 415 ms. Count 96 retries separately.",
+        ),
+        (
+            "The Domino Experiment",
+            "8,653 retries.",
+            "Serve the same sale with no retries and no failed orders.",
+        ),
+        (
+            "The Unknown Enemy",
+            "15,653 failures.",
+            "Reveal packet loss at the gateway only after diagnosis or reveal. Protected success exceeds 99%.",
+        ),
+        (
+            "Black Friday",
+            "100 duplicate payments on seed 42.",
+            "Pass seeds 42, 43 and 44. Prevent duplicate payments and preserve confirmed orders in each replay.",
+        ),
+    ],
+    [26, 27, 47],
+    size=8.5,
+)
+note(
+    "Guided release checks",
+    "Require at least 99% success, P95 at most 500 ms, recovery within 15 s and at most 650 credits. Count fallback responses as served. Require three stable seconds through the end. Allocate 30 points for success, 25 for integrity, 20 for recovery, 15 for latency and 10 for cost.",
+)
+end("Chaos model tests", "../tests/chaos.test.mjs")
+
+page(
+    "41   /   Technical contract",
     "Data and execution boundaries",
     "Each surface owns a different kind of evidence. A link, a project and a report have different lifetimes and should stay distinguishable.",
 )
@@ -2069,7 +2163,7 @@ table(
 )
 head("Simulation invariants")
 body(
-    "Payments and bookings use 10 ms steps. Consensus uses 25 ms. Regions, shards, traffic and routing use 100 ms. Other labs can use millisecond events. Keep outcomes reproducible with stable IDs, independent of node position."
+    "Payments and bookings use 10 ms steps. Consensus uses 25 ms. Regions, shards, traffic and routing use 100 ms. Chaos uses one second. Keep outcomes reproducible with stable IDs, independent of node position."
 )
 body(
     "An intervention changes future decisions. Existing work and running timers retain their history. Resolve simultaneous tests as a batch. Ignore stale observations when deciding whether a newly opened circuit may close."
@@ -2081,7 +2175,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "40   /   Nonfunctional requirements",
+    "42   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -2101,7 +2195,7 @@ table(
         (
             "NFR-03",
             "Bound incident execution.",
-            "Traffic 735k, regions 100k, shards 72k, routing 30k, cache 14.9k, seats and payments 10k, traces 5k, scaling 2,480, recovery 2k, retries 1k.",
+            "Traffic 735k, chaos 300k, regions 100k, shards 72k, routing 30k, cache 14.9k, seats and payments 10k, traces 5k, scaling 2,480, recovery 2k, retries 1k.",
         ),
         (
             "NFR-04",
@@ -2127,9 +2221,7 @@ table(
     [17, 32, 51],
 )
 head("Hosting readiness")
-body(
-    "Check limits, MIME type, caching, bandwidth and deep links before publishing. The Wasm file is about 36 MB before compression."
-)
+body("Check deep links, MIME types and budget for the 36 MB uncompressed Wasm file.")
 note(
     "Release boundary",
     "Validate on low-memory devices and other browsers before promising broad support. Hosting and future compute may carry costs.",
@@ -2137,7 +2229,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "41   /   Product validation",
+    "43   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -2187,7 +2279,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "42   /   Delivery",
+    "44   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -2229,7 +2321,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Verify queues, refunds, traces, BR-1507, saved policies and reports. Check stale fills, BR-6901, elections, dispatches, H12 tickets, duplicate debits, regional failback and SQL."
+    "04   Verify queues, refunds, traces, BR-1507, saved policies and reports. Check stale fills, BR-6901, elections, dispatches, H12, debits, failback, SQL and identical chaos replays."
 )
 note(
     "Rollback and support",
@@ -2238,7 +2330,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "43   /   Roadmap and governance",
+    "45   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -2274,8 +2366,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.14 adds Phase 3.18 and supersedes the Phase 3.17 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.15 adds Phase 3.19 and supersedes the Phase 3.18 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 44
+assert n == 46
 c.save()

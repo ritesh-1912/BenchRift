@@ -447,6 +447,12 @@ function App() {
                   Order passport. Verify the newest copy before promoting a region and returning
                   traffic to Mumbai.
                 </p>
+                <h3>Test an architecture under pressure</h3>
+                <p>
+                  Open The Perfect Storm in Chaos Lab. Predict what will break, replay the same sale
+                  without one fault and compare your changes in Ghost comparison. Choose Chaos Lab
+                  in the Studio editor to test a connected design.
+                </p>
                 <h3>Keep a copy</h3>
                 <p>
                   Studio saves projects in this browser. Export a JSON file to move a project to

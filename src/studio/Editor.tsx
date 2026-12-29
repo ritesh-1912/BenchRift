@@ -29,6 +29,7 @@ import { maxGraphs, problems, type Project, type Graph } from './graph'
 import { simulate, saleEnd, frameAt } from './engine'
 
 const EventLab = lazy(() => import('./EventLab').then((m) => ({ default: m.EventLab })))
+const ChaosLab = lazy(() => import('./ChaosLab'))
 const RegionLab = lazy(() => import('./RegionLab'))
 const ChargeLab = lazy(() => import('./ChargeLab'))
 const BookingLab = lazy(() => import('./BookingLab'))
@@ -63,6 +64,7 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
   const [pool, scale] = useState<{ id: string; source: string } | null>(null)
   const [group, route] = useState('')
   const [edge, protect] = useState('')
+  const [chaos, setChaos] = useState(false)
   const [lab, setLab] = useState(false)
   const [compare, show] = useState(false)
   const [tick, setTick] = useState(saleEnd),
@@ -322,6 +324,7 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
         exit={() => protect('')}
       />
     )
+  if (chaos) return <ChaosLab custom={{ g, load: project.load }} exit={() => setChaos(false)} />
   if (lab) return <FailureLab graph={g} load={project.load} exit={() => setLab(false)} />
   return (
     <main
@@ -399,6 +402,20 @@ export function Editor({ id, initial }: { id: string; initial: Project }) {
               {project.graphs.length === maxGraphs ? '6 design limit' : 'Fork'}
             </button>
           </div>
+          {!compare && (
+            <button
+              className="btn fl-open"
+              disabled={!run}
+              title={issues[0]}
+              onClick={() => {
+                play(false)
+                setChaos(true)
+                window.scrollTo(0, 0)
+              }}
+            >
+              Chaos Lab
+            </button>
+          )}
           {!compare && (
             <button
               className="btn fl-open"

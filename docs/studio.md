@@ -89,6 +89,12 @@ Open [The Continental Blackout](continental-blackout.md) and find BR-1042 in **O
 
 For your own traffic, select an API server, gateway, database or sharded database cluster. Open **Global Resilience Lab** to repeat one second of component arrivals for 90 seconds. **Save regional policy** stores the draft on this component. Export your report separately.
 
+## Test overlapping failures
+
+Open [The Perfect Storm](perfect-storm.md) to investigate an overloaded database. At the guided pause, follow a customer, inspect the blast radius and remove the cache outage with **What if**. Compare the result with a protected run.
+
+From the editor, choose **Chaos Lab** on a connected design. The lab uses your traffic pattern, connections and component capacities for a separate 120-second simulation. Experiment changes leave your design untouched. Save a draft in your browser or export the experiment as JSON. The printable report summarizes evidence across A, B and C.
+
 ## Draw your own route
 
 Choose **Blank project**. Add **Client**, **API server** and **Response**. Drag a line from each right-hand output dot to the next input. On a phone, tap a component in the scrolling library to place it, select the sending component in the inspector and choose **Connect to…**. Use **Zoom to selected component** to read a small card and **Fit design** to see the whole route again.

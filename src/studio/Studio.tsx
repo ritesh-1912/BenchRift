@@ -1,4 +1,4 @@
-import { Globe2, CreditCard, Ticket, Crown, Layers3, Workflow } from 'lucide-react'
+import { CloudLightning, Globe2, CreditCard, Ticket, Crown, Layers3, Workflow } from 'lucide-react'
 import './messaging.css'
 import { PackageOpen } from 'lucide-react'
 import { ConsistencyLab } from './ConsistencyLab'
@@ -35,6 +35,7 @@ import './storm.css'
 
 const Editor = lazy(() => import('./Editor').then((m) => ({ default: m.Editor })))
 const EventLab = lazy(() => import('./EventLab').then((m) => ({ default: m.EventLab })))
+const ChaosLab = lazy(() => import('./ChaosLab'))
 const RegionLab = lazy(() => import('./RegionLab'))
 const ChargeLab = lazy(() => import('./ChargeLab'))
 const BookingLab = lazy(() => import('./BookingLab'))
@@ -92,6 +93,14 @@ export default function Studio({ id }: { id?: string }) {
     save(id, project)
     location.hash = 'studio/' + id
   }
+  if (id === 'perfect-storm')
+    return (
+      <ChaosLab
+        exit={() => {
+          location.hash = 'studio'
+        }}
+      />
+    )
   if (id === 'continental-blackout')
     return (
       <RegionLab
@@ -298,6 +307,21 @@ export default function Studio({ id }: { id?: string }) {
         ))}
       </div>
       <div className="rs-lessons">
+        <a className="fl-launch lp-launch" href="#studio/perfect-storm">
+          <span className="fl-symbol">
+            <CloudLightning />
+          </span>
+          <span>
+            <small>Chaos Lab · Resilience testing</small>
+            <strong>The Perfect Storm</strong>
+            <span>
+              Inject overlapping faults into a flash sale. Trace the cascade and test your repair.
+            </span>
+          </span>
+          <b>
+            Run experiment <ArrowUpRight />
+          </b>
+        </a>
         <a className="fl-launch lp-launch" href="#studio/continental-blackout">
           <span className="fl-symbol">
             <Globe2 />
