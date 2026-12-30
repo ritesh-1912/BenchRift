@@ -1234,3 +1234,51 @@ summary {
     height: 31px;
   }
 }
+
+@media (min-width: 761px) and (max-width: 1390px) {
+  .bar nav svg {
+    display: none;
+  }
+  .bar nav {
+    gap: 7px;
+    flex: 1;
+    justify-content: space-between;
+  }
+  .bar {
+    gap: 12px;
+  }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .bar nav {
+    gap: 3px;
+    font-size: 10.5px;
+  }
+  .bar {
+    gap: 6px;
+  }
+}
+@media (max-width: 760px) {
+  .bar nav {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .bar nav a,
+  .bar nav button {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 460px) {
+  .bar nav {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .bar nav a,
+  .bar nav button {
+    grid-column: span 4;
+  }
+  .bar nav :is(a, button):nth-child(n + 7) {
+    grid-column: span 3;
+  }
+  .bar nav button small {
+    display: none;
+  }
+}

@@ -53,6 +53,7 @@ Does it help someone choose, explain or revisit an engineering decision? A singl
 - **Phase 3.28 · Food delivery architecture.** [Run The Dinner Rush](dinner-rush.md). Dispatch riders across a schematic Bengaluru, compare nearby and fastest assignments, recover a disconnected courier and reconcile cancelled orders. Explain who pays for the savings when infrastructure gets cheaper.
 - **Phase 3.29 · Ride-hailing architecture.** [Play The Surge Hour](surge-hour.md). Match passengers in batches, stabilize fares and move drivers before a stadium empties. Compare a cheaper design against the number of rides lost in each district.
 - **Phase 3.30 · Social media architecture.** [Explore The Viral Post](viral-post.md). Follow a photo across six communities. Choose when to prepare feeds, count retried likes once, explain whose posts are visible and protect a deleted post. Compare cost with the time a reader waits.
+- **Phase 3.31 · Benchrift Universe.** [Run The Night Everything Connected](universe.md). Follow a highlight across eight products. Trace a delayed payment through shared infrastructure, compare forked designs and use SQL evidence to defend a repair.
 
 The [product requirements](../output/pdf/Benchrift-PRD.pdf) define the acceptance checks and proposed roadmap.
 - **Future · local repository runner.** With explicit permission, use a selected revision and generate competing patches in separate environments. Keep the test criteria outside agent control. Show changes, failed checks and reproducible reports. Require review before applying a patch.

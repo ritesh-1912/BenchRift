@@ -2,6 +2,7 @@ import { screen } from './screen'
 import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
+  Orbit,
   MessagesSquare,
   PenTool,
   ScanSearch,
@@ -43,6 +44,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Universe = screen(() => import('./universe/Universe'))
 const Architect = screen(() => import('./domains/Playground'))
 const Review = screen(() => import('./review/Review'))
 const Interviews = screen(() => import('./interviews/Interviews'))
@@ -85,6 +87,7 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
+  const universe = route.split('?')[0] === '#universe'
   const architect = route.split('/')[0] === '#architect'
   const review = route.split('/')[0] === '#review'
   const interviews = route.split('/')[0] === '#interviews'
@@ -170,7 +173,9 @@ function App() {
             <a
               href="#playground"
               aria-current={
-                bench || canvas || studio || interviews || review || architect ? undefined : 'page'
+                bench || canvas || studio || interviews || review || architect || universe
+                  ? undefined
+                  : 'page'
               }
             >
               <FlaskConical />
@@ -195,6 +200,10 @@ function App() {
             <a href="#architect" aria-current={architect ? 'page' : undefined}>
               <PenTool />
               Architect
+            </a>
+            <a href="#universe" aria-current={universe ? 'page' : undefined}>
+              <Orbit />
+              Universe
             </a>
             <a href="#review" aria-current={review ? 'page' : undefined}>
               <ScanSearch />
@@ -233,6 +242,7 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
+      {universe && <Universe key={route} route={route} />}
       {architect && <Architect route={route} />}
       {review && <Review key={route} route={route} />}
       {interviews && <Interviews key={route} route={route} />}
@@ -241,7 +251,7 @@ function App() {
       <main
         id="playground"
         className="wrap"
-        hidden={bench || canvas || studio || interviews || review || architect}
+        hidden={bench || canvas || studio || interviews || review || architect || universe}
       >
         <div className="intro">
           <div>
@@ -349,26 +359,42 @@ function App() {
       {modal && (
         <Modal
           title={
-            modal === 'guide' && architect
-              ? 'Architect guide'
-              : modal === 'guide' && review
-                ? 'Architecture review guide'
-                : modal === 'guide' && interviews
-                  ? 'Interview Room guide'
-                  : modal === 'guide' && studio
-                    ? 'Studio guide'
-                    : modal === 'guide' && canvas
-                      ? 'Canvas guide'
-                      : modal === 'guide' && bench
-                        ? 'Benchmark guide'
-                        : titles[modal]
+            modal === 'guide' && universe
+              ? 'Universe guide'
+              : modal === 'guide' && architect
+                ? 'Architect guide'
+                : modal === 'guide' && review
+                  ? 'Architecture review guide'
+                  : modal === 'guide' && interviews
+                    ? 'Interview Room guide'
+                    : modal === 'guide' && studio
+                      ? 'Studio guide'
+                      : modal === 'guide' && canvas
+                        ? 'Canvas guide'
+                        : modal === 'guide' && bench
+                          ? 'Benchmark guide'
+                          : titles[modal]
           }
           wide={modal === 'graph'}
           close={() => open(null)}
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (route.startsWith('#architect/social') ? (
+            (universe ? (
+              <div className="prose">
+                <h3>Follow the crowd</h3>
+                <p>
+                  Select a building and inspect its incoming and outgoing events. All views share
+                  the same simulated minute.
+                </p>
+                <h3>Repair the design</h3>
+                <p>
+                  Change capacity in Architecture. Fork here preserves the earlier minutes. Use the
+                  SQL evidence in each mission to check the whole night. Report compares your design
+                  against the original.
+                </p>
+              </div>
+            ) : route.startsWith('#architect/social') ? (
               <div className="prose">
                 <p>
                   In Ripple, scrub the hour to see how a repost spreads. Push prepares feeds when
@@ -717,7 +743,15 @@ function App() {
                   <button
                     onClick={() => {
                       change(run.input)
-                      if (bench || canvas || studio || interviews || review || architect)
+                      if (
+                        bench ||
+                        canvas ||
+                        studio ||
+                        interviews ||
+                        review ||
+                        architect ||
+                        universe
+                      )
                         location.hash = 'playground'
                       open(null)
                     }}

@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.30")
+c.setTitle("Benchrift | Product requirements | Phase 3.31")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.30", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.31", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0330    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0331    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -218,6 +218,7 @@ def picture(file, caption, height=166):
         "dinner-rush.png": 618 / h,
         "surge-hour.png": 650 / h,
         "viral-post.png": 579 / h,
+        "nexa-city.png": 476 / h,
         "600-credit-challenge.png": 460 / h,
         "maya-intelligence.png": 445 / h,
         "million-fan-rush.png": 624 / h,
@@ -248,6 +249,7 @@ def picture(file, caption, height=166):
         "dinner-rush.png": (72, 770),
         "surge-hour.png": (72, 770),
         "viral-post.png": (72, 770),
+        "nexa-city.png": (95, 789),
         "600-credit-challenge.png": (81, 894),
         "maya-intelligence.png": (96, 1258),
         "million-fan-rush.png": (89, 666),
@@ -285,7 +287,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "A stadium photo reaches millions of people. Keep the feed fast, count each like once and stop serving the photo the moment its author makes it private.",
+    "Eight products share a match night. Trace a viral highlight to a checkout, protect payments during an outage and show which customers still have to wait.",
     M,
     247,
     U - 36,
@@ -308,18 +310,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# The Viral Post compares infrastructure credits.
+# Nexa compares infrastructure credits.
 for i, (key, at, tint) in enumerate(
     [
-        ("A   Economy", 1259, "#B6A1FF"),
-        ("B   Performance", 5950, "#FFAF88"),
-        ("C   Hybrid", 4792, "#53D6B5"),
+        ("A   Economy", 5640, "#B6A1FF"),
+        ("B   Lean", 7010, "#FFAF88"),
+        ("C   Protected", 8630, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 6000)
+    width = round((U - 105) * at / 10000)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -327,15 +329,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The Viral Post   /   Three plans under 6,000 credits. Only Intelligent Hybrid passes all five checks.",
+    "Nexa   /   Both Lean and Protected meet the goals. A gateway failure reveals the difference.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0330  /  v1.26"),
-        ("Scope", "Phases 1 through 3.30"),
+        ("Document", "BR-PRD-0331  /  v1.27"),
+        ("Scope", "Phases 1 through 3.31"),
         ("Status", "For review"),
         ("Revision", "30 December 2026"),
     ]
@@ -357,7 +359,9 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.30 adds Ripple and The Viral Post on pages 62 and 63.")
+body(
+    "Phase 3.31 adds Benchrift Universe and the connected match night on pages 64 and 65."
+)
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -371,7 +375,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.26 is pending review and learner testing.",
+            "Revision 1.27 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -409,15 +413,16 @@ for a, b, dest in [
     ("Dash and The Dinner Rush", "58 - 59", 58),
     ("Drift and The Surge Hour", "60 - 61", 60),
     ("Ripple and The Viral Post", "62 - 63", 62),
-    ("Data, quality and operating constraints", "64 - 65", 64),
-    ("Success criteria and release plan", "66 - 67", 66),
-    ("Roadmap, risks and open decisions", "68", 68),
+    ("Universe and The Night Everything Connected", "64 - 65", 64),
+    ("Data, quality and operating constraints", "66 - 67", 66),
+    ("Success criteria and release plan", "68 - 69", 68),
+    ("Roadmap, risks and open decisions", "70", 70),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
-    link(M, y - 2, U, 10.55, dest)
-    rect(M, y + 10.2, U, 0.5, LINE)
-    y += 10.55
+    link(M, y - 2, U, 10.27, dest)
+    rect(M, y + 10.0, U, 0.5, LINE)
+    y += 10.27
 end("Project vision", "vision.md")
 
 page(
@@ -469,7 +474,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 68 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 70 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -3060,7 +3065,81 @@ note(
 end("Ripple acceptance tests", "../tests/ripple.test.mjs")
 
 page(
-    "63   /   Technical contract",
+    "63   /   Phase 3.31     •     Cross-domain simulation",
+    "Benchrift Universe",
+    "Trace one event across eight products. Can a learner show how a shared queue delays an unrelated customer, contain the impact and defend the cost of recovery?",
+)
+req(
+    [
+        (
+            "UN-01",
+            "Explore Nexa as a city, an architecture and a customer.",
+            "Share one clock across views. Select all eight products by pointer or keyboard. Show handoffs, demand and late counts. Preserve the standalone labs.",
+        ),
+        (
+            "UN-02",
+            "Connect products and see traffic move.",
+            "Let learners change 11 conversion rates. Recalculate downstream work in order. Keep order confirmations out of the purchase loop. Propagate bounded message retries to the next minute.",
+        ),
+        (
+            "UN-03",
+            "Protect orders under pressure.",
+            "Tune six capacity pools, priority, a dedicated queue and a payment key. Combine faults or diagnose one hidden cut. Keep earlier design settings and queued work when forking.",
+        ),
+        (
+            "UN-04",
+            "Follow four people through the evening.",
+            "Show each action and its dependencies. Retry a lost receipt at 20:30. Show one charge with a stable key and two without. Label modeled order value at risk.",
+        ),
+        (
+            "UN-05",
+            "Explain and verify five decisions.",
+            "Offer three rule-based Maya roles and free play. Require predictions. Check replay rows in DuckDB and retain the tested settings. Require the four earlier records and all current checks for the final mission.",
+        ),
+        (
+            "UN-06",
+            "Save and share a design privately.",
+            "Save one local session. Open shared settings in a separate sandbox. Omit answers and notes from links. Export Markdown or JSON on request. No sign-in or paid service.",
+        ),
+    ]
+)
+note(
+    "Performance targets",
+    "On the reference desktop, aim for an event jump within 50 ms and plan updates within 500 ms. Sample the timeline from memory and recalculate designs in a worker. Test with the production build and record the browser and workload.",
+)
+end("Universe walkthrough", "universe.md")
+
+page(
+    "64   /   Reference experiment     •     Phase 3.31",
+    "The Night Everything Connected",
+    "Replay a viral clip, lost payment reply and broker outage from 18:00 to 22:30. Cut gateway capacity to 40% to test both designs under stress.",
+)
+picture(
+    "nexa-city.png",
+    "At 20:20, Ripple generates 33,650 shares, 20,190 plays and 6,730 clicks.",
+    330,
+)
+table(
+    ["Plan", "Credits", "Late requests", "On time", "Duplicates", "Late with fault"],
+    [
+        ("Economy", "5,640", "9,037,103", "77.85%", "1", "12,077,894"),
+        ("Lean", "7,010", "0", "100%", "0", "9,266,040"),
+        ("Protected", "8,630", "0", "100%", "0", "8,106,572"),
+    ],
+    [18, 13, 19, 13, 15, 22],
+    size=8.5,
+)
+body(
+    "Lean saves 1,620 credits over 40,807,782 requests. Protected avoids 1,159,468 delays under stress."
+)
+note(
+    "Release criteria",
+    "Meet all five missions. Keep conversion rates at baseline or higher. Require 99% on time, empty final queues and a maximum of 10,000 credits.",
+)
+end("Universe acceptance tests", "../tests/universe.test.mjs")
+
+page(
+    "65   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -3123,7 +3202,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "64   /   Nonfunctional requirements",
+    "66   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -3177,7 +3256,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "65   /   Product validation",
+    "67   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -3227,7 +3306,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "66   /   Delivery",
+    "68   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -3269,7 +3348,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Verify 600 credits. Race link writers. Test stock, refunds, Orbit, Pulse, Dash, Drift and Ripple privacy."
+    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Verify 600 credits. Race link writers. Test stock, refunds, Orbit, Pulse, Dash, Drift, Ripple and Universe forks."
 )
 note(
     "Rollback and support",
@@ -3278,7 +3357,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "67   /   Roadmap and governance",
+    "69   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -3314,8 +3393,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.26 adds Phase 3.30 and supersedes the Phase 3.29 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.27 adds Phase 3.31 and supersedes the Phase 3.30 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 68
+assert n == 70
 c.save()

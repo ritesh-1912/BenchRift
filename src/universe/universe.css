@@ -1,0 +1,363 @@
+.nx {
+  padding-block: 28px 60px;
+  display: grid;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.nx * {
+  min-width: 0;
+}
+.nx h1 {
+  font-size: clamp(23px, 3vw, 37px);
+  letter-spacing: -0.045em;
+  line-height: 1.18;
+  margin-top: 8px;
+}
+.nx h2 {
+  font-size: 21px;
+  letter-spacing: -0.03em;
+}
+.nx small,
+.nx p {
+  color: var(--sub);
+}
+.nx small {
+  font-size: 13px;
+}
+.nx button,
+.nx select,
+.nx textarea,
+.nx input[readonly] {
+  font: inherit;
+  color: var(--text);
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  padding: 8px 13px;
+  border-radius: 10px;
+}
+.nx button:hover,
+.nx button[aria-pressed='true'] {
+  color: var(--purple);
+  background: var(--tint);
+  border-color: var(--purple);
+}
+.nx button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.nx .nx-primary {
+  background: linear-gradient(100deg, #b79bff, #ffb2dc);
+  color: #201338;
+  font-weight: 700;
+}
+.nx textarea,
+.nx input[readonly] {
+  width: 100%;
+  background: var(--bg);
+  margin-top: 6px;
+  resize: vertical;
+}
+.nx-row,
+.nx-line,
+.nx-tag,
+.nx-switch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.nx-row > div:first-child,
+.nx-line > :first-child,
+.nx-tag {
+  margin-right: auto;
+}
+.nx-line {
+  justify-content: space-between;
+}
+.nx-tag {
+  font: 600 12px Mono;
+  color: var(--purple);
+  letter-spacing: 0.07em;
+}
+.nx-tabs {
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 12px;
+}
+.nx-tabs small {
+  margin-left: auto;
+}
+.nx-tabs button,
+.nx-events button {
+  background: none;
+  border-color: transparent;
+  padding: 6px 11px;
+  color: var(--sub);
+}
+.nx-events {
+  justify-content: space-between;
+  gap: 3px;
+}
+.nx-events button {
+  font-size: 13px;
+  padding: 5px 7px;
+}
+.nx-kpis,
+.nx section {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  padding: 20px;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+.nx-kpis {
+  grid-template-columns: repeat(4, 1fr);
+  background: linear-gradient(115deg, var(--tint), transparent), var(--panel);
+  padding: 15px 24px;
+}
+.nx-kpis strong {
+  display: block;
+  font-size: clamp(19px, 2vw, 27px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.nx-kpis > div + div {
+  border-left: 1px solid var(--edge);
+  padding-left: 20px;
+}
+.nx-kpis > div:nth-child(2) {
+  color: var(--cache);
+}
+.nx-kpis > div:nth-child(3) {
+  color: var(--scan);
+}
+.nx input[type='range'] {
+  flex: 1;
+  min-width: 180px;
+  cursor: pointer;
+  accent-color: var(--purple);
+}
+.nx input[type='checkbox'] {
+  accent-color: var(--purple);
+}
+.nx > div[role='status']:empty {
+  display: none;
+}
+.nx > div[role='status'] {
+  color: var(--purple);
+}
+.nx-grid,
+.nx-pair {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1.85fr 1fr;
+  align-items: start;
+}
+.nx-pair {
+  grid-template-columns: 1fr 1fr;
+}
+.nx .nx-map {
+  gap: 12px;
+  padding: 14px;
+}
+.nx-city {
+  position: relative;
+  background: radial-gradient(ellipse at center, #211949, #0b0a20);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.nx-city > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  stroke-width: 1;
+}
+.nx-city svg svg {
+  width: 18px;
+  height: 18px;
+}
+.nx-city g[role='button'] {
+  cursor: pointer;
+}
+.nx-city g[role='button']:hover rect {
+  stroke: white;
+  stroke-width: 3;
+}
+.nx-play .nx-path {
+  animation: nxflow 1.7s linear infinite;
+}
+@keyframes nxflow {
+  to {
+    stroke-dashoffset: -60;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nx-play .nx-path {
+    animation: none;
+  }
+}
+.nx-switch {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  background: #17152c;
+  color: white;
+  border-radius: 9px;
+  padding: 4px 7px;
+  gap: 3px;
+}
+.nx .nx-switch button {
+  font-size: 12px;
+  border: 0;
+  padding: 5px 8px;
+  color: #eee;
+  background: none;
+}
+.nx .nx-switch button[aria-pressed='true'] {
+  background: #573d98;
+}
+.nx .nx-note {
+  border-radius: 12px;
+  background: var(--tint);
+  padding: 16px;
+  line-height: 1.6;
+}
+.nx .nx-list {
+  justify-content: space-between;
+}
+.nx-list span,
+.nx a,
+.nx code,
+.nx-range b {
+  color: var(--purple);
+}
+.nx-phone {
+  background: linear-gradient(140deg, #251346, #152339);
+  padding: 26px 22px;
+  border-radius: 32px;
+  border: 6px solid #403a56;
+  display: grid;
+  gap: 18px;
+  color: white;
+  max-width: 320px;
+  margin: auto;
+  width: 100%;
+}
+.nx-phone p {
+  color: #efe5ff;
+}
+.nx-phone > svg {
+  width: 40px;
+  height: 40px;
+  color: #82efd5;
+}
+.nx-range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+}
+.nx-range input {
+  grid-column: 1/-1;
+  width: 100%;
+}
+@media (max-width: 960px) {
+  .nx-grid,
+  .nx-pair {
+    grid-template-columns: 1fr;
+  }
+  .nx-tabs small {
+    margin: 0;
+  }
+}
+@media (max-width: 620px) {
+  .nx {
+    padding-top: 16px;
+    gap: 12px;
+  }
+  .nx-kpis {
+    grid-template-columns: 1fr 1fr;
+    padding: 15px;
+  }
+  .nx-kpis > div:nth-child(3) {
+    padding: 0;
+    border: 0;
+  }
+  .nx section,
+  .nx .nx-map {
+    padding: 12px;
+  }
+  .nx-city {
+    overflow-x: auto;
+  }
+  .nx-city > svg {
+    width: 590px;
+  }
+  .nx-switch {
+    position: sticky;
+    bottom: 4px;
+    width: fit-content;
+  }
+  .nx .nx-tabs button {
+    padding: 5px;
+    font-size: 13px;
+  }
+  .nx-row {
+    gap: 5px;
+  }
+  .nx input[type='range'] {
+    flex-basis: 100%;
+  }
+}
+
+.nx input[type='range'] {
+  background: linear-gradient(var(--rail), var(--rail)) center / 100% 5px no-repeat;
+}
+.nx .nx-map .nx-line:first-of-type h2 {
+  margin-right: auto;
+}
+.nx .nx-map > .nx-line > svg {
+  margin-right: 0;
+}
+.nx .nx-map h2 {
+  margin-right: auto;
+}
+
+.nx-meter {
+  height: 5px;
+  margin: 7px 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--edge);
+}
+.nx-meter div {
+  height: 100%;
+}
+.nx-history {
+  display: grid;
+  gap: 9px;
+  background: var(--bg);
+  padding: 14px;
+  border-radius: 14px;
+}
+.nx-history svg {
+  width: 100%;
+  height: auto;
+}
+.nx summary {
+  cursor: pointer;
+  color: var(--purple);
+}
+
+.nx-pan {
+  display: none;
+}
+@media (max-width: 620px) {
+  .nx-pan {
+    display: block;
+    font-size: 12px;
+    margin-right: 6px;
+  }
+}
