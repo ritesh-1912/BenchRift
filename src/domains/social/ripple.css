@@ -1,0 +1,316 @@
+.pl.rp {
+  --rose: #d5acff;
+  --rose-wash: color-mix(in srgb, var(--rose) 10%, transparent);
+  overflow-wrap: anywhere;
+}
+.light .pl.rp {
+  --rose: #6c2695;
+}
+.rp.pl .primary {
+  background: linear-gradient(112deg, #d5a8ff, #ff9fb8);
+  color: #260e35;
+  border-color: #d9a6fa;
+}
+.rp.pl .pl-hero {
+  background:
+    radial-gradient(ellipse at 85% 20%, #92209a59, transparent 55%),
+    linear-gradient(105deg, #110922 26%, transparent),
+    repeating-linear-gradient(122deg, #f692ff12 0 1px, transparent 2px 30px), #25132f;
+  border-color: #523872;
+}
+.rp.pl .pl-hero :is(.ac-label, h1 span),
+.rp .pl-poster b {
+  color: #ffb1d9;
+}
+.rp .pl-poster {
+  border-color: #7d589c;
+  background: #180f2d;
+  transform: rotate(1.6deg);
+}
+.rp .pl-hero .btn:not(.primary) {
+  background: #261e3b;
+  border-color: #644873;
+}
+.rp .ac-box summary,
+.rp summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 8px 0;
+  color: var(--rose);
+}
+.rp .ac-box code {
+  white-space: normal;
+  word-break: break-word;
+}
+.rp .pl-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr));
+  gap: 12px;
+}
+.rp .pl-fields label {
+  display: flex;
+  gap: 6px;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 10px;
+  border: 1px solid var(--edge);
+}
+.rp .pl-fields b {
+  color: var(--rose);
+  float: right;
+  font: 600 13px Mono;
+}
+.rp .pl-fields label:has(input[type='checkbox']) {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+}
+.rp .pl-fields select {
+  margin: 0;
+}
+.rp .pl-marks {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.rp .pl-missions {
+  flex: 1 1 730px;
+}
+.rp .rp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 550px;
+  overflow: auto;
+}
+.rp button.ac-box {
+  align-items: flex-start;
+  text-align: left;
+  font-weight: 500;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.rp .rp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  background: radial-gradient(var(--edge) 1px, transparent 1px) 0 0/14px 14px;
+}
+.rp .rp-grid button {
+  font-size: 13px;
+  padding: 12px;
+}
+.rp .rp-grid b,
+.rp .rp-good strong,
+.rp .rp-checks b {
+  color: var(--cache);
+}
+.rp .rp-checks .ac-row {
+  border-bottom: 1px solid var(--edge);
+  padding: 8px 0;
+}
+.rp .rp-checks b.rp-warn,
+.rp .rp-warn {
+  color: var(--text);
+}
+.rp .rp-good {
+  border-color: var(--cache);
+}
+@media (max-width: 1060px) {
+  .rp .pl-marks {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .rp .rp-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .rp .pl-poster {
+    transform: none;
+  }
+  .rp .pl-missions button {
+    flex: 1 1 122px;
+  }
+}
+@media (max-width: 600px) {
+  .rp .rp-grid,
+  .rp .pl-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rp .pl-marks button {
+    font-size: 10px;
+  }
+  .rp .pl-fields label {
+    padding: 7px;
+  }
+  .rp .pl-fields select {
+    padding: 6px 3px;
+  }
+  .rp .pl-hero h1 {
+    font-size: 40px;
+  }
+}
+.rp.pl .rp-universe > svg,
+.rp.pl svg.rp-lines {
+  height: auto;
+  width: 100%;
+  max-width: none;
+}
+.rp-universe,
+.rp-lines {
+  display: block;
+  width: 100%;
+  position: relative;
+  background: radial-gradient(ellipse at 50% 53%, #29174866, transparent 70%), #0b0a19;
+  overflow: hidden;
+  border: 1px solid #3e3155;
+  border-radius: 16px;
+  isolation: isolate;
+}
+.rp-universe svg {
+  display: block;
+  user-select: none;
+}
+.rp-universe g[role='button']:is(:hover, :focus) rect {
+  stroke: white;
+  stroke-width: 3;
+}
+.rp-zoom {
+  display: flex;
+  gap: 4px;
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+}
+.rp-zoom button {
+  border-radius: 9px;
+  color: white;
+  background: #241637;
+  border: 1px solid #70568b;
+  width: 31px;
+  height: 31px;
+}
+.rp-zoom button:disabled {
+  opacity: 0.52;
+}
+.rp-playing .rp-pulse {
+  animation: rp-flow 1s linear infinite;
+}
+@keyframes rp-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+.rp-avatar {
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  color: #130e19;
+  font-weight: 750;
+  font-size: 12px;
+}
+.rp-post {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid var(--edge);
+  padding-block: 20px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}
+.rp-post p {
+  color: var(--text);
+  font-size: 16px;
+}
+.rp .rp-post .btn {
+  padding: 8px 11px;
+}
+.rp :is(input, textarea, img) {
+  max-width: 100%;
+}
+.rp input[type='file'] {
+  font-size: 12px;
+  width: 205px;
+}
+.rp.pl svg.rp-art,
+.rp-post img {
+  border-radius: 14px;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+}
+.rp-meter {
+  width: 100%;
+  display: flex;
+  overflow: hidden;
+  background: var(--rail);
+  border-radius: 6px;
+  height: 7px;
+}
+.rp-meter i {
+  transition: width 0.25s;
+}
+.rp-rank {
+  animation: rp-arrive 0.2s ease-out;
+}
+@keyframes rp-arrive {
+  from {
+    transform: translateY(5px);
+    opacity: 0.55;
+  }
+}
+.rp-links {
+  display: grid;
+  gap: 6px;
+}
+.rp-shards {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
+}
+.rp-shards div {
+  display: grid;
+  gap: 7px;
+  padding: 10px;
+  border-radius: 10px;
+  font: 12px Mono;
+  background: var(--rose-wash);
+}
+.rp-shards b {
+  color: var(--rose);
+}
+.rp .pl-marks button {
+  font-size: 10px;
+}
+.rp .pl-missions button {
+  padding: 9px;
+}
+.rp summary:focus-visible {
+  outline: 2px solid var(--rose);
+}
+@media (max-width: 680px) {
+  .rp .pl-marks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .rp-zoom {
+    position: static;
+    justify-content: center;
+    padding: 5px;
+  }
+  .rp .pl-fields label {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-playing .rp-pulse,
+  .rp-rank {
+    animation: none;
+  }
+  .rp-meter i {
+    transition: none;
+  }
+}

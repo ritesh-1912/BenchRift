@@ -1,4 +1,5 @@
-import { lazy, Suspense, useMemo, useState, type CSSProperties } from 'react'
+import { screen } from '../screen'
+import { useEffect, useState, type CSSProperties } from 'react'
 import {
   ArrowRight,
   Link2,
@@ -14,25 +15,19 @@ import {
   Layers,
   GitCompare,
 } from 'lucide-react'
-import { restore } from '../architect/library'
 import { domains, detect, dimensions, live } from './catalog'
-import { recent, erase } from './links/projects'
 import '../review/review.css'
 import '../architect/architect.css'
 import './playground.css'
 
-import { recent as sales, erase as removeSale } from './store/projects'
-import { recent as rooms, erase as removeRoom } from './chat/projects'
-import { recent as matches, erase as removeMatch } from './stream/projects'
-import { recent as dinners, erase as removeDinner } from './food/projects'
-import { recent as shifts, erase as removeShift } from './ride/projects'
-const Drift = lazy(() => import('./ride/Lab'))
-const Dash = lazy(() => import('./food/Lab'))
-const Pulse = lazy(() => import('./stream/Lab'))
-const Orbit = lazy(() => import('./chat/Lab'))
-const Store = lazy(() => import('./store/Lab'))
-const Tickets = lazy(() => import('../architect/Architect'))
-const Links = lazy(() => import('./links/Lab'))
+const Ripple = screen(() => import('./social/Lab'))
+const Drift = screen(() => import('./ride/Lab'))
+const Dash = screen(() => import('./food/Lab'))
+const Pulse = screen(() => import('./stream/Lab'))
+const Orbit = screen(() => import('./chat/Lab'))
+const Store = screen(() => import('./store/Lab'))
+const Tickets = screen(() => import('../architect/Architect'))
+const Links = screen(() => import('./links/Lab'))
 const icons = [Link2, Ticket, ShoppingBag, MessagesSquare, Play, MapPin, CarFront, Heart]
 type Domain = (typeof domains)[number]
 function tone(domain: Domain) {
@@ -42,32 +37,87 @@ export default function Playground({ route }: { route: string }) {
   const [, domain, id] = route.split('/')
   const [brief, set] = useState<{ domain: string; text: string }>()
   const prompt = id === 'brief' && brief?.domain === domain ? brief.text : undefined
-  return (
-    <Suspense fallback={<p className="wrap">Opening domain…</p>}>
-      {domain === 'ride' ? (
-        <Drift key={route} id={id} prompt={prompt} />
-      ) : domain === 'food' ? (
-        <Dash key={route} id={id} prompt={prompt} />
-      ) : domain === 'stream' ? (
-        <Pulse key={route} id={id} prompt={prompt} />
-      ) : domain === 'chat' ? (
-        <Orbit key={route} id={id} prompt={prompt} peer={route.split('/')[3]} />
-      ) : domain === 'store' ? (
-        <Store key={route} id={id} prompt={prompt} />
-      ) : domain === 'tickets' ? (
-        <Tickets key={route} id={id} prompt={prompt} />
-      ) : domain === 'links' ? (
-        <Links key={route} id={id} prompt={prompt} />
-      ) : (
-        <Gallery
-          start={(domain, text) => {
-            set({ domain, text })
-            location.hash = '#architect/' + domain + '/brief'
-          }}
-        />
-      )}
-    </Suspense>
+  return domain === 'social' ? (
+    <Ripple key={route} id={id} prompt={prompt} />
+  ) : domain === 'ride' ? (
+    <Drift key={route} id={id} prompt={prompt} />
+  ) : domain === 'food' ? (
+    <Dash key={route} id={id} prompt={prompt} />
+  ) : domain === 'stream' ? (
+    <Pulse key={route} id={id} prompt={prompt} />
+  ) : domain === 'chat' ? (
+    <Orbit key={route} id={id} prompt={prompt} peer={route.split('/')[3]} />
+  ) : domain === 'store' ? (
+    <Store key={route} id={id} prompt={prompt} />
+  ) : domain === 'tickets' ? (
+    <Tickets key={route} id={id} prompt={prompt} />
+  ) : domain === 'links' ? (
+    <Links key={route} id={id} prompt={prompt} />
+  ) : (
+    <Gallery
+      start={(domain, text) => {
+        set({ domain, text })
+        location.hash = '#architect/' + domain + '/brief'
+      }}
+    />
   )
+}
+// Import validators only for labs with local data. The gallery needs small summaries.
+type Summary = {
+  id: string
+  name: string
+  time: number
+  domain: string
+  done: number
+  remove?: () => void
+}
+const readers = [
+  ['links', 'links', () => import('./links/projects')],
+  ['store', 'store', () => import('./store/projects')],
+  ['chat', 'orbit', () => import('./chat/projects')],
+  ['stream', 'pulse', () => import('./stream/projects')],
+  ['food', 'dash', () => import('./food/projects')],
+  ['ride', 'drift', () => import('./ride/projects')],
+  ['social', 'ripple', () => import('./social/projects')],
+] as const
+async function loadLibrary() {
+  let keys: string[]
+  try {
+    keys = Object.keys(localStorage)
+  } catch {
+    return []
+  }
+  const has = (name: string) => keys.some((k) => k.startsWith('benchrift.' + name + '.1.'))
+  const rows: Summary[] = []
+  await Promise.all(
+    readers.map(async ([domain, prefix, load]) => {
+      if (!has(prefix)) return
+      const { recent, erase } = await load()
+      for (const p of recent()) {
+        const { id, name, time } = p
+        rows.push({
+          id,
+          name,
+          time,
+          domain,
+          done: p.records.filter(Boolean).length,
+          remove: () => erase(id),
+        })
+      }
+    }),
+  )
+  if (has('architect')) {
+    const { restore } = await import('../architect/library')
+    for (const t of restore())
+      rows.push({
+        id: t.id,
+        name: 'Ticket Booking · ' + t.steps[t.at].name,
+        time: t.time,
+        domain: 'tickets',
+        done: t.at + 1,
+      })
+  }
+  return rows.sort((a, b) => b.time - a.time)
 }
 function Gallery({ start }: { start: (domain: string, text: string) => void }) {
   const [filter, choose] = useState('All domains'),
@@ -75,14 +125,21 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
     [issue, warn] = useState(''),
     [left, a] = useState(0),
     [right, b] = useState(1)
-  const [projects, refresh] = useState(recent),
-    [deleting, ask] = useState('')
-  const [stores, refreshStores] = useState(sales)
-  const [chats, refreshRooms] = useState(rooms)
-  const [streams, refreshStreams] = useState(matches)
-  const [rides, refreshRides] = useState(shifts)
-  const [food, refreshFood] = useState(dinners)
-  const tickets = useMemo(restore, [])
+  const [projects, refresh] = useState<Summary[]>([])
+  const [deleting, ask] = useState('')
+  useEffect(() => {
+    let active = true
+    loadLibrary()
+      .then((rows) => {
+        if (active) refresh(rows)
+      })
+      .catch(() => {
+        if (active) warn('Could not load saves. Retry by reopening Architect.')
+      })
+    return () => {
+      active = false
+    }
+  }, [])
   const selected = detect(text)
   const saved = filter === 'Saved',
     compare = filter === 'Compare'
@@ -145,6 +202,7 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
             'Streaming for 12m viewers',
             'Food delivery for 50k orders',
             'Ride hailing for 100k rides',
+            'Social media for 50m users',
           ].map((q) => (
             <button
               className="ac-tag"
@@ -165,19 +223,10 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
           <button key={name} aria-pressed={filter === name} onClick={() => choose(name)}>
             {name === 'Compare' && <GitCompare />}
             {name}
-            {name === 'Saved'
-              ? ' · ' +
-                (projects.length +
-                  tickets.length +
-                  stores.length +
-                  chats.length +
-                  streams.length +
-                  food.length +
-                  rides.length)
-              : ''}
+            {name === 'Saved' ? ' · ' + projects.length : ''}
           </button>
         ))}
-        <span>7 live · 1 upcoming</span>
+        <span>8 live domains</span>
       </div>
       {compare ? (
         <section className="ar-card ar-pad">
@@ -243,64 +292,27 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
       ) : saved ? (
         <section className="ar-card ar-pad">
           <h2>Saved in this browser</h2>
-          {!rides.length &&
-            !food.length &&
-            !streams.length &&
-            !chats.length &&
-            !tickets.length &&
-            !stores.length &&
-            !projects.length && <p>Start a project in a live domain to see it here.</p>}
-          {[...rides, ...food, ...streams, ...chats, ...stores, ...projects]
-            .sort((a, b) => b.time - a.time)
-            .map((p) => (
-              <div className="ac-row ac-project" key={p.id}>
-                <a
-                  className="ar-link"
-                  href={
-                    '#architect/' +
-                    ('drift' in p
-                      ? 'ride'
-                      : 'dash' in p
-                        ? 'food'
-                        : 'pulse' in p
-                          ? 'stream'
-                          : 'chat' in p
-                            ? 'chat'
-                            : 'receipts' in p
-                              ? 'store'
-                              : 'links') +
-                    '/' +
-                    p.id
-                  }
-                >
-                  {p.name} · {p.records.filter(Boolean).length}/5
-                </a>
-                <small>{new Date(p.time).toLocaleString()}</small>
-                {deleting === p.id ? (
+          {!projects.length && <p>Start a project in a live domain to see it here.</p>}
+          {projects.map((p) => (
+            <div className="ac-row ac-project" key={p.domain + p.id}>
+              <a className="ar-link" href={'#architect/' + p.domain + '/' + p.id}>
+                {p.name}
+                {p.remove ? ' · ' + p.done + '/5' : ''}
+              </a>
+              <small>
+                {!p.remove ? 'V' + p.done + ' · ' : ''}
+                {new Date(p.time).toLocaleString()}
+              </small>
+              {p.remove &&
+                (deleting === p.domain + p.id ? (
                   <>
                     <button onClick={() => ask('')}>Cancel</button>
                     <button
                       onClick={() => {
                         try {
-                          if ('drift' in p) {
-                            removeShift(p.id)
-                            refreshRides(shifts())
-                          } else if ('dash' in p) {
-                            removeDinner(p.id)
-                            refreshFood(dinners())
-                          } else if ('pulse' in p) {
-                            removeMatch(p.id)
-                            refreshStreams(matches())
-                          } else if ('chat' in p) {
-                            removeRoom(p.id)
-                            refreshRooms(rooms())
-                          } else if ('receipts' in p) {
-                            removeSale(p.id)
-                            refreshStores(sales())
-                          } else {
-                            erase(p.id)
-                            refresh(recent())
-                          }
+                          p.remove?.()
+                          refresh((old) => old.filter((x) => x !== p))
+                          ask('')
                         } catch {
                           warn('Unable to delete this save.')
                         }
@@ -313,21 +325,11 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
                   <button
                     className="icon"
                     aria-label={'Remove ' + p.name}
-                    onClick={() => ask(p.id)}
+                    onClick={() => ask(p.domain + p.id)}
                   >
                     <Trash2 />
                   </button>
-                )}
-              </div>
-            ))}
-          {tickets.map((t) => (
-            <div className="ac-row ac-project" key={t.id}>
-              <a href={'#architect/tickets/' + t.id} className="ar-link">
-                Ticket Booking · {t.steps[t.at].name}
-              </a>
-              <small>
-                V{t.at + 1} · {new Date(t.time).toLocaleString()}
-              </small>
+                ))}
             </div>
           ))}
         </section>
@@ -335,34 +337,14 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
         <div className="pg-cards">
           {domains.map((d, i) => {
             if (filter !== 'All domains' && filter !== d.level) return null
-            const Icon = icons[i],
-              available = live(d.id)
+            const Icon = icons[i]
+            const local = projects.filter((p) => p.domain === d.id)
             const progress =
-              i === 0
-                ? Math.max(0, ...projects.map((p) => p.records.filter(Boolean).length)) +
-                  '/5 missions'
-                : i === 2
-                  ? Math.max(0, ...stores.map((p) => p.records.filter(Boolean).length)) +
-                    '/5 missions'
-                  : i === 3
-                    ? Math.max(0, ...chats.map((p) => p.records.filter(Boolean).length)) +
-                      '/5 missions'
-                    : i === 4
-                      ? Math.max(0, ...streams.map((p) => p.records.filter(Boolean).length)) +
-                        '/5 missions'
-                      : i === 5
-                        ? Math.max(0, ...food.map((p) => p.records.filter(Boolean).length)) +
-                          '/5 missions'
-                        : i === 6
-                          ? Math.max(0, ...rides.map((p) => p.records.filter(Boolean).length)) +
-                            '/5 missions'
-                          : tickets.length + ' saved'
+              d.id === 'tickets'
+                ? local.length + ' saved'
+                : Math.max(0, ...local.map((p) => p.done)) + '/5 missions'
             return (
-              <article
-                key={d.id}
-                style={tone(d)}
-                className={'ar-card pg-card ' + (available ? 'pg-live' : '')}
-              >
+              <article key={d.id} style={tone(d)} className="ar-card pg-card pg-live">
                 <div className="ac-row">
                   <span className="pg-symbol">
                     <Icon />
@@ -400,24 +382,18 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
                 <p>{d.story}</p>
                 <small>{d.focus}</small>
                 <div className="ac-row">
-                  {available ? (
-                    <a className="btn" href={'#architect/' + d.id} aria-label={'Open ' + d.name}>
-                      Open {d.name} <ArrowRight />
-                    </a>
-                  ) : (
-                    <small>Upcoming</small>
-                  )}
-                  {available ? (
-                    <small>{progress}</small>
-                  ) : (
-                    <button
-                      className="ar-link"
-                      aria-label={'Compare profile for ' + d.name}
-                      onClick={() => select(d)}
-                    >
-                      Compare profile
-                    </button>
-                  )}
+                  <a className="btn" href={'#architect/' + d.id} aria-label={'Open ' + d.name}>
+                    Open {d.name} <ArrowRight />
+                  </a>
+
+                  <small>{progress}</small>
+                  <button
+                    className="ar-link"
+                    aria-label={'Compare profile for ' + d.name}
+                    onClick={() => select(d)}
+                  >
+                    Compare profile
+                  </button>
                 </div>
               </article>
             )

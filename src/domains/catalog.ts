@@ -82,7 +82,7 @@ export const domains = [
     name: 'Social Media',
     level: 'Advanced',
     story: 'The Viral Post',
-    match: /social|feed|followers/,
+    match: /social|feed|followers|viral post|\bripple\b|instagram/,
     tone: '#ed92d8',
     focus: 'Feed freshness and fan-out',
     dna: [5, 3, 3, 4, 3, 4],
@@ -101,11 +101,4 @@ export function detect(text: string) {
   const list = domains.filter((d) => d.match.test(text.toLowerCase()))
   return list.length === 1 ? list[0] : undefined
 }
-export const live = (id: string) =>
-  id === 'links' ||
-  id === 'tickets' ||
-  id === 'store' ||
-  id === 'chat' ||
-  id === 'stream' ||
-  id === 'food' ||
-  id === 'ride'
+export const live = (id: string) => domains.some((domain) => domain.id === id)

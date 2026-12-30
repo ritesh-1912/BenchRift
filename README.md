@@ -2,9 +2,9 @@
 
 **Which search strategy fits today, and when will it stop meeting our goal?**
 
-Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, run real DuckDB-Wasm product lookups on your device in **Benchmark**, follow the same shopper through two designs in **Canvas**, build your own architecture in **Studio**, defend your design in **Interviews**, design a delivery, streaming, messaging, shopping, link or ticket service in **Architect** and compare repairs in **Review**.
+Benchrift is a browser-based engineering playground. Explore a simulated store in **Playground**, run real DuckDB-Wasm product lookups on your device in **Benchmark**, follow the same shopper through two designs in **Canvas**, build your own architecture in **Studio**, defend your design in **Interviews**, design a social, ride-hailing, delivery, streaming, messaging, shopping, link or ticket service in **Architect** and compare repairs in **Review**.
 
-[Product requirements (PDF)](output/pdf/Benchrift-PRD.pdf) · [The Surge Hour](docs/surge-hour.md) · [The Dinner Rush](docs/dinner-rush.md) · [The Final Whistle](docs/final-whistle.md) · [The Midnight Message Storm](docs/midnight-storm.md) · [The Black Friday Meltdown](docs/black-friday.md) · [Architecture Playground](docs/billion-link.md) · [The Blank Canvas Challenge](docs/blank-canvas.md) · [Architecture Review](docs/600-credit-challenge.md) · [Maya Intelligence](docs/maya-intelligence.md) · [Interview Room walkthrough](docs/million-fan-rush.md) · [The Perfect Storm walkthrough](docs/perfect-storm.md) · [The Continental Blackout walkthrough](docs/continental-blackout.md) · [The Double Charge walkthrough](docs/double-charge.md) · [The Double Booking walkthrough](docs/double-booking.md) · [The Two Kings walkthrough](docs/two-kings.md) · [The Overloaded Shard walkthrough](docs/overloaded-shard.md) · [The Great Reshuffle walkthrough](docs/great-reshuffle.md) · [The Vanishing Cache walkthrough](docs/vanishing-cache.md) · [The Uninvited Traffic walkthrough](docs/uninvited-traffic.md) · [The Invisible Bottleneck walkthrough](docs/invisible-bottleneck.md) · [The Phantom Refund walkthrough](docs/phantom-refund.md) · [The Missing Order walkthrough](docs/missing-order.md) · [The Last Pair walkthrough](docs/last-pair.md) · [The Midnight Drop walkthrough](docs/midnight-drop.md) · [The Domino Effect walkthrough](docs/domino-effect.md) · [False Recovery walkthrough](docs/false-recovery.md) · [Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
+[Product requirements (PDF)](output/pdf/Benchrift-PRD.pdf) · [The Viral Post](docs/viral-post.md) · [The Surge Hour](docs/surge-hour.md) · [The Dinner Rush](docs/dinner-rush.md) · [The Final Whistle](docs/final-whistle.md) · [The Midnight Message Storm](docs/midnight-storm.md) · [The Black Friday Meltdown](docs/black-friday.md) · [Architecture Playground](docs/billion-link.md) · [The Blank Canvas Challenge](docs/blank-canvas.md) · [Architecture Review](docs/600-credit-challenge.md) · [Maya Intelligence](docs/maya-intelligence.md) · [Interview Room walkthrough](docs/million-fan-rush.md) · [The Perfect Storm walkthrough](docs/perfect-storm.md) · [The Continental Blackout walkthrough](docs/continental-blackout.md) · [The Double Charge walkthrough](docs/double-charge.md) · [The Double Booking walkthrough](docs/double-booking.md) · [The Two Kings walkthrough](docs/two-kings.md) · [The Overloaded Shard walkthrough](docs/overloaded-shard.md) · [The Great Reshuffle walkthrough](docs/great-reshuffle.md) · [The Vanishing Cache walkthrough](docs/vanishing-cache.md) · [The Uninvited Traffic walkthrough](docs/uninvited-traffic.md) · [The Invisible Bottleneck walkthrough](docs/invisible-bottleneck.md) · [The Phantom Refund walkthrough](docs/phantom-refund.md) · [The Missing Order walkthrough](docs/missing-order.md) · [The Last Pair walkthrough](docs/last-pair.md) · [The Midnight Drop walkthrough](docs/midnight-drop.md) · [The Domino Effect walkthrough](docs/domino-effect.md) · [False Recovery walkthrough](docs/false-recovery.md) · [Retry Storm walkthrough](docs/retry-storm.md) · [Database Down walkthrough](docs/failure-lab.md) · [Studio walkthrough](docs/studio.md) · [Product vision and complete user journey](docs/vision.md) · [Flash Sale Replay guide](docs/canvas.md) · [Beginner’s guide to the code](docs/walkthrough.md) · [Mobile view](docs/mobile.png)
 
 ![Benchrift search playground with three latency curves and workload controls](docs/playground.png)
 
@@ -18,6 +18,26 @@ npm run dev
 ~~~
 
 Open the local URL printed by Vite. No accounts, keys or paid services are needed. All fonts and computation are local. To stop the server, press Control+C in its terminal.
+
+## Keep a viral post fast and private
+
+Open **Architect → Social Media → Start guided replay**. Follow one stadium photo from a celebrity repost to deletion. Try the feed as two different people. Then change the distribution policy, check a retried like in DuckDB, inspect the ranking and prove that an old bookmark cannot reveal a private post.
+
+[Play The Viral Post](docs/viral-post.md) · [Compare design checks](tests/ripple.test.mjs)
+
+![Ripple shows how a stadium photo reaches six communities](docs/viral-post.png)
+
+### Check startup speed
+
+Run `npm run build` and `node tests/performance.mjs --social` with Chrome installed. The test opens seven fresh browser contexts per route and reports the median time to the first animation frame after the target appears in the DOM. Bytes are decoded JavaScript loaded during startup. Network transfer size, first paint and real user latency can differ.
+
+| Local Chrome route | Before Phase 3.30 | After Phase 3.30 | Startup JavaScript |
+| --- | ---: | ---: | ---: |
+| Playground | 46 ms | 44 ms | 270 → 240 KB |
+| Architect | 355 ms | 66 ms | 487 → 256 KB |
+| Ride Hailing | 357 ms | 87 ms | 563 → 500 KB |
+
+These measurements used an empty library on one machine. The gallery loads readers for existing saves as needed. Canvas and Benchmark fetch their code on first visit. Returning to Benchmark keeps its results.
 
 ## Get a city home after the match
 
@@ -65,7 +85,7 @@ Open **Architect → URL Shortener → Start guided missions**. Create a short c
 
 [Walk through The One-Billion-Link Challenge](docs/billion-link.md)
 
-![Architecture Playground with seven live labs and one upcoming profile](docs/architecture-playground.png)
+![Architecture Playground with eight playable labs](docs/architecture-playground.png)
 
 ## Generate an architecture from a ticket brief
 
@@ -283,4 +303,4 @@ The production output is a static site with relative asset paths. Repository pus
 
 ## Product requirements
 
-The [66-page PRD](output/pdf/Benchrift-PRD.pdf) covers the learning journey, acceptance criteria, operating limits, release checks and proposed roadmap through Phase 3.29. To regenerate the PDF after editing [its source](docs/build_prd.py), run `python3 docs/build_prd.py` with ReportLab 4 available. Only document generation uses Python.
+The [68-page PRD](output/pdf/Benchrift-PRD.pdf) covers the learning journey, acceptance criteria, operating limits, release checks and proposed roadmap through Phase 3.30. To regenerate the PDF after editing [its source](docs/build_prd.py), run `python3 docs/build_prd.py` with ReportLab 4 available. Only document generation uses Python.

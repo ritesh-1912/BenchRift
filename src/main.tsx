@@ -1,4 +1,5 @@
-import { lazy, Suspense, useState, useEffect } from 'react'
+import { screen } from './screen'
+import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   MessagesSquare,
@@ -29,18 +30,23 @@ import { Controls, format } from './Controls'
 import { Details, Guide, Modal, icons } from './Details'
 import { defaults, decide, latency, strategies, names, type Strategy, type Inputs } from './model'
 import { encode, decode, readRuns, storageKey, type Run } from './runs'
-import { Benchmark, BenchmarkGuide } from './benchmark/Benchmark'
+const Benchmark = screen(async () => ({
+  default: (await import('./benchmark/Benchmark')).Benchmark,
+}))
+const BenchmarkGuide = screen(async () => ({
+  default: (await import('./benchmark/Benchmark')).BenchmarkGuide,
+}))
 import { revealTheme } from './theme'
-import { Canvas } from './canvas/Canvas'
-import { CanvasGuide } from './canvas/Routes'
+const Canvas = screen(async () => ({ default: (await import('./canvas/Canvas')).Canvas }))
+const CanvasGuide = screen(async () => ({ default: (await import('./canvas/Routes')).CanvasGuide }))
 import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
-const Architect = lazy(() => import('./domains/Playground'))
-const Review = lazy(() => import('./review/Review'))
-const Interviews = lazy(() => import('./interviews/Interviews'))
-const Studio = lazy(() => import('./studio/Studio'))
+const Architect = screen(() => import('./domains/Playground'))
+const Review = screen(() => import('./review/Review'))
+const Interviews = screen(() => import('./interviews/Interviews'))
+const Studio = screen(() => import('./studio/Studio'))
 const titles = {
   ...names,
   saved: 'Saved runs',
@@ -84,6 +90,11 @@ function App() {
   const interviews = route.split('/')[0] === '#interviews'
   const studio = route.split('/')[0] === '#studio'
   const bench = route === '#benchmark'
+  // Keep completed benchmark results when switching tabs.
+  const [visited, setVisited] = useState(bench)
+  useEffect(() => {
+    if (bench) setVisited(true)
+  }, [bench])
   const canvas = route.split('?')[0] === '#canvas'
   useEffect(() => {
     const sync = () => {
@@ -221,27 +232,11 @@ function App() {
           </div>
         </div>
       </header>
-      <Benchmark active={bench} input={input} guide={() => open('guide')} />
-      {architect && (
-        <Suspense fallback={<p className="wrap">Opening Architect…</p>}>
-          <Architect route={route} />
-        </Suspense>
-      )}
-      {review && (
-        <Suspense fallback={<p className="wrap">Opening review…</p>}>
-          <Review key={route} route={route} />
-        </Suspense>
-      )}
-      {interviews && (
-        <Suspense fallback={<p className="wrap">Opening Interview Room…</p>}>
-          <Interviews key={route} route={route} />
-        </Suspense>
-      )}
-      {studio && (
-        <Suspense fallback={<p className="wrap">Opening Studio…</p>}>
-          <Studio key={route} id={route.split('/')[1]} />
-        </Suspense>
-      )}
+      {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
+      {architect && <Architect route={route} />}
+      {review && <Review key={route} route={route} />}
+      {interviews && <Interviews key={route} route={route} />}
+      {studio && <Studio key={route} id={route.split('/')[1]} />}
       {canvas && <Canvas key={route} blocked={!!modal} guide={() => open('guide')} />}
       <main
         id="playground"
@@ -373,7 +368,23 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (route.startsWith('#architect/ride') ? (
+            (route.startsWith('#architect/social') ? (
+              <div className="prose">
+                <p>
+                  In Ripple, scrub the hour to see how a repost spreads. Push prepares feeds when
+                  someone posts. Pull assembles them when people open the app. Hybrid uses both.
+                </p>
+                <p>
+                  Feed is a private practice space with fictional accounts. Switch accounts to test
+                  permissions. Only the design, SQL evidence and journal are saved. Sample content
+                  disappears on reload.
+                </p>
+                <p>
+                  Try practice failures in Architecture. Verify missions against the original hour.
+                  Open Privacy to compare immediate blocking with background cleanup.
+                </p>
+              </div>
+            ) : route.startsWith('#architect/ride') ? (
               <div className="prose">
                 <p>
                   In Drift, move the city clock or jump to an incident. Compare what nearby
@@ -457,9 +468,9 @@ function App() {
             ) : architect && !route.startsWith('#architect/tickets') ? (
               <div className="prose">
                 <p>
-                  Open Ride Hailing, Food Delivery, Video Streaming, Messaging, E-commerce, URL
-                  Shortener or Ticket Booking. A short description can select the domain. Upcoming
-                  products have design profiles only.
+                  Open Social Media, Ride Hailing, Food Delivery, Video Streaming, Messaging,
+                  E-commerce, URL Shortener or Ticket Booking. A short description can select the
+                  domain.
                 </p>
                 <p>
                   In the link lab, create a simulated link, preview a request and predict each

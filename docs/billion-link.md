@@ -4,11 +4,11 @@ A marketing team wants a short address for a summer sale. It must work when a vi
 
 Open **Architect → URL Shortener → Start guided missions**. With the development server running, [open the challenge locally](http://127.0.0.1:5173/#architect/links). The simulation and SQL exercise run in your browser for free. Use example URLs. The preview stays on this page, and saved projects and JSON downloads include the destinations you type.
 
-![Architecture Playground showing seven live domains and one upcoming profile](architecture-playground.png)
+![Architecture Playground showing eight live domains](architecture-playground.png)
 
 ## Start with a question
 
-Select **Compare**. URL Shortener is heavy on reads because many people can follow a single link. Ticket Booking needs agreement about who owns the last seat. The six bars show teaching priorities on a scale of one to five. They are illustrative. [E-commerce](black-friday.md), [Messaging](midnight-storm.md), [Video Streaming](final-whistle.md), [Food Delivery](dinner-rush.md) and [Ride Hailing](surge-hour.md) are also playable. Social Media currently has a comparison profile only.
+Select **Compare**. URL Shortener is heavy on reads because many people can follow a single link. Ticket Booking needs agreement about who owns the last seat. The six bars show teaching priorities on a scale of one to five. They are illustrative. [E-commerce](black-friday.md), [Messaging](midnight-storm.md), [Video Streaming](final-whistle.md), [Food Delivery](dinner-rush.md), [Ride Hailing](surge-hour.md) and [Social Media](viral-post.md) are also playable.
 
 For a custom project, paste this into the gallery and select **Read brief**.
 

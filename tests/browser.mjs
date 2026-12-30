@@ -1,3 +1,4 @@
+import { checkRipple } from './ripple.mjs'
 import { checkDrift } from './drift.mjs'
 import { checkDash } from './dash.mjs'
 import { checkPulse } from './pulse.mjs'
@@ -260,6 +261,7 @@ try {
   await checkPulse(page, switchTheme)
   await checkDash(page, switchTheme)
   await checkDrift(page, switchTheme)
+  await checkRipple(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )
