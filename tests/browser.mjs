@@ -1,3 +1,4 @@
+import { checkPulse } from './pulse.mjs'
 import { checkOrbit } from './orbit.mjs'
 import { checkStore } from './store.mjs'
 import { checkLinks } from './links.mjs'
@@ -254,6 +255,7 @@ try {
   await checkLinks(page, switchTheme)
   await checkStore(page, switchTheme)
   await checkOrbit(page, switchTheme)
+  await checkPulse(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

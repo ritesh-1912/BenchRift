@@ -373,7 +373,23 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (route.startsWith('#architect/chat') ? (
+            (route.startsWith('#architect/stream') ? (
+              <div className="prose">
+                <p>
+                  In Pulse, choose a viewer and play the match. The stadium clock runs ahead of the
+                  screen. Buffer shows how much video that viewer has downloaded in advance.
+                </p>
+                <p>
+                  Change quality and capacity in Control room. Try an outage in CDN map, then click
+                  a segment in Segment X-Ray. Practice faults change the preview. Verify always
+                  tests the full original match.
+                </p>
+                <p>
+                  Predict each outcome and record five designs. Run the local DuckDB analysis before
+                  final verification. The crowd, network and match are simulated on this device.
+                </p>
+              </div>
+            ) : route.startsWith('#architect/chat') ? (
               <div className="prose">
                 <p>
                   In Orbit, predict a failure and change the design. Verify replays the mission at
@@ -408,8 +424,9 @@ function App() {
             ) : architect && !route.startsWith('#architect/tickets') ? (
               <div className="prose">
                 <p>
-                  Open Messaging, E-commerce, URL Shortener or Ticket Booking. A short description
-                  can select the domain. Upcoming products have design profiles only.
+                  Open Video Streaming, Messaging, E-commerce, URL Shortener or Ticket Booking. A
+                  short description can select the domain. Upcoming products have design profiles
+                  only.
                 </p>
                 <p>
                   In the link lab, create a simulated link, preview a request and predict each

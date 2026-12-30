@@ -48,12 +48,12 @@ export const domains = [
     id: 'stream',
     name: 'Video Streaming',
     level: 'Advanced',
-    story: 'The World Premiere',
-    match: /video|streaming/,
+    story: 'The Final Whistle',
+    match: /video|streaming|pulse|final whistle|live sports/,
     tone: '#ff7787',
     focus: 'Playback and bandwidth',
     dna: [5, 1, 2, 3, 5, 5],
-    risk: 'A distant viewer sees buffering during the premiere.',
+    risk: 'A goal notification arrives before the winning shot.',
   },
   {
     id: 'food',
@@ -91,4 +91,4 @@ export function detect(text: string) {
   return list.length === 1 ? list[0] : undefined
 }
 export const live = (id: string) =>
-  id === 'links' || id === 'tickets' || id === 'store' || id === 'chat'
+  id === 'links' || id === 'tickets' || id === 'store' || id === 'chat' || id === 'stream'

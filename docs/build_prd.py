@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.26")
+c.setTitle("Benchrift | Product requirements | Phase 3.27")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.26", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.27", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0326    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0327    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -214,6 +214,7 @@ def picture(file, caption, height=166):
         "billion-link.png": 617 / h,
         "black-friday.png": 672 / h,
         "midnight-storm.png": 670 / h,
+        "final-whistle.png": 574 / h,
         "600-credit-challenge.png": 460 / h,
         "maya-intelligence.png": 445 / h,
         "million-fan-rush.png": 624 / h,
@@ -240,6 +241,7 @@ def picture(file, caption, height=166):
         "billion-link.png": (50, 1340),
         "black-friday.png": (50, 970),
         "midnight-storm.png": (50, 970),
+        "final-whistle.png": (72, 770),
         "600-credit-challenge.png": (81, 894),
         "maya-intelligence.png": (96, 1258),
         "million-fan-rush.png": (89, 666),
@@ -277,7 +279,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Follow a New Year message across devices. Keep five million connections open, recover from a gateway restart and explain why some people still cannot send.",
+    "Stream a football final to twelve million fans. Reroute viewers during a regional outage and explain why a goal reaction reaches two friends before the winning shot.",
     M,
     247,
     U - 36,
@@ -300,34 +302,34 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# The Midnight Message Storm compares infrastructure credits.
+# The Final Whistle compares infrastructure credits.
 for i, (key, at, tint) in enumerate(
     [
-        ("A   Lean", 885, "#B6A1FF"),
-        ("B   Throughput", 1340, "#FFAF88"),
-        ("C   Resilient", 1759, "#53D6B5"),
+        ("A   Economy", 848, "#B6A1FF"),
+        ("B   Low Latency", 2135, "#FFAF88"),
+        ("C   Resilient", 2579, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
-    x = M + 85
-    width = round((U - 85) * at / 2000)
-    rect(x, yy, U - 85, 16, "#292C46", 3)
+    x = M + 105
+    width = round((U - 105) * at / 3000)
+    rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
     label(x + 6, yy + 3, f"{at:,}", 8, INK if at else WHITE, "B")
 label(
     M,
     580,
-    "The Midnight Message Storm   /   Three plans within 2,000 credits. Only Resilient passes all five checks.",
+    "The Final Whistle   /   Three plans within 3,000 credits. Only Resilient passes all five checks.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0326  /  v1.22"),
-        ("Scope", "Phases 1 through 3.26"),
+        ("Document", "BR-PRD-0327  /  v1.23"),
+        ("Scope", "Phases 1 through 3.27"),
         ("Status", "For review"),
         ("Revision", "30 December 2026"),
     ]
@@ -349,7 +351,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.26 adds Orbit and the midnight replay on pages 54 and 55.")
+body("Phase 3.27 adds Pulse and The Final Whistle on pages 56 and 57.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -363,7 +365,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.22 is pending review and learner testing.",
+            "Revision 1.23 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -397,15 +399,16 @@ for a, b, dest in [
     ("Architecture Playground and the link challenge", "50 - 51", 50),
     ("NovaCart and The Black Friday Meltdown", "52 - 53", 52),
     ("Orbit and The Midnight Message Storm", "54 - 55", 54),
-    ("Data, quality and operating constraints", "56 - 57", 56),
-    ("Success criteria and release plan", "58 - 59", 58),
-    ("Roadmap, risks and open decisions", "60", 60),
+    ("Pulse and The Final Whistle", "56 - 57", 56),
+    ("Data, quality and operating constraints", "58 - 59", 58),
+    ("Success criteria and release plan", "60 - 61", 60),
+    ("Roadmap, risks and open decisions", "62", 62),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
-    link(M, y - 2, U, 11.7, dest)
-    rect(M, y + 11, U, 0.6, LINE)
-    y += 11.7
+    link(M, y - 2, U, 11.4, dest)
+    rect(M, y + 10.75, U, 0.6, LINE)
+    y += 11.4
 end("Project vision", "vision.md")
 
 page(
@@ -457,7 +460,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 60 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 62 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -2509,7 +2512,7 @@ req(
         (
             "UL-01",
             "Choose a domain by description, difficulty or saved work.",
-            "Open URL Shortener, Ticket Booking, E-commerce or Messaging. Compare seven profiles. Mark three as upcoming. Clarify ambiguous input.",
+            "Open URL Shortener, Ticket Booking, E-commerce, Messaging or Video Streaming. Compare seven profiles. Mark two as upcoming. Clarify ambiguous input.",
         ),
         (
             "UL-02",
@@ -2748,7 +2751,82 @@ note(
 end("Orbit acceptance tests", "../tests/orbit.test.mjs")
 
 page(
-    "55   /   Technical contract",
+    "55   /   Phase 3.27     •     Video streaming architecture",
+    "Pulse",
+    "Help learners keep a live football final playing through a regional outage. Follow a video segment from capture to playback, then explain why a friend can see the score first.",
+)
+req(
+    [
+        (
+            "PL-01",
+            "Start a guided final or specify broadcast limits.",
+            "Validate viewers, resolution, delay and credits. Test Economy, Low Latency and Resilient. Verify optional on-device suggestions before recommending them.",
+        ),
+        (
+            "PL-02",
+            "Compare playback strategies on the same link.",
+            "Pause and seek an original match. Compare fixed, throughput, buffer and hybrid choices. Track each viewer’s clock, quality, waiting and stalls separately.",
+        ),
+        (
+            "PL-03",
+            "Find a fault from a viewer’s perspective.",
+            "Inspect nine pipeline stages and six locations by keyboard. Reroute Mumbai. Trace capture, publication, download and first frame. Retry or delay one file.",
+        ),
+        (
+            "PL-04",
+            "Show when a reaction spoils the winning goal.",
+            "Pause two viewers by eight and twenty seconds. Deliver a temporary Orbit reaction before the goal. Allow screen alignment. Exclude chat from exports.",
+        ),
+        (
+            "PL-05",
+            "Measure interruptions and verify five predictions.",
+            "Run DuckDB on 1,800 samples. Require evidence for the current design and four earlier records. Recheck the original final without practice overrides.",
+        ),
+        (
+            "PL-06",
+            "Defend a budget decision with evidence.",
+            "Compare two players across six workloads. Search 16 variants. Restore up to 50 edits. Save answers locally and export Markdown and JSON reports.",
+        ),
+    ]
+)
+note(
+    "Scope and measurement",
+    "A browser animation illustrates quality changes. Six weighted regions represent viewers. Traffic, outages and credits are simulated. The lab requires no video hosting, paid service, account or AI download.",
+)
+end("Pulse walkthrough", "final-whistle.md")
+
+page(
+    "56   /   Reference experiment     •     Phase 3.27",
+    "The Final Whistle",
+    "Start with five million viewers at 87:00 and peak at twelve million. Fail Mumbai at 89:20, slow the encoders and score the winning goal at 90:30.",
+)
+picture(
+    "final-whistle.png",
+    "Riya sees the winning shot in London. The stadium clock is about 4.5 seconds ahead of her screen.",
+    273,
+)
+table(
+    ["Plan", "Credits", "Start P95", "Live P95", "Stalled", "Reroute", "Checks"],
+    [
+        ("Economy", "848", "5.75 s", "16.50 s", "0.89%", "10 s", "0 / 5"),
+        ("Low Latency", "2,135", "0.75 s", "4.06 s", "1.09%", "5 s", "4 / 5"),
+        ("Resilient", "2,579", "1.25 s", "4.49 s", "0%", "1 s", "5 / 5"),
+        ("Tested variant", "1,900", "1.25 s", "5.44 s", "0.37%", "5 s", "5 / 5"),
+    ],
+    [20, 11, 14, 14, 13, 14, 14],
+    size=8.5,
+)
+body(
+    "Stalled time uses all viewer-seconds. Economy also leaves viewers waiting to start. The variant saves 679 credits with six workers, 13 Tb/s per edge, capacity routing and no shield."
+)
+note(
+    "Release criteria",
+    "Start all regions within 2 s. Require live P95 at most 6 s, stalls below 1%, at least 95% edge hits and adequate origin capacity. Restore routing within 15 s. Reach 99% within 8 s of the goal and keep the three friends within 2 s. Stay within 3,000 credits.",
+)
+end("Pulse acceptance tests", "../tests/pulse.test.mjs")
+
+page(
+    "57   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -2809,7 +2887,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "56   /   Nonfunctional requirements",
+    "58   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -2863,7 +2941,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "57   /   Product validation",
+    "59   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -2913,7 +2991,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "58   /   Delivery",
+    "60   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -2955,7 +3033,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Verify 600 credits. Race link writers. Test stock, refunds, Orbit sync and retries."
+    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Verify 600 credits. Race link writers. Test stock, refunds, Orbit sync, retries and Pulse playback."
 )
 note(
     "Rollback and support",
@@ -2964,7 +3042,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "59   /   Roadmap and governance",
+    "61   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -3000,8 +3078,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.22 adds Phase 3.26 and supersedes the Phase 3.25 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.23 adds Phase 3.27 and supersedes the Phase 3.26 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 60
+assert n == 62
 c.save()
