@@ -373,11 +373,28 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (architect && !route.startsWith('#architect/tickets') ? (
+            (route.startsWith('#architect/store') ? (
               <div className="prose">
                 <p>
-                  Open URL Shortener or Ticket Booking. A short description can select the domain.
-                  Upcoming products have design profiles only.
+                  Choose a sale plan or start with the guided workload. Predict what fails, change
+                  the services in Design and verify the mission. The last mission replays the whole
+                  sale.
+                </p>
+                <p>
+                  Use Storefront to try one sample purchase. Inspect its receipt in Customer X-Ray.
+                  Sample orders stay separate from the crowd so every design faces the same demand.
+                </p>
+                <p>
+                  Business shows the crowd’s totals. Battle compares three plans. Journal stores
+                  your evidence locally. The SQL race uses a real browser database. Purchases,
+                  credits and traffic are simulated.
+                </p>
+              </div>
+            ) : architect && !route.startsWith('#architect/tickets') ? (
+              <div className="prose">
+                <p>
+                  Open E-commerce, URL Shortener or Ticket Booking. A short description can select
+                  the domain. Upcoming products have design profiles only.
                 </p>
                 <p>
                   In the link lab, create a simulated link, preview a request and predict each

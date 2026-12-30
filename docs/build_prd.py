@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.24")
+c.setTitle("Benchrift | Product requirements | Phase 3.25")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.24", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.25", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0324    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0325    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -212,6 +212,7 @@ def picture(file, caption, height=166):
         "vanishing-cache.png": 607 / h,
         "blank-canvas.png": 246 / h,
         "billion-link.png": 617 / h,
+        "black-friday.png": 672 / h,
         "600-credit-challenge.png": 460 / h,
         "maya-intelligence.png": 445 / h,
         "million-fan-rush.png": 624 / h,
@@ -236,6 +237,7 @@ def picture(file, caption, height=166):
         "vanishing-cache.png": (64, 1252),
         "blank-canvas.png": (50, 1340),
         "billion-link.png": (50, 1340),
+        "black-friday.png": (50, 970),
         "600-credit-challenge.png": (81, 894),
         "maya-intelligence.png": (96, 1258),
         "million-fan-rush.png": (89, 666),
@@ -273,7 +275,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Design a service for a billion short links. Watch a campaign go viral, catch two writers claiming the same code and decide whether extra readers are worth 92 credits.",
+    "Run a Black Friday sale for five million visitors. Trace a missing payment reply, protect the last phone and explain how the design affects revenue and delivery.",
     M,
     247,
     U - 36,
@@ -296,18 +298,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# The One-Billion-Link Challenge compares steady costs.
+# The Black Friday Meltdown compares infrastructure credits.
 for i, (key, at, tint) in enumerate(
     [
-        ("A   Starter", 145, "#B6A1FF"),
-        ("B   Cache", 305, "#FFAF88"),
-        ("C   Replicas", 397, "#53D6B5"),
+        ("A   Budget", 783, "#B6A1FF"),
+        ("B   Performance", 861, "#FFAF88"),
+        ("C   Resilient", 1114, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 85
-    width = round((U - 85) * at / 450)
+    width = round((U - 85) * at / 1500)
     rect(x, yy, U - 85, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -315,17 +317,17 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The One-Billion-Link Challenge   /   Steady credits. Both generated designs pass all five checks.",
+    "The Black Friday Meltdown   /   Three plans within 1,500 credits. Only Resilient passes all five checks.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0324  /  v1.20"),
-        ("Scope", "Phases 1 through 3.24"),
+        ("Document", "BR-PRD-0325  /  v1.21"),
+        ("Scope", "Phases 1 through 3.25"),
         ("Status", "For review"),
-        ("Revision", "29 December 2026"),
+        ("Revision", "30 December 2026"),
     ]
 ):
     x = M + (i % 2) * 258
@@ -345,7 +347,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.24 adds Architecture Playground on pages 50 and 51.")
+body("Phase 3.25 adds the NovaCart sale on pages 52 and 53.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -359,7 +361,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.20 is pending review and learner testing.",
+            "Revision 1.21 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -391,15 +393,16 @@ for a, b, dest in [
     ("Architecture Review and The 600-Credit Challenge", "46 - 47", 46),
     ("Architect and The Blank Canvas Challenge", "48 - 49", 48),
     ("Architecture Playground and the link challenge", "50 - 51", 50),
-    ("Data, quality and operating constraints", "52 - 53", 52),
-    ("Success criteria and release plan", "54 - 55", 54),
-    ("Roadmap, risks and open decisions", "56", 56),
+    ("NovaCart and The Black Friday Meltdown", "52 - 53", 52),
+    ("Data, quality and operating constraints", "54 - 55", 54),
+    ("Success criteria and release plan", "56 - 57", 56),
+    ("Roadmap, risks and open decisions", "58", 58),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
-    link(M, y - 2, U, 12.5, dest)
-    rect(M, y + 11.6, U, 0.6, LINE)
-    y += 12.5
+    link(M, y - 2, U, 12, dest)
+    rect(M, y + 11.2, U, 0.6, LINE)
+    y += 12
 end("Project vision", "vision.md")
 
 page(
@@ -451,7 +454,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 56 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 58 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -2503,7 +2506,7 @@ req(
         (
             "UL-01",
             "Choose a domain by description, difficulty or saved work.",
-            "Open URL Shortener or Ticket Booking. Compare six priorities across seven profiles. Mark the other five as upcoming. Ask for one topic on ambiguous input.",
+            "Open URL Shortener, Ticket Booking or E-commerce. Compare seven profiles. Label four as upcoming. Ask for one topic on ambiguous input.",
         ),
         (
             "UL-02",
@@ -2587,12 +2590,92 @@ note(
 end("Short link acceptance tests", "../tests/links.test.mjs")
 
 page(
-    "51   /   Technical contract",
+    "51   /   Phase 3.25     •     E-commerce architecture",
+    "NovaCart",
+    "Help a developer explain a failed purchase from three perspectives. Follow a shopper, find the fault in the architecture and measure the effect on sales.",
+)
+req(
+    [
+        (
+            "NC-01",
+            "Start a guided sale or describe a custom workload.",
+            "Parse traffic, units, latency and budget. Label suggestions and edits. Offer Budget, Performance and Resilient. Reject failing AI suggestions. Only the user applies a plan.",
+        ),
+        (
+            "NC-02",
+            "Change service capacity, see the request path and test a fault.",
+            "Inspect 12 services by pointer or keyboard. Replay 180 seconds. Pause, seek, change speed, inject faults and vary traffic. Recompute from the start after each edit.",
+        ),
+        (
+            "NC-03",
+            "Predict a failure and test each of five repairs.",
+            "Use fixed traffic for verification. Race two DuckDB connections on the last unit. Require the guarded result and four prior snapshots before final sign-off.",
+        ),
+        (
+            "NC-04",
+            "Experience a checkout and inspect the receipt in Customer X-Ray.",
+            "Offer two finishes from one stock pool. Support retries, reconciliation, cancellation and refunds. Reuse the original payment policy on retry. Trace every step to its service.",
+        ),
+        (
+            "NC-05",
+            "Compare financial impact across equivalent sales.",
+            "Separate failed invitations, conflicting claims, extra charges and jobs awaiting delivery. Compare three plans on the same clock and faults. Reject over-budget or unsafe winners.",
+        ),
+        (
+            "NC-06",
+            "Restore a design, defend decisions and keep evidence.",
+            "Save locally. Keep 50 versions and 30 sample receipts. Export notes in Markdown and a complete JSON report. Gate defense on current checks. Keep local AI optional.",
+        ),
+    ]
+)
+note(
+    "Scope and trust",
+    "The browser simulates a single product and grouped traffic. Sample receipts stay separate from crowd totals. No payment processor or customer details are required. Only the small stock race executes SQL.",
+)
+end("NovaCart walkthrough", "black-friday.md")
+
+page(
+    "52   /   Reference experiment     •     Phase 3.25",
+    "The Black Friday Meltdown",
+    "Five million visitors compete for 10,000 phones. Peak demand is 150,000 reads and 20,000 checkout attempts per second. Keep page P95 below 200 ms and checkout P95 below two seconds.",
+)
+picture(
+    "black-friday.png",
+    "At 01:35 the standby handles orders. The waiting room admits 67 shoppers from 20,000 attempts this second.",
+    253,
+)
+table(
+    ["Plan", "Credits", "Orders", "Peak P95*", "Outcome"],
+    [
+        (
+            "Budget",
+            "783",
+            "7,019",
+            "6,850 ms",
+            "85 duplicate charges and 45 uncertain payments",
+        ),
+        ("Performance", "861", "7,184", "4,850 ms", "266 lost delivery jobs"),
+        ("Resilient", "1,114", "10,000", "980 ms", "Every order delivered to workers"),
+    ],
+    [21, 13, 13, 17, 36],
+    size=8.6,
+)
+body(
+    "* Worst modeled checkout P95. Run Battle at 100% with scheduled incidents. Cache loss starts at 45 seconds. Bank replies go missing at 60 s. Stock claims collide at 75 s. The writer fails at 90 s and delivery stalls at 105 s."
+)
+note(
+    "Release criteria",
+    "Offer one invitation per unit over 150 seconds. Require at least 95% success, no overselling, duplicate charges, unresolved payments or lost jobs. Drain all jobs by 180 seconds within 1,500 credits. At INR 29,999 per phone the reference winner earns INR 299,990,000.",
+)
+end("NovaCart acceptance tests", "../tests/store.test.mjs")
+
+page(
+    "53   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
 
-body("DuckDB runs in a worker. Ticket and link projects use different capacity models.")
+body("DuckDB uses a worker. Each domain defines its own capacity and cost model.")
 table(
     ["Record", "Location and lifetime", "User contract"],
     [
@@ -2648,7 +2731,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "52   /   Nonfunctional requirements",
+    "54   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -2702,7 +2785,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "53   /   Product validation",
+    "55   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -2752,7 +2835,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "54   /   Delivery",
+    "56   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -2794,7 +2877,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Verify 600 credits. Race two link writers and compare a cache outage."
+    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Verify 600 credits. Race link writers. Test NovaCart stock and refunds."
 )
 note(
     "Rollback and support",
@@ -2803,7 +2886,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "55   /   Roadmap and governance",
+    "57   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -2839,8 +2922,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.20 adds Phase 3.24 and supersedes the Phase 3.23 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.21 adds Phase 3.25 and supersedes the Phase 3.24 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 56
+assert n == 58
 c.save()

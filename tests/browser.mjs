@@ -1,3 +1,4 @@
+import { checkStore } from './store.mjs'
 import { checkLinks } from './links.mjs'
 import { checkArchitect } from './architect.mjs'
 import { checkReview } from './review.mjs'
@@ -250,6 +251,7 @@ try {
   await checkReview(page, switchTheme)
   await checkArchitect(page, switchTheme)
   await checkLinks(page, switchTheme)
+  await checkStore(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

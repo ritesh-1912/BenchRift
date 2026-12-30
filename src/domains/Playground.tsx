@@ -20,6 +20,8 @@ import '../review/review.css'
 import '../architect/architect.css'
 import './playground.css'
 
+import { recent as sales, erase as removeSale } from './store/projects'
+const Store = lazy(() => import('./store/Lab'))
 const Tickets = lazy(() => import('../architect/Architect'))
 const Links = lazy(() => import('./links/Lab'))
 const icons = [Link2, Ticket, ShoppingBag, MessagesSquare, Play, MapPin, Heart]
@@ -33,7 +35,9 @@ export default function Playground({ route }: { route: string }) {
   const prompt = id === 'brief' && brief?.domain === domain ? brief.text : undefined
   return (
     <Suspense fallback={<p className="wrap">Opening domain…</p>}>
-      {domain === 'tickets' ? (
+      {domain === 'store' ? (
+        <Store key={route} id={id} prompt={prompt} />
+      ) : domain === 'tickets' ? (
         <Tickets key={route} id={id} prompt={prompt} />
       ) : domain === 'links' ? (
         <Links key={route} id={id} prompt={prompt} />
@@ -56,6 +60,7 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
     [right, b] = useState(1)
   const [projects, refresh] = useState(recent),
     [deleting, ask] = useState('')
+  const [stores, refreshStores] = useState(sales)
   const tickets = useMemo(restore, [])
   const selected = detect(text)
   const saved = filter === 'Saved',
@@ -111,7 +116,11 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
               ? selected.name + (live(selected.id) ? ' · Ready' : ' · Profile only')
               : 'Examples'}
           </small>
-          {['Shorten URLs for 50k redirects/s', 'Sell tickets to 1 million fans'].map((q) => (
+          {[
+            'Shorten URLs for 50k redirects/s',
+            'Sell tickets to 1 million fans',
+            'Online store for 20k checkouts/s',
+          ].map((q) => (
             <button
               className="ac-tag"
               key={q}
@@ -131,10 +140,10 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
           <button key={name} aria-pressed={filter === name} onClick={() => choose(name)}>
             {name === 'Compare' && <GitCompare />}
             {name}
-            {name === 'Saved' ? ' · ' + (projects.length + tickets.length) : ''}
+            {name === 'Saved' ? ' · ' + (projects.length + tickets.length + stores.length) : ''}
           </button>
         ))}
-        <span>2 live · 5 upcoming</span>
+        <span>3 live · 4 upcoming</span>
       </div>
       {compare ? (
         <section className="ar-card ar-pad">
@@ -200,38 +209,52 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
       ) : saved ? (
         <section className="ar-card ar-pad">
           <h2>Saved in this browser</h2>
-          {!tickets.length && !projects.length && (
-            <p>Start a project in either live domain to see it here.</p>
+          {!tickets.length && !stores.length && !projects.length && (
+            <p>Start a project in a live domain to see it here.</p>
           )}
-          {projects.map((p) => (
-            <div className="ac-row ac-project" key={p.id}>
-              <a className="ar-link" href={'#architect/links/' + p.id}>
-                {p.name} · {p.records.filter(Boolean).length}/5
-              </a>
-              <small>{new Date(p.time).toLocaleString()}</small>
-              {deleting === p.id ? (
-                <>
-                  <button onClick={() => ask('')}>Cancel</button>
+          {[...stores, ...projects]
+            .sort((a, b) => b.time - a.time)
+            .map((p) => (
+              <div className="ac-row ac-project" key={p.id}>
+                <a
+                  className="ar-link"
+                  href={'#architect/' + ('receipts' in p ? 'store' : 'links') + '/' + p.id}
+                >
+                  {p.name} · {p.records.filter(Boolean).length}/5
+                </a>
+                <small>{new Date(p.time).toLocaleString()}</small>
+                {deleting === p.id ? (
+                  <>
+                    <button onClick={() => ask('')}>Cancel</button>
+                    <button
+                      onClick={() => {
+                        try {
+                          if ('receipts' in p) {
+                            removeSale(p.id)
+                            refreshStores(sales())
+                          } else {
+                            erase(p.id)
+                            refresh(recent())
+                          }
+                        } catch {
+                          warn('Unable to delete this save.')
+                        }
+                      }}
+                    >
+                      Delete project
+                    </button>
+                  </>
+                ) : (
                   <button
-                    onClick={() => {
-                      try {
-                        erase(p.id)
-                        refresh(recent())
-                      } catch {
-                        warn('Unable to delete this save.')
-                      }
-                    }}
+                    className="icon"
+                    aria-label={'Remove ' + p.name}
+                    onClick={() => ask(p.id)}
                   >
-                    Delete project
+                    <Trash2 />
                   </button>
-                </>
-              ) : (
-                <button className="icon" aria-label={'Remove ' + p.name} onClick={() => ask(p.id)}>
-                  <Trash2 />
-                </button>
-              )}
-            </div>
-          ))}
+                )}
+              </div>
+            ))}
           {tickets.map((t) => (
             <div className="ac-row ac-project" key={t.id}>
               <a href={'#architect/tickets/' + t.id} className="ar-link">
@@ -253,7 +276,10 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
               i === 0
                 ? Math.max(0, ...projects.map((p) => p.records.filter(Boolean).length)) +
                   '/5 missions'
-                : tickets.length + ' saved'
+                : i === 2
+                  ? Math.max(0, ...stores.map((p) => p.records.filter(Boolean).length)) +
+                    '/5 missions'
+                  : tickets.length + ' saved'
             return (
               <article
                 key={d.id}

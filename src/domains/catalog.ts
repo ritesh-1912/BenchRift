@@ -27,7 +27,7 @@ export const domains = [
     name: 'E-commerce',
     level: 'Intermediate',
     story: 'The Black Friday Meltdown',
-    match: /e-?commerce|shopping|checkout/,
+    match: /e[ -]?commerce|shopping|checkout|black friday|novacart|online store/,
     tone: '#ff9b6c',
     focus: 'Inventory and checkout',
     dna: [5, 3, 5, 3, 2, 5],
@@ -90,4 +90,4 @@ export function detect(text: string) {
   const list = domains.filter((d) => d.match.test(text.toLowerCase()))
   return list.length === 1 ? list[0] : undefined
 }
-export const live = (id: string) => id === 'links' || id === 'tickets'
+export const live = (id: string) => id === 'links' || id === 'tickets' || id === 'store'
