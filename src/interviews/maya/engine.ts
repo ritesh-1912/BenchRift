@@ -79,7 +79,7 @@ export function startModel(clear = false) {
 }
 export function generate(
   context: string,
-  type: 'ask' | 'pattern' | 'store' | 'orbit' | 'pulse' = 'ask',
+  type: 'ask' | 'pattern' | 'store' | 'orbit' | 'pulse' | 'dash' = 'ask',
 ) {
   if (!worker || state.phase !== 'ready') return Promise.resolve('')
   const w = worker

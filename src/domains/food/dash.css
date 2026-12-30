@@ -1,0 +1,189 @@
+.pl.ds {
+  --rose: #ffc061;
+  --rose-wash: #f5a32b16;
+}
+.light .pl.ds {
+  --rose: #914400;
+}
+.ds.pl .primary {
+  color: #281805;
+  background: linear-gradient(120deg, #ffad3f, #ffda7a);
+  border-color: #ffc46b;
+}
+.ds.pl .pl-hero {
+  background:
+    radial-gradient(ellipse at 88% 18%, #7a42226b, transparent 54%),
+    linear-gradient(100deg, #101624 25%, transparent),
+    repeating-linear-gradient(127deg, #f8ab4a0f 0 1px, transparent 2px 25px), #222431;
+  border-color: #4b3e36;
+}
+.ds.pl .pl-hero :is(span, .ac-label),
+.ds .pl-poster b {
+  color: #ffc36c;
+}
+.ds .pl-poster {
+  border-color: #745742;
+  background: #151c29;
+  transform: rotate(1.8deg);
+}
+.ds .pl-poster .ds-map {
+  border-radius: 12px;
+}
+.ds .ds-map {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  width: 100%;
+  isolation: isolate;
+  background: #132332;
+  align-self: start;
+}
+.ds .ds-map > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.ds-zoom {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  display: flex;
+  gap: 4px;
+}
+.ds-zoom button {
+  width: 32px;
+  height: 32px;
+  background: #0d1627e6;
+  border: 1px solid #637489;
+  color: #fff;
+  border-radius: 8px;
+}
+.ds-zoom button:hover {
+  color: #ffc36c;
+}
+.ds .pl-marks {
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+}
+.ds .pl-marks button span {
+  font-size: 10px;
+}
+.ds .pl-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+}
+.ds .pl-fields label {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 5px;
+}
+.ds .pl-fields label:has(input[type='checkbox']) {
+  flex-direction: row;
+  justify-content: flex-start;
+}
+.ds.pl .pl-fields select {
+  margin: 0;
+}
+.ds-good {
+  border-color: var(--cache);
+}
+.ds-good strong {
+  color: var(--cache);
+}
+.ds button.ac-box {
+  align-items: flex-start;
+  font-weight: 500;
+  text-align: left;
+}
+.ds button.ac-box:hover {
+  border-color: var(--rose);
+}
+.ds-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 440px;
+  overflow: auto;
+}
+.ds-list button {
+  flex-shrink: 0;
+}
+.ds-cloud {
+  width: 100%;
+  height: auto;
+  background: #101c2b;
+  border-radius: 12px;
+}
+.ds-pipe {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  background:
+    radial-gradient(var(--edge) 1px, transparent 1px) 0 0/14px 14px,
+    var(--bg);
+  border-radius: 15px;
+  padding: 16px;
+}
+.ds .ds-pipe button {
+  position: relative;
+  background: var(--panel);
+}
+.ds-pipe button:not(:nth-child(5n)):after {
+  content: '›';
+  color: var(--rose);
+  position: absolute;
+  right: -13px;
+  font-size: 18px;
+  top: 40%;
+}
+.ds .ds-pipe button[aria-pressed='true'] {
+  background: var(--rose-wash);
+}
+.ds .ac-box summary {
+  cursor: pointer;
+}
+.ds .ac-box code {
+  white-space: normal;
+  word-break: break-word;
+}
+@media (max-width: 1050px) {
+  .ds .pl-marks {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .ds .ds-pipe {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ds-pipe button:after {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .ds .pl-marks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ds .ds-pipe {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 4px;
+  }
+  .ds .ds-pipe button {
+    padding: 10px;
+  }
+  .ds .pl-poster {
+    transform: none;
+  }
+  .ds .pl-missions button {
+    flex: 1 1 124px;
+  }
+  .ds .ds-zoom {
+    right: 4px;
+    bottom: 4px;
+  }
+  .ds .ds-zoom button {
+    width: 26px;
+    height: 26px;
+  }
+  .ds .pl-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

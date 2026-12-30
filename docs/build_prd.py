@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.27")
+c.setTitle("Benchrift | Product requirements | Phase 3.28")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.27", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.28", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0327    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0328    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -215,6 +215,7 @@ def picture(file, caption, height=166):
         "black-friday.png": 672 / h,
         "midnight-storm.png": 670 / h,
         "final-whistle.png": 574 / h,
+        "dinner-rush.png": 618 / h,
         "600-credit-challenge.png": 460 / h,
         "maya-intelligence.png": 445 / h,
         "million-fan-rush.png": 624 / h,
@@ -242,6 +243,7 @@ def picture(file, caption, height=166):
         "black-friday.png": (50, 970),
         "midnight-storm.png": (50, 970),
         "final-whistle.png": (72, 770),
+        "dinner-rush.png": (72, 770),
         "600-credit-challenge.png": (81, 894),
         "maya-intelligence.png": (96, 1258),
         "million-fan-rush.png": (89, 666),
@@ -279,7 +281,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Stream a football final to twelve million fans. Reroute viewers during a regional outage and explain why a goal reaction reaches two friends before the winning shot.",
+    "Dispatch riders across six neighborhoods in the rain. Recover a missing location, reconcile a cancellation and measure how many customers a cheaper design turns away.",
     M,
     247,
     U - 36,
@@ -302,18 +304,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# The Final Whistle compares infrastructure credits.
+# The Dinner Rush compares infrastructure credits.
 for i, (key, at, tint) in enumerate(
     [
-        ("A   Economy", 848, "#B6A1FF"),
-        ("B   Low Latency", 2135, "#FFAF88"),
-        ("C   Resilient", 2579, "#53D6B5"),
+        ("A   Economy", 1306, "#B6A1FF"),
+        ("B   Speed First", 3896, "#FFAF88"),
+        ("C   Balanced", 3287, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 3000)
+    width = round((U - 105) * at / 4000)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -321,15 +323,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The Final Whistle   /   Three plans within 3,000 credits. Only Resilient passes all five checks.",
+    "The Dinner Rush   /   Three plans within 4,000 credits. Only Balanced passes all five checks.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0327  /  v1.23"),
-        ("Scope", "Phases 1 through 3.27"),
+        ("Document", "BR-PRD-0328  /  v1.24"),
+        ("Scope", "Phases 1 through 3.28"),
         ("Status", "For review"),
         ("Revision", "30 December 2026"),
     ]
@@ -351,7 +353,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.27 adds Pulse and The Final Whistle on pages 56 and 57.")
+body("Phase 3.28 adds Dash and The Dinner Rush on pages 58 and 59.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -365,7 +367,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.23 is pending review and learner testing.",
+            "Revision 1.24 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -400,15 +402,16 @@ for a, b, dest in [
     ("NovaCart and The Black Friday Meltdown", "52 - 53", 52),
     ("Orbit and The Midnight Message Storm", "54 - 55", 54),
     ("Pulse and The Final Whistle", "56 - 57", 56),
-    ("Data, quality and operating constraints", "58 - 59", 58),
-    ("Success criteria and release plan", "60 - 61", 60),
-    ("Roadmap, risks and open decisions", "62", 62),
+    ("Dash and The Dinner Rush", "58 - 59", 58),
+    ("Data, quality and operating constraints", "60 - 61", 60),
+    ("Success criteria and release plan", "62 - 63", 62),
+    ("Roadmap, risks and open decisions", "64", 64),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
-    link(M, y - 2, U, 11.4, dest)
-    rect(M, y + 10.75, U, 0.6, LINE)
-    y += 11.4
+    link(M, y - 2, U, 11.15, dest)
+    rect(M, y + 10.6, U, 0.6, LINE)
+    y += 11.15
 end("Project vision", "vision.md")
 
 page(
@@ -460,7 +463,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 62 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 64 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -2512,7 +2515,7 @@ req(
         (
             "UL-01",
             "Choose a domain by description, difficulty or saved work.",
-            "Open URL Shortener, Ticket Booking, E-commerce, Messaging or Video Streaming. Compare seven profiles. Mark two as upcoming. Clarify ambiguous input.",
+            "Open six labs including Food Delivery. Compare seven profiles. Mark Social Media as upcoming. Clarify ambiguous input.",
         ),
         (
             "UL-02",
@@ -2826,7 +2829,82 @@ note(
 end("Pulse acceptance tests", "../tests/pulse.test.mjs")
 
 page(
-    "57   /   Technical contract",
+    "57   /   Phase 3.28     •     Food delivery architecture",
+    "Dash",
+    "A rider is one block away but the road is congested. Help learners explain why another rider wins, then test whether that policy scales across an evening in Bengaluru.",
+)
+req(
+    [
+        (
+            "DS-01",
+            "Start a shift or specify delivery requirements.",
+            "Validate orders, riders, restaurants, deadline and credits. Simulate three plans. Verify optional AI choices. Let the learner apply a design.",
+        ),
+        (
+            "DS-02",
+            "Find a nearby rider and the fastest path.",
+            "Compare four spatial searches at 117 intersections. Match the full scan. Step through BFS, Dijkstra and A*. Respect closures and one-way streets.",
+        ),
+        (
+            "DS-03",
+            "Explain an assignment and protect delivery promises.",
+            "Compare five strategies. Rank riders by travel, prep and workload. Evaluate up to six sequences for three stops. Reject detours and stale meals.",
+        ),
+        (
+            "DS-04",
+            "Track a sample order across three views.",
+            "Collect, disconnect and reconnect. Inspect location age and service events. Exercise Orbit chat, guarded claims, NovaCart retries and refunds.",
+        ),
+        (
+            "DS-05",
+            "Reconcile the shift under failures.",
+            "Inject faults and inspect 15 services. Verify five missions on the original rush. Run real DuckDB queries for proximity, competing claims and six zones.",
+        ),
+        (
+            "DS-06",
+            "Defend cost, service and fairness decisions.",
+            "Compare two cities across eight workloads. Search 16 variants. Retain 50 edits. Export decisions in Markdown and JSON without temporary messages.",
+        ),
+    ]
+)
+note(
+    "Scope and privacy",
+    "The illustrated street graph and sample order are local experiments. The population model groups requests by minute and zone. Prices and incidents are fictional. No GPS permission, paid map or hosted delivery service is needed.",
+)
+end("Dash walkthrough", "dinner-rush.md")
+
+page(
+    "58   /   Reference experiment     •     Phase 3.28",
+    "The Dinner Rush",
+    "Route 50,000 requests in three hours with 8,000 riders and 500 kitchens. Peak demand is 800 orders per minute. Allow another hour for completion.",
+)
+picture(
+    "dinner-rush.png",
+    "At 19:31 rain and a rider shortage affect the city. The amber route follows a sample trip from Ember Pizza.",
+    265,
+)
+table(
+    ["Plan", "Credits", "Delivered", "Cancelled", "Rejected", "On time*", "Checks"],
+    [
+        ("Economy", "1,306", "32,961", "16,689", "350", "0%", "2 / 5"),
+        ("Speed First", "3,896", "43,502", "6,498", "0", "87.00%", "3 / 5"),
+        ("Balanced", "3,287", "49,730", "270", "0", "99.46%", "5 / 5"),
+        ("Tested variant", "2,641", "49,530", "270", "200", "99.06%", "5 / 5"),
+    ],
+    [19, 11, 15, 15, 13, 14, 13],
+    size=8.5,
+)
+body(
+    "* Deliveries within 35 minutes divided by all 50,000 requests. Speed First meets every completed deadline but cancels 6,498 orders. The cheaper variant saves 646 credits versus Balanced and rejects 200 additional requests."
+)
+note(
+    "Release criteria",
+    "Stay within 4,000 credits. Serve at least 95% on time and cancel below 5%. Require positive contribution, base pay of at least INR 60, fees at most INR 60 and utilization at most 100%. No open orders, duplicate claims, repeat charges or unresolved refunds.",
+)
+end("Dash acceptance tests", "../tests/dash.test.mjs")
+
+page(
+    "59   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -2887,7 +2965,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "58   /   Nonfunctional requirements",
+    "60   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -2941,7 +3019,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "59   /   Product validation",
+    "61   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -2991,7 +3069,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "60   /   Delivery",
+    "62   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -3033,7 +3111,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Verify 600 credits. Race link writers. Test stock, refunds, Orbit sync, retries and Pulse playback."
+    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Verify 600 credits. Race link writers. Test stock, refunds, Orbit sync, Pulse playback and Dash claims."
 )
 note(
     "Rollback and support",
@@ -3042,7 +3120,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "61   /   Roadmap and governance",
+    "63   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -3078,8 +3156,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.23 adds Phase 3.27 and supersedes the Phase 3.26 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.24 adds Phase 3.28 and supersedes the Phase 3.27 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 62
+assert n == 64
 c.save()

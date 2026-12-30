@@ -1000,3 +1000,8 @@
 .ca-launch .fl-symbol {
   background: color-mix(in srgb, var(--cache) 10%, transparent);
 }
+
+.st-home .intro .actions {
+  flex-wrap: wrap;
+  min-width: 0;
+}

@@ -373,7 +373,24 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (route.startsWith('#architect/stream') ? (
+            (route.startsWith('#architect/food') ? (
+              <div className="prose">
+                <p>
+                  In Dash, play the evening or jump to a disruption. The city groups orders by
+                  minute and zone. Teal scooters illustrate local activity. The highlighted trip is
+                  a separate street-level experiment.
+                </p>
+                <p>
+                  Pick a restaurant and destination, inspect candidates and compare routes. Orders
+                  has its own clock for checkout, pickup, tracking and refunds. Use the SQL lab to
+                  verify the three exercises.
+                </p>
+                <p>
+                  Each mission tests the original rush. Practice faults and the sample order stay
+                  separate from scoring. Save your decisions and export the evidence from Journal.
+                </p>
+              </div>
+            ) : route.startsWith('#architect/stream') ? (
               <div className="prose">
                 <p>
                   In Pulse, choose a viewer and play the match. The stadium clock runs ahead of the
@@ -424,9 +441,9 @@ function App() {
             ) : architect && !route.startsWith('#architect/tickets') ? (
               <div className="prose">
                 <p>
-                  Open Video Streaming, Messaging, E-commerce, URL Shortener or Ticket Booking. A
-                  short description can select the domain. Upcoming products have design profiles
-                  only.
+                  Open Food Delivery, Video Streaming, Messaging, E-commerce, URL Shortener or
+                  Ticket Booking. A short description can select the domain. Upcoming products have
+                  design profiles only.
                 </p>
                 <p>
                   In the link lab, create a simulated link, preview a request and predict each

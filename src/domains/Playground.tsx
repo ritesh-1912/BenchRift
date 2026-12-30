@@ -23,6 +23,8 @@ import './playground.css'
 import { recent as sales, erase as removeSale } from './store/projects'
 import { recent as rooms, erase as removeRoom } from './chat/projects'
 import { recent as matches, erase as removeMatch } from './stream/projects'
+import { recent as dinners, erase as removeDinner } from './food/projects'
+const Dash = lazy(() => import('./food/Lab'))
 const Pulse = lazy(() => import('./stream/Lab'))
 const Orbit = lazy(() => import('./chat/Lab'))
 const Store = lazy(() => import('./store/Lab'))
@@ -39,7 +41,9 @@ export default function Playground({ route }: { route: string }) {
   const prompt = id === 'brief' && brief?.domain === domain ? brief.text : undefined
   return (
     <Suspense fallback={<p className="wrap">Opening domain…</p>}>
-      {domain === 'stream' ? (
+      {domain === 'food' ? (
+        <Dash key={route} id={id} prompt={prompt} />
+      ) : domain === 'stream' ? (
         <Pulse key={route} id={id} prompt={prompt} />
       ) : domain === 'chat' ? (
         <Orbit key={route} id={id} prompt={prompt} peer={route.split('/')[3]} />
@@ -71,6 +75,7 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
   const [stores, refreshStores] = useState(sales)
   const [chats, refreshRooms] = useState(rooms)
   const [streams, refreshStreams] = useState(matches)
+  const [food, refreshFood] = useState(dinners)
   const tickets = useMemo(restore, [])
   const selected = detect(text)
   const saved = filter === 'Saved',
@@ -132,6 +137,7 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
             'Online store for 20k checkouts/s',
             'Messaging for 5m connections',
             'Streaming for 12m viewers',
+            'Food delivery for 50k orders',
           ].map((q) => (
             <button
               className="ac-tag"
@@ -154,11 +160,16 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
             {name}
             {name === 'Saved'
               ? ' · ' +
-                (projects.length + tickets.length + stores.length + chats.length + streams.length)
+                (projects.length +
+                  tickets.length +
+                  stores.length +
+                  chats.length +
+                  streams.length +
+                  food.length)
               : ''}
           </button>
         ))}
-        <span>5 live · 2 upcoming</span>
+        <span>6 live · 1 upcoming</span>
       </div>
       {compare ? (
         <section className="ar-card ar-pad">
@@ -224,12 +235,13 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
       ) : saved ? (
         <section className="ar-card ar-pad">
           <h2>Saved in this browser</h2>
-          {!streams.length &&
+          {!food.length &&
+            !streams.length &&
             !chats.length &&
             !tickets.length &&
             !stores.length &&
             !projects.length && <p>Start a project in a live domain to see it here.</p>}
-          {[...streams, ...chats, ...stores, ...projects]
+          {[...food, ...streams, ...chats, ...stores, ...projects]
             .sort((a, b) => b.time - a.time)
             .map((p) => (
               <div className="ac-row ac-project" key={p.id}>
@@ -237,13 +249,15 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
                   className="ar-link"
                   href={
                     '#architect/' +
-                    ('pulse' in p
-                      ? 'stream'
-                      : 'chat' in p
-                        ? 'chat'
-                        : 'receipts' in p
-                          ? 'store'
-                          : 'links') +
+                    ('dash' in p
+                      ? 'food'
+                      : 'pulse' in p
+                        ? 'stream'
+                        : 'chat' in p
+                          ? 'chat'
+                          : 'receipts' in p
+                            ? 'store'
+                            : 'links') +
                     '/' +
                     p.id
                   }
@@ -257,7 +271,10 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
                     <button
                       onClick={() => {
                         try {
-                          if ('pulse' in p) {
+                          if ('dash' in p) {
+                            removeDinner(p.id)
+                            refreshFood(dinners())
+                          } else if ('pulse' in p) {
                             removeMatch(p.id)
                             refreshStreams(matches())
                           } else if ('chat' in p) {
@@ -319,7 +336,10 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
                     : i === 4
                       ? Math.max(0, ...streams.map((p) => p.records.filter(Boolean).length)) +
                         '/5 missions'
-                      : tickets.length + ' saved'
+                      : i === 5
+                        ? Math.max(0, ...food.map((p) => p.records.filter(Boolean).length)) +
+                          '/5 missions'
+                        : tickets.length + ' saved'
             return (
               <article
                 key={d.id}

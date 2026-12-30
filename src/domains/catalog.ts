@@ -60,7 +60,7 @@ export const domains = [
     name: 'Food Delivery',
     level: 'Advanced',
     story: 'The Dinner Rush',
-    match: /driver|food delivery|restaurant/,
+    match: /driver|food delivery|restaurant|dinner rush|rider|\bdash\b/,
     tone: '#f9bb5a',
     focus: 'Location and matching',
     dna: [4, 5, 4, 5, 2, 4],
@@ -91,4 +91,9 @@ export function detect(text: string) {
   return list.length === 1 ? list[0] : undefined
 }
 export const live = (id: string) =>
-  id === 'links' || id === 'tickets' || id === 'store' || id === 'chat' || id === 'stream'
+  id === 'links' ||
+  id === 'tickets' ||
+  id === 'store' ||
+  id === 'chat' ||
+  id === 'stream' ||
+  id === 'food'

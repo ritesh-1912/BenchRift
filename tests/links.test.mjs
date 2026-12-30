@@ -33,7 +33,7 @@ test('Domain routing picks one clear profile and preserves the ticket service', 
   assert.equal(domains.length, 7)
   assert.deepEqual(
     domains.filter((d) => live(d.id)).map((d) => d.id),
-    ['links', 'tickets', 'store', 'chat', 'stream'],
+    ['links', 'tickets', 'store', 'chat', 'stream', 'food'],
   )
   assert.equal(detect('Shorten URLs for 50k redirects/s').id, 'links')
   assert.equal(detect('Sell tickets to 1 million fans').id, 'tickets')

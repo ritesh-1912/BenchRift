@@ -156,6 +156,7 @@ export async function checkStudio(page, switchTheme) {
   await page.setViewportSize({ width: 320, height: 850 })
   await check()
   await label('Back to Studio').click()
+  await page.waitForSelector('.st-home')
   await check()
   console.log(
     'Verified Studio editing, traffic, trace, comparison, local projects and mobile controls',
