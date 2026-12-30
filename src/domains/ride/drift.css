@@ -1,0 +1,223 @@
+.pl.dr {
+  --rose: #60e5ff;
+  --rose-wash: color-mix(in srgb, var(--rose) 10%, transparent);
+  overflow-wrap: anywhere;
+}
+.light .pl.dr {
+  --rose: #00667e;
+}
+.dr.pl .primary {
+  background: linear-gradient(112deg, #60e7ff, #71fac8);
+  color: #052338;
+  border-color: #83f4ec;
+}
+.dr.pl .pl-hero {
+  background:
+    radial-gradient(ellipse at 85% 20%, #086c7859, transparent 55%),
+    linear-gradient(105deg, #071420 26%, transparent),
+    repeating-linear-gradient(122deg, #61dcff12 0 1px, transparent 2px 30px), #102535;
+  border-color: #2b485a;
+}
+.dr.pl .pl-hero :is(.ac-label, h1 span),
+.dr .pl-poster b {
+  color: #71efff;
+}
+.dr .pl-poster {
+  border-color: #326475;
+  background: #081a2b;
+  transform: rotate(1.6deg);
+}
+.dr .pl-hero .btn:not(.primary) {
+  background: #152c3d;
+  border-color: #365165;
+}
+.dr-map,
+.dr-lines {
+  display: block;
+  width: 100%;
+  background: #0b2034;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.dr-map svg {
+  width: 100%;
+  display: block;
+}
+.dr-map g:focus rect,
+.dr-map g[role='button']:hover rect {
+  stroke: white;
+  stroke-width: 4;
+}
+.dr .dr-zoom {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  background: #07172b;
+  color: #b9edff;
+  border: 1px solid #51798e;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font: 11px Geist;
+}
+.dr .ac-box summary,
+.dr summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 8px 0;
+  color: var(--rose);
+}
+.dr .ac-box code {
+  white-space: normal;
+  word-break: break-word;
+}
+.dr .pl-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr));
+  gap: 12px;
+}
+.dr .pl-fields label {
+  display: flex;
+  gap: 6px;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 10px;
+  border: 1px solid var(--edge);
+}
+.dr .pl-fields b {
+  color: var(--rose);
+  float: right;
+  font: 600 13px Mono;
+}
+.dr .pl-fields label:has(input[type='checkbox']) {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+}
+.dr .pl-fields select {
+  margin: 0;
+}
+.dr .pl-marks {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+.dr .pl-missions {
+  flex: 1 1 730px;
+}
+.dr .dr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 550px;
+  overflow: auto;
+}
+.dr button.ac-box {
+  align-items: flex-start;
+  text-align: left;
+  font-weight: 500;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.dr .dr-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  background: radial-gradient(var(--edge) 1px, transparent 1px) 0 0/14px 14px;
+}
+.dr .dr-grid button {
+  font-size: 13px;
+  padding: 12px;
+}
+.dr .dr-grid b,
+.dr .dr-good strong,
+.dr .dr-checks b {
+  color: var(--cache);
+}
+.dr .dr-checks .ac-row {
+  border-bottom: 1px solid var(--edge);
+  padding: 8px 0;
+}
+.dr .dr-checks b.dr-warn,
+.dr .dr-warn {
+  color: var(--text);
+}
+.dr .dr-good {
+  border-color: var(--cache);
+}
+.dr .dr-bars {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+}
+.dr .dr-bars div {
+  background: var(--rose);
+  height: 6px;
+  border-radius: 6px;
+  transition: width 0.28s;
+}
+.dr .dr-bars div + div {
+  background: #aa91fb;
+}
+.dr .dr-edge {
+  stroke-dasharray: 9 6;
+  animation: dr-route 1.5s linear infinite;
+}
+@keyframes dr-route {
+  to {
+    stroke-dashoffset: -60;
+  }
+}
+@media (max-width: 1060px) {
+  .dr .pl-marks {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .dr .dr-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .dr .pl-poster {
+    transform: none;
+  }
+  .dr .pl-missions button {
+    flex: 1 1 122px;
+  }
+}
+@media (max-width: 600px) {
+  .dr .dr-grid,
+  .dr .pl-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dr .dr-zoom {
+    font-size: 10px;
+    right: 2px;
+    bottom: 1px;
+    padding: 3px;
+  }
+  .dr .pl-marks button {
+    font-size: 10px;
+  }
+  .dr .pl-fields label {
+    padding: 7px;
+  }
+  .dr .pl-fields select {
+    padding: 6px 3px;
+  }
+  .dr .pl-hero h1 {
+    font-size: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dr .dr-edge {
+    animation: none;
+  }
+  .dr .dr-bars div {
+    transition: none;
+  }
+}
+.dr.pl .dr-map > svg,
+.dr.pl svg.dr-lines {
+  height: auto;
+  width: 100%;
+  max-width: none;
+}

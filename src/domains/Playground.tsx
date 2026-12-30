@@ -8,6 +8,7 @@ import {
   Play,
   MapPin,
   Heart,
+  CarFront,
   Route,
   Trash2,
   Layers,
@@ -24,13 +25,15 @@ import { recent as sales, erase as removeSale } from './store/projects'
 import { recent as rooms, erase as removeRoom } from './chat/projects'
 import { recent as matches, erase as removeMatch } from './stream/projects'
 import { recent as dinners, erase as removeDinner } from './food/projects'
+import { recent as shifts, erase as removeShift } from './ride/projects'
+const Drift = lazy(() => import('./ride/Lab'))
 const Dash = lazy(() => import('./food/Lab'))
 const Pulse = lazy(() => import('./stream/Lab'))
 const Orbit = lazy(() => import('./chat/Lab'))
 const Store = lazy(() => import('./store/Lab'))
 const Tickets = lazy(() => import('../architect/Architect'))
 const Links = lazy(() => import('./links/Lab'))
-const icons = [Link2, Ticket, ShoppingBag, MessagesSquare, Play, MapPin, Heart]
+const icons = [Link2, Ticket, ShoppingBag, MessagesSquare, Play, MapPin, CarFront, Heart]
 type Domain = (typeof domains)[number]
 function tone(domain: Domain) {
   return { '--hue': domain.tone } as CSSProperties
@@ -41,7 +44,9 @@ export default function Playground({ route }: { route: string }) {
   const prompt = id === 'brief' && brief?.domain === domain ? brief.text : undefined
   return (
     <Suspense fallback={<p className="wrap">Opening domain…</p>}>
-      {domain === 'food' ? (
+      {domain === 'ride' ? (
+        <Drift key={route} id={id} prompt={prompt} />
+      ) : domain === 'food' ? (
         <Dash key={route} id={id} prompt={prompt} />
       ) : domain === 'stream' ? (
         <Pulse key={route} id={id} prompt={prompt} />
@@ -75,6 +80,7 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
   const [stores, refreshStores] = useState(sales)
   const [chats, refreshRooms] = useState(rooms)
   const [streams, refreshStreams] = useState(matches)
+  const [rides, refreshRides] = useState(shifts)
   const [food, refreshFood] = useState(dinners)
   const tickets = useMemo(restore, [])
   const selected = detect(text)
@@ -138,6 +144,7 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
             'Messaging for 5m connections',
             'Streaming for 12m viewers',
             'Food delivery for 50k orders',
+            'Ride hailing for 100k rides',
           ].map((q) => (
             <button
               className="ac-tag"
@@ -165,11 +172,12 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
                   stores.length +
                   chats.length +
                   streams.length +
-                  food.length)
+                  food.length +
+                  rides.length)
               : ''}
           </button>
         ))}
-        <span>6 live · 1 upcoming</span>
+        <span>7 live · 1 upcoming</span>
       </div>
       {compare ? (
         <section className="ar-card ar-pad">
@@ -235,13 +243,14 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
       ) : saved ? (
         <section className="ar-card ar-pad">
           <h2>Saved in this browser</h2>
-          {!food.length &&
+          {!rides.length &&
+            !food.length &&
             !streams.length &&
             !chats.length &&
             !tickets.length &&
             !stores.length &&
             !projects.length && <p>Start a project in a live domain to see it here.</p>}
-          {[...food, ...streams, ...chats, ...stores, ...projects]
+          {[...rides, ...food, ...streams, ...chats, ...stores, ...projects]
             .sort((a, b) => b.time - a.time)
             .map((p) => (
               <div className="ac-row ac-project" key={p.id}>
@@ -249,15 +258,17 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
                   className="ar-link"
                   href={
                     '#architect/' +
-                    ('dash' in p
-                      ? 'food'
-                      : 'pulse' in p
-                        ? 'stream'
-                        : 'chat' in p
-                          ? 'chat'
-                          : 'receipts' in p
-                            ? 'store'
-                            : 'links') +
+                    ('drift' in p
+                      ? 'ride'
+                      : 'dash' in p
+                        ? 'food'
+                        : 'pulse' in p
+                          ? 'stream'
+                          : 'chat' in p
+                            ? 'chat'
+                            : 'receipts' in p
+                              ? 'store'
+                              : 'links') +
                     '/' +
                     p.id
                   }
@@ -271,7 +282,10 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
                     <button
                       onClick={() => {
                         try {
-                          if ('dash' in p) {
+                          if ('drift' in p) {
+                            removeShift(p.id)
+                            refreshRides(shifts())
+                          } else if ('dash' in p) {
                             removeDinner(p.id)
                             refreshFood(dinners())
                           } else if ('pulse' in p) {
@@ -339,7 +353,10 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
                       : i === 5
                         ? Math.max(0, ...food.map((p) => p.records.filter(Boolean).length)) +
                           '/5 missions'
-                        : tickets.length + ' saved'
+                        : i === 6
+                          ? Math.max(0, ...rides.map((p) => p.records.filter(Boolean).length)) +
+                            '/5 missions'
+                          : tickets.length + ' saved'
             return (
               <article
                 key={d.id}

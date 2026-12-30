@@ -1,3 +1,4 @@
+import { checkDrift } from './drift.mjs'
 import { checkDash } from './dash.mjs'
 import { checkPulse } from './pulse.mjs'
 import { checkOrbit } from './orbit.mjs'
@@ -258,6 +259,7 @@ try {
   await checkOrbit(page, switchTheme)
   await checkPulse(page, switchTheme)
   await checkDash(page, switchTheme)
+  await checkDrift(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

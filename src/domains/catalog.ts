@@ -60,11 +60,22 @@ export const domains = [
     name: 'Food Delivery',
     level: 'Advanced',
     story: 'The Dinner Rush',
-    match: /driver|food delivery|restaurant|dinner rush|rider|\bdash\b/,
+    match: /food delivery|delivery (?:driver|rider)|restaurant|dinner rush|\bdash\b/,
     tone: '#f9bb5a',
     focus: 'Location and matching',
     dna: [4, 5, 4, 5, 2, 4],
     risk: 'Old location data sends the wrong driver.',
+  },
+  {
+    id: 'ride',
+    name: 'Ride Hailing',
+    level: 'Advanced',
+    story: 'The Surge Hour',
+    match: /ride[ -]?(?:hail|shar)|surge hour|\b(?:drift|rides?|cabs?|taxi|uber|rapido|ola)\b/,
+    tone: '#53dafc',
+    focus: 'Driver matching and surge pricing',
+    dna: [4, 5, 5, 5, 2, 5],
+    risk: 'High fares draw drivers away from other neighborhoods.',
   },
   {
     id: 'social',
@@ -96,4 +107,5 @@ export const live = (id: string) =>
   id === 'store' ||
   id === 'chat' ||
   id === 'stream' ||
-  id === 'food'
+  id === 'food' ||
+  id === 'ride'

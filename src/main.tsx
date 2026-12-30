@@ -373,7 +373,23 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (route.startsWith('#architect/food') ? (
+            (route.startsWith('#architect/ride') ? (
+              <div className="prose">
+                <p>
+                  In Drift, move the city clock or jump to an incident. Compare what nearby
+                  passengers pay and how long they wait. Explore Matching, Pricing and Fleet to
+                  change the outcome.
+                </p>
+                <p>
+                  Rides has its own clock. Try rejecting an offer, verifying a PIN and recovering a
+                  lost payment reply. Architecture adds practice faults.
+                </p>
+                <p>
+                  Mission checks and SQL use the scheduled shift. Compare plans in Battle and export
+                  your evidence from Journal. The district totals model groups of trips.
+                </p>
+              </div>
+            ) : route.startsWith('#architect/food') ? (
               <div className="prose">
                 <p>
                   In Dash, play the evening or jump to a disruption. The city groups orders by
@@ -441,9 +457,9 @@ function App() {
             ) : architect && !route.startsWith('#architect/tickets') ? (
               <div className="prose">
                 <p>
-                  Open Food Delivery, Video Streaming, Messaging, E-commerce, URL Shortener or
-                  Ticket Booking. A short description can select the domain. Upcoming products have
-                  design profiles only.
+                  Open Ride Hailing, Food Delivery, Video Streaming, Messaging, E-commerce, URL
+                  Shortener or Ticket Booking. A short description can select the domain. Upcoming
+                  products have design profiles only.
                 </p>
                 <p>
                   In the link lab, create a simulated link, preview a request and predict each
