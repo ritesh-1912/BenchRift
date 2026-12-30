@@ -21,6 +21,8 @@ import '../architect/architect.css'
 import './playground.css'
 
 import { recent as sales, erase as removeSale } from './store/projects'
+import { recent as rooms, erase as removeRoom } from './chat/projects'
+const Orbit = lazy(() => import('./chat/Lab'))
 const Store = lazy(() => import('./store/Lab'))
 const Tickets = lazy(() => import('../architect/Architect'))
 const Links = lazy(() => import('./links/Lab'))
@@ -35,7 +37,9 @@ export default function Playground({ route }: { route: string }) {
   const prompt = id === 'brief' && brief?.domain === domain ? brief.text : undefined
   return (
     <Suspense fallback={<p className="wrap">Opening domain…</p>}>
-      {domain === 'store' ? (
+      {domain === 'chat' ? (
+        <Orbit key={route} id={id} prompt={prompt} peer={route.split('/')[3]} />
+      ) : domain === 'store' ? (
         <Store key={route} id={id} prompt={prompt} />
       ) : domain === 'tickets' ? (
         <Tickets key={route} id={id} prompt={prompt} />
@@ -61,6 +65,7 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
   const [projects, refresh] = useState(recent),
     [deleting, ask] = useState('')
   const [stores, refreshStores] = useState(sales)
+  const [chats, refreshRooms] = useState(rooms)
   const tickets = useMemo(restore, [])
   const selected = detect(text)
   const saved = filter === 'Saved',
@@ -120,6 +125,7 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
             'Shorten URLs for 50k redirects/s',
             'Sell tickets to 1 million fans',
             'Online store for 20k checkouts/s',
+            'Messaging for 5m connections',
           ].map((q) => (
             <button
               className="ac-tag"
@@ -140,10 +146,12 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
           <button key={name} aria-pressed={filter === name} onClick={() => choose(name)}>
             {name === 'Compare' && <GitCompare />}
             {name}
-            {name === 'Saved' ? ' · ' + (projects.length + tickets.length + stores.length) : ''}
+            {name === 'Saved'
+              ? ' · ' + (projects.length + tickets.length + stores.length + chats.length)
+              : ''}
           </button>
         ))}
-        <span>3 live · 4 upcoming</span>
+        <span>4 live · 3 upcoming</span>
       </div>
       {compare ? (
         <section className="ar-card ar-pad">
@@ -209,16 +217,21 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
       ) : saved ? (
         <section className="ar-card ar-pad">
           <h2>Saved in this browser</h2>
-          {!tickets.length && !stores.length && !projects.length && (
+          {!chats.length && !tickets.length && !stores.length && !projects.length && (
             <p>Start a project in a live domain to see it here.</p>
           )}
-          {[...stores, ...projects]
+          {[...chats, ...stores, ...projects]
             .sort((a, b) => b.time - a.time)
             .map((p) => (
               <div className="ac-row ac-project" key={p.id}>
                 <a
                   className="ar-link"
-                  href={'#architect/' + ('receipts' in p ? 'store' : 'links') + '/' + p.id}
+                  href={
+                    '#architect/' +
+                    ('chat' in p ? 'chat' : 'receipts' in p ? 'store' : 'links') +
+                    '/' +
+                    p.id
+                  }
                 >
                   {p.name} · {p.records.filter(Boolean).length}/5
                 </a>
@@ -229,7 +242,10 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
                     <button
                       onClick={() => {
                         try {
-                          if ('receipts' in p) {
+                          if ('chat' in p) {
+                            removeRoom(p.id)
+                            refreshRooms(rooms())
+                          } else if ('receipts' in p) {
                             removeSale(p.id)
                             refreshStores(sales())
                           } else {
@@ -279,7 +295,10 @@ function Gallery({ start }: { start: (domain: string, text: string) => void }) {
                 : i === 2
                   ? Math.max(0, ...stores.map((p) => p.records.filter(Boolean).length)) +
                     '/5 missions'
-                  : tickets.length + ' saved'
+                  : i === 3
+                    ? Math.max(0, ...chats.map((p) => p.records.filter(Boolean).length)) +
+                      '/5 missions'
+                    : tickets.length + ' saved'
             return (
               <article
                 key={d.id}

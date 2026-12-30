@@ -373,7 +373,22 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (route.startsWith('#architect/store') ? (
+            (route.startsWith('#architect/chat') ? (
+              <div className="prose">
+                <p>
+                  In Orbit, predict a failure and change the design. Verify replays the mission at
+                  its original traffic. Network controls affect practice and your sample devices.
+                </p>
+                <p>
+                  Disconnect Aarav, send a message from Riya and restart the gateway. Reconnect and
+                  select the bubble to trace what survived. The SQL exercise uses local fixtures.
+                </p>
+                <p>
+                  Sample messages stay in this browser. Use invented examples. Open a companion tab
+                  for local messaging. There is no external chat server.
+                </p>
+              </div>
+            ) : route.startsWith('#architect/store') ? (
               <div className="prose">
                 <p>
                   Choose a sale plan or start with the guided workload. Predict what fails, change
@@ -393,8 +408,8 @@ function App() {
             ) : architect && !route.startsWith('#architect/tickets') ? (
               <div className="prose">
                 <p>
-                  Open E-commerce, URL Shortener or Ticket Booking. A short description can select
-                  the domain. Upcoming products have design profiles only.
+                  Open Messaging, E-commerce, URL Shortener or Ticket Booking. A short description
+                  can select the domain. Upcoming products have design profiles only.
                 </p>
                 <p>
                   In the link lab, create a simulated link, preview a request and predict each

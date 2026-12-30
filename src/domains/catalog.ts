@@ -38,7 +38,7 @@ export const domains = [
     name: 'Messaging',
     level: 'Advanced',
     story: 'The Midnight Message Storm',
-    match: /messag|group chat|chat app/,
+    match: /messag|group chat|chat app|orbit|websocket/,
     tone: '#55dabc',
     focus: 'Ordering and offline delivery',
     dna: [4, 5, 4, 5, 2, 5],
@@ -90,4 +90,5 @@ export function detect(text: string) {
   const list = domains.filter((d) => d.match.test(text.toLowerCase()))
   return list.length === 1 ? list[0] : undefined
 }
-export const live = (id: string) => id === 'links' || id === 'tickets' || id === 'store'
+export const live = (id: string) =>
+  id === 'links' || id === 'tickets' || id === 'store' || id === 'chat'

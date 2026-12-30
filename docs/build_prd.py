@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.25")
+c.setTitle("Benchrift | Product requirements | Phase 3.26")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.25", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.26", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0325    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0326    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -213,6 +213,7 @@ def picture(file, caption, height=166):
         "blank-canvas.png": 246 / h,
         "billion-link.png": 617 / h,
         "black-friday.png": 672 / h,
+        "midnight-storm.png": 670 / h,
         "600-credit-challenge.png": 460 / h,
         "maya-intelligence.png": 445 / h,
         "million-fan-rush.png": 624 / h,
@@ -238,6 +239,7 @@ def picture(file, caption, height=166):
         "blank-canvas.png": (50, 1340),
         "billion-link.png": (50, 1340),
         "black-friday.png": (50, 970),
+        "midnight-storm.png": (50, 970),
         "600-credit-challenge.png": (81, 894),
         "maya-intelligence.png": (96, 1258),
         "million-fan-rush.png": (89, 666),
@@ -275,7 +277,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Run a Black Friday sale for five million visitors. Trace a missing payment reply, protect the last phone and explain how the design affects revenue and delivery.",
+    "Follow a New Year message across devices. Keep five million connections open, recover from a gateway restart and explain why some people still cannot send.",
     M,
     247,
     U - 36,
@@ -298,18 +300,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# The Black Friday Meltdown compares infrastructure credits.
+# The Midnight Message Storm compares infrastructure credits.
 for i, (key, at, tint) in enumerate(
     [
-        ("A   Budget", 783, "#B6A1FF"),
-        ("B   Performance", 861, "#FFAF88"),
-        ("C   Resilient", 1114, "#53D6B5"),
+        ("A   Lean", 885, "#B6A1FF"),
+        ("B   Throughput", 1340, "#FFAF88"),
+        ("C   Resilient", 1759, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 85
-    width = round((U - 85) * at / 1500)
+    width = round((U - 85) * at / 2000)
     rect(x, yy, U - 85, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -317,15 +319,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The Black Friday Meltdown   /   Three plans within 1,500 credits. Only Resilient passes all five checks.",
+    "The Midnight Message Storm   /   Three plans within 2,000 credits. Only Resilient passes all five checks.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0325  /  v1.21"),
-        ("Scope", "Phases 1 through 3.25"),
+        ("Document", "BR-PRD-0326  /  v1.22"),
+        ("Scope", "Phases 1 through 3.26"),
         ("Status", "For review"),
         ("Revision", "30 December 2026"),
     ]
@@ -347,7 +349,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.25 adds the NovaCart sale on pages 52 and 53.")
+body("Phase 3.26 adds Orbit and the midnight replay on pages 54 and 55.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -361,7 +363,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.21 is pending review and learner testing.",
+            "Revision 1.22 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -394,15 +396,16 @@ for a, b, dest in [
     ("Architect and The Blank Canvas Challenge", "48 - 49", 48),
     ("Architecture Playground and the link challenge", "50 - 51", 50),
     ("NovaCart and The Black Friday Meltdown", "52 - 53", 52),
-    ("Data, quality and operating constraints", "54 - 55", 54),
-    ("Success criteria and release plan", "56 - 57", 56),
-    ("Roadmap, risks and open decisions", "58", 58),
+    ("Orbit and The Midnight Message Storm", "54 - 55", 54),
+    ("Data, quality and operating constraints", "56 - 57", 56),
+    ("Success criteria and release plan", "58 - 59", 58),
+    ("Roadmap, risks and open decisions", "60", 60),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
-    link(M, y - 2, U, 12, dest)
-    rect(M, y + 11.2, U, 0.6, LINE)
-    y += 12
+    link(M, y - 2, U, 11.7, dest)
+    rect(M, y + 11, U, 0.6, LINE)
+    y += 11.7
 end("Project vision", "vision.md")
 
 page(
@@ -454,7 +457,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 58 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 60 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -2506,7 +2509,7 @@ req(
         (
             "UL-01",
             "Choose a domain by description, difficulty or saved work.",
-            "Open URL Shortener, Ticket Booking or E-commerce. Compare seven profiles. Label four as upcoming. Ask for one topic on ambiguous input.",
+            "Open URL Shortener, Ticket Booking, E-commerce or Messaging. Compare seven profiles. Mark three as upcoming. Clarify ambiguous input.",
         ),
         (
             "UL-02",
@@ -2670,7 +2673,82 @@ note(
 end("NovaCart acceptance tests", "../tests/store.test.mjs")
 
 page(
-    "53   /   Technical contract",
+    "53   /   Phase 3.26     •     Real-time messaging architecture",
+    "Orbit",
+    "A sender sees a check mark while the recipient is offline. Help the learner discover what the service promised, prove that it can keep that promise and quantify the cost at midnight.",
+)
+req(
+    [
+        (
+            "OR-01",
+            "Start a guided storm or specify a messaging workload.",
+            "Validate connections, users, rates, group size, delay and budget. Test three plans. Verify optional AI suggestions and let the learner apply a plan.",
+        ),
+        (
+            "OR-02",
+            "Follow one message through a restart and a retry.",
+            "Disconnect Aarav, send from Riya and restart the gateway. Show storage, acknowledgment, delivery and read times. Sync the laptop from its own position.",
+        ),
+        (
+            "OR-03",
+            "Prove that retries preserve one ordered history.",
+            "Run DuckDB locally. Retry one ID and fetch 43 and 44 after 42 in one room. Reorder packets, drop 2 and recover it. Show Happy New Year! once.",
+        ),
+        (
+            "OR-04",
+            "Explain how group size affects private messages.",
+            "Compare write, read and hybrid fan-out. Exclude the sender. Show 499,500 copies for 500 posts to groups of 1,000. Test a dedicated private lane.",
+        ),
+        (
+            "OR-05",
+            "Make a prediction, trigger a fault and measure recovery.",
+            "Inspect the map by keyboard. Seek across 240 seconds. Separate rejected sends from lost messages. Require SQL, packet evidence and all five mission checks.",
+        ),
+        (
+            "OR-06",
+            "Compare costs and defend a design with evidence.",
+            "Offer six workloads and a 1,600-credit search. Keep up to 50 versions. Restore progress. Export notes and results in Markdown and JSON without chat history.",
+        ),
+    ]
+)
+note(
+    "Scope and privacy",
+    "Traffic, sockets and device delays are simulated. A companion tab can exchange sample messages in the same browser. SQL uses fixed rows. The guided lab needs no account, hosted chat service or AI download.",
+)
+end("Orbit walkthrough", "midnight-storm.md")
+
+page(
+    "54   /   Reference experiment     •     Phase 3.26",
+    "The Midnight Message Storm",
+    "Five million devices connect. At one million messages per second, restart gateways, slow the broker, fail storage and drop acknowledgments.",
+)
+picture(
+    "midnight-storm.png",
+    "At 00:00:30 the first 125,000 devices reconnect. The remaining 1,125,000 return over the next nine seconds.",
+    272,
+)
+table(
+    ["Plan", "Credits", "Blocked attempts", "Peak P95*", "Recovery", "Checks"],
+    [
+        ("Lean", "885", "49,125,000", "490,754 ms", "39 s", "2 / 5"),
+        ("Throughput", "1,340", "49,125,000", "1,209 ms", "39 s", "4 / 5"),
+        ("Resilient", "1,759", "4,875,000", "151 ms", "10 s", "5 / 5"),
+        ("Tighter budget", "1,523", "4,875,000", "199 ms", "10 s", "5 / 5"),
+    ],
+    [21, 12, 22, 18, 15, 12],
+    size=8.6,
+)
+body(
+    "* Worst modeled online P95. Of 112,550,000 attempts, Resilient accepts 107,675,000. The rest never enter the system. The cheaper variant uses 50 gateways, six broker partitions, ten workers and read fan-out."
+)
+note(
+    "Release criteria",
+    "Stay within 2,000 credits. Reconnect within 30 seconds and keep online P95 and private delay below 300 ms. Drain queues and preserve every acknowledged message in order without duplicates. Report blocked attempts even when all five checks pass.",
+)
+end("Orbit acceptance tests", "../tests/orbit.test.mjs")
+
+page(
+    "55   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -2731,7 +2809,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "54   /   Nonfunctional requirements",
+    "56   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -2785,7 +2863,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "55   /   Product validation",
+    "57   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -2835,7 +2913,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "56   /   Delivery",
+    "58   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -2877,7 +2955,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Verify 600 credits. Race link writers. Test NovaCart stock and refunds."
+    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Verify 600 credits. Race link writers. Test stock, refunds, Orbit sync and retries."
 )
 note(
     "Rollback and support",
@@ -2886,7 +2964,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "57   /   Roadmap and governance",
+    "59   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -2922,8 +3000,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.21 adds Phase 3.25 and supersedes the Phase 3.24 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.22 adds Phase 3.26 and supersedes the Phase 3.25 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 58
+assert n == 60
 c.save()

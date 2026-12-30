@@ -77,7 +77,7 @@ export function startModel(clear = false) {
     fail()
   }
 }
-export function generate(context: string, type: 'ask' | 'pattern' | 'store' = 'ask') {
+export function generate(context: string, type: 'ask' | 'pattern' | 'store' | 'orbit' = 'ask') {
   if (!worker || state.phase !== 'ready') return Promise.resolve('')
   const w = worker
   update('thinking')
