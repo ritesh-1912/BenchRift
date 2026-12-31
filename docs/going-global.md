@@ -82,3 +82,5 @@ The executive review asks seven questions and a written trade-off. The app check
 ![Distinguished Engineer review](atlas-review.png)
 
 The map uses rounded [Natural Earth 1:110m land outlines](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) under its [public domain terms](https://www.naturalearthdata.com/about/terms-of-use/). The illustrative routes and timing assumptions belong to the [simulation model](../src/career/atlas/engine.ts). The [unit tests](../tests/atlas.test.mjs) and [browser walkthrough](../tests/atlas.mjs) cover the reference designs and campaign. No map account, hosted database or payment provider is required.
+
+Continue to [Chapter 08 — The Hundred Million Club](hundred-million-club.md) after promotion.

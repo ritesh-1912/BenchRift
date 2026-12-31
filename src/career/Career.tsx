@@ -3,6 +3,7 @@ import { start as startHQ } from './growth/model'
 import { start as launchViral, targets as viralTargets } from './viral/model'
 import { screen } from '../screen'
 import { init } from './first/model'
+const Command = screen(() => import('./command/Command'))
 const Atlas = screen(() => import('./atlas/Atlas'))
 const PlatformStudio = screen(() => import('./platform/Studio'))
 const Mission = screen(() => import('./mission/Control'))
@@ -111,6 +112,7 @@ export default function Career() {
       () => report('Storage unavailable · export a backup'),
     )
   }
+  const [command, showCommand] = useState(false)
   const [atlas, showAtlas] = useState(false)
   const [studio, showStudio] = useState(false)
   const [control, showControl] = useState(false)
@@ -125,6 +127,23 @@ export default function Career() {
     )
   const branch = book.branches[book.active]
   const s = branch.steps.at(-1)!
+  function openCommand() {
+    showAtlas(false)
+    showCommand(true)
+    window.scrollTo(0, 0)
+  }
+  if (command)
+    return (
+      <Command
+        book={book}
+        update={update}
+        status={status}
+        leave={() => {
+          showCommand(false)
+          window.scrollTo(0, 0)
+        }}
+      />
+    )
   function openAtlas() {
     showStudio(false)
     showAtlas(true)
@@ -133,6 +152,7 @@ export default function Career() {
   if (atlas)
     return (
       <Atlas
+        openCommand={openCommand}
         book={book}
         update={update}
         status={status}
@@ -325,6 +345,7 @@ export default function Career() {
   }
   return (
     <Garage
+      openCommand={openCommand}
       openAtlas={openAtlas}
       openPlatform={openPlatform}
       openMission={openMission}
@@ -339,6 +360,7 @@ export default function Career() {
   )
 }
 function Garage({
+  openCommand,
   openAtlas,
   openPlatform,
   openMission,
@@ -349,6 +371,7 @@ function Garage({
   update,
   status,
 }: {
+  openCommand: () => void
   openAtlas: () => void
   openPlatform: () => void
   openMission: () => void
@@ -647,6 +670,22 @@ function Garage({
               : b.platform?.promoted
                 ? 'Continue to Chapter 07'
                 : 'Quick Start · Chapter 07'}{' '}
+            <ArrowRight />
+          </button>
+        </div>
+      )}
+      {(tab === 0 || tab === 7) && (
+        <div className="ga-row ga-chapter">
+          <div>
+            <b>Chapter 08 · The Hundred Million Club</b>
+            <small>50,000,000 → 100,000,000 customers · Nexa Command</small>
+          </div>
+          <button onClick={openCommand}>
+            {b.command
+              ? 'Resume Chapter 08'
+              : b.atlas?.promoted
+                ? 'Continue to Chapter 08'
+                : 'Quick Start · Chapter 08'}{' '}
             <ArrowRight />
           </button>
         </div>
@@ -1172,6 +1211,12 @@ function Garage({
                   <b>
                     {br.name} · {levels[v.level]}
                   </b>
+                  {br.command && (
+                    <small>
+                      Nexa Command · {br.command.history.length} of 5 releases ·{' '}
+                      {br.command.promoted ? 'Chief Architect' : 'Distinguished Engineer'}
+                    </small>
+                  )}
                   {br.atlas && (
                     <small>
                       Nexa Atlas · {br.atlas.history.length} of 5 launches ·{' '}
@@ -1350,7 +1395,9 @@ function Garage({
                                 ? b.atlas?.promoted
                                   ? 'Completed'
                                   : 'Playable'
-                                : 'Planned'}
+                                : b.command?.promoted
+                                  ? 'Completed'
+                                  : 'Playable'}
                 </b>
               </div>
             ))}

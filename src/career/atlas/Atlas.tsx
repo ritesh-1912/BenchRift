@@ -45,8 +45,14 @@ import { AtlasMap } from './Map'
 import { Panels } from './Panels'
 import { Review } from './Review'
 import './atlas.css'
-type Props = { book: Career; update: (b: Career) => void; leave: () => void; status: string }
-export default function GoingGlobal({ book, update, leave, status }: Props) {
+type Props = {
+  openCommand: () => void
+  book: Career
+  update: (b: Career) => void
+  leave: () => void
+  status: string
+}
+export default function GoingGlobal({ openCommand, book, update, leave, status }: Props) {
   const [initial] = useState(() => {
     const b = book.branches[book.active]
     if (b.atlas) return book
@@ -83,6 +89,8 @@ export default function GoingGlobal({ book, update, leave, status }: Props) {
   const current = book.branches[book.active].atlas ? book : initial
   return (
     <Workspace
+      openCommand={openCommand}
+      hasCommand={!!current.branches[current.active].command}
       a={current.branches[current.active].atlas!}
       leave={leave}
       status={status}
@@ -136,11 +144,15 @@ const hints = [
   'Prepare all standbys, health checks and failover at 00:00. Protect payments and clocks, then arm rollback in Incidents.',
 ]
 function Workspace({
+  openCommand,
+  hasCommand,
   a,
   save,
   leave,
   status,
 }: {
+  openCommand: () => void
+  hasCommand: boolean
   a: Atlas
   save: (a: Atlas) => void
   leave: () => void
@@ -274,6 +286,11 @@ function Workspace({
             {a.promoted ? 'Distinguished' : 'Principal'} Engineer · {status}
           </small>
         </div>
+        {a.promoted && (
+          <button className="ga-primary" onClick={openCommand}>
+            {hasCommand ? 'Resume' : 'Continue to'} Chapter 08
+          </button>
+        )}
         <button onClick={leave}>
           <ArrowLeft /> Garage
         </button>

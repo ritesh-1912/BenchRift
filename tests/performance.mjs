@@ -166,7 +166,38 @@ try {
               throw Error('Atlas panel unavailable')
             atlasPanels.push(performance.now() - start)
           }
+          button('Garage').click()
+          await new Promise(requestAnimationFrame)
+          const startCommand = performance.now()
+          button('Quick Start · Chapter 08').click()
+          while (!document.querySelector('.nc-history')) {
+            if (performance.now() - startCommand > 6000) throw Error('Command did not open')
+            await new Promise(requestAnimationFrame)
+          }
+          const commandMs = Math.round(performance.now() - startCommand),
+            commandPanels = [],
+            layers = []
+          for (let j = 0; j < 12; j++) {
+            const label = j % 2 ? 'Capacity' : 'Architecture',
+              start = performance.now()
+            button(label).click()
+            await new Promise(requestAnimationFrame)
+            if (button(label).getAttribute('aria-pressed') !== 'true')
+              throw Error('Command panel unavailable')
+            commandPanels.push(performance.now() - start)
+            if (j % 2 === 0) {
+              const t = performance.now()
+              button('Service').click()
+              await new Promise(requestAnimationFrame)
+              if (button('Service').getAttribute('aria-pressed') !== 'true')
+                throw Error('Service unavailable')
+              layers.push(performance.now() - t)
+            }
+          }
           return {
+            commandMs,
+            commandPanelMs: Math.round(commandPanels.sort((a, b) => a - b)[5]),
+            layerMs: Math.round(layers.sort((a, b) => a - b)[2]),
             atlasMs,
             atlasPanelMs: Math.round(atlasPanels.sort((a, b) => a - b)[5]),
             platformMs,
