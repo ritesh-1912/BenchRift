@@ -59,8 +59,14 @@ const questions = [
   'Which partners depend on the old price field?',
   'Can all eight partners survive the final ticket drop?',
 ]
-type Props = { book: Career; update: (b: Career) => void; leave: () => void; status: string }
-export default function Studio({ book, update, leave, status }: Props) {
+type Props = {
+  openAtlas: () => void
+  book: Career
+  update: (b: Career) => void
+  leave: () => void
+  status: string
+}
+export default function Studio({ openAtlas, book, update, leave, status }: Props) {
   const branch = book.branches[book.active]
   const [initial] = useState(() => {
     if (branch.platform) return book
@@ -89,6 +95,7 @@ export default function Studio({ book, update, leave, status }: Props) {
     p = current.branches[current.active].platform!
   return (
     <Workspace
+      openAtlas={openAtlas}
       p={p}
       leave={leave}
       status={status}
@@ -104,11 +111,13 @@ export default function Studio({ book, update, leave, status }: Props) {
   )
 }
 function Workspace({
+  openAtlas,
   p,
   save,
   leave,
   status,
 }: {
+  openAtlas: () => void
   p: Platform
   save: (q: Platform) => void
   leave: () => void
@@ -236,6 +245,11 @@ function Workspace({
             {p.promoted ? 'Principal' : 'Staff'} Engineer · {status}
           </small>
         </div>
+        {p.promoted && (
+          <button className="ga-primary" onClick={openAtlas}>
+            {'Continue to Chapter 07'}
+          </button>
+        )}
         <button onClick={leave}>
           <ArrowLeft /> Garage
         </button>

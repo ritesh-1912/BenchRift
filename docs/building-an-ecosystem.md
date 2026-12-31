@@ -78,3 +78,5 @@ Write at least 40 characters about your trade-off and answer five questions. The
 Sandbox starts from a copy of your design. Create up to four more apps in **Partners**, adjust customer counts and traffic patterns, then configure permissions and pricing. **Mystery** selects one of five repeatable regressions by case number. Find the issue and repair the design. Switching modes resets experiments. The saved campaign stays separate.
 
 All partner apps are local simulations. No live credentials, external webhooks, paid AI or hosting are needed. The [model](../src/career/platform/engine.ts), [reference tests](../tests/platform.test.mjs) and [Chrome walkthrough](../tests/platform.mjs) show exactly how the results are calculated.
+
+Continue to [Chapter 07 · Going Global](going-global.md) after promotion to Principal Engineer.

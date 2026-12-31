@@ -1,3 +1,4 @@
+import { checkAtlas } from './atlas.mjs'
 import { checkPlatform } from './platform.mjs'
 import { checkMission } from './mission.mjs'
 import { checkGrowth } from './growth.mjs'
@@ -276,6 +277,7 @@ try {
   await checkGrowth(page, switchTheme, undefined, false)
   await checkMission(page, switchTheme)
   await checkPlatform(page, switchTheme)
+  await checkAtlas(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

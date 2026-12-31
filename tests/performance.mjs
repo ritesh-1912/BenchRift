@@ -147,7 +147,28 @@ try {
               throw Error('Platform panel unavailable')
             switching.push(performance.now() - start)
           }
+          button('Garage').click()
+          await new Promise(requestAnimationFrame)
+          const atlasStart = performance.now()
+          button('Quick Start · Chapter 07').click()
+          while (!document.querySelector('.at-world')) {
+            if (performance.now() - atlasStart > 6000) throw Error('Atlas did not open')
+            await new Promise(requestAnimationFrame)
+          }
+          const atlasMs = Math.round(performance.now() - atlasStart)
+          const atlasPanels = []
+          for (let j = 0; j < 12; j++) {
+            const label = j % 2 ? 'World' : 'Regions',
+              start = performance.now()
+            button(label).click()
+            await new Promise(requestAnimationFrame)
+            if (button(label).getAttribute('aria-pressed') !== 'true')
+              throw Error('Atlas panel unavailable')
+            atlasPanels.push(performance.now() - start)
+          }
           return {
+            atlasMs,
+            atlasPanelMs: Math.round(atlasPanels.sort((a, b) => a - b)[5]),
             platformMs,
             platformPanelMs: Math.round(switching.sort((a, b) => a - b)[5]),
             missionMs,

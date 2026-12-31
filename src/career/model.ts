@@ -1,3 +1,4 @@
+import { validAtlas, type Atlas } from './atlas/state.ts'
 import { validPlatform, type Platform } from './platform/state.ts'
 import { validMission, type Mission } from './mission/state.ts'
 import { validHQ, type HQ } from './growth/model.ts'
@@ -258,6 +259,7 @@ export type Branch = {
   steps: State[]
   first?: Progress
   viral?: CareerRun
+  atlas?: Atlas
   platform?: Platform
   mission?: Mission
   growth?: HQ
@@ -290,6 +292,7 @@ export function valid(c: Career) {
     c.branches.every(
       (b) =>
         typeof b.name === 'string' &&
+        (b.atlas === undefined || validAtlas(b.atlas)) &&
         (b.platform === undefined || validPlatform(b.platform)) &&
         (b.mission === undefined || validMission(b.mission)) &&
         (b.growth === undefined || validHQ(b.growth)) &&

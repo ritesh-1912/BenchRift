@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.37")
+c.setTitle("Benchrift | Product requirements | Phase 3.38")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.37", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.38", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0337    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0338    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -219,6 +219,7 @@ def picture(file, caption, height=166):
         "surge-hour.png": 650 / h,
         "viral-post.png": 579 / h,
         "nexa-city.png": 476 / h,
+        "nexa-atlas.png": 515 / h,
         "platform-studio.png": 636 / h,
         "breaking-point.png": 520 / h,
         "growing-pains.png": 322 / h,
@@ -256,6 +257,7 @@ def picture(file, caption, height=166):
         "surge-hour.png": (72, 770),
         "viral-post.png": (72, 770),
         "nexa-city.png": (95, 789),
+        "nexa-atlas.png": (254, 817),
         "platform-studio.png": (225, 835),
         "breaking-point.png": (72, 1296),
         "growing-pains.png": (72, 1296),
@@ -299,7 +301,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Grow Nexa from five to ten million customers. Open bookings to eight partners, protect their data and decide how much spare capacity to buy for launch day.",
+    "Expand Nexa from ten to fifty million customers. Place infrastructure across six regions, protect the final seat and keep bookings open during a global ticket launch.",
     M,
     247,
     U - 36,
@@ -325,15 +327,15 @@ for k, xx in enumerate([M, M + 180, M + 360]):
 # Selected registration milestones.
 for i, (key, at, tint) in enumerate(
     [
-        ("Gateway", 6000000, "#B6A1FF"),
-        ("Receipts", 8000000, "#FFAF88"),
-        ("Launch", 10000000, "#53D6B5"),
+        ("Regions", 15000000, "#B6A1FF"),
+        ("Data", 30000000, "#FFAF88"),
+        ("Launch", 50000000, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 10000000)
+    width = round((U - 105) * at / 50000000)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -341,15 +343,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "Building an Ecosystem   /   Selected registration targets across five launches.",
+    "Going Global   /   Selected registration targets across five releases.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0337  /  v1.33"),
-        ("Scope", "Phases 1 through 3.37"),
+        ("Document", "BR-PRD-0338  /  v1.34"),
+        ("Scope", "Phases 1 through 3.38"),
         ("Status", "For review"),
         ("Revision", "31 December 2026"),
     ]
@@ -371,7 +373,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.37 adds Building an Ecosystem and Platform Studio on pages 76 and 77.")
+body("Phase 3.38 adds Going Global and Nexa Atlas on pages 78 and 79.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -385,7 +387,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.33 is pending review and learner testing.",
+            "Revision 1.34 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -430,9 +432,10 @@ contents = [
     ("Growing Pains and Engineering HQ", "72 - 73", 72),
     ("The Breaking Point and Mission Control", "74 - 75", 74),
     ("Building an Ecosystem and Platform Studio", "76 - 77", 76),
-    ("Data, quality and operating constraints", "78 - 79", 78),
-    ("Success criteria and release plan", "80 - 81", 80),
-    ("Roadmap, risks and open decisions", "82", 82),
+    ("Going Global and Nexa Atlas", "78 - 79", 78),
+    ("Data, quality and operating constraints", "80 - 81", 80),
+    ("Success criteria and release plan", "82 - 83", 82),
+    ("Roadmap, risks and open decisions", "84", 84),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
@@ -497,7 +500,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 82 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 84 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -3202,7 +3205,7 @@ req(
 )
 note(
     "Release scope",
-    "Chapters 1 to 6 are playable. Chapters 7 to 8 are roadmap entries. The promotion is fictional. All play is local and free. Load the database only when requested and keep branch changes responsive.",
+    "Chapters 1 to 7 are playable. Chapter 8 remains on the roadmap. The promotion is fictional. All play is local and free. Load the database only when requested and keep branch changes responsive.",
 )
 end("The Garage walkthrough", "garage.md")
 
@@ -3623,7 +3626,83 @@ note(
 end("Platform Studio acceptance tests", "../tests/platform.test.mjs")
 
 page(
-    "77   /   Technical contract",
+    "77   /   Phase 3.38     •     Engineering Career Mode",
+    "Going Global",
+    "As Principal Engineer, take Nexa into six markets within 180 days. Compare the experience of individual fans with the global results before opening ONEWORLD 2027.",
+)
+req(
+    [
+        (
+            "AT-01",
+            "Continue a platform career or start a practice run.",
+            "Carry forward operating cost, debt, eight partner plans and selected safeguards. Save five releases at 15M, 22M, 30M, 40M and 50M. Keep earlier backups readable.",
+        ),
+        (
+            "AT-02",
+            "Deploy and route regionally.",
+            "Offer a local map, rotating globe and latency probe. Configure API pools, replicas, edge sites and standby capacity. Charge build days and show monthly credits before launch.",
+        ),
+        (
+            "AT-03",
+            "Keep cached prices current.",
+            "Compare old and refreshed content. Require checkout verification, origin protection and a DuckDB audit of the selected policy across 120,000 synthetic requests.",
+        ),
+        (
+            "AT-04",
+            "Trace restricted copies.",
+            "Check seven destinations against a fictional agreement. Localize personal copies or anonymize logs. Remove live records and expire protected backups within 30 days.",
+        ),
+        (
+            "AT-05",
+            "Resolve simultaneous bookings.",
+            "Step through the Singapore and Virginia H12 race. Require a single winner under partition. Compare two customers, original-currency refunds and a common UTC opening time.",
+        ),
+        (
+            "AT-06",
+            "Defend a global release.",
+            "Replay 12 minutes at up to 2.5M requests per second. Compare pinned designs. Require seven correct answers and a written trade-off for promotion. Export local evidence.",
+        ),
+    ]
+)
+note(
+    "Practice modes",
+    "Sandbox accepts up to 24 scheduled faults and portable schedule codes. Mystery offers five repeatable diagnoses. The map uses local Natural Earth outlines. No partner call, payment or data deletion reaches a live system.",
+)
+end("Going Global walkthrough", "going-global.md")
+
+page(
+    "78   /   Reference experiment     •     Phase 3.38",
+    "Can a faster result hide failures?",
+    "Use Quick Start with two API pools per region, local replicas, refreshed edges, majority voting and protected payments. Change only automatic failover during the Mumbai capacity loss.",
+)
+picture(
+    "nexa-atlas.png",
+    "Atlas starts with centralized traffic. Compare response times after deploying regional APIs and replicas.",
+    225,
+)
+table(
+    ["Failover", "Peak P95", "Failures", "Recovery", "Success"],
+    [
+        ("Disabled", "119 ms", "7,380,000", "240 s", "98.856%"),
+        ("Enabled", "162 ms", "0", "20 s", "100%"),
+    ],
+    [21, 19, 23, 17, 20],
+    size=8.5,
+)
+body(
+    "Rerouting adds travel time. The protected run queues 3.2 million requests, drains them all and serves 645 million requests for 1,102,695 monthly credits. The lower P95 in the first run hides failed requests. Compare both measures."
+)
+body(
+    "Require 99.99% success, global P95 below 200 ms, each region below 300 ms, recovery under 60 seconds, no lost or duplicate confirmations, no duplicate charges, at least 95% satisfaction and cost within 1.5M credits."
+)
+note(
+    "Measurement limits",
+    "Compute a demand-weighted percentile of representative regional times every five seconds. Report the highest interval. Queue waiting time is separate. Only the local DuckDB query is timed on the learner’s device.",
+)
+end("Atlas acceptance tests", "../tests/atlas.test.mjs")
+
+page(
+    "79   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -3686,7 +3765,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "78   /   Nonfunctional requirements",
+    "80   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -3740,7 +3819,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "79   /   Product validation",
+    "81   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -3790,7 +3869,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "80   /   Delivery",
+    "82   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -3841,7 +3920,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "81   /   Roadmap and governance",
+    "83   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -3877,8 +3956,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.33 adds Phase 3.37 and supersedes the Phase 3.36 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.34 adds Phase 3.38 and supersedes the Phase 3.37 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 82
+assert n == 84
 c.save()
