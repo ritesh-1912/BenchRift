@@ -1257,28 +1257,48 @@ summary {
     gap: 6px;
   }
 }
-@media (max-width: 760px) {
-  .bar nav {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-  .bar nav a,
-  .bar nav button {
-    font-size: 12px;
-  }
-}
 
-@media (max-width: 460px) {
+@media (max-width: 760px) {
   .bar nav {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
   .bar nav a,
   .bar nav button {
-    grid-column: span 4;
-  }
-  .bar nav :is(a, button):nth-child(n + 7) {
     grid-column: span 3;
+    font-size: 12px;
+  }
+  .bar nav :is(a, button):nth-child(n + 9) {
+    grid-column: span 4;
   }
   .bar nav button small {
     display: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 1520px) {
+  .bar nav svg {
+    display: none;
+  }
+  .bar nav {
+    gap: 6px;
+    flex: 1;
+    justify-content: space-between;
+  }
+  .bar {
+    gap: 12px;
+  }
+}
+@media (min-width: 761px) and (max-width: 930px) {
+  .bar {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 4px;
+    padding-top: 8px;
+    justify-content: space-between;
+  }
+  .bar nav {
+    order: 3;
+    flex-basis: 100%;
+    height: 40px;
+    font-size: 12px;
   }
 }

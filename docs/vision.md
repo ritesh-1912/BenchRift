@@ -54,6 +54,7 @@ Does it help someone choose, explain or revisit an engineering decision? A singl
 - **Phase 3.29 · Ride-hailing architecture.** [Play The Surge Hour](surge-hour.md). Match passengers in batches, stabilize fares and move drivers before a stadium empties. Compare a cheaper design against the number of rides lost in each district.
 - **Phase 3.30 · Social media architecture.** [Explore The Viral Post](viral-post.md). Follow a photo across six communities. Choose when to prepare feeds, count retried likes once, explain whose posts are visible and protect a deleted post. Compare cost with the time a reader waits.
 - **Phase 3.31 · Benchrift Universe.** [Run The Night Everything Connected](universe.md). Follow a highlight across eight products. Trace a delayed payment through shared infrastructure, compare forked designs and use SQL evidence to defend a repair.
+- **Phase 3.32 · Engineering Career Mode.** [Start The Garage](garage.md). Take Nexa from zero to one hundred registrations, compare architecture costs, measure SQL lookups and explain what changed on a second timeline. Later career chapters remain planned.
 
 The [product requirements](../output/pdf/Benchrift-PRD.pdf) define the acceptance checks and proposed roadmap.
 - **Future · local repository runner.** With explicit permission, use a selected revision and generate competing patches in separate environments. Keep the test criteria outside agent control. Show changes, failed checks and reproducible reports. Require review before applying a patch.

@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.31")
+c.setTitle("Benchrift | Product requirements | Phase 3.32")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.31", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.32", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0331    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0332    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -219,6 +219,7 @@ def picture(file, caption, height=166):
         "surge-hour.png": 650 / h,
         "viral-post.png": 579 / h,
         "nexa-city.png": 476 / h,
+        "garage.png": 433 / h,
         "600-credit-challenge.png": 460 / h,
         "maya-intelligence.png": 445 / h,
         "million-fan-rush.png": 624 / h,
@@ -250,6 +251,7 @@ def picture(file, caption, height=166):
         "surge-hour.png": (72, 770),
         "viral-post.png": (72, 770),
         "nexa-city.png": (95, 789),
+        "garage.png": (93, 792),
         "600-credit-challenge.png": (81, 894),
         "maya-intelligence.png": (96, 1258),
         "million-fan-rush.png": (89, 666),
@@ -287,7 +289,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Eight products share a match night. Trace a viral highlight to a checkout, protect payments during an outage and show which customers still have to wait.",
+    "Join Nexa as its first engineer. Plan a ticket launch, measure search speed and protect the first hundred customers on a budget of 500 monthly credits.",
     M,
     247,
     U - 36,
@@ -300,28 +302,28 @@ for k, xx in enumerate([M, M + 180, M + 360]):
     label(
         xx + 13,
         383,
-        ["01     GENERATE", "02     TEST", "03     DEFEND"][k],
+        ["01     PLAN", "02     TEST", "03     LAUNCH"][k],
         8.5,
         "#B9A0FF",
         "B",
     )
-    label(xx + 13, 411, ["Architect", "Battle", "Journal"][k], 14, WHITE, "B")
+    label(xx + 13, 411, ["Brief", "DuckDB", "Review"][k], 14, WHITE, "B")
     if k < 2:
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Nexa compares infrastructure credits.
+# The Garage compares monthly operating credits.
 for i, (key, at, tint) in enumerate(
     [
-        ("A   Economy", 5640, "#B6A1FF"),
-        ("B   Lean", 7010, "#FFAF88"),
-        ("C   Protected", 8630, "#53D6B5"),
+        ("A   Solo scan", 120, "#B6A1FF"),
+        ("B   Solo index", 225, "#FFAF88"),
+        ("C   With Meera", 415, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 10000)
+    width = round((U - 105) * at / 500)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -329,15 +331,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "Nexa   /   Both Lean and Protected meet the goals. A gateway failure reveals the difference.",
+    "The Garage   /   Three pilot designs. The team with Meera registers 97 people on the first try.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0331  /  v1.27"),
-        ("Scope", "Phases 1 through 3.31"),
+        ("Document", "BR-PRD-0332  /  v1.28"),
+        ("Scope", "Phases 1 through 3.32"),
         ("Status", "For review"),
         ("Revision", "30 December 2026"),
     ]
@@ -359,9 +361,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body(
-    "Phase 3.31 adds Benchrift Universe and the connected match night on pages 64 and 65."
-)
+body("Phase 3.32 adds Engineering Career Mode and The Garage on pages 66 and 67.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -375,7 +375,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.27 is pending review and learner testing.",
+            "Revision 1.28 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -414,15 +414,16 @@ for a, b, dest in [
     ("Drift and The Surge Hour", "60 - 61", 60),
     ("Ripple and The Viral Post", "62 - 63", 62),
     ("Universe and The Night Everything Connected", "64 - 65", 64),
-    ("Data, quality and operating constraints", "66 - 67", 66),
-    ("Success criteria and release plan", "68 - 69", 68),
-    ("Roadmap, risks and open decisions", "70", 70),
+    ("Engineering Career Mode and The Garage", "66 - 67", 66),
+    ("Data, quality and operating constraints", "68 - 69", 68),
+    ("Success criteria and release plan", "70 - 71", 70),
+    ("Roadmap, risks and open decisions", "72", 72),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
-    link(M, y - 2, U, 10.27, dest)
-    rect(M, y + 10.0, U, 0.5, LINE)
-    y += 10.27
+    link(M, y - 2, U, 10.03, dest)
+    rect(M, y + 9.8, U, 0.5, LINE)
+    y += 10.03
 end("Project vision", "vision.md")
 
 page(
@@ -474,7 +475,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 70 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 72 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -3139,7 +3140,84 @@ note(
 end("Universe acceptance tests", "../tests/universe.test.mjs")
 
 page(
-    "65   /   Technical contract",
+    "65   /   Phase 3.32     •     From Zero to One Hundred Million",
+    "Engineering Career Mode",
+    "Give a first-time engineer responsibility for Nexa’s ticket launch. Can they reach 100 customers, explain a trade-off with evidence and try another path without losing progress?",
+)
+req(
+    [
+        (
+            "GA-01",
+            "Start a career with a deadline and a reason to choose it.",
+            "Offer a day 21 campaign or day 30 pilot, three traffic levels and five assignments. Connect the office to the inbox, desk and servers. Show future chapters as planned.",
+        ),
+        (
+            "GA-02",
+            "Design a system within 500 monthly credits.",
+            "Compare three architectures and up to four app instances. Enforce the budget, reserve launch days and show how a shared database limits added app capacity.",
+        ),
+        (
+            "GA-03",
+            "Measure a lookup before shipping search.",
+            "Require a prediction. Check 180 timed lookups in DuckDB on 100,000 rows. Compare scan, index and cache medians. Separate measured time from simulated demand.",
+        ),
+        (
+            "GA-04",
+            "Balance work, hiring and reliability.",
+            "Allow one hire and three optional tasks. Credit completed work only. Compare a single launch with two waves. Account for missed registrations and repeat bookings.",
+        ),
+        (
+            "GA-05",
+            "Recover the launch and defend the design.",
+            "Clear the waitlist, reconcile repeats and reach 100 customers. Require three correct answers and a written reflection. Label the simulation and keep free text ungraded.",
+        ),
+        (
+            "GA-06",
+            "Compare branches and keep a portfolio.",
+            "Store checkpoints in IndexedDB. Fork without changing the source. Restore backups as extra branches. Export Markdown, JSON and a printable review. Show storage failures.",
+        ),
+    ]
+)
+note(
+    "Release scope",
+    "Chapter 1 is playable. Chapters 2 to 8 are roadmap entries. The promotion is fictional. All play is local and free. Load the database only when requested and keep branch changes responsive.",
+)
+end("The Garage walkthrough", "garage.md")
+
+page(
+    "66   /   Reference experiment     •     Phase 3.32",
+    "The Garage",
+    "Select Apprentice, a 30-day pilot and a single launch. Compare three ways to handle a peak of 100 requests per second. Monthly costs include the app, search and team.",
+)
+picture(
+    "garage.png",
+    "The garage opens on day one. The desk, inbox and rack lead to the tasks behind each decision.",
+    248,
+)
+table(
+    ["Design", "Credits", "Launch", "Signed up", "Repeats", "Repair", "Finish"],
+    [
+        ("Solo scan", "120", "Day 6", "50", "6", "8 days", "Day 14"),
+        ("Solo index", "225", "Day 9", "91", "10", "8 days", "Day 17"),
+        ("With Meera", "415", "Day 21", "97", "0", "1 day", "Day 22"),
+    ],
+    [20, 12, 13, 15, 13, 14, 13],
+    size=8.5,
+)
+body(
+    "Solo uses one simple app for scanning or two for indexed search. Neither team completes safety tickets. Meera joins one scalable app with indexed search and all three safety tasks complete. All three paths eventually register 100 people."
+)
+body(
+    "Two waves take two extra days and lower the peak by 35%. Keep the difficulty and brief fixed when comparing branches. Runway uses a fictional reserve of 1,500 credits and monthly revenue of three credits per registered user."
+)
+note(
+    "Release criteria",
+    "Reject overspending, missed launch deadlines and incomplete benchmark evidence. Verify that first attempts plus the waitlist equal 100. Check the promotion gate, fork isolation, backup import, mobile layouts and report privacy.",
+)
+end("The Garage acceptance tests", "../tests/career.test.mjs")
+
+page(
+    "67   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -3202,7 +3280,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "66   /   Nonfunctional requirements",
+    "68   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -3256,7 +3334,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "67   /   Product validation",
+    "69   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -3306,7 +3384,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "68   /   Delivery",
+    "70   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -3348,7 +3426,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Verify 600 credits. Race link writers. Test stock, refunds, Orbit, Pulse, Dash, Drift, Ripple and Universe forks."
+    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Verify 600 credits. Race link writers. Test stock, refunds, Orbit, Pulse, Dash, Drift, Ripple, Universe and career backups."
 )
 note(
     "Rollback and support",
@@ -3357,7 +3435,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "69   /   Roadmap and governance",
+    "71   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -3393,8 +3471,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.27 adds Phase 3.31 and supersedes the Phase 3.30 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.28 adds Phase 3.32 and supersedes the Phase 3.31 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 70
+assert n == 72
 c.save()

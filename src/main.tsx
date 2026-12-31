@@ -2,6 +2,7 @@ import { screen } from './screen'
 import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
+  BriefcaseBusiness,
   Orbit,
   MessagesSquare,
   PenTool,
@@ -44,6 +45,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Career = screen(() => import('./career/Career'))
 const Universe = screen(() => import('./universe/Universe'))
 const Architect = screen(() => import('./domains/Playground'))
 const Review = screen(() => import('./review/Review'))
@@ -87,6 +89,7 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
+  const career = route === '#career'
   const universe = route.split('?')[0] === '#universe'
   const architect = route.split('/')[0] === '#architect'
   const review = route.split('/')[0] === '#review'
@@ -173,7 +176,7 @@ function App() {
             <a
               href="#playground"
               aria-current={
-                bench || canvas || studio || interviews || review || architect || universe
+                bench || canvas || studio || interviews || review || architect || universe || career
                   ? undefined
                   : 'page'
               }
@@ -200,6 +203,10 @@ function App() {
             <a href="#architect" aria-current={architect ? 'page' : undefined}>
               <PenTool />
               Architect
+            </a>
+            <a href="#career" aria-current={career ? 'page' : undefined}>
+              <BriefcaseBusiness />
+              Career
             </a>
             <a href="#universe" aria-current={universe ? 'page' : undefined}>
               <Orbit />
@@ -242,6 +249,7 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
+      {career && <Career />}
       {universe && <Universe key={route} route={route} />}
       {architect && <Architect route={route} />}
       {review && <Review key={route} route={route} />}
@@ -251,7 +259,9 @@ function App() {
       <main
         id="playground"
         className="wrap"
-        hidden={bench || canvas || studio || interviews || review || architect || universe}
+        hidden={
+          bench || canvas || studio || interviews || review || architect || universe || career
+        }
       >
         <div className="intro">
           <div>
@@ -359,28 +369,43 @@ function App() {
       {modal && (
         <Modal
           title={
-            modal === 'guide' && universe
-              ? 'Universe guide'
-              : modal === 'guide' && architect
-                ? 'Architect guide'
-                : modal === 'guide' && review
-                  ? 'Architecture review guide'
-                  : modal === 'guide' && interviews
-                    ? 'Interview Room guide'
-                    : modal === 'guide' && studio
-                      ? 'Studio guide'
-                      : modal === 'guide' && canvas
-                        ? 'Canvas guide'
-                        : modal === 'guide' && bench
-                          ? 'Benchmark guide'
-                          : titles[modal]
+            modal === 'guide' && career
+              ? 'Career guide'
+              : modal === 'guide' && universe
+                ? 'Universe guide'
+                : modal === 'guide' && architect
+                  ? 'Architect guide'
+                  : modal === 'guide' && review
+                    ? 'Architecture review guide'
+                    : modal === 'guide' && interviews
+                      ? 'Interview Room guide'
+                      : modal === 'guide' && studio
+                        ? 'Studio guide'
+                        : modal === 'guide' && canvas
+                          ? 'Canvas guide'
+                          : modal === 'guide' && bench
+                            ? 'Benchmark guide'
+                            : titles[modal]
           }
           wide={modal === 'graph'}
           close={() => open(null)}
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (universe ? (
+            (career ? (
+              <div className="prose">
+                <h3>Start in the garage</h3>
+                <p>
+                  Choose a launch date in Inbox, build in Servers and benchmark at the Desk. Each
+                  decision spends days or credits. App capacity and search both limit registrations.
+                </p>
+                <h3>Replay a choice</h3>
+                <p>
+                  Fork a checkpoint in Timeline to try another path. Portfolio exports include your
+                  notes. Back up the career before changing browsers.
+                </p>
+              </div>
+            ) : universe ? (
               <div className="prose">
                 <h3>Follow the crowd</h3>
                 <p>
@@ -750,7 +775,8 @@ function App() {
                         interviews ||
                         review ||
                         architect ||
-                        universe
+                        universe ||
+                        career
                       )
                         location.hash = 'playground'
                       open(null)

@@ -1,3 +1,4 @@
+import { checkCareer } from './career.mjs'
 import { checkUniverse } from './universe.mjs'
 import { checkRipple } from './ripple.mjs'
 import { checkDrift } from './drift.mjs'
@@ -264,6 +265,7 @@ try {
   await checkDrift(page, switchTheme)
   await checkRipple(page, switchTheme)
   await checkUniverse(page, switchTheme)
+  await checkCareer(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

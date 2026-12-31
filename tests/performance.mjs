@@ -8,6 +8,7 @@ try {
   for (const [hash, selector] of [
     ['', 'main'],
     ['#architect', '.pg-cards'],
+    ['#career', '.ga-office'],
     ['#architect/ride', '.dr .pl-hero'],
     ...(process.argv.includes('--social') ? [['#architect/social', '.rp .pl-hero']] : []),
   ]) {
