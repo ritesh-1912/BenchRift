@@ -320,9 +320,9 @@ export default function First({
             <>
               <h2>Growth and retention</h2>
               <p>
-                Each wave offers enough visitors for the remaining places at a 54% registration
-                rate. Slow responses, pool errors, duplicate retries and stale prices cause visitors
-                to leave. 60% of successful visits convert, capped at the milestone.
+                Each wave reaches a fresh audience sized for the whole milestone at a 54%
+                registration rate. Slow responses, pool errors, duplicate retries and stale prices
+                cause visitors to leave. 60% of successful visits convert, capped at the milestone.
               </p>
               {rows([
                 ['Registered', fmt(users)],

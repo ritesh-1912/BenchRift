@@ -74,7 +74,9 @@ test('Recover missed signups, verify work, protect rollout and finish under budg
   function advance(i, patch) {
     p = { ...p, d: { ...p.d, ...patch } }
     assert.equal(gate(p, report()), '')
+    let waves = 0
     while (mission(p) === i) {
+      assert.ok(++waves <= 5)
       const prev = p.runs.at(-1)
       p = campaign(p, report())
       const row = p.runs.at(-1)

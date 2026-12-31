@@ -6,7 +6,7 @@ Open [Career locally](http://127.0.0.1:5173/#career) after starting Benchrift wi
 
 ![First Customers workspace with a search trace and Maya’s task](customers.png)
 
-The five milestones count registrations. **Growth** tracks active customers separately. Slow responses and errors drive visitors away and make some existing customers inactive. Run another campaign to fill the gap, or change the design first. Fork a wave to try another route without overwriting your history. A fork starts just after the selected campaign.
+The five milestones count registrations. **Growth** tracks active customers separately. Slow responses and errors drive visitors away and make some existing customers inactive. Each new campaign reaches another audience of the same size until you cross the milestone. Run another campaign to fill the gap, or change the design first. Fork a wave to try another route without overwriting your history. A fork starts just after the selected campaign.
 
 ## 1 · The Growing Crowd — 500
 

@@ -303,8 +303,9 @@ export function forecast(p: Progress, r: Stats): Run {
     active = last?.active ?? 100,
     i = mission(p)
   const need = (goals[i] ?? users) - users
-  const visitors = Math.ceil(need / 0.54)
-  // A small campaign always leaves a route to recovery, even for a single remaining registration.
+  // Reuse the stage audience for retries so the last few places never need dozens of waves.
+  const places = (goals[i] ?? users) - (goals[i - 1] ?? 100)
+  const visitors = Math.ceil(places / 0.54)
   const score = Math.max(
     20,
     Math.round(

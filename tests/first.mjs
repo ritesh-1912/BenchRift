@@ -20,7 +20,7 @@ export async function checkFirst(page, switchTheme, snap = async () => {}) {
     if ((await btn(name).getAttribute('aria-pressed')) === 'false') await click(name)
   }
   async function wave(tab) {
-    for (let i = 0; i < 30 && (await btn('Run campaign').isEnabled()); i++) {
+    for (let i = 0; i < 5 && (await btn('Run campaign').isEnabled()); i++) {
       await click('Run campaign')
       if ((await btn(tab).getAttribute('aria-pressed')) === 'true') return
     }
