@@ -1,0 +1,158 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { AxeBuilder } from '@axe-core/playwright'
+export async function checkGrowth(page, switchTheme, snap = async () => {}, service = true) {
+  const root = page.locator('main.ga')
+  const btn = (name) => root.getByRole('button', { name, exact: typeof name === 'string' }),
+    click = (name) => btn(name).click()
+  const see = (text) => root.getByText(text).first().waitFor({ timeout: 20000 })
+  async function slider(label, value) {
+    const s = root.getByLabel(label, { exact: true })
+    await s.press('Home')
+    for (let i = 1; i < value; i++) await s.press('ArrowRight')
+  }
+  async function ship() {
+    await click('Team')
+    for (let i = 0; i < 5 && !(await btn(/^✓ Sprint ready/).count()); i++)
+      await click('Next completion')
+    await click('Pull request')
+    await click('Open PR')
+    await click('Run CI')
+    if (await btn('Merge release').isDisabled()) throw Error((await root.innerText()).slice(-950))
+    await click('Merge release')
+  }
+  if (await root.evaluate((x) => x.classList.contains('gv'))) {
+    await click('Garage')
+    await click('Timeline')
+    await root
+      .getByRole('button', { name: /Going Viral · 100,000 customers · Promoted/ })
+      .first()
+      .click()
+    await btn('Continue to Chapter 04').waitFor()
+  }
+  await click(/^(Quick Start ·|Continue to) Chapter 04/)
+  await btn('Open assignment').waitFor()
+  await snap('growing-pains')
+  await click('Pull request')
+  await click('Open PR')
+  await click('Run CI')
+  assert.ok(await btn('Merge release').isDisabled())
+  await click('Team')
+  await click('Assign specialists')
+  await snap('hq-team')
+  await click('Repository')
+  await click('Isolate pricing')
+  await click('Guided')
+  await root.locator('.cm-content').fill('price + discount')
+  await click('Run discount tests')
+  await see(/Expected ₹1400/)
+  await root.locator('.cm-content').fill('price - discount')
+  await click('Run discount tests')
+  await see(/3 tests passed/)
+  await snap('hq-repository')
+  await ship()
+  await click('Pull request')
+  await root.getByLabel('Branch name').fill('feature/payments')
+  await click('Fork design')
+  await click('Architecture')
+  await click('Extract Payments')
+  await click('Pull request')
+  await click('Switch to modernize')
+  if (service) await click('Switch to feature/payments')
+  await click('Architecture')
+  await click('Support both API versions')
+  await click('Run contract tests')
+  await see(/3 calls/)
+  await snap('hq-services')
+  await ship()
+  await root.getByLabel('Data boundary').selectOption(service ? '2' : '1')
+  await root.getByLabel('Payments writer').selectOption('3')
+  await click('Independent')
+  await click('Run reconciliation')
+  await see(/Use the LEFT JOIN template/)
+  await click('Learn')
+  await click('Run reconciliation')
+  await see(/20 exceptions/)
+  await snap('hq-data')
+  await ship()
+  await click('Integration test suite')
+  for (const name of [
+    'Expand schema',
+    'Backfill prices',
+    'Verify migration',
+    'Shift traffic',
+    'Shift traffic',
+  ])
+    await click(name)
+  await see(/Release halted/)
+  await snap('hq-deploy')
+  await click('Roll back')
+  await click('Fix fee mapping')
+  for (let i = 0; i < 4; i++) await click('Shift traffic')
+  await click('Retire legacy fields')
+  await ship()
+  await click('Play replay')
+  await click('Pause replay')
+  await click('Sports final')
+  await slider('App instances', 11)
+  await slider('Partitions', 4)
+  await slider('Background workers', 12)
+  await click('Analytics read replica')
+  await click('Payment circuit breaker')
+  await click('Queue side effects')
+  await snap('hq-launch')
+  await ship()
+  for (const [i, x] of ['0', '1', '2', '0', '1'].entries())
+    await root.locator('select').nth(i).selectOption(x)
+  await root
+    .locator('textarea')
+    .fill(
+      'I isolated pricing and tested settlement. I would test failover and hot partitions next.',
+    )
+  await click('Submit Tech Lead review')
+  await see(/Promoted · Tech Lead/)
+  await snap('hq-review')
+  const file = page.waitForEvent('download')
+  await click('Export HQ JSON')
+  const { h } = JSON.parse(await readFile(await (await file).path(), 'utf8'))
+  assert.equal(h.history.length, 5)
+  assert.equal(h.work.d.extract, service ? 8 : 0)
+  assert.ok(h.promoted)
+  const svg = page.waitForEvent('download')
+  await click('Diagram SVG')
+  assert.match(await readFile(await (await svg).path(), 'utf8'), /<svg.*Payments/)
+  const md = page.waitForEvent('download')
+  await click('Markdown')
+  assert.match(await readFile(await (await md).path(), 'utf8'), /Tech Lead/)
+  await page.reload()
+  await click('Resume Chapter 04')
+  await see(/Promoted · Tech Lead/)
+  await click('Fork launch')
+  await see('Normal traffic')
+  await switchTheme('Light')
+  await page.setViewportSize({ width: 320, height: 840 })
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  const results = await new AxeBuilder({ page }).analyze()
+  assert.deepEqual(
+    results.violations.map((v) => [v.id, v.nodes[0].target, v.nodes[0].failureSummary]),
+    [],
+  )
+  await page.setViewportSize({ width: 1360, height: 960 })
+  await switchTheme('Dark')
+  await click('Garage')
+  await click('Timeline')
+  const backup = page.waitForEvent('download')
+  await click('Back up careers')
+  const path = await (await backup).path()
+  const source = JSON.parse(await readFile(path, 'utf8'))
+  await root.locator('input[type=file]').setInputFiles(path)
+  await see('Restored ' + (source.branches.length + source.active))
+  await click('Resume Chapter 04')
+  await see('Normal traffic')
+  console.log(
+    'Growing Pains passed',
+    h.source.quick ? 'practice' : 'carryover',
+    service ? 'services' : 'modular',
+    h.work.day,
+  )
+}

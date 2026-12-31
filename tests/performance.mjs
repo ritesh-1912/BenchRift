@@ -82,7 +82,28 @@ try {
               throw Error('Control Room panel unavailable')
             samples.push(performance.now() - t)
           }
+          button('Garage').click()
+          await new Promise(requestAnimationFrame)
+          const startHQ = performance.now()
+          button('Quick Start · Chapter 04').click()
+          while (!document.querySelector('.hq-map')) {
+            if (performance.now() - startHQ > 6000) throw Error('HQ did not open')
+            await new Promise(requestAnimationFrame)
+          }
+          const hqMs = Math.round(performance.now() - startHQ)
+          const times = []
+          for (let j = 0; j < 12; j++) {
+            const label = j % 2 ? 'Overview' : 'Time Machine',
+              begin = performance.now()
+            button(label).click()
+            await new Promise(requestAnimationFrame)
+            if (button(label).getAttribute('aria-pressed') !== 'true')
+              throw Error('HQ view unavailable')
+            times.push(performance.now() - begin)
+          }
           return {
+            hqMs,
+            hqPanelMs: Math.round(times.sort((a, b) => a - b)[5]),
             viralMs,
             inspectorMs: Math.round(samples.sort((a, b) => a - b)[5]),
             chapterMs: Math.round(open),

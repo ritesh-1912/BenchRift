@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.34")
+c.setTitle("Benchrift | Product requirements | Phase 3.35")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.34", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.35", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0334    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0335    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -219,6 +219,7 @@ def picture(file, caption, height=166):
         "surge-hour.png": 650 / h,
         "viral-post.png": 579 / h,
         "nexa-city.png": 476 / h,
+        "growing-pains.png": 322 / h,
         "going-viral.png": 404 / h,
         "customers.png": 540 / h,
         "garage.png": 433 / h,
@@ -253,6 +254,7 @@ def picture(file, caption, height=166):
         "surge-hour.png": (72, 770),
         "viral-post.png": (72, 770),
         "nexa-city.png": (95, 789),
+        "growing-pains.png": (72, 1296),
         "going-viral.png": (72, 1296),
         "customers.png": (80, 820),
         "garage.png": (93, 792),
@@ -293,7 +295,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Grow Nexa from 10,000 to 100,000 customers. Replay a festival rush, compare repairs and keep payments safe within 5,000 monthly credits.",
+    "Grow Nexa from 100,000 to one million customers. Give five engineers 90 days to modernize a live ticketing platform and prove that the migration is safe.",
     M,
     247,
     U - 36,
@@ -319,15 +321,15 @@ for k, xx in enumerate([M, M + 180, M + 360]):
 # Selected registration milestones.
 for i, (key, at, tint) in enumerate(
     [
-        ("Fleet", 20000, "#B6A1FF"),
-        ("Routing", 50000, "#FFAF88"),
-        ("Festival", 100000, "#53D6B5"),
+        ("Refactor", 200000, "#B6A1FF"),
+        ("Data", 500000, "#FFAF88"),
+        ("Launch", 1000000, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 100000)
+    width = round((U - 105) * at / 1000000)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -335,15 +337,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "Going Viral   /   Selected registration targets across five assignments.",
+    "Growing Pains   /   Selected registration targets across five assignments.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0334  /  v1.30"),
-        ("Scope", "Phases 1 through 3.34"),
+        ("Document", "BR-PRD-0335  /  v1.31"),
+        ("Scope", "Phases 1 through 3.35"),
         ("Status", "For review"),
         ("Revision", "31 December 2026"),
     ]
@@ -365,7 +367,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.34 adds Going Viral and the Nexa Control Room on pages 70 and 71.")
+body("Phase 3.35 adds Growing Pains and Engineering HQ on pages 72 and 73.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -379,7 +381,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.30 is pending review and learner testing.",
+            "Revision 1.31 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -421,15 +423,16 @@ for a, b, dest in [
     ("Engineering Career Mode and The Garage", "66 - 67", 66),
     ("First Customers and the Engineering Desk", "68 - 69", 68),
     ("Going Viral and the Nexa Control Room", "70 - 71", 70),
-    ("Data, quality and operating constraints", "72 - 73", 72),
-    ("Success criteria and release plan", "74 - 75", 74),
-    ("Roadmap, risks and open decisions", "76", 76),
+    ("Growing Pains and Engineering HQ", "72 - 73", 72),
+    ("Data, quality and operating constraints", "74 - 75", 74),
+    ("Success criteria and release plan", "76 - 77", 76),
+    ("Roadmap, risks and open decisions", "78", 78),
 ]:
     label(M, y, a, 10, INK, "B")
     label(W - M, y, b, 10, VIOLET, "B", True)
-    link(M, y - 2, U, 9.6, dest)
-    rect(M, y + 9.3, U, 0.5, LINE)
-    y += 9.6
+    link(M, y - 2, U, 9.35, dest)
+    rect(M, y + 9.05, U, 0.5, LINE)
+    y += 9.35
 end("Project vision", "vision.md")
 
 page(
@@ -481,7 +484,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 76 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 78 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -3186,7 +3189,7 @@ req(
 )
 note(
     "Release scope",
-    "Chapters 1 to 3 are playable. Chapters 4 to 8 are roadmap entries. The promotion is fictional. All play is local and free. Load the database only when requested and keep branch changes responsive.",
+    "Chapters 1 to 4 are playable. Chapters 5 to 8 are roadmap entries. The promotion is fictional. All play is local and free. Load the database only when requested and keep branch changes responsive.",
 )
 end("The Garage walkthrough", "garage.md")
 
@@ -3377,7 +3380,83 @@ note(
 end("Going Viral acceptance tests", "../tests/viral.test.mjs")
 
 page(
-    "71   /   Technical contract",
+    "71   /   Phase 3.35     •     Engineering Career Mode",
+    "Growing Pains",
+    "Can a senior engineer change a live product without breaking payments? Compare a modular app with independent services while preserving the prior career.",
+)
+req(
+    [
+        (
+            "GP-01",
+            "Continue a release or start a practice branch.",
+            "Carry forward the prior fleet, workers, spending, active users and risks. Keep older backups readable. Reach 200K, 350K, 500K, 750K and 1M in order.",
+        ),
+        (
+            "GP-02",
+            "Reduce coupling and compare architectures.",
+            "Show callers and dependencies. Remove the pricing cycle. Test the discount and retry contract. Support module extraction by drag or keyboard and show the added cost.",
+        ),
+        (
+            "GP-03",
+            "Reconcile paid bookings and verify price totals.",
+            "Choose table writers. Run a bounded LEFT JOIN in local DuckDB for 10K, 100K or 1M rows. Show counts before and after repair. Require zero remaining discrepancies.",
+        ),
+        (
+            "GP-04",
+            "Schedule five engineers and review changes.",
+            "Model specialists, parallel work and dependencies. Limit work to 90 days. Isolate drafts, reset checks after edits and require a passing local pull request before each merge.",
+        ),
+        (
+            "GP-05",
+            "Deploy safely and handle 50,000 requests per second.",
+            "Support five rollout policies. Block bad fees. Require correct prices, completed cutover, P95 below 300 ms, errors below 0.5%, satisfaction above 90% and safe bookings.",
+        ),
+        (
+            "GP-06",
+            "Defend the design and revisit the launch.",
+            "Track spending and debt by release. Require five correct answers and a reflection for Tech Lead. Offer a branch replay, printable case study, Markdown, SVG and JSON.",
+        ),
+    ]
+)
+note(
+    "Operating limits",
+    "Keep the simulation local and free. Use generated data and fixed coding exercises. Separate measured query times from fictional traffic, engineering time and promotions.",
+)
+end("Growing Pains walkthrough", "growing-pains.md")
+
+page(
+    "72   /   Reference experiment     •     Phase 3.35",
+    "What does isolation cost?",
+    "Use the funded practice company and specialist assignments. Compare private schemas inside one application with a separate payments service and independently owned databases.",
+)
+picture(
+    "growing-pains.png",
+    "Engineering HQ starts with seven modules in one application. The change in cost appears before the learner merges a draft.",
+    222,
+)
+table(
+    ["Architecture", "Finish", "Credits", "Debt", "P95 ms", "Failures"],
+    [
+        ("Modular app", "Day 27", "17,695", "9", "149", "0"),
+        ("Separate payments", "Day 32", "19,835", "12", "163", "0"),
+    ],
+    [29, 14, 15, 12, 15, 15],
+    size=8.5,
+)
+body(
+    "Use 11 app instances, 12 workers, four partitions, an analytics replica and a payment breaker. Queue side effects, enable both API versions and run integration tests. Both designs serve 10,680,000 requests at 96% satisfaction. Isolation costs 2,140 extra credits and five days."
+)
+body(
+    "At 03:30 the system generates 3,280 jobs per second. Nine workers process 2,520. Twelve process 3,360. Compare the backlog and peak P95 before increasing the fleet."
+)
+note(
+    "Release checks",
+    "Verify 20 exceptions among 10,000 payments and zero after repair. Stop the 25% canary when the fee is 94 instead of 84. Roll back, correct the mapping and finish cutover. Restore a saved launch branch without changing the completed report.",
+)
+end("Growing Pains acceptance tests", "../tests/growth.test.mjs")
+
+page(
+    "73   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -3440,7 +3519,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "72   /   Nonfunctional requirements",
+    "74   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -3494,7 +3573,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "73   /   Product validation",
+    "75   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -3544,7 +3623,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "74   /   Delivery",
+    "76   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -3586,7 +3665,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Verify 600 credits. Race link writers. Test stock, refunds, Orbit, Pulse, Dash, Drift, Ripple, Universe, career backups, rollback and festival replay."
+    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Verify 600 credits. Race link writers. Test stock, refunds, Orbit, Pulse, Dash, Drift, Ripple, Universe, career backups, rollback, festival replay and HQ migration."
 )
 note(
     "Rollback and support",
@@ -3595,7 +3674,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "75   /   Roadmap and governance",
+    "77   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -3631,8 +3710,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.30 adds Phase 3.34 and supersedes the Phase 3.33 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.31 adds Phase 3.35 and supersedes the Phase 3.34 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 76
+assert n == 78
 c.save()

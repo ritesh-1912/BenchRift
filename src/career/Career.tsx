@@ -1,6 +1,8 @@
+import { start as startHQ } from './growth/model'
 import { start as launchViral, targets as viralTargets } from './viral/model'
 import { screen } from '../screen'
 import { init } from './first/model'
+const Growth = screen(() => import('./growth/HQ'))
 const Viral = screen(() => import('./viral/Viral'))
 const First = screen(() => import('./first/First'))
 import { useEffect, useState, useRef } from 'react'
@@ -105,6 +107,7 @@ export default function Career() {
       () => report('Storage unavailable · export a backup'),
     )
   }
+  const [hq, showHQ] = useState(false)
   const [viral, setViral] = useState(false)
   const [chapter, enter] = useState(false)
   if (!book)
@@ -115,6 +118,46 @@ export default function Career() {
     )
   const branch = book.branches[book.active]
   const s = branch.steps.at(-1)!
+  function openHQ() {
+    if (!book) return
+    if (!branch.growth) {
+      if (branch.viral?.promoted)
+        update({
+          ...book,
+          branches: book.branches.map((entry, i) =>
+            book.active === i ? { ...entry, growth: startHQ(branch.viral) } : entry,
+          ),
+        })
+      else
+        update({
+          ...book,
+          active: book.branches.length,
+          branches: [
+            ...book.branches,
+            {
+              ...begin().branches[0],
+              name: 'Expansion ' + book.branches.length,
+              growth: startHQ(),
+            },
+          ],
+        })
+    }
+    setViral(false)
+    showHQ(true)
+    window.scrollTo(0, 0)
+  }
+  if (hq && branch.growth)
+    return (
+      <Growth
+        book={book}
+        status={status}
+        update={update}
+        leave={() => {
+          showHQ(false)
+          window.scrollTo(0, 0)
+        }}
+      />
+    )
   function openViral() {
     if (!book) return
     if (!branch.viral) {
@@ -148,6 +191,7 @@ export default function Career() {
   if (viral && branch.viral)
     return (
       <Viral
+        openHQ={openHQ}
         book={book}
         update={update}
         status={status}
@@ -197,6 +241,7 @@ export default function Career() {
   }
   return (
     <Garage
+      openHQ={openHQ}
       openViral={openViral}
       start={start}
       key={book.active}
@@ -207,12 +252,14 @@ export default function Career() {
   )
 }
 function Garage({
+  openHQ,
   openViral,
   start,
   book,
   update,
   status,
 }: {
+  openHQ: () => void
   openViral: () => void
   start: () => void
   book: Book
@@ -443,6 +490,22 @@ function Garage({
               : b.first?.promoted
                 ? 'Continue to Chapter 03'
                 : 'Quick Start · Chapter 03'}{' '}
+            <ArrowRight />
+          </button>
+        </div>
+      )}
+      {(tab === 0 || tab === 7) && (
+        <div className="ga-row ga-chapter">
+          <div>
+            <b>Chapter 04 · Growing Pains</b>
+            <small>100,000 → 1,000,000 customers · Engineering HQ</small>
+          </div>
+          <button onClick={openHQ}>
+            {b.growth
+              ? 'Resume Chapter 04'
+              : b.viral?.promoted
+                ? 'Continue to Chapter 04'
+                : 'Quick Start · Chapter 04'}{' '}
             <ArrowRight />
           </button>
         </div>
@@ -968,6 +1031,12 @@ function Garage({
                   <b>
                     {br.name} · {levels[v.level]}
                   </b>
+                  {br.growth && (
+                    <small>
+                      Growing Pains · {br.growth.history.length} of 5 releases · Day{' '}
+                      {br.growth.work.day}
+                    </small>
+                  )}
                   {br.viral && (
                     <small>
                       Going Viral ·{' '}
@@ -1106,7 +1175,11 @@ function Garage({
                         ? b.viral?.promoted
                           ? 'Completed'
                           : 'Playable'
-                        : 'Planned'}
+                        : i === 3
+                          ? b.growth?.promoted
+                            ? 'Completed'
+                            : 'Playable'
+                          : 'Planned'}
                 </b>
               </div>
             ))}

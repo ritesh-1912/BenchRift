@@ -279,6 +279,7 @@ function Review({
   )
 }
 export default function Viral({
+  openHQ,
   book,
   update,
   status,
@@ -287,6 +288,7 @@ export default function Viral({
   book: Career
   update: (b: Career) => void
   status: string
+  openHQ: () => void
   leave: () => void
 }) {
   const b = book.branches[book.active],
@@ -412,6 +414,11 @@ export default function Viral({
             {v.origin.quick ? 'Practice' : v.origin.plan} · {status} · {n(active)} active
           </small>
         </div>
+        {v.promoted && (
+          <button className="ga-primary" onClick={openHQ}>
+            {b.growth ? 'Resume Chapter 04' : 'Continue to Chapter 04'}
+          </button>
+        )}
         <button onClick={leave}>
           <ArrowLeft size={15} /> Garage
         </button>

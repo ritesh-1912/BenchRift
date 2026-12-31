@@ -56,7 +56,8 @@ Does it help someone choose, explain or revisit an engineering decision? A singl
 - **Phase 3.31 · Benchrift Universe.** [Run The Night Everything Connected](universe.md). Follow a highlight across eight products. Trace a delayed payment through shared infrastructure, compare forked designs and use SQL evidence to defend a repair.
 - **Phase 3.32 · Engineering Career Mode.** [Start The Garage](garage.md). Take Nexa from zero to one hundred registrations, compare architecture costs, measure SQL lookups and explain what changed on a second timeline.
 - **Phase 3.33 · First Customers.** [Open the Engineering Desk](first-customers.md). Grow Nexa to 10,000 registrations through tracing, SQL, pagination, connection management and a staged release.
-- **Phase 3.34 · Going Viral.** [Run the festival](going-viral.md). Grow to 100,000 registrations, compare incident timelines and demonstrate safe payments. Chapters 4–8 remain planned.
+- **Phase 3.34 · Going Viral.** [Run the festival](going-viral.md). Grow to 100,000 registrations, compare incident timelines and demonstrate safe payments.
+- **Phase 3.35 · Growing Pains.** [Modernize Nexa](growing-pains.md). Plan work for five engineers, compare architecture drafts, verify migration evidence and reach one million registrations. Chapters 5–8 remain planned.
 
 The [product requirements](../output/pdf/Benchrift-PRD.pdf) define the acceptance checks and proposed roadmap.
 - **Future · local repository runner.** With explicit permission, use a selected revision and generate competing patches in separate environments. Keep the test criteria outside agent control. Show changes, failed checks and reproducible reports. Require review before applying a patch.

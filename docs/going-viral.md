@@ -77,3 +77,5 @@ Each milestone adds new registrations. A fraction of earlier active customers st
 Career progress is local to this browser. Use the Garage backup before clearing site storage. This is a fictional engineering exercise with synthetic customers, rule-based guidance and simulated infrastructure. No paid account, real payment or cloud deployment is involved.
 
 [Model](../src/career/viral/model.ts) · [Regression examples](../tests/viral.test.mjs) · [Chrome journey](../tests/viral.mjs)
+
+Continue from the promotion screen into [Chapter 04 · Growing Pains](growing-pains.md).
