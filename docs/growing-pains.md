@@ -82,3 +82,5 @@ Answer five questions and explain your architecture in at least 50 characters. T
 Only SQL query timings are measured on your device. Engineering days, releases, infrastructure, users, satisfaction and the promotion are fictional. Progress is stored in the current browser. Use **Garage → Timeline → Back up careers** before clearing site data.
 
 [Simulation model](../src/career/growth/model.ts) · [Reference tests](../tests/growth.test.mjs) · [Chrome walkthrough](../tests/growth.mjs)
+
+After promotion, continue to [Chapter 05 · The Breaking Point](breaking-point.md) with your current architecture.

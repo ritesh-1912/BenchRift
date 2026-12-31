@@ -1,3 +1,4 @@
+import { validMission, type Mission } from './mission/state.ts'
 import { validHQ, type HQ } from './growth/model.ts'
 import { validViral, type CareerRun } from './viral/model.ts'
 import { validProgress, type Progress } from './first/model.ts'
@@ -256,6 +257,7 @@ export type Branch = {
   steps: State[]
   first?: Progress
   viral?: CareerRun
+  mission?: Mission
   growth?: HQ
 }
 export type Career = { version: 1; active: number; branches: Branch[] }
@@ -286,6 +288,7 @@ export function valid(c: Career) {
     c.branches.every(
       (b) =>
         typeof b.name === 'string' &&
+        (b.mission === undefined || validMission(b.mission)) &&
         (b.growth === undefined || validHQ(b.growth)) &&
         (b.viral === undefined || validViral(b.viral)) &&
         (b.first === undefined || validProgress(b.first)) &&

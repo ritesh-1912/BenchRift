@@ -286,6 +286,7 @@ function Portfolio({
   )
 }
 export default function Growth({
+  openMission,
   book,
   update,
   status,
@@ -294,6 +295,7 @@ export default function Growth({
   book: Career
   update: (v: Career) => void
   status: string
+  openMission: () => void
   leave: () => void
 }) {
   const b = book.branches[book.active],
@@ -395,6 +397,11 @@ export default function Growth({
             {h.source.quick ? 'Practice' : b.name} · {status} · {h.name}
           </small>
         </div>
+        {h.promoted && (
+          <button className="ga-primary" onClick={openMission}>
+            {b.mission ? 'Resume Chapter 05' : 'Continue to Chapter 05'}
+          </button>
+        )}
         <button onClick={leave}>
           <ArrowLeft /> Garage
         </button>

@@ -101,7 +101,36 @@ try {
               throw Error('HQ view unavailable')
             times.push(performance.now() - begin)
           }
+          button('Garage').click()
+          await new Promise(requestAnimationFrame)
+          const startMission = performance.now()
+          button('Quick Start · Chapter 05').click()
+          while (!document.querySelector('.mc-map')) {
+            if (performance.now() - startMission > 6000) throw Error('Mission Control did not open')
+            await new Promise(requestAnimationFrame)
+          }
+          const missionMs = Math.round(performance.now() - startMission)
+          const panels = [],
+            scrubs = []
+          for (let j = 0; j < 12; j++) {
+            const label = j % 2 ? 'Overview' : 'Resilience',
+              begin = performance.now()
+            button(label).click()
+            await new Promise(requestAnimationFrame)
+            if (button(label).getAttribute('aria-pressed') !== 'true')
+              throw Error('Panel unavailable')
+            panels.push(performance.now() - begin)
+            const tick = document.querySelectorAll('.mc-bars button')[j * 7]
+            const t = performance.now()
+            tick.click()
+            await new Promise(requestAnimationFrame)
+            if (tick.getAttribute('aria-pressed') !== 'true') throw Error('Clock unavailable')
+            scrubs.push(performance.now() - t)
+          }
           return {
+            missionMs,
+            missionPanelMs: Math.round(panels.sort((a, b) => a - b)[5]),
+            scrubMs: Math.round(scrubs.sort((a, b) => a - b)[5]),
             hqMs,
             hqPanelMs: Math.round(times.sort((a, b) => a - b)[5]),
             viralMs,
