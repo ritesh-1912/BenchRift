@@ -40,9 +40,41 @@ try {
           }
         }),
       )
+      if (hash === '#career') {
+        const timing = await p.evaluate(async () => {
+          const button = (label) =>
+            Array.from(document.querySelectorAll('main button')).find(
+              (b) => b.textContent.trim() === label,
+            )
+          const start = performance.now()
+          button('Quick Start · Chapter 02').click()
+          while (!document.querySelector('.fc-work')) {
+            if (performance.now() - start > 6000) throw Error('Chapter did not open')
+            await new Promise(requestAnimationFrame)
+          }
+          const open = performance.now() - start
+          const frames = []
+          for (let i = 0; i < 12; i++) {
+            const label = i % 2 ? 'Monitor' : 'API Lab'
+            const t = performance.now()
+            button(label).click()
+            await new Promise(requestAnimationFrame)
+            if (button(label).getAttribute('aria-pressed') !== 'true')
+              throw Error('Tab unavailable')
+            frames.push(performance.now() - t)
+          }
+          return { chapterMs: Math.round(open), tabMs: Math.round(frames.sort((a, b) => a - b)[5]) }
+        })
+        Object.assign(runs.at(-1), timing)
+      }
       await ctx.close()
     }
-    console.log(hash || 'Home', runs.sort((a, b) => a.ms - b.ms)[3])
+    console.log(
+      hash || 'Home',
+      Object.fromEntries(
+        Object.keys(runs[0]).map((k) => [k, runs.map((r) => r[k]).sort((a, b) => a - b)[3]]),
+      ),
+    )
   }
 } finally {
   await browser.close()

@@ -387,3 +387,15 @@
   aspect-ratio: 1;
   border-radius: 4px;
 }
+
+.ga-chapter {
+  padding: 12px 18px;
+  background: linear-gradient(110deg, var(--tint), var(--panel));
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+}
+@media print {
+  .ga-chapter {
+    display: none;
+  }
+}

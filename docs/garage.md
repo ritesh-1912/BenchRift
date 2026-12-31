@@ -2,7 +2,7 @@
 
 Nexa wants to sell its first hundred tickets. You’re the first engineer. How much would you spend to keep launch day boring?
 
-Open **Career** in Benchrift or [start in the garage locally](http://127.0.0.1:5173/#career). No account, paid plan or AI download is required. The Garage is the playable first chapter. The other seven chapters appear on the roadmap.
+Open **Career** in Benchrift or [start in the garage locally](http://127.0.0.1:5173/#career). No account, paid plan or AI download is required. The Garage is the playable first chapter. Continue into [First Customers](first-customers.md) after promotion or try it on a separate practice branch.
 
 ![The first day at Nexa, with shortcuts to the inbox, desk and server rack](garage.png)
 

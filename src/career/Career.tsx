@@ -1,3 +1,6 @@
+import { screen } from '../screen'
+import { init } from './first/model'
+const First = screen(() => import('./first/First'))
 import { useEffect, useState, useRef } from 'react'
 import {
   ArrowRight,
@@ -100,19 +103,61 @@ export default function Career() {
       () => report('Storage unavailable · export a backup'),
     )
   }
+  const [chapter, enter] = useState(false)
   if (!book)
     return (
       <p className="wrap" role="status">
         {status}
       </p>
     )
-  return <Garage key={book.active} book={book} update={update} status={status} />
+  const branch = book.branches[book.active]
+  const s = branch.steps.at(-1)!
+  if (chapter && branch.first)
+    return (
+      <First
+        key={book.active}
+        book={book}
+        update={update}
+        status={status}
+        leave={() => enter(false)}
+      />
+    )
+  function start() {
+    if (!book) return
+    if (!branch.first) {
+      if (s.stage === 5)
+        update({
+          ...book,
+          branches: book.branches.map((b, i) => (i === book.active ? { ...b, first: init(s) } : b)),
+        })
+      else {
+        const practice = begin().branches[0]
+        update({
+          ...book,
+          active: book.branches.length,
+          branches: [
+            ...book.branches,
+            {
+              ...practice,
+              name: 'Practice ' + book.branches.length,
+              first: init(practice.steps[0], true),
+            },
+          ],
+        })
+      }
+    }
+    window.scrollTo(0, 0)
+    enter(true)
+  }
+  return <Garage start={start} key={book.active} book={book} update={update} status={status} />
 }
 function Garage({
+  start,
   book,
   update,
   status,
 }: {
+  start: () => void
   book: Book
   update: (b: Book) => void
   status: string
@@ -310,6 +355,25 @@ function Garage({
           </div>
         ))}
       </div>
+      {(tab === 0 || tab === 7) && (
+        <div className="ga-row ga-chapter">
+          <div>
+            <b>Chapter 02 · First Customers</b>
+            <small>
+              {b.first ? (b.first.runs.at(-1)?.users ?? 100) : '100'} → 10,000 customers · SQL, APIs
+              and deployment
+            </small>
+          </div>
+          <button className="ga-primary" onClick={start}>
+            {b.first
+              ? 'Resume Chapter 02'
+              : k === 5
+                ? 'Continue to Chapter 02'
+                : 'Quick Start · Chapter 02'}{' '}
+            <ArrowRight />
+          </button>
+        </div>
+      )}
       {msg && (
         <div className="ga-message" role="status">
           {msg}
@@ -948,8 +1012,10 @@ function Garage({
                     ? k === 5
                       ? 'Completed'
                       : 'Playable'
-                    : i === 1 && k === 5
-                      ? 'Unlocked · planned'
+                    : i === 1
+                      ? b.first?.promoted
+                        ? 'Completed'
+                        : 'Playable'
                       : 'Planned'}
                 </b>
               </div>

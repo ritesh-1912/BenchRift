@@ -55,6 +55,7 @@ Does it help someone choose, explain or revisit an engineering decision? A singl
 - **Phase 3.30 · Social media architecture.** [Explore The Viral Post](viral-post.md). Follow a photo across six communities. Choose when to prepare feeds, count retried likes once, explain whose posts are visible and protect a deleted post. Compare cost with the time a reader waits.
 - **Phase 3.31 · Benchrift Universe.** [Run The Night Everything Connected](universe.md). Follow a highlight across eight products. Trace a delayed payment through shared infrastructure, compare forked designs and use SQL evidence to defend a repair.
 - **Phase 3.32 · Engineering Career Mode.** [Start The Garage](garage.md). Take Nexa from zero to one hundred registrations, compare architecture costs, measure SQL lookups and explain what changed on a second timeline. Later career chapters remain planned.
+- **Phase 3.33 · First Customers.** [Open the Engineering Desk](first-customers.md). Grow Nexa to 10,000 registrations through tracing, SQL, pagination, connection management and a staged release.
 
 The [product requirements](../output/pdf/Benchrift-PRD.pdf) define the acceptance checks and proposed roadmap.
 - **Future · local repository runner.** With explicit permission, use a selected revision and generate competing patches in separate environments. Keep the test criteria outside agent control. Show changes, failed checks and reproducible reports. Require review before applying a patch.

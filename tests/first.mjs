@@ -1,0 +1,108 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { AxeBuilder } from '@axe-core/playwright'
+export async function checkFirst(page, switchTheme, snap = async () => {}) {
+  const root = page.locator('main.ga')
+  const btn = (name) => root.getByRole('button', { name, exact: typeof name === 'string' })
+  const click = (name) => btn(name).click()
+  const see = (text) => root.getByText(text).first().waitFor({ timeout: 20000 })
+  async function audit() {
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    const r = await new AxeBuilder({ page }).analyze()
+    assert.deepEqual(
+      r.violations.map((v) => [v.id, v.nodes[0].target, v.nodes[0].failureSummary]),
+      [],
+    )
+  }
+  await click('Headquarters')
+  await click(/^(Continue to|Quick Start ·) Chapter 02/)
+  async function enable(name) {
+    if ((await btn(name).getAttribute('aria-pressed')) === 'false') await click(name)
+  }
+  async function wave(tab) {
+    for (let i = 0; i < 30 && (await btn('Run campaign').isEnabled()); i++) {
+      await click('Run campaign')
+      if ((await btn(tab).getAttribute('aria-pressed')) === 'true') return
+    }
+    throw Error('Blocked before ' + tab + ' ' + (await root.innerText()).slice(-650))
+  }
+  await see('Nexa Monitor')
+  if (await btn('Enable tracing').count()) await click('Enable tracing')
+  await click(/^GET \/events\/search/)
+  await click(/^Database lookup/)
+  await snap('customers')
+  await wave('SQL Studio')
+  await click('Guided')
+  await click('Run SQL')
+  await see(/Use one SELECT|Binder Error/)
+  assert.ok(await btn('Run campaign').isDisabled())
+  await click('Independent')
+  await click('Run SQL')
+  await see(/Practice result/)
+  assert.ok(await btn('Run campaign').isDisabled())
+  await root.getByText('Show reference solution').click()
+  await click('Load reference')
+  await click('Run SQL')
+  await see(/Verified on both catalogs/)
+  await snap('customers-sql')
+  await audit()
+  if (await btn('Deploy ID index').count()) await click('Deploy ID index')
+  await wave('API Lab')
+  for (const i of ['1', '2']) {
+    await root.getByLabel('Pagination').selectOption(i)
+    await click('Test catalog changes')
+    await see(i === '1' ? /duplicate.*skipped #21/ : /correct.*correct/)
+  }
+  await click('Next page')
+  await btn('Save event 21').waitFor()
+  await click('Previous')
+  await click('Price ↑')
+  await click('Next page')
+  await click('Previous')
+  await click('Price ↑')
+  await click('Next page')
+  await snap('customers-api')
+  await wave('Connections')
+  await click('Play pool')
+  await click('Pause pool')
+  await snap('customers-pool')
+  await click('Release on error')
+  await root.getByLabel(/Query ms/).press('Home')
+  await root.getByLabel(/Servers/).press('Home')
+  await root.getByLabel(/Servers/).press('ArrowRight')
+  await wave('Deployment')
+  await enable('Event cache')
+  await click('Release 5%')
+  await see(/10 of 200 price probes stale/)
+  await click('Pause')
+  await snap('customers-deploy')
+  await click('Rollback')
+  await root.getByLabel('Price policy').selectOption('1')
+  await enable('Unique booking keys')
+  for (const i of [5, 10, 25, 50, 100]) await click('Release ' + i + '%')
+  await wave('Review')
+  for (const [i, v] of ['0', '1', '2', '0', '1'].entries())
+    await root.locator('section select').nth(i).selectOption(v)
+  await root
+    .getByRole('textbox')
+    .fill('I paused the canary after stale prices appeared and invalidated changed prices.')
+  await click('Submit promotion')
+  await see(/Promoted · Backend Engineer/)
+  await snap('customers-review')
+  const download = page.waitForEvent('download')
+  await click('Export JSON')
+  const data = JSON.parse(await readFile(await (await download).path(), 'utf8'))
+  assert.equal(data.progress.runs.at(-1).users, 10000)
+  assert.equal(data.progress.rollbacks, 1)
+  await page.reload()
+  await click('Resume Chapter 02')
+  await see(/Promoted · Backend Engineer/)
+  await click('Growth')
+  await click('Fork wave 1')
+  await switchTheme('Light')
+  await page.setViewportSize({ width: 320, height: 840 })
+  await audit()
+  await page.setViewportSize({ width: 1360, height: 960 })
+  await switchTheme('Dark')
+  console.log('First Customers passed')
+}
