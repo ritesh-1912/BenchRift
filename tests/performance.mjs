@@ -63,7 +63,31 @@ try {
               throw Error('Tab unavailable')
             frames.push(performance.now() - t)
           }
-          return { chapterMs: Math.round(open), tabMs: Math.round(frames.sort((a, b) => a - b)[5]) }
+          button('Garage').click()
+          await new Promise(requestAnimationFrame)
+          const viralStart = performance.now()
+          button('Quick Start · Chapter 03').click()
+          while (!document.querySelector('.gv-map')) {
+            if (performance.now() - viralStart > 6000) throw Error('Festival did not open')
+            await new Promise(requestAnimationFrame)
+          }
+          const viralMs = Math.round(performance.now() - viralStart)
+          const samples = []
+          for (let i = 0; i < 12; i++) {
+            const label = i % 2 ? 'Mission' : 'Configure'
+            const t = performance.now()
+            button(label).click()
+            await new Promise(requestAnimationFrame)
+            if (button(label).getAttribute('aria-pressed') !== 'true')
+              throw Error('Control Room panel unavailable')
+            samples.push(performance.now() - t)
+          }
+          return {
+            viralMs,
+            inspectorMs: Math.round(samples.sort((a, b) => a - b)[5]),
+            chapterMs: Math.round(open),
+            tabMs: Math.round(frames.sort((a, b) => a - b)[5]),
+          }
         })
         Object.assign(runs.at(-1), timing)
       }

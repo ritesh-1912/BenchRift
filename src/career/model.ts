@@ -1,3 +1,4 @@
+import { validViral, type CareerRun } from './viral/model.ts'
 import { validProgress, type Progress } from './first/model.ts'
 export const chapters = [
   'The Garage',
@@ -249,7 +250,7 @@ export function apply(s: State, a: Action): State {
     return s
   return { ...n, history: [...s.history, 'Day ' + Math.max(1, n.day) + ' · ' + label] }
 }
-export type Branch = { name: string; steps: State[]; first?: Progress }
+export type Branch = { name: string; steps: State[]; first?: Progress; viral?: CareerRun }
 export type Career = { version: 1; active: number; branches: Branch[] }
 export const begin = (): Career => ({
   version: 1,
@@ -278,6 +279,7 @@ export function valid(c: Career) {
     c.branches.every(
       (b) =>
         typeof b.name === 'string' &&
+        (b.viral === undefined || validViral(b.viral)) &&
         (b.first === undefined || validProgress(b.first)) &&
         Array.isArray(b.steps) &&
         b.steps.length > 0 &&

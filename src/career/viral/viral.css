@@ -1,0 +1,259 @@
+.gv {
+  gap: 16px;
+}
+.gv-steps,
+.gv-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.gv-steps > div,
+.gv-stats > div,
+.gv-note {
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  padding: 13px 16px;
+}
+.gv-steps > div.now {
+  background: linear-gradient(120deg, var(--tint), var(--panel));
+  border-color: var(--purple);
+}
+.gv-steps .now small {
+  color: var(--purple);
+}
+.gv-stats {
+  background: linear-gradient(103deg, #20193c, #192247 48%, #0f3a3f);
+  border-radius: 17px;
+  gap: 0;
+}
+.gv-stats > div {
+  border: none;
+  background: transparent;
+  color: white;
+}
+.gv-stats small {
+  color: #cfcee7;
+}
+.gv-stats strong {
+  font-size: clamp(18px, 1.7vw, 27px);
+  letter-spacing: -0.04em;
+}
+.gv-grid,
+.gv-stack {
+  display: grid;
+  gap: 14px;
+  align-items: start;
+}
+.gv .gv-stack {
+  padding: 18px;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  background: var(--panel);
+}
+.gv .gv-stack .gv-stack {
+  padding: 0;
+  border: none;
+}
+.gv-stack h3,
+.gv-stack p {
+  margin: 0;
+}
+.gv .gv-note {
+  background: var(--tint);
+}
+.gv button svg {
+  vertical-align: middle;
+}
+.gv aside input[aria-label='Inspector width'] {
+  max-width: 65px;
+}
+.gv .gv-map {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 300px;
+  background:
+    radial-gradient(#ffffff1a 1px, transparent 1px) 0 0/15px 15px,
+    radial-gradient(ellipse at top left, #282346, #0d1021 73%);
+  border-radius: 16px;
+  align-items: center;
+  justify-items: center;
+}
+.gv-map > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  fill: none;
+  stroke: #615688;
+  stroke-width: 2;
+}
+.gv-stream {
+  stroke-dasharray: 5 16;
+  stroke: #91eade;
+  stroke-linecap: round;
+}
+.gv-map.flow .gv-stream {
+  animation: gvtravel 1s linear infinite;
+}
+@keyframes gvtravel {
+  to {
+    stroke-dashoffset: -42;
+  }
+}
+.gv .gv-map button {
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: min(75%, 144px);
+  padding: 12px 3px;
+  background: #191d35;
+  color: white;
+  border: 1px solid #49476c;
+  box-shadow: 0 8px 24px #0003;
+}
+.gv .gv-map button:hover {
+  border-color: #bba2ff;
+  transform: translateY(-2px);
+}
+.gv-map button svg {
+  color: #85e9de;
+}
+.gv-map button small {
+  color: #cfcee7;
+  font-size: 12px;
+}
+.gv .gv-map .warn {
+  border-color: #ff9978;
+  background: #38202f;
+}
+.gv-map .warn svg {
+  color: #ff9978;
+}
+.gv-load {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(82px, 1fr));
+  gap: 6px;
+}
+.gv .gv-load button {
+  display: grid;
+  gap: 7px;
+  padding: 6px;
+}
+.gv-load i {
+  height: 4px;
+  border-radius: 4px;
+}
+.gv-chart {
+  display: flex;
+  gap: 2px;
+  height: 62px;
+  align-items: end;
+}
+.gv .gv-chart button {
+  padding: 0;
+  border: none;
+  flex: 1;
+  opacity: 0.62;
+  border-radius: 4px 4px 0 0;
+}
+.gv .gv-chart button:is(:hover, [aria-pressed='true']) {
+  opacity: 1;
+  outline: 2px solid var(--text);
+}
+.gv input[type='range'] {
+  width: 100%;
+}
+.gv-phone {
+  border: 1px solid var(--edge);
+  background: var(--bg);
+  padding: 18px;
+  border-radius: 26px;
+  display: grid;
+  gap: 12px;
+}
+.gv-art {
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  font-size: 28px;
+  line-height: 1;
+  color: #fff;
+  padding: 25px 14px;
+  border-radius: 14px;
+  background:
+    repeating-radial-gradient(circle at 90% 0, #ffffff21 0 1px, transparent 2px 9px),
+    linear-gradient(50deg, #160e3b, #571c92, #f26d66);
+}
+.gv textarea[aria-label] {
+  font: 13px/1.6 Mono;
+  min-height: 170px;
+}
+.gv-print {
+  display: none;
+}
+@media (max-width: 950px) {
+  .gv .gv-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .gv aside input[aria-label='Inspector width'] {
+    display: none;
+  }
+  .gv-steps,
+  .gv-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .gv-steps,
+  .gv-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gv .gv-map button {
+    width: 93%;
+    font-size: 12px;
+  }
+  .gv .gv-map button small {
+    font-size: 10px;
+  }
+  .gv .gv-stack {
+    padding: 10px;
+  }
+  .gv-stats > div,
+  .gv-steps > div {
+    padding: 9px;
+  }
+  .gv-chart {
+    gap: 1px;
+  }
+  .gv .gv-stack .gv-stack {
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gv-map.flow .gv-stream {
+    animation: none;
+  }
+}
+@media print {
+  .gv > section > *:not(.gv-print) {
+    display: none;
+  }
+  .gv-print {
+    display: block;
+    white-space: pre-wrap;
+    font: 10pt/1.4 sans-serif;
+  }
+}
+.gv-lane {
+  display: grid;
+  gap: 6px;
+  min-height: 66px;
+}
+.gv-lane button {
+  cursor: grab;
+}
+.gv-map button strong {
+  font-size: inherit;
+}

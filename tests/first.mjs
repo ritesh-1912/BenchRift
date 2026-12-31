@@ -104,5 +104,8 @@ export async function checkFirst(page, switchTheme, snap = async () => {}) {
   await audit()
   await page.setViewportSize({ width: 1360, height: 960 })
   await switchTheme('Dark')
+  await click('Growth')
+  await click(/10,000 customers · .* credits$/)
+  await see(/Promoted · Backend Engineer/)
   console.log('First Customers passed')
 }

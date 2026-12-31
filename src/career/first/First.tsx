@@ -99,11 +99,13 @@ function download(file: string, text: string) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }
 export default function First({
+  openViral,
   book,
   update,
   leave,
   status,
 }: {
+  openViral: () => void
   book: Career
   update: (b: Career) => void
   leave: () => void
@@ -234,6 +236,11 @@ export default function First({
             {p.quick ? 'Practice' : b.name} · {status}
           </p>
         </div>
+        {p.promoted && (
+          <button className="ga-primary" onClick={openViral}>
+            {b.viral ? 'Resume Chapter 03' : 'Continue to Chapter 03'}
+          </button>
+        )}
         <button onClick={leave}>
           <ArrowLeft /> Garage
         </button>

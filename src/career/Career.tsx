@@ -1,5 +1,7 @@
+import { start as launchViral, targets as viralTargets } from './viral/model'
 import { screen } from '../screen'
 import { init } from './first/model'
+const Viral = screen(() => import('./viral/Viral'))
 const First = screen(() => import('./first/First'))
 import { useEffect, useState, useRef } from 'react'
 import {
@@ -103,6 +105,7 @@ export default function Career() {
       () => report('Storage unavailable · export a backup'),
     )
   }
+  const [viral, setViral] = useState(false)
   const [chapter, enter] = useState(false)
   if (!book)
     return (
@@ -112,9 +115,52 @@ export default function Career() {
     )
   const branch = book.branches[book.active]
   const s = branch.steps.at(-1)!
+  function openViral() {
+    if (!book) return
+    if (!branch.viral) {
+      if (branch.first?.promoted) {
+        const viral = launchViral(
+          branch.first,
+          branch.first.quick ? 'Practice company' : plans[s.plan],
+        )
+        update({
+          ...book,
+          branches: book.branches.map((b, i) => (i === book.active ? { ...branch, viral } : b)),
+        })
+      } else
+        update({
+          ...book,
+          active: book.branches.length,
+          branches: [
+            ...book.branches,
+            {
+              ...begin().branches[0],
+              name: 'Festival ' + book.branches.length,
+              viral: launchViral(),
+            },
+          ],
+        })
+    }
+    enter(false)
+    setViral(true)
+    window.scrollTo(0, 0)
+  }
+  if (viral && branch.viral)
+    return (
+      <Viral
+        book={book}
+        update={update}
+        status={status}
+        leave={() => {
+          setViral(false)
+          window.scrollTo(0, 0)
+        }}
+      />
+    )
   if (chapter && branch.first)
     return (
       <First
+        openViral={openViral}
         key={book.active}
         book={book}
         update={update}
@@ -149,14 +195,25 @@ export default function Career() {
     window.scrollTo(0, 0)
     enter(true)
   }
-  return <Garage start={start} key={book.active} book={book} update={update} status={status} />
+  return (
+    <Garage
+      openViral={openViral}
+      start={start}
+      key={book.active}
+      book={book}
+      update={update}
+      status={status}
+    />
+  )
 }
 function Garage({
+  openViral,
   start,
   book,
   update,
   status,
 }: {
+  openViral: () => void
   start: () => void
   book: Book
   update: (b: Book) => void
@@ -370,6 +427,22 @@ function Garage({
               : k === 5
                 ? 'Continue to Chapter 02'
                 : 'Quick Start · Chapter 02'}{' '}
+            <ArrowRight />
+          </button>
+        </div>
+      )}
+      {(tab === 0 || tab === 7) && (
+        <div className="ga-row ga-chapter">
+          <div>
+            <b>Chapter 03 · Going Viral</b>
+            <small>10,000 → 100,000 customers · Festival control room</small>
+          </div>
+          <button onClick={openViral}>
+            {b.viral
+              ? 'Resume Chapter 03'
+              : b.first?.promoted
+                ? 'Continue to Chapter 03'
+                : 'Quick Start · Chapter 03'}{' '}
             <ArrowRight />
           </button>
         </div>
@@ -895,6 +968,19 @@ function Garage({
                   <b>
                     {br.name} · {levels[v.level]}
                   </b>
+                  {br.viral && (
+                    <small>
+                      Going Viral ·{' '}
+                      {(viralTargets[br.viral.records.length - 1] ?? 10000).toLocaleString('en-US')}{' '}
+                      customers ·{' '}
+                      {br.viral.promoted
+                        ? 'Promoted'
+                        : br.viral.records.length === 5
+                          ? 'Review'
+                          : 'Assignment ' + (br.viral.records.length + 1)}
+                    </small>
+                  )}
+                  {br.viral ? 'Garage · ' : ''}
                   {v.users} customers · {v.stage >= 2 ? metrics(v).cost : 0} credits · {v.day} days
                   · {v.duplicates} duplicates ·{' '}
                   {v.stage >= 4 ? 100 - v.failed + ' first attempts succeeded' : 'Pre-launch'}
@@ -1016,7 +1102,11 @@ function Garage({
                       ? b.first?.promoted
                         ? 'Completed'
                         : 'Playable'
-                      : 'Planned'}
+                      : i === 2
+                        ? b.viral?.promoted
+                          ? 'Completed'
+                          : 'Playable'
+                        : 'Planned'}
                 </b>
               </div>
             ))}

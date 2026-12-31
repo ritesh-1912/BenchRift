@@ -63,3 +63,5 @@ Answer Maya’s review questions and describe a trade-off in your own words. Exp
 ![Promotion and portfolio](customers-review.png)
 
 Traffic, retention, latency, prices, capacity and release outcomes are teaching models. Only SQL measurements run against a real database. No hosted database, account, paid AI or real orders are involved. See the [simulation](../src/career/first/model.ts), [model tests](../tests/first.test.mjs) and [browser journey](../tests/first.mjs).
+
+Continue from the promotion screen into [Chapter 03 · Going Viral](going-viral.md).
