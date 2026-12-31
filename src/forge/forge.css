@@ -1,0 +1,464 @@
+.forge {
+  width: min(1190px, 94%);
+  margin: 0 auto;
+  padding: 36px 0 90px;
+  line-height: 1.5;
+  --line: 1px solid var(--edge);
+}
+.forge :is(h1, h2) {
+  display: block;
+  letter-spacing: -0.045em;
+  color: var(--text);
+  font-weight: 620;
+  line-height: 1.2;
+}
+.forge h1 {
+  font-size: clamp(26px, 3.3vw, 42px);
+  margin-top: 8px;
+}
+.forge h1 span,
+.forge .fg-link,
+.fg-kicker,
+.forge .fg-head b svg {
+  color: var(--purple);
+}
+.forge h2 {
+  font-size: 24px;
+  margin: 12px 0 8px;
+}
+.forge small,
+.forge p,
+.fg-save,
+.fg-status,
+.fg-times,
+.fg-size {
+  color: var(--sub);
+}
+.forge p {
+  margin: 10px 0;
+  line-height: 1.65;
+}
+.forge small {
+  font: 500 12px Geist;
+}
+.forge svg {
+  width: 16px;
+  height: 16px;
+}
+.fg-top,
+.fg-head,
+.fg-row,
+.fg-kicker,
+.fg-file,
+.fg-status,
+.fg-flow,
+.fg-times,
+.fg-steps,
+.fg-modes,
+.fg-head b {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.fg-top,
+.fg-head,
+.fg-times {
+  justify-content: space-between;
+}
+.fg-kicker,
+.fg-times,
+.fg-status,
+.fg-file {
+  font: 500 11px Mono;
+  letter-spacing: 0.045em;
+}
+.fg-kicker span {
+  color: var(--muted);
+}
+.forge button,
+.forge select,
+.forge textarea {
+  border: var(--line);
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-height: 36px;
+  font: 500 13px Geist;
+  color: var(--text);
+}
+.forge button:hover:not(:disabled),
+.forge button[aria-pressed='true'] {
+  border-color: var(--purple);
+  color: var(--purple);
+  background: var(--tint);
+}
+.forge button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.forge .fg-main,
+.forge .fg-main:hover:not(:disabled) {
+  background: var(--purple);
+  color: var(--bg);
+  border-color: transparent;
+  font-weight: 650;
+}
+.forge .fg-main:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.fg-steps {
+  margin: 24px 0 18px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  background: var(--panel);
+  padding: 6px;
+  border-radius: 14px;
+  border: var(--line);
+}
+.fg-steps button {
+  background: none;
+  color: var(--sub);
+  border: 1px solid transparent;
+  padding: 11px 3px;
+}
+.fg-steps button[aria-current] {
+  color: var(--purple);
+  background: var(--tint);
+}
+.fg-steps .fg-done svg,
+.forge .fg-good {
+  color: var(--cache);
+}
+.fg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--side);
+  gap: 18px;
+  align-items: start;
+}
+.fg-focus {
+  width: 96%;
+  max-width: 1400px;
+}
+.fg-focus .fg-layout {
+  grid-template-columns: 100%;
+}
+.fg-focus aside {
+  display: none;
+}
+.fg-panel {
+  border-radius: 16px;
+  background: var(--panel);
+  border: var(--line);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.forge aside {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.fg-pad {
+  padding: 21px 24px;
+}
+.forge aside .fg-pad {
+  padding: 20px;
+}
+.fg-panel > .fg-head,
+.fg-file {
+  padding: 12px 20px;
+  border-bottom: var(--line);
+}
+.fg-file {
+  border-top: var(--line);
+  letter-spacing: 0;
+  font-size: 13px;
+  color: var(--purple);
+}
+.fg-file small {
+  margin-left: auto;
+}
+.fg-head button,
+.fg-file button {
+  padding: 6px 10px;
+  min-height: 30px;
+  font-size: 12px;
+}
+.fg-src,
+.forge pre,
+.fg-code {
+  background: var(--bg);
+  font: 13px/1.7 Mono;
+}
+.fg-src {
+  padding: 12px 0;
+}
+.fg-src div {
+  display: flex;
+  padding: 0 12px;
+  gap: 18px;
+}
+.fg-src span {
+  color: var(--muted);
+  min-width: 25px;
+  text-align: right;
+  user-select: none;
+}
+.fg-src code,
+.forge pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: Mono;
+}
+.fg-src .fg-hot,
+.fg-hint {
+  background: color-mix(in srgb, var(--scan) 9%, transparent);
+  color: var(--scan);
+  box-shadow: inset 2px 0 var(--scan);
+}
+.fg-hint,
+.forge pre {
+  padding: 12px;
+}
+.fg-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  margin: 14px 0;
+  color: var(--purple);
+}
+.fg-flow button {
+  padding: 14px 4px;
+}
+.fg-flow button svg {
+  color: var(--purple);
+}
+.fg-flow button:last-child svg,
+.forge .fg-warn,
+.forge .fg-chart {
+  color: var(--scan);
+}
+.forge .fg-link {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+}
+.forge .fg-chart {
+  height: auto;
+  width: 100%;
+  margin-top: 8px;
+}
+.fg-times {
+  font-size: 10px;
+  letter-spacing: 0;
+}
+.fg-status {
+  letter-spacing: 0;
+  line-height: 1.6;
+  padding: 12px 4px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.fg-status button {
+  margin-left: auto;
+}
+.fg-size {
+  accent-color: var(--accent);
+  font-size: 12px;
+  padding: 4px;
+}
+.forge input[type='range'],
+.forge textarea {
+  display: block;
+  width: 100%;
+  accent-color: var(--accent);
+  margin: 12px 0 18px;
+}
+.forge textarea {
+  height: 92px;
+  resize: vertical;
+  font-size: 15px;
+}
+.fg-code .cm-editor {
+  min-height: 240px;
+  color: var(--text);
+  font-size: 15px;
+}
+.fg-code .cm-scroller {
+  font-family: Mono;
+  max-height: 420px;
+}
+.fg-code .cm-gutters {
+  background: var(--bg);
+  color: var(--muted);
+  border-color: var(--edge);
+  padding: 0 8px;
+}
+.fg-code .cm-content {
+  padding: 18px 0;
+  caret-color: var(--text);
+}
+.fg-code .cm-gutters {
+  padding-top: 0;
+}
+.fg-code .cm-line {
+  line-height: 1.8;
+  padding-left: 14px;
+}
+.fg-code .cm-line span {
+  color: var(--purple);
+}
+.fg-code .cm-cursor {
+  border-color: var(--text);
+}
+.fg-code :is(.cm-activeLine, .cm-activeLineGutter) {
+  background: var(--tint);
+}
+.fg-code .cm-editor .cm-selectionBackground,
+.fg-code .cm-editor.cm-focused .cm-selectionBackground {
+  background: color-mix(in srgb, var(--purple) 35%, transparent);
+}
+.fg-code .cm-tooltip {
+  color: #181820;
+}
+.fg-schema,
+.fg-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+.fg-schema button,
+.fg-split > div {
+  display: block;
+  padding: 16px;
+  border: var(--line);
+  border-radius: 10px;
+  text-align: left;
+  min-width: 0;
+}
+.fg-schema span {
+  display: block;
+  font: 12px Mono;
+  margin-top: 6px;
+  color: var(--sub);
+}
+.fg-split {
+  padding: 0 16px;
+}
+.fg-pad .fg-split {
+  padding: 0;
+}
+.fg-bars {
+  padding: 18px 0;
+  border-top: var(--line);
+}
+.fg-bars > div {
+  display: grid;
+  grid-template-columns: 76px 1fr 94px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font: 12px Mono;
+}
+.fg-bars strong {
+  text-align: right;
+}
+.fg-bars i {
+  display: block;
+  height: 10px;
+  border-radius: 6px;
+  background: var(--purple);
+}
+.fg-bars > div:first-of-type i {
+  background: var(--scan);
+}
+.fg-bars > div:last-child i {
+  background: var(--cache);
+}
+.forge summary {
+  cursor: pointer;
+  color: var(--purple);
+  padding: 8px 0;
+}
+.fg-modes {
+  margin: 20px 0;
+}
+@media (max-width: 940px) {
+  .fg-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .forge aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fg-size {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .forge {
+    padding-top: 20px;
+  }
+  .fg-top {
+    gap: 16px;
+  }
+  .fg-save {
+    display: none;
+  }
+  .fg-steps {
+    gap: 0;
+  }
+  .fg-steps button,
+  .fg-flow button {
+    flex-direction: column;
+    font-size: 11px;
+    min-width: 0;
+    padding: 8px 0;
+    text-align: center;
+  }
+  .fg-steps button {
+    font-size: clamp(9px, 2.6vw, 12px);
+  }
+  .fg-pad,
+  .fg-panel > .fg-head,
+  .fg-file {
+    padding: 14px;
+  }
+  .fg-flow {
+    gap: 4px;
+  }
+  .fg-src,
+  .fg-code .cm-editor {
+    font-size: 12px;
+  }
+  .fg-src div {
+    gap: 8px;
+    padding-left: 3px;
+  }
+  .fg-split,
+  .fg-schema,
+  .forge aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fg-bars > div {
+    grid-template-columns: 63px 1fr 80px;
+    font-size: 11px;
+  }
+  .fg-times {
+    font-size: 11px;
+  }
+}
+
+.fg-size input {
+  height: 4px;
+}
+
+@media (max-width: 650px) {
+  .fg-steps {
+    padding: 3px;
+  }
+  .fg-steps button {
+    letter-spacing: -0.025em;
+  }
+}

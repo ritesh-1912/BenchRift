@@ -1,3 +1,4 @@
+import { checkForge } from './forge.mjs'
 import { checkCommand } from './command.mjs'
 import { checkAtlas } from './atlas.mjs'
 import { checkPlatform } from './platform.mjs'
@@ -280,6 +281,7 @@ try {
   await checkPlatform(page, switchTheme)
   await checkAtlas(page, switchTheme)
   await checkCommand(page, switchTheme)
+  await checkForge(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

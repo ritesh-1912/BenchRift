@@ -1,0 +1,49 @@
+import { useEffect, useRef } from 'react'
+import { basicSetup } from 'codemirror'
+import { EditorView } from '@codemirror/view'
+import { sql } from '@codemirror/lang-sql'
+export default function Editor({
+  value,
+  edit,
+  line,
+}: {
+  value: string
+  edit: (s: string) => void
+  line: number
+}) {
+  const host = useRef<HTMLDivElement>(null)
+  const view = useRef<EditorView | null>(null)
+  const latest = useRef(edit)
+  latest.current = edit
+  useEffect(() => {
+    const editor = new EditorView({
+      parent: host.current!,
+      doc: value,
+      extensions: [
+        basicSetup,
+        sql({ schema: { orders: ['id', 'amount', 'customer_id'], customers: ['id', 'name'] } }),
+        EditorView.lineWrapping,
+        EditorView.contentAttributes.of({ 'aria-label': 'SQL patch', spellcheck: 'false' }),
+        EditorView.updateListener.of((u) => {
+          if (u.docChanged) latest.current(u.state.doc.toString())
+        }),
+      ],
+    })
+    view.current = editor
+    return () => editor.destroy()
+  }, [])
+  useEffect(() => {
+    const e = view.current!
+    if (value !== e.state.doc.toString())
+      e.dispatch({ changes: { from: 0, to: e.state.doc.length, insert: value } })
+  }, [value])
+  useEffect(() => {
+    const e = view.current!
+    if (line) {
+      const l = e.state.doc.line(Math.min(line, e.state.doc.lines))
+      e.dispatch({ selection: { anchor: l.from, head: l.to }, scrollIntoView: true })
+      e.focus()
+    }
+  }, [line])
+  return <div ref={host} className="fg-code" />
+}

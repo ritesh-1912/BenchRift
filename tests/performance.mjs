@@ -7,6 +7,7 @@ const browser = await chromium.launch({ channel: 'chrome' })
 try {
   for (const [hash, selector] of [
     ['', 'main'],
+    ['#forge', '.forge .fg-src'],
     ['#architect', '.pg-cards'],
     ['#career', '.ga-office'],
     ['#architect/ride', '.dr .pl-hero'],

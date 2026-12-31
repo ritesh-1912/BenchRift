@@ -2,6 +2,7 @@ import { screen } from './screen'
 import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
+  Hammer,
   BriefcaseBusiness,
   Orbit,
   MessagesSquare,
@@ -45,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Forge = screen(() => import('./forge/Forge'))
 const Career = screen(() => import('./career/Career'))
 const Universe = screen(() => import('./universe/Universe'))
 const Architect = screen(() => import('./domains/Playground'))
@@ -89,6 +91,7 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
+  const forge = route === '#forge'
   const career = route === '#career'
   const universe = route.split('?')[0] === '#universe'
   const architect = route.split('/')[0] === '#architect'
@@ -102,6 +105,8 @@ function App() {
     if (bench) setVisited(true)
   }, [bench])
   const canvas = route.split('?')[0] === '#canvas'
+  const inLab =
+    bench || canvas || studio || interviews || review || architect || universe || career || forge
   useEffect(() => {
     const sync = () => {
       setRoute(location.hash)
@@ -173,14 +178,7 @@ function App() {
             Benchrift
           </a>
           <nav>
-            <a
-              href="#playground"
-              aria-current={
-                bench || canvas || studio || interviews || review || architect || universe || career
-                  ? undefined
-                  : 'page'
-              }
-            >
+            <a href="#playground" aria-current={inLab ? undefined : 'page'}>
               <FlaskConical />
               Playground
             </a>
@@ -203,6 +201,10 @@ function App() {
             <a href="#architect" aria-current={architect ? 'page' : undefined}>
               <PenTool />
               Architect
+            </a>
+            <a href="#forge" aria-current={forge ? 'page' : undefined}>
+              <Hammer />
+              Forge
             </a>
             <a href="#career" aria-current={career ? 'page' : undefined}>
               <BriefcaseBusiness />
@@ -249,6 +251,7 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
+      {forge && <Forge />}
       {career && <Career />}
       {universe && <Universe key={route} route={route} />}
       {architect && <Architect route={route} />}
@@ -256,13 +259,7 @@ function App() {
       {interviews && <Interviews key={route} route={route} />}
       {studio && <Studio key={route} id={route.split('/')[1]} />}
       {canvas && <Canvas key={route} blocked={!!modal} guide={() => open('guide')} />}
-      <main
-        id="playground"
-        className="wrap"
-        hidden={
-          bench || canvas || studio || interviews || review || architect || universe || career
-        }
-      >
+      <main id="playground" className="wrap" hidden={inLab}>
         <div className="intro">
           <div>
             <div className="title">
@@ -369,30 +366,50 @@ function App() {
       {modal && (
         <Modal
           title={
-            modal === 'guide' && career
-              ? 'Career guide'
-              : modal === 'guide' && universe
-                ? 'Universe guide'
-                : modal === 'guide' && architect
-                  ? 'Architect guide'
-                  : modal === 'guide' && review
-                    ? 'Architecture review guide'
-                    : modal === 'guide' && interviews
-                      ? 'Interview Room guide'
-                      : modal === 'guide' && studio
-                        ? 'Studio guide'
-                        : modal === 'guide' && canvas
-                          ? 'Canvas guide'
-                          : modal === 'guide' && bench
-                            ? 'Benchmark guide'
-                            : titles[modal]
+            modal === 'guide' && forge
+              ? 'Forge guide'
+              : modal === 'guide' && career
+                ? 'Career guide'
+                : modal === 'guide' && universe
+                  ? 'Universe guide'
+                  : modal === 'guide' && architect
+                    ? 'Architect guide'
+                    : modal === 'guide' && review
+                      ? 'Architecture review guide'
+                      : modal === 'guide' && interviews
+                        ? 'Interview Room guide'
+                        : modal === 'guide' && studio
+                          ? 'Studio guide'
+                          : modal === 'guide' && canvas
+                            ? 'Canvas guide'
+                            : modal === 'guide' && bench
+                              ? 'Benchmark guide'
+                              : titles[modal]
           }
           wide={modal === 'graph'}
           close={() => open(null)}
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (career ? (
+            (forge ? (
+              <div className="prose">
+                <h3>Repair the booking service</h3>
+                <p>
+                  Inspect the deployed loop and follow an order in Trace. Repair booking.sql so
+                  every order survives, including those without a customer. Use the schema and ask
+                  Maya for hints.
+                </p>
+                <p>
+                  Run tests with Ctrl or ⌘ + Enter. Benchmark the patch, stress it under a modeled
+                  flash sale and explain your decision before a simulated release. Fork a second
+                  patch to keep the first one.
+                </p>
+                <p>
+                  Drafts stay in this browser. SQL accepts only this lesson’s two-table joins. Only
+                  local query timings are measured. The deployment, trace and traffic are fictional.
+                </p>
+              </div>
+            ) : career ? (
               <div className="prose">
                 <h3>Start in the garage</h3>
                 <p>
@@ -768,17 +785,7 @@ function App() {
                   <button
                     onClick={() => {
                       change(run.input)
-                      if (
-                        bench ||
-                        canvas ||
-                        studio ||
-                        interviews ||
-                        review ||
-                        architect ||
-                        universe ||
-                        career
-                      )
-                        location.hash = 'playground'
+                      if (inLab) location.hash = 'playground'
                       open(null)
                     }}
                   >

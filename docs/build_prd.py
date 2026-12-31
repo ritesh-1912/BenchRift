@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.39")
+c.setTitle("Benchrift | Product requirements | Phase 3.40")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.39", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.40", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0339    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0340    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -219,6 +219,7 @@ def picture(file, caption, height=166):
         "surge-hour.png": 650 / h,
         "viral-post.png": 579 / h,
         "nexa-city.png": 476 / h,
+        "forge-results.png": 486 / h,
         "nexa-command.png": 470 / h,
         "nexa-atlas.png": 515 / h,
         "platform-studio.png": 636 / h,
@@ -258,6 +259,7 @@ def picture(file, caption, height=166):
         "surge-hour.png": (72, 770),
         "viral-post.png": (72, 770),
         "nexa-city.png": (95, 789),
+        "forge-results.png": (95, 880),
         "nexa-command.png": (252, 815),
         "nexa-atlas.png": (254, 817),
         "platform-studio.png": (225, 835),
@@ -303,7 +305,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Grow Nexa from fifty to one hundred million customers. Plan capacity, control costs and follow one fan through a global ticket release during a regional outage.",
+    "Investigate a slow booking service in Benchrift Forge. Repair a SQL query, measure it locally and rehearse a flash sale before releasing the change.",
     M,
     247,
     U - 36,
@@ -326,18 +328,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Selected registration milestones.
+# Database calls per 32-order request.
 for i, (key, at, tint) in enumerate(
     [
-        ("Capacity", 60000000, "#B6A1FF"),
-        ("Efficiency", 80000000, "#FFAF88"),
-        ("Finale", 100000000, "#53D6B5"),
+        ("Deployed", 33, "#B6A1FF"),
+        ("Budget", 2, "#FFAF88"),
+        ("Repaired", 1, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 100000000)
+    width = round((U - 105) * at / 33)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -345,15 +347,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The Hundred Million Club   /   Selected registration targets across five releases.",
+    "The 3 AM Deployment   /   Database calls needed to serve 32 orders.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0339  /  v1.35"),
-        ("Scope", "Phases 1 through 3.39"),
+        ("Document", "BR-PRD-0340  /  v1.36"),
+        ("Scope", "Phases 1 through 3.40"),
         ("Status", "For review"),
         ("Revision", "1 January 2027"),
     ]
@@ -375,7 +377,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.39 adds The Hundred Million Club and Nexa Command on pages 80 and 81.")
+body("Phase 3.40 adds Benchrift Forge and The 3 AM Deployment on pages 82 and 83.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -389,7 +391,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.35 is pending review and learner testing.",
+            "Revision 1.36 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -436,9 +438,10 @@ contents = [
     ("Building an Ecosystem and Platform Studio", "76 - 77", 76),
     ("Going Global and Nexa Atlas", "78 - 79", 78),
     ("The Hundred Million Club and Nexa Command", "80 - 81", 80),
-    ("Data, quality and operating constraints", "82 - 83", 82),
-    ("Success criteria and release plan", "84 - 85", 84),
-    ("Roadmap, risks and open decisions", "86", 86),
+    ("Benchrift Forge and The 3 AM Deployment", "82 - 83", 82),
+    ("Data, quality and operating constraints", "84 - 85", 84),
+    ("Success criteria and release plan", "86 - 87", 86),
+    ("Roadmap, risks and open decisions", "88", 88),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
@@ -503,7 +506,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 86 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 88 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -3780,7 +3783,83 @@ note(
 end("Command acceptance tests", "../tests/command.test.mjs")
 
 page(
-    "81   /   Technical contract",
+    "81   /   Phase 3.40     •     Benchrift Forge",
+    "The 3 AM Deployment",
+    "At 03:07, a customer reports that the order list is slow. One query loads the orders and a loop sends another query for each customer. Repair the service without losing guest orders.",
+)
+req(
+    [
+        (
+            "FG-01",
+            "Investigate release #4821.",
+            "Open Forge directly. Inspect the API, booking loop and database lookup. Highlight the relevant source lines. Trace any of 32 orders. Show the missing customer for order 8.",
+        ),
+        (
+            "FG-02",
+            "Repair the query.",
+            "Edit one bounded two-table SELECT. Support completion, keyboard execution, focus mode and local drafts. Fork and compare two patches. Changing SQL invalidates prior test and release evidence.",
+        ),
+        (
+            "FG-03",
+            "Check the answer before timing.",
+            "Require exactly one id, amount and name per order. Reject dropped rows, duplicates, wrong totals and wrong matches on 32 and 10,000 orders. Explain the first mismatch.",
+        ),
+        (
+            "FG-04",
+            "Compare with Maya.",
+            "Give contextual guidance and four hints with optional reveal. Time the deployed loop, patch and reference on 32 orders. Compare both joins at 10,000. Show three samples and their median.",
+        ),
+        (
+            "FG-05",
+            "Rehearse a release.",
+            "Offer six workloads and adjustable base traffic. Require a verified patch and zero pending requests after a modeled one-minute flash sale. Show service time, capacity and backlog.",
+        ),
+        (
+            "FG-06",
+            "Defend and reverse the change.",
+            "Require a trade-off and monitoring lesson of at least 40 and 20 characters respectively. Allow simulated deployment, rollback and local Markdown or JSON export with code, evidence and reflection.",
+        ),
+    ]
+)
+note(
+    "Execution boundary",
+    "Load the editor and DuckDB on demand. Restrict SQL to the exercise grammar and synthetic tables. Cancel on request or after 30 seconds. Maya uses local rules. No production system is contacted.",
+)
+end("Forge walkthrough", "forge.md")
+page(
+    "82   /   Reference experiment     •     Phase 3.40",
+    "Which four orders disappeared?",
+    "Run the starter join. Customers are absent for orders 8, 16, 24 and 32. Use a left join on the customer ID to preserve all orders with a null name when no match exists.",
+)
+picture(
+    "forge-results.png",
+    "Local Chrome example. The first group measures all three designs. The second measures the two joins.",
+    220,
+)
+table(
+    ["32 orders", "Calls", "Rows kept", "Capacity/s", "Queued after 60 s"],
+    [
+        ("Deployed loop", "33", "32", "120", "40,800"),
+        ("Starter join", "1", "28", "Disqualified", "Disqualified"),
+        ("Left join", "1", "32", "3,703", "0"),
+    ],
+    [23, 12, 16, 21, 28],
+    size=8.5,
+)
+body(
+    "Local runs include result transfer and decoding. Exclude table setup, warm-up and verification. Rotate execution order. At 10,000 orders both correct joins retain 1,250 guest orders. Skip the 10,001-call loop at that size."
+)
+body(
+    "For a simulated flash sale, multiply 100 requests per second by eight. Assume eight database lanes, 2 ms per call and 0.005 ms per order. Divide 8,000 by the service time in milliseconds and round down to get capacity per second."
+)
+note(
+    "Interpretation",
+    "The model assumes constant demand and an empty starting queue. Browser timings vary by device and do not predict production latency. A second experiment at 600 base requests per second overloads even the repaired service.",
+)
+end("Forge acceptance tests", "../tests/forge.test.mjs")
+
+page(
+    "83   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -3843,7 +3922,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "82   /   Nonfunctional requirements",
+    "84   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -3897,7 +3976,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "83   /   Product validation",
+    "85   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -3947,7 +4026,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "84   /   Delivery",
+    "86   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -3989,7 +4068,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Verify 600 credits. Race link writers. Test stock, refunds, Orbit, Pulse, Dash, Drift, Ripple, Universe, career backups, rollback, festival replay and HQ migration."
+    "04   Check Forge guest orders, rollback and exports. Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Verify 600 credits. Race link writers. Test stock, refunds, Orbit, Pulse, Dash, Drift, Ripple, Universe, career backups, rollback, festival replay and HQ migration."
 )
 note(
     "Rollback and support",
@@ -3998,7 +4077,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "85   /   Roadmap and governance",
+    "87   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -4034,8 +4113,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.35 adds Phase 3.39 and supersedes the Phase 3.38 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.36 adds Phase 3.40 and supersedes the Phase 3.39 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 86
+assert n == 88
 c.save()
