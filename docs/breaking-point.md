@@ -84,3 +84,5 @@ Use **Sandbox** to schedule up to 20 events from 12 fault types. After five inci
 The [model](../src/career/mission/engine.ts) calculates one batch every five simulated seconds. The [workspace](../src/career/mission/Control.tsx) reads those results as you scrub. [DuckDB](../src/career/mission/Query.tsx) runs on demand. Traffic, credits, customer stories and recovery are teaching simulations. No paid service, real payment or external deployment is involved.
 
 Run `node --test tests/mission.test.mjs` for the [reference cases](../tests/mission.test.mjs). The [browser walkthrough](../tests/mission.mjs) runs in `npm run test:browser`.
+
+Continue to [Chapter 06 · Building an Ecosystem](building-an-ecosystem.md) after promotion to Staff Engineer.

@@ -58,7 +58,8 @@ Does it help someone choose, explain or revisit an engineering decision? A singl
 - **Phase 3.33 · First Customers.** [Open the Engineering Desk](first-customers.md). Grow Nexa to 10,000 registrations through tracing, SQL, pagination, connection management and a staged release.
 - **Phase 3.34 · Going Viral.** [Run the festival](going-viral.md). Grow to 100,000 registrations, compare incident timelines and demonstrate safe payments.
 - **Phase 3.35 · Growing Pains.** [Modernize Nexa](growing-pains.md). Plan work for five engineers, compare architecture drafts, verify migration evidence and reach one million registrations.
-- **Phase 3.36 · The Breaking Point.** [Run Mission Control](breaking-point.md). Follow five incidents from one to five million registrations, compare recovery costs and lead the Staff Engineer review. Chapters 6–8 remain planned.
+- **Phase 3.36 · The Breaking Point.** [Run Mission Control](breaking-point.md). Follow five incidents from one to five million registrations, compare recovery costs and lead the Staff Engineer review.
+- **Phase 3.37 · Building an Ecosystem.** [Open Platform Studio](building-an-ecosystem.md). Support eight partners, compare quotas and reliability, verify tenant data and defend a ten-million-customer launch. Chapters 7–8 remain planned.
 
 The [product requirements](../output/pdf/Benchrift-PRD.pdf) define the acceptance checks and proposed roadmap.
 - **Future · local repository runner.** With explicit permission, use a selected revision and generate competing patches in separate environments. Keep the test criteria outside agent control. Show changes, failed checks and reproducible reports. Require review before applying a patch.

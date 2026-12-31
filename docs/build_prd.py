@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.36")
+c.setTitle("Benchrift | Product requirements | Phase 3.37")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.36", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.37", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0336    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0337    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -219,6 +219,7 @@ def picture(file, caption, height=166):
         "surge-hour.png": 650 / h,
         "viral-post.png": 579 / h,
         "nexa-city.png": 476 / h,
+        "platform-studio.png": 636 / h,
         "breaking-point.png": 520 / h,
         "growing-pains.png": 322 / h,
         "going-viral.png": 404 / h,
@@ -255,6 +256,7 @@ def picture(file, caption, height=166):
         "surge-hour.png": (72, 770),
         "viral-post.png": (72, 770),
         "nexa-city.png": (95, 789),
+        "platform-studio.png": (225, 835),
         "breaking-point.png": (72, 1296),
         "growing-pains.png": (72, 1296),
         "going-viral.png": (72, 1296),
@@ -297,7 +299,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Grow Nexa from one to five million customers. Trace a payment delay, protect the final seat and guide the team through a regional outage during a ticket rush.",
+    "Grow Nexa from five to ten million customers. Open bookings to eight partners, protect their data and decide how much spare capacity to buy for launch day.",
     M,
     247,
     U - 36,
@@ -323,15 +325,15 @@ for k, xx in enumerate([M, M + 180, M + 360]):
 # Selected registration milestones.
 for i, (key, at, tint) in enumerate(
     [
-        ("Diagnosis", 1500000, "#B6A1FF"),
-        ("Recovery", 4000000, "#FFAF88"),
-        ("Finale", 5000000, "#53D6B5"),
+        ("Gateway", 6000000, "#B6A1FF"),
+        ("Receipts", 8000000, "#FFAF88"),
+        ("Launch", 10000000, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 5000000)
+    width = round((U - 105) * at / 10000000)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -339,15 +341,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The Breaking Point   /   Selected registration targets across five incidents.",
+    "Building an Ecosystem   /   Selected registration targets across five launches.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0336  /  v1.32"),
-        ("Scope", "Phases 1 through 3.36"),
+        ("Document", "BR-PRD-0337  /  v1.33"),
+        ("Scope", "Phases 1 through 3.37"),
         ("Status", "For review"),
         ("Revision", "31 December 2026"),
     ]
@@ -369,7 +371,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.36 adds The Breaking Point and Mission Control on pages 74 and 75.")
+body("Phase 3.37 adds Building an Ecosystem and Platform Studio on pages 76 and 77.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -383,13 +385,13 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.32 is pending review and learner testing.",
+            "Revision 1.33 is pending review and learner testing.",
         ),
     ],
     [27, 73],
 )
 head("Document map")
-for a, b, dest in [
+contents = [
     ("Users and the core journey", "03", 3),
     ("Playground and Benchmark", "04 - 05", 4),
     ("Canvas and Studio", "06 - 07", 6),
@@ -427,15 +429,23 @@ for a, b, dest in [
     ("Going Viral and the Nexa Control Room", "70 - 71", 70),
     ("Growing Pains and Engineering HQ", "72 - 73", 72),
     ("The Breaking Point and Mission Control", "74 - 75", 74),
-    ("Data, quality and operating constraints", "76 - 77", 76),
-    ("Success criteria and release plan", "78 - 79", 78),
-    ("Roadmap, risks and open decisions", "80", 80),
-]:
-    label(M, y, a, 10, INK, "B")
-    label(W - M, y, b, 10, VIOLET, "B", True)
-    link(M, y - 2, U, 9.08, dest)
-    rect(M, y + 8.78, U, 0.5, LINE)
-    y += 9.08
+    ("Building an Ecosystem and Platform Studio", "76 - 77", 76),
+    ("Data, quality and operating constraints", "78 - 79", 78),
+    ("Success criteria and release plan", "80 - 81", 80),
+    ("Roadmap, risks and open decisions", "82", 82),
+]
+column = (U - 18) / 2
+for index, (title, number, dest) in enumerate(contents):
+    col, row = divmod(index, 21)
+    left = M + col * (column + 18)
+    top = y + row * 17
+    size = min(9, (column - 40) * 9 / c.stringWidth(title, "R", 9))
+    assert size > 7.2, (title, size)
+    label(left, top, title, size, INK, "R")
+    label(left + column, top, number, 8.2, VIOLET, "B", True)
+    link(left, top - 2, column, 16, dest)
+    rect(left, top + 13, column, 0.45, LINE)
+y += 21 * 17
 end("Project vision", "vision.md")
 
 page(
@@ -487,7 +497,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 80 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 82 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -3192,7 +3202,7 @@ req(
 )
 note(
     "Release scope",
-    "Chapters 1 to 5 are playable. Chapters 6 to 8 are roadmap entries. The promotion is fictional. All play is local and free. Load the database only when requested and keep branch changes responsive.",
+    "Chapters 1 to 6 are playable. Chapters 7 to 8 are roadmap entries. The promotion is fictional. All play is local and free. Load the database only when requested and keep branch changes responsive.",
 )
 end("The Garage walkthrough", "garage.md")
 
@@ -3536,7 +3546,84 @@ note(
 end("Incident acceptance tests", "../tests/mission.test.mjs")
 
 page(
-    "75   /   Technical contract",
+    "75   /   Phase 3.37     •     Engineering Career Mode",
+    "Building an Ecosystem",
+    "As Staff Engineer, open Nexa to eight partners over 90 days. Reach ten million customers while protecting direct bookings, partner records and monthly earnings.",
+)
+req(
+    [
+        (
+            "PS-01",
+            "Continue from five million customers.",
+            "Inherit Chapter 05 infrastructure, debt, cost and safeguards or start a separate practice branch. Record five launches spaced 18 days apart. Restore progress locally.",
+        ),
+        (
+            "PS-02",
+            "Publish a booking endpoint.",
+            "Issue a demo key and narrow permissions. Send an H12 booking for event 42. Return 201 on creation and 409 on a repeat. Reject missing scope and invalid identity.",
+        ),
+        (
+            "PS-03",
+            "Contain the noisy neighbor.",
+            "Reserve at least 20% for login and share spare capacity fairly. Count quota blocks separately. Verify 10,000 own orders and zero foreign rows across three DuckDB layouts.",
+        ),
+        (
+            "PS-04",
+            "Recover missing receipts.",
+            "Model 100,000 notifications during a 90-second outage. Verify senders, preserve order and ignore duplicate IDs. Deliver at least 99.9% in five minutes by retry or replay.",
+        ),
+        (
+            "PS-05",
+            "Upgrade without breaking partners.",
+            "Test old clients against prices in paise. Allow rollback, migration or translation. Require fresh contract results at full rollout. Follow Aarav across six partner apps.",
+        ),
+        (
+            "PS-06",
+            "Defend the launch plan.",
+            "Serve eight partners and 500K requests per second at peak. Require at least 90% satisfaction, positive earnings and the reliability targets on page 77. Review five decisions and export evidence.",
+        ),
+    ]
+)
+note(
+    "Scope and controls",
+    "Sandbox partners and five mystery cases cannot advance the career. Maya uses local rules. Simulated keys, prices and requests never contact external partners. The promotion is fictional.",
+)
+end("Platform Studio walkthrough", "building-an-ecosystem.md")
+
+page(
+    "76   /   Reference experiment     •     Phase 3.37",
+    "How much spare capacity?",
+    "Replay Nexa Connect with the same eight partners. Vary only gateway capacity. Compare the monthly cost of headroom with its effect on eligible customer requests.",
+)
+picture(
+    "platform-studio.png",
+    "At 07:00 the ticket drop brings traffic to 500,000 requests per second. Inspect a partner to see its quota.",
+    243,
+)
+table(
+    ["Capacity / s", "Cost (cr)", "Failures", "Success", "P95", "Net (cr)"],
+    [
+        ("400,000", "144,095", "23,850,000", "88.532%", "505 ms", "113,705"),
+        ("500,000", "154,095", "0", "100%", "177 ms", "126,705"),
+        ("550,000", "159,095", "0", "100%", "167 ms", "121,705"),
+    ],
+    [18, 16, 20, 16, 14, 16],
+    size=8.5,
+)
+body(
+    "Use Quick Start, a 25% login reserve, full protections and the legacy adapter. Choose Custom for Ripple and Pulse at 160K/s and 45,000 credits each. Keep the other six partners on Enterprise. No quota blocks occur across 207,975,000 requests."
+)
+body(
+    "The largest design spends 5,000 more credits to lower peak modeled P95 by 10 ms. Both passing designs meet 99.95% eligible success, 99% quota coverage, P95 below 250 ms and the 200,000-credit ceiling."
+)
+note(
+    "Evidence boundary",
+    "Traffic runs in five-second batches. DuckDB measures local queries on synthetic records. Credit estimates include the inherited system. Subtract support and satisfaction penalties to calculate net earnings.",
+)
+end("Platform Studio acceptance tests", "../tests/platform.test.mjs")
+
+page(
+    "77   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -3599,7 +3686,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "76   /   Nonfunctional requirements",
+    "78   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -3653,7 +3740,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "77   /   Product validation",
+    "79   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -3703,7 +3790,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "78   /   Delivery",
+    "80   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -3754,7 +3841,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "79   /   Roadmap and governance",
+    "81   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -3790,8 +3877,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.32 adds Phase 3.36 and supersedes the Phase 3.35 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.33 adds Phase 3.37 and supersedes the Phase 3.36 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 80
+assert n == 82
 c.save()

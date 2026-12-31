@@ -3,6 +3,7 @@ import { start as startHQ } from './growth/model'
 import { start as launchViral, targets as viralTargets } from './viral/model'
 import { screen } from '../screen'
 import { init } from './first/model'
+const PlatformStudio = screen(() => import('./platform/Studio'))
 const Mission = screen(() => import('./mission/Control'))
 const Growth = screen(() => import('./growth/HQ'))
 const Viral = screen(() => import('./viral/Viral'))
@@ -109,6 +110,7 @@ export default function Career() {
       () => report('Storage unavailable · export a backup'),
     )
   }
+  const [studio, showStudio] = useState(false)
   const [control, showControl] = useState(false)
   const [hq, showHQ] = useState(false)
   const [viral, setViral] = useState(false)
@@ -121,6 +123,23 @@ export default function Career() {
     )
   const branch = book.branches[book.active]
   const s = branch.steps.at(-1)!
+  function openPlatform() {
+    showControl(false)
+    showStudio(true)
+    window.scrollTo(0, 0)
+  }
+  if (studio)
+    return (
+      <PlatformStudio
+        book={book}
+        update={update}
+        status={status}
+        leave={() => {
+          showStudio(false)
+          window.scrollTo(0, 0)
+        }}
+      />
+    )
   function openMission() {
     if (!book) return
     if (!branch.mission) {
@@ -152,6 +171,7 @@ export default function Career() {
   if (control && branch.mission)
     return (
       <Mission
+        openPlatform={openPlatform}
         book={book}
         status={status}
         update={update}
@@ -285,6 +305,7 @@ export default function Career() {
   }
   return (
     <Garage
+      openPlatform={openPlatform}
       openMission={openMission}
       openHQ={openHQ}
       openViral={openViral}
@@ -297,6 +318,7 @@ export default function Career() {
   )
 }
 function Garage({
+  openPlatform,
   openMission,
   openHQ,
   openViral,
@@ -305,6 +327,7 @@ function Garage({
   update,
   status,
 }: {
+  openPlatform: () => void
   openMission: () => void
   openHQ: () => void
   openViral: () => void
@@ -569,6 +592,22 @@ function Garage({
               : b.growth?.promoted
                 ? 'Continue to Chapter 05'
                 : 'Quick Start · Chapter 05'}{' '}
+            <ArrowRight />
+          </button>
+        </div>
+      )}
+      {(tab === 0 || tab === 7) && (
+        <div className="ga-row ga-chapter">
+          <div>
+            <b>Chapter 06 · Building an Ecosystem</b>
+            <small>5,000,000 → 10,000,000 customers · Platform Studio</small>
+          </div>
+          <button onClick={openPlatform}>
+            {b.platform
+              ? 'Resume Chapter 06'
+              : b.mission?.promoted
+                ? 'Continue to Chapter 06'
+                : 'Quick Start · Chapter 06'}{' '}
             <ArrowRight />
           </button>
         </div>
@@ -1094,6 +1133,12 @@ function Garage({
                   <b>
                     {br.name} · {levels[v.level]}
                   </b>
+                  {br.platform && (
+                    <small>
+                      Platform Studio · {br.platform.history.length} of 5 launches ·{' '}
+                      {br.platform.promoted ? 'Principal Engineer' : 'Staff Engineer'}
+                    </small>
+                  )}
                   {br.mission && (
                     <small>
                       Mission Control · {br.mission.stage} of 5 incidents ·{' '}
@@ -1252,7 +1297,11 @@ function Garage({
                             ? b.mission?.promoted
                               ? 'Completed'
                               : 'Playable'
-                            : 'Planned'}
+                            : i === 5
+                              ? b.platform?.promoted
+                                ? 'Completed'
+                                : 'Playable'
+                              : 'Planned'}
                 </b>
               </div>
             ))}

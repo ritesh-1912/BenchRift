@@ -1,3 +1,4 @@
+import { checkPlatform } from './platform.mjs'
 import { checkMission } from './mission.mjs'
 import { checkGrowth } from './growth.mjs'
 import { checkViral } from './viral.mjs'
@@ -274,6 +275,7 @@ try {
   await checkViral(page, switchTheme)
   await checkGrowth(page, switchTheme, undefined, false)
   await checkMission(page, switchTheme)
+  await checkPlatform(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

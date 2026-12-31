@@ -127,7 +127,29 @@ try {
             if (tick.getAttribute('aria-pressed') !== 'true') throw Error('Clock unavailable')
             scrubs.push(performance.now() - t)
           }
+          button('Garage').click()
+          await new Promise(requestAnimationFrame)
+          const startPlatform = performance.now()
+          button('Quick Start · Chapter 06').click()
+          while (!document.querySelector('.ps-map')) {
+            if (performance.now() - startPlatform > 6000)
+              throw Error('Platform Studio did not open')
+            await new Promise(requestAnimationFrame)
+          }
+          const platformMs = Math.round(performance.now() - startPlatform)
+          const switching = []
+          for (let j = 0; j < 12; j++) {
+            const label = j % 2 ? 'Overview' : 'Traffic',
+              start = performance.now()
+            button(label).click()
+            await new Promise(requestAnimationFrame)
+            if (button(label).getAttribute('aria-pressed') !== 'true')
+              throw Error('Platform panel unavailable')
+            switching.push(performance.now() - start)
+          }
           return {
+            platformMs,
+            platformPanelMs: Math.round(switching.sort((a, b) => a - b)[5]),
             missionMs,
             missionPanelMs: Math.round(panels.sort((a, b) => a - b)[5]),
             scrubMs: Math.round(scrubs.sort((a, b) => a - b)[5]),

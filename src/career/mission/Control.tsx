@@ -54,11 +54,13 @@ const repairs = [
   'Protect the cache in Resilience. Declare SEV-1 in War Room, assign three leads, freeze, roll back and write an update.',
 ]
 export default function Control({
+  openPlatform,
   book,
   update,
   status,
   leave,
 }: {
+  openPlatform: () => void
   book: Career
   update: (b: Career) => void
   status: string
@@ -191,6 +193,11 @@ export default function Control({
             {m.promoted ? 'Staff Engineer' : 'Tech Lead'}
           </small>
         </div>
+        {m.promoted && (
+          <button className="ga-primary" onClick={openPlatform}>
+            {b.platform ? 'Resume' : 'Continue to'} Chapter 06
+          </button>
+        )}
         <button onClick={leave}>
           <ArrowLeft /> Garage
         </button>
