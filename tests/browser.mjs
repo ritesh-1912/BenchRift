@@ -1,3 +1,4 @@
+import { checkMemory } from './memory.mjs'
 import { checkForge } from './forge.mjs'
 import { checkCommand } from './command.mjs'
 import { checkAtlas } from './atlas.mjs'
@@ -282,6 +283,7 @@ try {
   await checkAtlas(page, switchTheme)
   await checkCommand(page, switchTheme)
   await checkForge(page, switchTheme)
+  await checkMemory(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

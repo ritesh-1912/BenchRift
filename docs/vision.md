@@ -63,6 +63,7 @@ Does it help someone choose, explain or revisit an engineering decision? A singl
 - **Phase 3.38 · Going Global.** [Explore Nexa Atlas](going-global.md). Expand to six regions, compare customers and survive ONEWORLD 2027 at fifty million registrations.
 - **Phase 3.39 · The Hundred Million Club.** [Explore Nexa Command](hundred-million-club.md). Grow to 100 million customers, trace one booking, defend the design and explore new scenarios in Infinite.
 - **Phase 3.40 · Benchrift Forge.** [Investigate The 3 AM Deployment](forge.md). Find repeated customer lookups, repair SQL, preserve guest orders and separate local timings from traffic estimates. Export the evidence and a monitoring plan.
+- **Phase 3.41 · The Memory Monster.** [Explore Memory City](memory-monster.md). Follow retained references, measure JavaScript membership tests and compare memory budgets across a simulated day.
 
 The [product requirements](../output/pdf/Benchrift-PRD.pdf) define the acceptance checks and proposed roadmap.
 - **Future · local repository runner.** With explicit permission, use a selected revision and generate competing patches in separate environments. Keep the test criteria outside agent control. Show changes, failed checks and reproducible reports. Require review before applying a patch.

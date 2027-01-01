@@ -61,3 +61,5 @@ The queue starts empty. Multiply the positive difference between arrival rate an
 Explain one trade-off in at least 40 characters and one monitoring lesson in at least 20. These are self-reviewed. **Simulate deploy** changes only the current branch. [Export the case study](forge-release.png) as Markdown for reading or JSON for the raw samples. Roll back to restore the original simulated call count. Export before clearing browser data.
 
 [Runner](../src/forge/runner.ts) · [Model tests](../tests/forge.test.mjs) · [Browser journey](../tests/forge.mjs) · [PRD, pages 82–83](../output/pdf/Benchrift-PRD.pdf)
+
+Continue to [Incident 02 · The Memory Monster](memory-monster.md).

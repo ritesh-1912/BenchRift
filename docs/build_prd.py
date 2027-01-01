@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.40")
+c.setTitle("Benchrift | Product requirements | Phase 3.41")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.40", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.41", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0340    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0341    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -219,6 +219,7 @@ def picture(file, caption, height=166):
         "surge-hour.png": 650 / h,
         "viral-post.png": 579 / h,
         "nexa-city.png": 476 / h,
+        "memory-monster.png": 427 / h,
         "forge-results.png": 486 / h,
         "nexa-command.png": 470 / h,
         "nexa-atlas.png": 515 / h,
@@ -259,6 +260,7 @@ def picture(file, caption, height=166):
         "surge-hour.png": (72, 770),
         "viral-post.png": (72, 770),
         "nexa-city.png": (95, 789),
+        "memory-monster.png": (36, 824),
         "forge-results.png": (95, 880),
         "nexa-command.png": (252, 815),
         "nexa-atlas.png": (254, 817),
@@ -305,7 +307,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Investigate a slow booking service in Benchrift Forge. Repair a SQL query, measure it locally and rehearse a flash sale before releasing the change.",
+    "Investigate why memory grows while active users stay flat. Trace retained objects, benchmark JavaScript collections and keep Nexa running for a simulated day.",
     M,
     247,
     U - 36,
@@ -328,18 +330,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Database calls per 32-order request.
+# Modeled peak memory in MB.
 for i, (key, at, tint) in enumerate(
     [
-        ("Deployed", 33, "#B6A1FF"),
-        ("Budget", 2, "#FFAF88"),
-        ("Repaired", 1, "#53D6B5"),
+        ("Original", 4204, "#B6A1FF"),
+        ("Budget", 4096, "#FFAF88"),
+        ("Repaired", 970, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 33)
+    width = round((U - 105) * at / 4204)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -347,15 +349,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The 3 AM Deployment   /   Database calls needed to serve 32 orders.",
+    "The Memory Monster   /   Modeled peak memory and service budget in MB.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0340  /  v1.36"),
-        ("Scope", "Phases 1 through 3.40"),
+        ("Document", "BR-PRD-0341  /  v1.37"),
+        ("Scope", "Phases 1 through 3.41"),
         ("Status", "For review"),
         ("Revision", "1 January 2027"),
     ]
@@ -377,7 +379,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.40 adds Benchrift Forge and The 3 AM Deployment on pages 82 and 83.")
+body("Phase 3.41 adds The Memory Monster and Memory City on pages 84 and 85.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -391,7 +393,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.36 is pending review and learner testing.",
+            "Revision 1.37 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -439,22 +441,23 @@ contents = [
     ("Going Global and Nexa Atlas", "78 - 79", 78),
     ("The Hundred Million Club and Nexa Command", "80 - 81", 80),
     ("Benchrift Forge and The 3 AM Deployment", "82 - 83", 82),
-    ("Data, quality and operating constraints", "84 - 85", 84),
-    ("Success criteria and release plan", "86 - 87", 86),
-    ("Roadmap, risks and open decisions", "88", 88),
+    ("The Memory Monster and Memory City", "84 - 85", 84),
+    ("Data, quality and operating constraints", "86 - 87", 86),
+    ("Success criteria and release plan", "88 - 89", 88),
+    ("Roadmap, risks and open decisions", "90", 90),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
-    col, row = divmod(index, 22)
+    col, row = divmod(index, 23)
     left = M + col * (column + 18)
-    top = y + row * 16.4
+    top = y + row * 15.7
     size = min(9, (column - 40) * 9 / c.stringWidth(title, "R", 9))
     assert size > 7.2, (title, size)
     label(left, top, title, size, INK, "R")
     label(left + column, top, number, 8.2, VIOLET, "B", True)
-    link(left, top - 2, column, 16, dest)
+    link(left, top - 2, column, 15, dest)
     rect(left, top + 13, column, 0.45, LINE)
-y += 22 * 16.4
+y += 23 * 15.7
 end("Project vision", "vision.md")
 
 page(
@@ -506,7 +509,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 88 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 90 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -3859,7 +3862,83 @@ note(
 end("Forge acceptance tests", "../tests/forge.test.mjs")
 
 page(
-    "83   /   Technical contract",
+    "83   /   Phase 3.41     •     Benchrift Forge",
+    "The Memory Monster",
+    "Nexa still has 50,000 active sessions at 07:05, yet its heap has grown from 504 to 3,743 MB. Find what survives collection and keep the service running for a full day.",
+)
+req(
+    [
+        (
+            "MEM-01",
+            "Trace a retained object.",
+            "Show six districts and a heap table. Inspect grouped objects and reference paths. Compare two of six saved snapshots.",
+        ),
+        (
+            "MEM-02",
+            "Repair the lifecycle.",
+            "Restrict edits to session and listener operations. Collection frees buffers but leaves objects held by a live map or window.",
+        ),
+        (
+            "MEM-03",
+            "Measure membership tests.",
+            "Benchmark Array, Map, Set, sorted array and typed flags on 1k, 10k and 100k IDs. Verify all 128 answers per batch. Separate build and lookup medians. Allow cancellation of the local worker.",
+        ),
+        (
+            "MEM-04",
+            "Control the cache.",
+            "Compare six policies. Vary capacity, expiry, traffic, reuse and logouts. Show sampled hits, evictions and reads. Require a bounded policy and 80% hits on the reference day.",
+        ),
+        (
+            "MEM-05",
+            "Survive 24 hours.",
+            "Replay 288 intervals at three speeds. Support rewind, seek, manual collection and restart. Require an intervention-free reference run and a valid solution to every mission. Isolate Free Play.",
+        ),
+        (
+            "MEM-06",
+            "Defend the repair.",
+            "Offer five Maya modes. Require five correct answers and a 40-character plan. Persist locally. Export Markdown, JSON, SVG and print.",
+        ),
+    ]
+)
+note(
+    "Evidence boundary",
+    "Only collection timings are measured. Model the heap, pauses, traffic and P95. Never execute pasted text as JavaScript.",
+)
+end("Memory Lab walkthrough", "memory-monster.md")
+page(
+    "84   /   Reference experiment     •     Phase 3.41",
+    "Why did collection leave 152,320 IDs?",
+    "At 07:05, collect the original heap. Temporary buffers release 29 MB. The session map still holds 152,320 expired IDs. Delete each ID on logout and detach each dashboard’s resize handler on close.",
+)
+picture(
+    "memory-monster.png",
+    "Memory City at 07:05. Select a district or use the heap table to inspect the reference path.",
+    247,
+)
+table(
+    ["Design", "Peak MB", "Crashes", "Worst P95", "Cache hits"],
+    [
+        ("Original", "4,204", "5", "1,220 ms", "88.80%"),
+        ("Set + LRU", "970", "0", "139 ms", "89.66%"),
+        ("Maya · Hybrid", "906", "0", "137 ms", "84.62%"),
+    ],
+    [25, 18, 17, 21, 19],
+    size=8.5,
+)
+body(
+    "Compare 256 MB LRU with Maya’s 192 MB Hybrid and 120-minute expiry. Both use Set and serve all 280,080,000 modeled requests. LRU avoids 2,350 more sampled reads."
+)
+body(
+    "Require peak memory below 4,096 MB, no crashes, restarts or leaks, 99.99% or better success, worst P95 below 200 ms and at least 80% hits on the unassisted reference day."
+)
+note(
+    "Measurement contract",
+    "Warm each collection once and take the median of three timed batches. Use the same dense, shuffled IDs with 96 hits and 32 misses. Browser speed does not change survival outcomes.",
+)
+end("Memory acceptance tests", "../tests/memory.test.mjs")
+
+page(
+    "85   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -3922,7 +4001,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "84   /   Nonfunctional requirements",
+    "86   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -3976,7 +4055,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "85   /   Product validation",
+    "87   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -4026,7 +4105,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "86   /   Delivery",
+    "88   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -4068,7 +4147,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Check Forge guest orders, rollback and exports. Check queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL and chaos replay. Check Maya offline, SQL, AI fallback and replay. Verify 600 credits. Race link writers. Test stock, refunds, Orbit, Pulse, Dash, Drift, Ripple, Universe, career backups, rollback, festival replay and HQ migration."
+    "04   Verify both Forge incidents and exports, queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL, chaos, Maya offline and AI fallback. Check 600 credits, link races, stock, Orbit, Pulse, Dash, Drift, Ripple, Universe, career backups, rollback, festival replay and HQ migration."
 )
 note(
     "Rollback and support",
@@ -4077,7 +4156,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "87   /   Roadmap and governance",
+    "89   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -4113,8 +4192,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.36 adds Phase 3.40 and supersedes the Phase 3.39 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.37 adds Phase 3.41 and supersedes the Phase 3.40 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 88
+assert n == 90
 c.save()

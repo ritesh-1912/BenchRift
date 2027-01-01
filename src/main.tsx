@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Memory = screen(() => import('./forge/memory/Memory'))
 const Forge = screen(() => import('./forge/Forge'))
 const Career = screen(() => import('./career/Career'))
 const Universe = screen(() => import('./universe/Universe'))
@@ -91,7 +92,8 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
-  const forge = route === '#forge'
+  const memory = route === '#forge/memory'
+  const forge = route === '#forge' || memory
   const career = route === '#career'
   const universe = route.split('?')[0] === '#universe'
   const architect = route.split('/')[0] === '#architect'
@@ -251,7 +253,7 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {forge && <Forge />}
+      {memory ? <Memory /> : forge && <Forge />}
       {career && <Career />}
       {universe && <Universe key={route} route={route} />}
       {architect && <Architect route={route} />}
@@ -391,7 +393,24 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (forge ? (
+            (memory ? (
+              <div className="prose">
+                <h3>Find what stays alive</h3>
+                <p>
+                  Capture the current heap, rewind, take another snapshot and compare. Inspect a
+                  district to follow its reference path. Make a repair and replay the same day.
+                </p>
+                <p>
+                  Memory, traffic, pauses and latency are simulated. Only the collection timings run
+                  real JavaScript benchmarks. The editor accepts the two shown operations per
+                  repair. Your text is never evaluated as a program.
+                </p>
+                <p>
+                  Continue through all five checks to export your report. Free play changes a
+                  temporary copy. Your campaign stays on this device.
+                </p>
+              </div>
+            ) : forge ? (
               <div className="prose">
                 <h3>Repair the booking service</h3>
                 <p>
