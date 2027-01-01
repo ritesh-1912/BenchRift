@@ -69,3 +69,5 @@ Investigate [Incident 03 · The Cache That Lied](cache-that-lied.md).
 Investigate [Incident 04 · The Million Request Challenge](million-request-challenge.md).
 
 Investigate [Incident 05 · The Query That Killed Production](query-that-killed-production.md).
+
+Investigate [Incident 06 · The Deadlock at Midnight](deadlock-at-midnight.md).

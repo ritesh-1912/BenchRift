@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Deadlock = screen(() => import('./forge/deadlock/Deadlock'))
 const Query = screen(() => import('./forge/query/Query'))
 const Traffic = screen(() => import('./forge/traffic/Traffic'))
 const Truth = screen(() => import('./forge/truth/Truth'))
@@ -95,11 +96,12 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
+  const deadlock = route === '#forge/deadlock'
   const query = route === '#forge/query'
   const traffic = route === '#forge/traffic'
   const truth = route === '#forge/truth'
   const memory = route === '#forge/memory'
-  const forge = route === '#forge' || memory || truth || traffic || query
+  const forge = route === '#forge' || memory || truth || traffic || query || deadlock
   const career = route === '#career'
   const universe = route.split('?')[0] === '#universe'
   const architect = route.split('/')[0] === '#architect'
@@ -259,7 +261,9 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {query ? (
+      {deadlock ? (
+        <Deadlock />
+      ) : query ? (
         <Query />
       ) : traffic ? (
         <Traffic />
@@ -409,7 +413,26 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (query ? (
+            (deadlock ? (
+              <div className="prose">
+                <h3>Follow the blocked transaction</h3>
+                <p>
+                  Start with the wallet. A transaction makes related changes succeed or fail
+                  together. Use the composer to interleave two bookings, then inspect the midnight
+                  freeze.
+                </p>
+                <p>
+                  Arrows point to the transaction holding a needed lock. A loop means nobody in it
+                  can finish alone. Roll one transaction back, release its locks and retry the
+                  entire operation.
+                </p>
+                <p>
+                  DuckDB runs the wallet SQL locally. The failure trigger, seat, locking, isolation
+                  and sale scenarios are deterministic teaching models. Open Free play to load a DL1
+                  puzzle without changing campaign progress.
+                </p>
+              </div>
+            ) : query ? (
               <div className="prose">
                 <h3>Find the slow query</h3>
                 <p>

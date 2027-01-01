@@ -1,0 +1,246 @@
+.dl .fg-top {
+  margin-bottom: 22px;
+}
+.dl-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(310px, 30%);
+  align-items: start;
+  gap: 18px;
+}
+.dl-layout > div {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.dl.fg-focus .dl-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+.dl button,
+.dl b,
+.dl a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.dl .fg-row {
+  margin-block: 8px;
+}
+.dl .fg-head .fg-row {
+  margin: 0;
+}
+.dl .dl-mentor {
+  background: linear-gradient(125deg, var(--tint), var(--panel));
+}
+.dl label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.dl :is(input, textarea, select) {
+  min-width: 0;
+  max-width: 100%;
+}
+.dl input:not([type='range']) {
+  border: var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 10px;
+}
+.dl input[type='range'] {
+  flex: 1;
+  min-width: 60px;
+  background: linear-gradient(var(--edge), var(--edge)) center/100% 4px no-repeat;
+}
+.dl-field {
+  height: 320px;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(var(--edge) 0.9px, transparent 1px) 0 0/16px 16px,
+    radial-gradient(ellipse at center, var(--tint), var(--bg) 75%);
+}
+.dl .dl-links {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.dl-links path {
+  fill: none;
+  stroke: var(--scan);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 5 5;
+}
+.dl-links polygon {
+  fill: var(--scan);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dl-links.moving path {
+    animation: dlDash 1.4s linear infinite;
+  }
+}
+@keyframes dlDash {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+.dl .dl-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: min(29%, 148px);
+  display: grid;
+  gap: 4px;
+  padding: 10px 4px;
+  border-radius: 13px;
+  touch-action: none;
+  cursor: grab;
+  background: var(--panel);
+  box-shadow: 0 8px 22px #0002;
+}
+.dl .dl-node[aria-pressed='true'] {
+  background: var(--panel);
+  outline: 3px solid var(--tint);
+}
+.dl-node span {
+  color: var(--cache);
+  font: 12px Mono;
+}
+.dl-node.blocked span {
+  color: var(--scan);
+}
+.dl-control {
+  border-top: var(--line);
+  padding: 16px 22px;
+}
+.dl-register {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.dl-register button {
+  flex: auto;
+}
+.dl .dl-grid,
+.dl-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 14px 0;
+}
+.dl-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.dl-stats div {
+  background: var(--bg);
+  padding: 12px 9px;
+  border: var(--line);
+  border-radius: 10px;
+}
+.dl-stats b {
+  display: block;
+  font: 500 clamp(15px, 1.5vw, 21px) Mono;
+  letter-spacing: -0.045em;
+}
+.dl .dl-grid label {
+  margin: 0;
+}
+.dl details {
+  border-top: var(--line);
+  margin-top: 14px;
+  padding-top: 12px;
+}
+.dl summary {
+  color: var(--purple);
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+.dl pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 14px;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+.dl .dl-wide {
+  display: flex;
+  width: 100%;
+  margin: 9px 0;
+  justify-content: start;
+  text-align: left;
+}
+.dl .cm-editor {
+  min-height: 105px;
+  font-size: 13px;
+}
+@media (max-width: 940px) {
+  .dl-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 590px) {
+  .dl .fg-pad,
+  .dl-control {
+    padding: 14px;
+  }
+  .dl .dl-grid {
+    grid-template-columns: 1fr;
+  }
+  .dl-field {
+    height: 365px;
+  }
+  .dl .dl-node {
+    width: 31%;
+    padding: 7px 2px;
+    font-size: 12px;
+  }
+  .dl-node small {
+    font-size: 11px;
+  }
+  .dl .fg-steps button {
+    display: block;
+  }
+  .dl-stats div {
+    padding: 8px 5px;
+  }
+}
+@media print {
+  html:has(.dl-report),
+  body:has(.dl-report),
+  body:has(.dl-report)
+    :is(.app, #root, .dl, .dl-layout, .dl-layout > div, .dl .fg-pad, .dl-report, pre) {
+    background: white !important;
+    color: black !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    border: 0;
+    overflow: visible;
+    display: block !important;
+  }
+  body:has(.dl-report)
+    :is(
+      header,
+      nav,
+      .dl > :not(.dl-layout),
+      .dl-layout > div + div,
+      .dl-universe,
+      .dl-layout .fg-row,
+      .dl .fg-pad > :not(.dl-report)
+    ) {
+    display: none !important;
+  }
+  .dl-report h2 {
+    color: black !important;
+  }
+  .dl-report pre {
+    font: 8.5pt/1.18 Mono;
+  }
+}

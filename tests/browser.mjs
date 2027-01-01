@@ -1,3 +1,4 @@
+import { checkDeadlock } from './deadlock-forge.mjs'
 import { checkQuery } from './query-forge.mjs'
 import { checkRush } from './traffic-forge.mjs'
 import { checkTruth } from './truth.mjs'
@@ -290,6 +291,7 @@ try {
   await checkTruth(page, switchTheme)
   await checkRush(page, switchTheme)
   await checkQuery(page, switchTheme)
+  await checkDeadlock(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

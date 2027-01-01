@@ -67,6 +67,7 @@ Does it help someone choose, explain or revisit an engineering decision? A singl
 - **Phase 3.42 · The Cache That Lied.** [Trace NX-4824](cache-that-lied.md). Distinguish fast answers from correct ones, repair stale writes and protect venue entry during a simulated outage.
 - **Phase 3.43 · The Million Request Challenge.** [Protect the concert sale](million-request-challenge.md). Measure six limiters locally and explain when a waiting room protects payments.
 - **Phase 3.44 · The Query That Killed Production.** [Investigate a slow order page](query-that-killed-production.md). Compare real SQL plans, preserve every order and rehearse a Black Friday release.
+- **Phase 3.45 · The Deadlock at Midnight.** [Follow the lock owners](deadlock-at-midnight.md). Trace a circular wait, verify rollback and compare prevention with safe retries.
 
 The [product requirements](../output/pdf/Benchrift-PRD.pdf) define the acceptance checks and proposed roadmap.
 - **Future · local repository runner.** With explicit permission, use a selected revision and generate competing patches in separate environments. Keep the test criteria outside agent control. Show changes, failed checks and reproducible reports. Require review before applying a patch.

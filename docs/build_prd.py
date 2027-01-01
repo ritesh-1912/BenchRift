@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.44")
+c.setTitle("Benchrift | Product requirements | Phase 3.45")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.44", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.45", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0344    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0345    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -222,6 +222,7 @@ def picture(file, caption, height=166):
         "truth-map.png": 366 / h,
         "rush-universe.png": 380 / h,
         "query-universe.png": 374 / h,
+        "lock-universe.png": 384 / h,
         "memory-monster.png": 427 / h,
         "forge-results.png": 486 / h,
         "nexa-command.png": 470 / h,
@@ -266,6 +267,7 @@ def picture(file, caption, height=166):
         "truth-map.png": (46, 792),
         "rush-universe.png": (78, 830),
         "query-universe.png": (76, 824),
+        "lock-universe.png": (76, 832),
         "memory-monster.png": (36, 824),
         "forge-results.png": (95, 880),
         "nexa-command.png": (252, 815),
@@ -313,7 +315,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Trace a slow order page back to 1,001 database calls. Measure SQL in the browser, inspect real execution plans and protect guest orders during Black Friday.",
+    "Investigate a frozen checkout. Follow database locks through a cycle, roll back a transfer and protect payments when the midnight sale opens.",
     M,
     247,
     U - 36,
@@ -336,18 +338,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Illustrative query count per page.
+# Modeled lock wait during the midnight sale.
 for i, (key, at, tint) in enumerate(
     [
-        ("Individual lookups", 1001, "#B6A1FF"),
-        ("Batch", 2, "#FFAF88"),
-        ("Left join", 1, "#53D6B5"),
+        ("Original", 682, "#B6A1FF"),
+        ("Detect and retry", 28, "#FFAF88"),
+        ("Ordered locks", 28, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * (at / 1001) ** 0.35)
+    width = round((U - 105) * (at / 682) ** 0.35)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -355,15 +357,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The Query That Killed Production   /   Calls per order page, power scale (0.35).",
+    "The Deadlock at Midnight   /   Modeled p95 lock wait in ms, power scale (0.35).",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0344  /  v1.40"),
-        ("Scope", "Phases 1 through 3.44"),
+        ("Document", "BR-PRD-0345  /  v1.41"),
+        ("Scope", "Phases 1 through 3.45"),
         ("Status", "For review"),
         ("Revision", "1 January 2027"),
     ]
@@ -385,7 +387,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.44 adds The Query That Killed Production on pages 90 and 91.")
+body("Phase 3.45 adds The Deadlock at Midnight on pages 92 and 93.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -399,7 +401,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.40 is pending review and learner testing.",
+            "Revision 1.41 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -451,22 +453,23 @@ contents = [
     ("The Cache That Lied and the Truth Map", "86 - 87", 86),
     ("The Million Request Challenge", "88 - 89", 88),
     ("The Query That Killed Production", "90 - 91", 90),
-    ("Data, quality and operating constraints", "92 - 93", 92),
-    ("Success criteria and release plan", "94 - 95", 94),
-    ("Roadmap, risks and open decisions", "96", 96),
+    ("The Deadlock at Midnight", "92 - 93", 92),
+    ("Data, quality and operating constraints", "94 - 95", 94),
+    ("Success criteria and release plan", "96 - 97", 96),
+    ("Roadmap, risks and open decisions", "98", 98),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
-    col, row = divmod(index, 24)
+    col, row = divmod(index, 25)
     left = M + col * (column + 18)
-    top = y + row * 15
+    top = y + row * 14.4
     size = min(9, (column - 40) * 9 / c.stringWidth(title, "R", 9))
     assert size > 7.2, (title, size)
     label(left, top, title, size, INK, "R")
     label(left + column, top, number, 8.2, VIOLET, "B", True)
-    link(left, top - 2, column, 15, dest)
+    link(left, top - 2, column, 14.4, dest)
     rect(left, top + 13, column, 0.45, LINE)
-y += 24 * 15
+y += 25 * 14.4
 end("Project vision", "vision.md")
 
 page(
@@ -518,7 +521,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 96 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 98 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -4175,7 +4178,83 @@ note(
 end("Query acceptance tests", "../tests/query-forge.test.mjs")
 
 page(
-    "91   /   Technical contract",
+    "91   /   Phase 3.45     •     Benchrift Forge",
+    "The Deadlock at Midnight",
+    "At midnight, 487 of 500 database sessions are blocked while CPU use is only 24%. Help learners distinguish a long queue from a circular dependency and recover without losing money.",
+)
+req(
+    [
+        (
+            "LOCK-01",
+            "Protect a wallet transfer.",
+            "Interrupt a debit. Compare automatic commit with rollback. Reject insufficient funds. Verify one receipt and 15,000 rupees after retry.",
+        ),
+        (
+            "LOCK-02",
+            "Claim seat A17 once.",
+            "Interleave two four-step bookings. Reproduce a stale claim. Test all five protected strategies across 70 schedules. Explain shared, exclusive and intention locks with a compatibility matrix.",
+        ),
+        (
+            "LOCK-03",
+            "Trace and break cycles.",
+            "Trace lock waits and cycles with depth-first search. Compare six victim rules. Retry after rollback and test ordered locking.",
+        ),
+        (
+            "LOCK-04",
+            "Compare isolation.",
+            "Explore dirty reads, changing prices, phantom seats and write skew. Select protection for each case. Show how a snapshot changes which wallet version is visible. Label the teaching assumptions.",
+        ),
+        (
+            "LOCK-05",
+            "Rehearse recovery.",
+            "Run a two-minute simulation. Adjust ordering, scope, protection, pool size, timeouts, retries and payment receipts. Compare six battle modes under common traffic. Disqualify unsafe runs.",
+        ),
+        (
+            "LOCK-06",
+            "Defend a repair.",
+            "Keep a saved branch and export a puzzle for Free play. Require five correct answers and a 40-character reflection. Export transaction histories, evidence and a case study as JSON, Markdown, SVG or print.",
+        ),
+    ]
+)
+note(
+    "Execution limits",
+    "Run wallet SQL locally in DuckDB. Model interruptions, lock scheduling, isolation and sale workloads separately. Keep model metrics separate from SQL evidence.",
+)
+end("Lock Universe walkthrough", "deadlock-at-midnight.md")
+page(
+    "92   /   Reference experiment     •     Phase 3.45",
+    "What happens when a lock is released?",
+    "At 60 ms, A holds the wallet and needs the seat. B holds the seat and needs the coupon. C holds the coupon and needs the wallet. Abort C so B and A can finish. Retry C from the beginning.",
+)
+picture(
+    "lock-universe.png",
+    "The arrow points from a waiting transaction to the owner of the required lock.",
+    206,
+)
+table(
+    ["Sale policy", "Completed", "Cycles", "Rollbacks", "Wait p95"],
+    [
+        ("Original", "54,865", "980", "298,988", "682 ms"),
+        ("Detect and retry", "101,500", "980", "980", "28 ms"),
+        ("Ordered locks", "101,500", "0", "0", "28 ms"),
+    ],
+    [26, 21, 14, 21, 18],
+    size=8.5,
+)
+body(
+    "Run Speed with Maya’s settings. Change only the lock order to reproduce the detection case. Both protected runs handle all 101,500 originals. Twelve interrupted confirmations require retries. Reuse the same receipt to prevent duplicate charges."
+)
+body(
+    "Require no invalid bookings, duplicate charges, lost money, unresolved cycles or exhausted requests. Target at least 99.9% completion, p95 below 250 ms, rollbacks below 2% of attempts and recovery under 30 seconds."
+)
+note(
+    "Interpretation",
+    "Count retries separately from original demand. A single request can roll back more than once. Detecting a cycle is compatible with a passing result when recovery preserves every business rule.",
+)
+end("Midnight acceptance tests", "../tests/deadlock-forge.test.mjs")
+
+page(
+    "93   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -4238,7 +4317,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "92   /   Nonfunctional requirements",
+    "94   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -4292,7 +4371,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "93   /   Product validation",
+    "95   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -4342,7 +4421,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "94   /   Delivery",
+    "96   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -4393,7 +4472,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "95   /   Roadmap and governance",
+    "97   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -4429,8 +4508,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.40 adds Phase 3.44 and supersedes the Phase 3.43 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.41 adds Phase 3.45 and supersedes the Phase 3.44 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 96
+assert n == 98
 c.save()
