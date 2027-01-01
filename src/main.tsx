@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const LiveOps = screen(() => import('./liveops/LiveOps'))
 const Release = screen(() => import('./forge/release/Release'))
 const Ghost = screen(() => import('./forge/ghost/Ghost'))
 const Pool = screen(() => import('./forge/pool/Pool'))
@@ -100,6 +101,7 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
+  const live = route === '#liveops'
   const release = route === '#forge/release'
   const ghost = route === '#forge/ghost'
   const pool = route === '#forge/pool'
@@ -134,7 +136,16 @@ function App() {
   }, [bench])
   const canvas = route.split('?')[0] === '#canvas'
   const inLab =
-    bench || canvas || studio || interviews || review || architect || universe || career || forge
+    bench ||
+    canvas ||
+    studio ||
+    interviews ||
+    review ||
+    architect ||
+    universe ||
+    career ||
+    forge ||
+    live
   useEffect(() => {
     const sync = () => {
       setRoute(location.hash)
@@ -234,6 +245,10 @@ function App() {
               <Hammer />
               Forge
             </a>
+            <a href="#liveops" aria-current={live ? 'page' : undefined}>
+              <Timer />
+              LiveOps
+            </a>
             <a href="#career" aria-current={career ? 'page' : undefined}>
               <BriefcaseBusiness />
               Career
@@ -279,7 +294,9 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {release ? (
+      {live ? (
+        <LiveOps />
+      ) : release ? (
         <Release />
       ) : ghost ? (
         <Ghost />
@@ -414,32 +431,46 @@ function App() {
       {modal && (
         <Modal
           title={
-            modal === 'guide' && forge
-              ? 'Forge guide'
-              : modal === 'guide' && career
-                ? 'Career guide'
-                : modal === 'guide' && universe
-                  ? 'Universe guide'
-                  : modal === 'guide' && architect
-                    ? 'Architect guide'
-                    : modal === 'guide' && review
-                      ? 'Architecture review guide'
-                      : modal === 'guide' && interviews
-                        ? 'Interview Room guide'
-                        : modal === 'guide' && studio
-                          ? 'Studio guide'
-                          : modal === 'guide' && canvas
-                            ? 'Canvas guide'
-                            : modal === 'guide' && bench
-                              ? 'Benchmark guide'
-                              : titles[modal]
+            modal === 'guide' && live
+              ? 'LiveOps guide'
+              : modal === 'guide' && forge
+                ? 'Forge guide'
+                : modal === 'guide' && career
+                  ? 'Career guide'
+                  : modal === 'guide' && universe
+                    ? 'Universe guide'
+                    : modal === 'guide' && architect
+                      ? 'Architect guide'
+                      : modal === 'guide' && review
+                        ? 'Architecture review guide'
+                        : modal === 'guide' && interviews
+                          ? 'Interview Room guide'
+                          : modal === 'guide' && studio
+                            ? 'Studio guide'
+                            : modal === 'guide' && canvas
+                              ? 'Canvas guide'
+                              : modal === 'guide' && bench
+                                ? 'Benchmark guide'
+                                : titles[modal]
           }
           wide={modal === 'graph'}
           close={() => open(null)}
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (release ? (
+            (live ? (
+              <div className="prose">
+                <h3>Operate Nexa</h3>
+                <p>
+                  Begin a shift, then compare customer success with pod health. Open a log to
+                  inspect a request. Check the deployment history before applying a fix.
+                </p>
+                <p>
+                  Hold a healthy checkout for 20 seconds. Save a timeline before rewinding to try
+                  another decision. Commands run only inside this browser simulation.
+                </p>
+              </div>
+            ) : release ? (
               <div className="prose">
                 <h3>Release checkout safely</h3>
                 <p>

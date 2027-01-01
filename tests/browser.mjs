@@ -1,3 +1,4 @@
+import { checkLive } from './liveops.mjs'
 import { checkRelease } from './release-forge.mjs'
 import { checkGhost } from './ghost-forge.mjs'
 import { checkPool } from './pool-forge.mjs'
@@ -300,6 +301,7 @@ try {
   await checkPool(page, switchTheme)
   await checkGhost(page, switchTheme)
   await checkRelease(page, switchTheme)
+  await checkLive(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

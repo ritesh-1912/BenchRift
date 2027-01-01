@@ -72,6 +72,7 @@ Does it help someone choose, explain or revisit an engineering decision? A singl
 - **Phase 3.47 · The Connection Pool Crisis.** [Follow a missing loan](connection-pool-crisis.md). Diagnose a checkout outage, repair transaction cleanup, test pool capacity and explain the result in an incident postmortem.
 - **Phase 3.48 · The Ghost Bug.** [Capture an intermittent error](ghost-bug.md). Replay competing requests, minimize a failing schedule and compare repairs before exporting a standalone regression test.
 - **Phase 3.49 · The Deployment That Broke Everything.** [Release checkout during a sale](deployment-crisis.md). Compare rollout strategies, protect customers and demonstrate a safe rollback with local SQL.
+- **Phase 3.50 · Benchrift LiveOps.** [Take the on-call shift](liveops.md). Follow a failed checkout from alert to recovery, explain the impact and compare alternate responses to The Silent Outage.
 
 The [product requirements](../output/pdf/Benchrift-PRD.pdf) define the acceptance checks and proposed roadmap.
 - **Future · local repository runner.** With explicit permission, use a selected revision and generate competing patches in separate environments. Keep the test criteria outside agent control. Show changes, failed checks and reproducible reports. Require review before applying a patch.

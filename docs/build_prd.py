@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.49")
+c.setTitle("Benchrift | Product requirements | Phase 3.50")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.49", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.50", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0349    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0350    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -227,6 +227,7 @@ def picture(file, caption, height=166):
         "pool-universe.png": 460 / h,
         "ghost-universe.png": 354 / h,
         "release-universe.png": 493 / h,
+        "live-ops.png": 312 / h,
         "memory-monster.png": 427 / h,
         "forge-results.png": 486 / h,
         "nexa-command.png": 470 / h,
@@ -276,6 +277,7 @@ def picture(file, caption, height=166):
         "pool-universe.png": (75, 823),
         "ghost-universe.png": (76, 1208),
         "release-universe.png": (76, 1208),
+        "live-ops.png": (198, 1121),
         "memory-monster.png": (36, 824),
         "forge-results.png": (95, 880),
         "nexa-command.png": (252, 815),
@@ -323,7 +325,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Release checkout during a sale. Spot a failing payment method, limit exposure and prove that both versions can read the database.",
+    "Join the on-call team at Nexa. Trace a failed payment, restore checkout and compare the cost of acting early with the cost of waiting.",
     M,
     247,
     U - 36,
@@ -346,18 +348,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Failed sale requests, default seed.
+# Failed orders, default LiveOps shift.
 for i, (key, at, tint) in enumerate(
     [
-        ("Original", 8219, "#B6A1FF"),
-        ("Guarded", 96, "#FFAF88"),
-        ("Preflight fix", 0, "#53D6B5"),
+        ("No action", 32780, "#B6A1FF"),
+        ("Rollback", 3029, "#FFAF88"),
+        ("Timeout fix", 2330, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 8219)
+    width = round((U - 105) * at / 32780)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -372,15 +374,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "Forge 10   /   Failed requests per million simulated sale requests.",
+    "LiveOps   /   Failed orders over six minutes. Interventions start at 03:43:00.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0349  /  v1.45"),
-        ("Scope", "Phases 1 through 3.49"),
+        ("Document", "BR-PRD-0350  /  v1.46"),
+        ("Scope", "Phases 1 through 3.50"),
         ("Status", "For review"),
         ("Revision", "1 January 2027"),
     ]
@@ -402,7 +404,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.49 adds the deployment incident on pages 100 and 101.")
+body("Phase 3.50 adds LiveOps and The Silent Outage on pages 102 and 103.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -416,7 +418,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.45 is pending review and learner testing.",
+            "Revision 1.46 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -473,9 +475,10 @@ contents = [
     ("The Connection Pool Crisis", "96 - 97", 96),
     ("The Ghost Bug", "98 - 99", 98),
     ("The Deployment That Broke Everything", "100 - 101", 100),
-    ("Data, quality and operating constraints", "102 - 103", 102),
-    ("Success criteria and release plan", "104 - 105", 104),
-    ("Roadmap, risks and open decisions", "106", 106),
+    ("LiveOps and The Silent Outage", "102 - 103", 102),
+    ("Data, quality and operating constraints", "104 - 105", 104),
+    ("Success criteria and release plan", "106 - 107", 106),
+    ("Roadmap, risks and open decisions", "108", 108),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
@@ -540,7 +543,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 106 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 108 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -4571,7 +4574,81 @@ note(
 end("Release acceptance tests", "../tests/release-forge.test.mjs")
 
 page(
-    "101   /   Technical contract",
+    "101   /   Phase 3.50     •     Benchrift LiveOps",
+    "The Silent Outage",
+    "Nexa shoppers report failed purchases during a sale. The on-call engineer must explain why every payment pod still passes its checks, restore checkout and share the customer impact.",
+)
+req(
+    [
+        (
+            "OPS-01",
+            "Start a shift.",
+            "Offer Guided, Independent and Nightmare modes. Replay six minutes from a seed. Alert at 03:42:16 and pause in Guided. Let the learner acknowledge, change speed and rewind.",
+        ),
+        (
+            "OPS-02",
+            "Trace the failure.",
+            "Link eight metrics, a map, logs, traces and deploys. Run DuckDB through the playhead. At 03:43:00 verify retries began at 03:42:16 and the pool filled at 03:42:51.",
+        ),
+        (
+            "OPS-03",
+            "Control production.",
+            "Preview commands before execution. Model retries, connection pressure, added capacity, a circuit breaker, restarts and an eight-second rollback. Reject unknown commands.",
+        ),
+        (
+            "OPS-04",
+            "Coordinate a response.",
+            "Ask four teammates for evidence or advice. Escalate to the incident lead, send a status update and record a diagnosis. Keep replies tied to the state when the question was asked.",
+        ),
+        (
+            "OPS-05",
+            "Confirm recovery.",
+            "Require 20 consecutive healthy seconds with pool use below 85%. Score detection, investigation, protection, recovery, communication and efficiency. Hold the final score at zero until verified.",
+        ),
+        (
+            "OPS-06",
+            "Compare decisions.",
+            "Preserve four branches locally. Compare outcomes at the same endpoint. Export replay JSON, timeline, cause diagram and a postmortem with runbook and interview prompts.",
+        ),
+    ]
+)
+note(
+    "Execution boundary",
+    "Apply bounded local actions only. No remote shell, production access, hosted model or outbound messages. Synthetic orders and costs are teaching assumptions.",
+)
+end("On-call walkthrough", "liveops.md")
+page(
+    "102   /   Reference experiment     •     Phase 3.50",
+    "A healthy process can still lose orders",
+    "Guided, seed 1050. At 03:42:16 the provider takes 900 ms. Checkout stops waiting at 800 ms. Three retries repeat the wait, holding connections until other orders start failing.",
+)
+picture(
+    "live-ops.png",
+    "At 03:43:00 all 100 database slots are busy. The payment pods still pass checks.",
+    223,
+)
+table(
+    ["Decision", "Orders lost", "Recovery", "Verified"],
+    [
+        ("No intervention", "32,780", "Unresolved", "No"),
+        ("Rollback at 60 s", "3,029", "63 s", "Yes"),
+        ("Limit at 20 s, roll back at 60 s", "2,641", "52 s", "Yes"),
+        ("Raise timeout at 60 s", "2,330", "51 s", "Yes"),
+    ],
+    [46, 20, 20, 14],
+    size=8.5,
+)
+body(
+    "Measure recovery from the alert to the start of the final healthy period. Compare all plans at 03:48:00. Each failed order costs a modeled 250 rupees."
+)
+note(
+    "Counterexample",
+    "Repeat in Nightmare. A 1,200 ms timeout still expires. Rolling back restores 1,500 ms, allowing the slower provider to respond.",
+)
+end("LiveOps acceptance tests", "../tests/liveops.test.mjs")
+
+page(
+    "103   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -4634,7 +4711,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "102   /   Nonfunctional requirements",
+    "104   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -4688,7 +4765,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "103   /   Product validation",
+    "105   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -4738,7 +4815,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "104   /   Delivery",
+    "106   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -4789,7 +4866,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "105   /   Roadmap and governance",
+    "107   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -4825,8 +4902,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.45 adds Phase 3.49 and supersedes the Phase 3.48 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.46 adds Phase 3.50 and supersedes the Phase 3.49 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 106
+assert n == 108
 c.save()

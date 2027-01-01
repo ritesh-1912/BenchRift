@@ -1,0 +1,383 @@
+.lo {
+  --lo-hot: #ff938b;
+  max-width: 1510px;
+  width: 94%;
+  margin: auto;
+  padding: 32px 0 80px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.light .lo {
+  --lo-hot: #b23532;
+}
+.lo :is(button, input, select) {
+  font: inherit;
+  border-radius: 9px;
+  border: 1px solid var(--edge);
+  background: var(--bg);
+  padding: 8px 12px;
+  color: var(--text);
+  min-width: 0;
+  max-width: 100%;
+  accent-color: var(--accent);
+}
+.lo button {
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+  font-weight: 550;
+}
+.lo button:hover,
+.lo button[aria-pressed='true'] {
+  color: var(--purple);
+  background: var(--tint);
+  border-color: var(--purple);
+}
+.lo button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.lo button.lo-primary {
+  background: var(--purple);
+  color: var(--bg);
+}
+.lo .lo-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 12px 0;
+}
+.lo .lo-top {
+  justify-content: space-between;
+  margin: 0 0 18px;
+}
+.lo h1 {
+  font-size: clamp(28px, 3vw, 44px);
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+  margin-top: 5px;
+}
+.lo h2 {
+  font-size: 18px;
+  letter-spacing: -0.025em;
+  gap: 8px;
+}
+.lo h3 {
+  margin: 19px 0 8px;
+}
+.lo p {
+  font-size: 14px;
+  color: var(--sub);
+  margin: 12px 0;
+}
+.lo small {
+  font: 12px/1.5 Mono;
+  color: var(--sub);
+}
+.lo .lo-tag {
+  display: flex;
+  gap: 8px;
+  color: var(--cache);
+  align-items: center;
+  letter-spacing: 0.1em;
+}
+.lo-card,
+.lo-charts button {
+  padding: 19px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  min-width: 0;
+}
+.lo .lo-banner {
+  background: color-mix(in srgb, var(--cache) 6%, var(--panel));
+  color: var(--cache);
+  padding: 12px 18px;
+}
+.lo .incident {
+  background: color-mix(in srgb, var(--lo-hot) 7%, var(--panel));
+  color: var(--lo-hot);
+  border-color: color-mix(in srgb, var(--lo-hot) 45%, var(--edge));
+}
+.lo-banner small {
+  margin-right: auto;
+}
+.lo-clock b {
+  font: 14px Mono;
+}
+.lo .lo-clock {
+  margin: 16px 0 22px;
+}
+.lo-clock input,
+.lo form input {
+  flex: 1;
+  min-width: 100px;
+}
+.lo-shell {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) var(--side);
+  gap: 16px;
+  align-items: start;
+}
+.lo-shell.wide {
+  grid-template-columns: 140px minmax(0, 1fr);
+}
+.lo-tabs,
+.lo-center,
+.lo-feed {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.lo-tabs {
+  gap: 4px;
+}
+.lo-tabs button {
+  justify-content: flex-start;
+  color: var(--sub);
+  border-color: transparent;
+  padding: 11px 9px;
+  gap: 12px;
+}
+.lo-charts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.lo-charts button,
+.lo-grid button,
+.lo-feed button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 5px;
+  padding: 14px;
+}
+.lo-charts span {
+  font-size: 12px;
+  color: var(--sub);
+}
+.lo-charts strong {
+  font-size: clamp(18px, 1.7vw, 26px);
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+.lo-charts strong small {
+  letter-spacing: 0;
+}
+.lo-charts svg {
+  width: 100%;
+  height: 48px;
+  overflow: visible;
+}
+.lo-map {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 48px 5%;
+  padding: 34px 3%;
+  background:
+    radial-gradient(var(--edge) 1px, transparent 1px) 0 0/16px 16px,
+    var(--bg);
+  border-radius: 14px;
+}
+.lo-map button {
+  position: relative;
+  flex-direction: column;
+  border-color: color-mix(in srgb, var(--cache) 44%, var(--edge));
+  background: var(--panel);
+  padding: 14px 4px;
+  gap: 4px;
+}
+.lo-map svg {
+  width: 22px;
+  height: 22px;
+  color: var(--cache);
+}
+.lo-map button.bad {
+  border-color: var(--lo-hot);
+  box-shadow: 0 0 24px #ff726414;
+}
+.lo-map .bad :is(svg, small) {
+  color: var(--lo-hot);
+}
+.lo-map button:nth-child(5) {
+  grid-column: 2;
+}
+.lo-map button:nth-child(-n + 3):after,
+.lo-map button:nth-child(n + 5):after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 25%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--rail) 20%, var(--purple) 50%, var(--rail) 80%) 0 0/36px
+    36px;
+  animation: lo-flow 1.4s linear infinite;
+}
+.lo-map button:nth-child(n + 5):after {
+  width: 2px;
+  height: 49px;
+  left: 50%;
+  top: -50px;
+  background-image: linear-gradient(var(--rail), var(--purple), var(--rail));
+}
+@keyframes lo-flow {
+  to {
+    background-position: 36px 36px;
+  }
+}
+.lo aside p {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.lo aside b {
+  color: var(--purple);
+  font-size: 13px;
+}
+.lo aside hr {
+  border: 0;
+  border-top: 1px solid var(--edge);
+  margin: 20px 0;
+}
+.lo aside input {
+  display: block;
+  width: 100%;
+}
+.lo pre,
+.lo-feed {
+  max-height: 340px;
+  overflow: auto;
+  background: var(--bg);
+  padding: 12px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  font: 13px/1.65 Mono;
+}
+.lo-feed button {
+  background: var(--panel);
+}
+.lo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.lo-grid > div,
+.lo-line {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px;
+  border-bottom: 1px solid var(--edge);
+}
+.lo-track {
+  background: var(--rail);
+  border-radius: 6px;
+  margin: 6px 0 16px;
+}
+.lo-track div {
+  height: 9px;
+  background: var(--purple);
+  border-radius: 6px;
+}
+.lo-import input {
+  display: block;
+  width: 210px;
+  font-size: 12px;
+}
+@media (max-width: 1150px) {
+  .lo-shell,
+  .lo-shell.wide {
+    grid-template-columns: minmax(0, 1fr) var(--side);
+  }
+  .lo-tabs {
+    grid-column: 1/-1;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .lo-tabs button {
+    padding: 6px 8px;
+    gap: 5px;
+  }
+  .lo-shell.wide {
+    grid-template-columns: 100%;
+  }
+}
+@media (max-width: 960px) {
+  .lo-shell {
+    grid-template-columns: 100%;
+  }
+  .lo aside label {
+    display: none;
+  }
+}
+@media (max-width: 660px) {
+  .lo {
+    padding-top: 16px;
+  }
+  .lo-charts,
+  .lo-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lo-map {
+    gap: 18px 6%;
+  }
+  .lo-map button:nth-child(5) {
+    grid-column: 1;
+  }
+  .lo-map button:nth-child(n):after {
+    display: none;
+  }
+  .lo-card {
+    padding: 13px;
+  }
+  .lo-grid {
+    grid-template-columns: 1fr;
+  }
+  .lo .lo-clock input {
+    order: 5;
+    flex-basis: 100%;
+  }
+  .lo-tabs button {
+    font-size: 13px;
+  }
+  .lo-tabs svg {
+    display: none;
+  }
+  .lo label {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .lo-charts button {
+    padding: 10px;
+  }
+  .lo .lo-banner {
+    padding: 12px;
+  }
+  .lo .lo-top {
+    gap: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lo-map button:after {
+    animation: none !important;
+  }
+}
+
+.lo-query {
+  margin: 12px 0;
+  padding: 12px;
+  background: var(--tint);
+  border-radius: 10px;
+}
+.lo-query summary {
+  color: var(--purple);
+  cursor: pointer;
+}
