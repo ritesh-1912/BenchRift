@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Pool = screen(() => import('./forge/pool/Pool'))
 const Loop = screen(() => import('./forge/loop/Loop'))
 const Deadlock = screen(() => import('./forge/deadlock/Deadlock'))
 const Query = screen(() => import('./forge/query/Query'))
@@ -97,13 +98,15 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
+  const pool = route === '#forge/pool'
   const loop = route === '#forge/loop'
   const deadlock = route === '#forge/deadlock'
   const query = route === '#forge/query'
   const traffic = route === '#forge/traffic'
   const truth = route === '#forge/truth'
   const memory = route === '#forge/memory'
-  const forge = route === '#forge' || memory || truth || traffic || query || deadlock || loop
+  const forge =
+    route === '#forge' || memory || truth || traffic || query || deadlock || loop || pool
   const career = route === '#career'
   const universe = route.split('?')[0] === '#universe'
   const architect = route.split('/')[0] === '#architect'
@@ -263,7 +266,9 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {loop ? (
+      {pool ? (
+        <Pool />
+      ) : loop ? (
         <Loop />
       ) : deadlock ? (
         <Deadlock />
@@ -417,7 +422,20 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (loop ? (
+            (pool ? (
+              <div className="prose">
+                <h3>Trace the outage</h3>
+                <p>
+                  Collect evidence and test a hypothesis. In the lab, select a slot to inspect its
+                  history. Compare designs on the same simulated demand. Mystery hides the cause and
+                  On call adds a 15-minute response drill.
+                </p>
+                <p>
+                  Each lab run covers one server. Rescue uses the full architecture. Local
+                  simulations make no external requests.
+                </p>
+              </div>
+            ) : loop ? (
               <div className="prose">
                 <h3>Follow a callback</h3>
                 <p>

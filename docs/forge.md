@@ -75,3 +75,7 @@ Investigate [Incident 06 · The Deadlock at Midnight](deadlock-at-midnight.md).
 ## 07 · The Infinite Event Loop
 
 [Investigate a delayed payment](infinite-event-loop.md) at `#forge/loop`. Compare browser callbacks and worker benchmarks with a simulated checkout and traffic replay.
+
+## 08 · The Connection Pool Crisis
+
+[Trace a checkout failure](connection-pool-crisis.md) at `#forge/pool`. Investigate a hidden cause, respond to a timed case, move work across loan boundaries and compare pool designs in the Black Friday replay.

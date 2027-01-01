@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.46")
+c.setTitle("Benchrift | Product requirements | Phase 3.47")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.46", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.47", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0346    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0347    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -224,6 +224,7 @@ def picture(file, caption, height=166):
         "query-universe.png": 374 / h,
         "lock-universe.png": 384 / h,
         "loop-universe.png": 384 / h,
+        "pool-universe.png": 460 / h,
         "memory-monster.png": 427 / h,
         "forge-results.png": 486 / h,
         "nexa-command.png": 470 / h,
@@ -270,6 +271,7 @@ def picture(file, caption, height=166):
         "query-universe.png": (76, 824),
         "lock-universe.png": (76, 832),
         "loop-universe.png": (76, 832),
+        "pool-universe.png": (75, 823),
         "memory-monster.png": (36, 824),
         "forge-results.png": (95, 880),
         "nexa-command.png": (252, 815),
@@ -317,7 +319,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Trace a delayed payment through the JavaScript event loop. Compare checkout schedules, test browser workers and keep a sale responsive.",
+    "Find a missing database connection. Trace a failed checkout, test a cleanup patch and plan enough capacity for a million requests.",
     M,
     247,
     U - 36,
@@ -340,34 +342,34 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Modeled checkout times.
+# Modeled connection occupancy.
 for i, (key, at, tint) in enumerate(
     [
-        ("Sequential", 1800, "#B6A1FF"),
-        ("Dependent", 1100, "#FFAF88"),
-        ("Independent", 600, "#53D6B5"),
+        ("Full checkout", 3000, "#B6A1FF"),
+        ("Notify inside", 500, "#FFAF88"),
+        ("Only SQL", 35, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 1800)
+    width = round((U - 105) * at / 3000)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
-    label(x + 6, yy + 3, f"{at:,}", 8, INK if at else WHITE, "B")
+    label(x + 10, yy + 3, f"{at:,}", 8, INK if width > 40 else WHITE, "B")
 label(
     M,
     580,
-    "The Infinite Event Loop   /   Four checkout requests, modeled duration in ms.",
+    "The Connection Pool Crisis   /   Modeled connection holding time in ms.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0346  /  v1.42"),
-        ("Scope", "Phases 1 through 3.46"),
+        ("Document", "BR-PRD-0347  /  v1.43"),
+        ("Scope", "Phases 1 through 3.47"),
         ("Status", "For review"),
         ("Revision", "1 January 2027"),
     ]
@@ -389,7 +391,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.46 adds The Infinite Event Loop on pages 94 and 95.")
+body("Phase 3.47 adds The Connection Pool Crisis on pages 96 and 97.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -403,7 +405,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.42 is pending review and learner testing.",
+            "Revision 1.43 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -457,22 +459,23 @@ contents = [
     ("The Query That Killed Production", "90 - 91", 90),
     ("The Deadlock at Midnight", "92 - 93", 92),
     ("The Infinite Event Loop", "94 - 95", 94),
-    ("Data, quality and operating constraints", "96 - 97", 96),
-    ("Success criteria and release plan", "98 - 99", 98),
-    ("Roadmap, risks and open decisions", "100", 100),
+    ("The Connection Pool Crisis", "96 - 97", 96),
+    ("Data, quality and operating constraints", "98 - 99", 98),
+    ("Success criteria and release plan", "100 - 101", 100),
+    ("Roadmap, risks and open decisions", "102", 102),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
-    col, row = divmod(index, 25)
+    col, row = divmod(index, 26)
     left = M + col * (column + 18)
-    top = y + row * 14.4
+    top = y + row * 13.8
     size = min(9, (column - 40) * 9 / c.stringWidth(title, "R", 9))
     assert size > 7.2, (title, size)
     label(left, top, title, size, INK, "R")
     label(left + column, top, number, 8.2, VIOLET, "B", True)
-    link(left, top - 2, column, 14.4, dest)
+    link(left, top - 2, column, 13.8, dest)
     rect(left, top + 13, column, 0.45, LINE)
-y += 25 * 14.4
+y += 26 * 13.8
 end("Project vision", "vision.md")
 
 page(
@@ -524,7 +527,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 100 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 102 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -4333,7 +4336,83 @@ note(
 end("Runtime acceptance tests", "../tests/loop-forge.test.mjs")
 
 page(
-    "95   /   Technical contract",
+    "95   /   Phase 3.47     •     Benchrift Forge",
+    "The Connection Pool Crisis",
+    "Checkout times out although SQL takes only 35 ms. A learner should explain who still owns each connection, repair the failure path and show that a sale can recover safely.",
+)
+req(
+    [
+        (
+            "POOL-01",
+            "Inspect one loan.",
+            "Show all slots on one server. Trace arrivals, waits, queries and releases. Replay a previous loan. Compare disposable, single and pooled connections under identical demand.",
+        ),
+        (
+            "POOL-02",
+            "Investigate before acting.",
+            "Offer Guided, Mystery and On Call. Hide the answer in seven case files until the learner gathers two sources and tests a cause. Assess mitigation and two team updates against a 15-minute deadline.",
+        ),
+        (
+            "POOL-03",
+            "Repair cleanup.",
+            "Inject a decline, SQL error, provider timeout or exception. Distinguish a missing return from an open transaction. Show rollback and replacement when cleanup fails.",
+        ),
+        (
+            "POOL-04",
+            "Shorten occupancy.",
+            "Allow dragging or clicking to move payment and notification work. Estimate average slot demand. Protect atomic writes and stable payment keys. Test server growth, reserves, queues and a proxy.",
+        ),
+        (
+            "POOL-05",
+            "Replay the sale.",
+            "Simulate one million requests, including an outage and retries. Compare up to four saved policies on the same traffic. Require every safety check before awarding points.",
+        ),
+        (
+            "POOL-06",
+            "Defend a decision.",
+            "Require investigation evidence, comparison, patch verification, a safe replay, seven answers and a 40-character reflection. Export Markdown, JSON, an SVG summary and printable postmortem.",
+        ),
+    ]
+)
+note(
+    "Scope",
+    "All evidence is simulated locally. The one-minute loan trace, archived investigation and five-minute sale are separate exercises. No production credentials or payment API are used.",
+)
+end("Incident walkthrough", "connection-pool-crisis.md")
+page(
+    "96   /   Reference experiment     •     Phase 3.47",
+    "Why did the pool run dry?",
+    "At 39.2 seconds, inspect slot 27. Request 3,328 waited 2,990 ms, ran 35 ms of SQL and waited 2,500 ms for a payment decline. Its handler ended without returning the loan.",
+)
+picture(
+    "pool-universe.png",
+    "Diamonds mark leaks. Select a slot to inspect its owner and replay earlier loans.",
+    236,
+)
+table(
+    ["Standard sale", "Completed", "Leaks", "Wait p95", "Credits"],
+    [
+        ("Original", "7,984", "17", "2,950 ms", "420"),
+        ("Cleanup and key", "8,272", "0", "2,950 ms", "420"),
+        ("Maya", "1,000,000", "0", "<50 ms", "450"),
+    ],
+    [29, 22, 13, 19, 17],
+    size=8.5,
+)
+body(
+    "Cleanup and a payment key prevent leaks and repeat charges. Maya also moves external work outside the loan, uses 36 slots per server, enables a proxy and backpressure, and stops immediate retries."
+)
+body(
+    "Require 999,000 completions, acquisition p95 below 100 ms, recovery under 30 seconds and at most 500 credits. Preserve reserved capacity, atomic writes and unique charges. Leave no leaks or unresolved transactions."
+)
+note(
+    "Measurement",
+    "Wait uses 50 ms buckets for admitted requests. Check losses separately. Under Hidden peak, Maya completes 984,481 requests. Reducing SQL time to 25 ms restores full completion.",
+)
+end("Pool acceptance tests", "../tests/pool-forge.test.mjs")
+
+page(
+    "97   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -4396,7 +4475,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "96   /   Nonfunctional requirements",
+    "98   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -4450,7 +4529,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "97   /   Product validation",
+    "99   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -4500,7 +4579,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "98   /   Delivery",
+    "100   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -4551,7 +4630,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "99   /   Roadmap and governance",
+    "101   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -4587,8 +4666,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.42 adds Phase 3.46 and supersedes the Phase 3.45 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.43 adds Phase 3.47 and supersedes the Phase 3.46 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 100
+assert n == 102
 c.save()

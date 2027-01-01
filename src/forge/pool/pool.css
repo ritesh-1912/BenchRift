@@ -1,0 +1,370 @@
+.cp {
+  --danger: #ff8790;
+  --blue: #75c7ff;
+  --yellow: #ffcc73;
+  --violet: #c2a2ff;
+}
+.light .cp {
+  --danger: #ab273c;
+  --blue: #0265aa;
+  --yellow: #8f5803;
+  --violet: #6237bd;
+}
+.cp .fg-top {
+  margin-bottom: 20px;
+}
+.cp .fg-steps {
+  margin: 18px 0;
+}
+.cp-split,
+.cp-stats,
+.cp-controls,
+.cp-route,
+.cp-checks {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 16px 0;
+}
+.cp-split {
+  grid-template-columns: minmax(0, 2.12fr) minmax(295px, 1fr);
+  align-items: start;
+}
+.cp-stats,
+.cp-route {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.cp-stats > div,
+.cp-route > div,
+.cp-drop,
+.cp-controls > div,
+.cp-bar {
+  padding: 14px 18px;
+  background: var(--panel);
+  border: var(--line);
+  border-radius: 12px;
+  min-width: 0;
+}
+.cp-stats strong {
+  display: block;
+  letter-spacing: -0.04em;
+  font-size: clamp(18px, 2vw, 26px);
+  font-weight: 570;
+}
+.cp .cp-danger {
+  color: var(--danger);
+}
+.cp button svg {
+  vertical-align: middle;
+}
+.cp-field {
+  padding: 20px;
+  background:
+    radial-gradient(ellipse at center, var(--tint), transparent),
+    radial-gradient(var(--edge) 0.8px, transparent 0.8px) 0 0 / 14px 14px,
+    var(--bg);
+}
+.cp-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 8px;
+}
+.cp [data-slot] {
+  --hue: var(--cache);
+}
+.cp [data-slot='1'] {
+  --hue: var(--blue);
+}
+.cp [data-slot='2'] {
+  --hue: var(--yellow);
+}
+.cp [data-slot='3'] {
+  --hue: var(--danger);
+}
+.cp [data-slot='4'] {
+  --hue: var(--violet);
+}
+.cp [data-slot='5'] {
+  --hue: var(--sub);
+}
+.cp .cp-grid button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: 500 12px Mono;
+  padding: 0;
+  min-height: 42px;
+  color: var(--hue);
+  background: color-mix(in srgb, var(--hue) 9%, var(--bg));
+  border-color: color-mix(in srgb, var(--hue) 28%, var(--edge));
+}
+.cp i {
+  display: inline-block;
+  background: var(--hue);
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--hue) 45%, transparent);
+}
+.cp [data-slot='1'] i {
+  border-radius: 2px;
+}
+.cp [data-slot='2'] i {
+  border-radius: 1px;
+  height: 3px;
+}
+.cp [data-slot='3'] i {
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+.cp [data-slot='4'] i {
+  background: transparent;
+  border: 2px solid var(--hue);
+}
+.cp [data-slot='5'] i {
+  background: transparent;
+  border: 1px dashed var(--hue);
+}
+.cp .cp-grid button:is(:hover, [aria-pressed='true']) {
+  outline: 2px solid var(--hue);
+  outline-offset: 1px;
+  background: color-mix(in srgb, var(--hue) 18%, var(--bg));
+}
+.cp-legend,
+.cp-tag,
+.cp-legend span,
+.cp-play {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font: 500 12px Geist;
+}
+.cp-legend {
+  justify-content: center;
+  margin-top: 20px;
+  gap: 14px;
+  color: var(--sub);
+}
+.cp-tag {
+  color: var(--hue);
+}
+.cp-play {
+  flex-wrap: nowrap;
+  padding: 14px 18px;
+  border-top: var(--line);
+}
+.cp-play small {
+  white-space: nowrap;
+}
+.cp input[type='range'] {
+  min-width: 0;
+  width: 100%;
+  accent-color: var(--purple);
+  cursor: pointer;
+  margin: 8px 0;
+  display: block;
+}
+.cp-trace {
+  border-left: 1px solid var(--rail);
+  margin: 16px 0 18px 4px;
+}
+.cp-trace div {
+  display: grid;
+  grid-template-columns: 65px 1fr;
+  gap: 8px;
+  padding: 6px 0 6px 15px;
+  position: relative;
+  font-size: 13px;
+}
+.cp-trace div:before {
+  content: '';
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--purple);
+  position: absolute;
+  left: -4px;
+  top: 11px;
+}
+.cp-trace small {
+  font: 11px Mono;
+  margin-top: 2px;
+}
+.cp-controls {
+  align-items: end;
+}
+.cp label {
+  font-size: 13px;
+  display: block;
+  min-width: 0;
+}
+.cp label b {
+  float: right;
+  color: var(--purple);
+}
+.cp label select,
+.cp textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.cp textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+.cp select {
+  max-width: 100%;
+}
+.cp pre {
+  background: var(--bg);
+  padding: 16px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font: 12px/1.65 Mono;
+}
+.cp-route > div,
+.cp-drop,
+.cp-bar {
+  margin: 10px 0;
+  background: var(--bg);
+}
+.cp-route > div {
+  position: relative;
+  padding: 14px 9px;
+  text-align: center;
+  border-color: var(--purple);
+}
+.cp-route > div + div:before {
+  position: absolute;
+  content: '';
+  width: 11px;
+  height: 1px;
+  background: var(--purple);
+  left: -12px;
+  top: 50%;
+}
+.cp-route b,
+.cp-controls b {
+  display: block;
+}
+.cp-drop > .fg-row,
+.cp-drop > button {
+  margin: 8px 6px 0 0;
+}
+.cp-target {
+  border: 1px dashed var(--purple);
+}
+.cp-bar div {
+  height: 8px;
+  border-radius: 5px;
+  margin-top: 8px;
+  background: var(--purple);
+}
+.cp .cp-chart {
+  display: block;
+  width: 100%;
+  height: 94px;
+  margin-top: 15px;
+}
+.cp-checks {
+  gap: 6px;
+  font-size: 13px;
+}
+@media (max-width: 970px) {
+  .cp-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .cp-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .cp-field {
+    padding: 14px;
+  }
+  .cp .cp-grid button {
+    min-height: 36px;
+    gap: 4px;
+  }
+  .cp-stats,
+  .cp-route {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cp-route > div:nth-child(3):before {
+    display: none;
+  }
+  .cp-controls,
+  .cp-checks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cp .fg-pad,
+  .cp-stats > div {
+    padding: 12px;
+  }
+  .cp .fg-steps button {
+    display: block;
+    font-size: 11px;
+  }
+  .cp .fg-steps {
+    padding: 3px;
+    gap: 1px;
+  }
+  .cp-play {
+    padding: 10px;
+  }
+  .cp-play button {
+    padding: 6px;
+  }
+  .cp-legend {
+    gap: 8px;
+  }
+}
+@media print {
+  html:has(.cp-report),
+  body:has(.cp-report),
+  body:has(.cp-report)
+    :is(#root, .app, .cp, .cp-split, .cp-split > div, .cp .fg-panel, .cp-report, pre) {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: black !important;
+    width: 100% !important;
+    display: block !important;
+    min-height: 0 !important;
+    border: none;
+    overflow: visible;
+  }
+  body:has(.cp-report)
+    :is(
+      header,
+      nav,
+      .cp > :not(.cp-split),
+      .cp aside,
+      .cp .fg-panel > :not(.cp-report),
+      .cp-report .fg-row
+    ) {
+    display: none !important;
+  }
+  .cp-report h2 {
+    color: black !important;
+  }
+  body .cp .cp-report pre {
+    font: 9pt/1.25 monospace !important;
+  }
+}
+
+.cp input[type='range'] {
+  background: linear-gradient(var(--rail), var(--rail)) center/100% 4px no-repeat;
+}
+.cp details {
+  margin-top: 12px;
+}
+.cp summary {
+  cursor: pointer;
+  color: var(--purple);
+}

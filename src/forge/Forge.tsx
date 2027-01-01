@@ -288,6 +288,9 @@ export default function Forge() {
           <a className="fg-link" href="#forge/loop">
             07 · The Infinite Event Loop <ArrowRight />
           </a>
+          <a className="fg-link" href="#forge/pool">
+            08 · The Connection Pool Crisis <ArrowRight />
+          </a>
           <span className="fg-save">{offline ? 'Storage unavailable' : 'Local draft'}</span>
           <button onClick={() => expand(!focus)}>
             {focus ? <Minimize2 /> : <Maximize2 />}
