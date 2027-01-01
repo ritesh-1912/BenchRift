@@ -65,6 +65,7 @@ Does it help someone choose, explain or revisit an engineering decision? A singl
 - **Phase 3.40 · Benchrift Forge.** [Investigate The 3 AM Deployment](forge.md). Find repeated customer lookups, repair SQL, preserve guest orders and separate local timings from traffic estimates. Export the evidence and a monitoring plan.
 - **Phase 3.41 · The Memory Monster.** [Explore Memory City](memory-monster.md). Follow retained references, measure JavaScript membership tests and compare memory budgets across a simulated day.
 - **Phase 3.42 · The Cache That Lied.** [Trace NX-4824](cache-that-lied.md). Distinguish fast answers from correct ones, repair stale writes and protect venue entry during a simulated outage.
+- **Phase 3.43 · The Million Request Challenge.** [Protect the concert sale](million-request-challenge.md). Measure six limiters locally and explain when a waiting room protects payments.
 
 The [product requirements](../output/pdf/Benchrift-PRD.pdf) define the acceptance checks and proposed roadmap.
 - **Future · local repository runner.** With explicit permission, use a selected revision and generate competing patches in separate environments. Keep the test criteria outside agent control. Show changes, failed checks and reproducible reports. Require review before applying a patch.

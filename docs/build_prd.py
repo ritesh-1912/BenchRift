@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.42")
+c.setTitle("Benchrift | Product requirements | Phase 3.43")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.42", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.43", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0342    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0343    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -220,6 +220,7 @@ def picture(file, caption, height=166):
         "viral-post.png": 579 / h,
         "nexa-city.png": 476 / h,
         "truth-map.png": 366 / h,
+        "rush-universe.png": 380 / h,
         "memory-monster.png": 427 / h,
         "forge-results.png": 486 / h,
         "nexa-command.png": 470 / h,
@@ -262,6 +263,7 @@ def picture(file, caption, height=166):
         "viral-post.png": (72, 770),
         "nexa-city.png": (95, 789),
         "truth-map.png": (46, 792),
+        "rush-universe.png": (78, 830),
         "memory-monster.png": (36, 824),
         "forge-results.png": (95, 880),
         "nexa-command.png": (252, 815),
@@ -309,7 +311,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Follow Anaya’s cancelled ticket across five screens. Repair stale cache writes, verify a cancellation locally and protect a festival with one million ticket scans.",
+    "Protect a concert sale from one million requests. Repair a rate limiter, compare six algorithms and keep payments moving through a database slowdown.",
     M,
     247,
     U - 36,
@@ -332,18 +334,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Modeled peak database reads per second.
+# Modeled admitted queue peaks.
 for i, (key, at, tint) in enumerate(
     [
-        ("No public cache", 1908, "#B6A1FF"),
-        ("Capacity", 1200, "#FFAF88"),
-        ("Repaired", 1133, "#53D6B5"),
+        ("No intake limit", 823500, "#B6A1FF"),
+        ("Bounded", 5000, "#FFAF88"),
+        ("Adaptive", 2500, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 1908)
+    width = round((U - 105) * (at / 823500) ** 0.35)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -351,15 +353,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The Cache That Lied   /   Peak database reads per second with verified entry.",
+    "The Million Request Challenge   /   Peak queue size, power scale (0.35).",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0342  /  v1.38"),
-        ("Scope", "Phases 1 through 3.42"),
+        ("Document", "BR-PRD-0343  /  v1.39"),
+        ("Scope", "Phases 1 through 3.43"),
         ("Status", "For review"),
         ("Revision", "1 January 2027"),
     ]
@@ -381,7 +383,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.42 adds The Cache That Lied and the Truth Map on pages 86 and 87.")
+body("Phase 3.43 adds The Million Request Challenge on pages 88 and 89.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -395,7 +397,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.38 is pending review and learner testing.",
+            "Revision 1.39 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -445,22 +447,23 @@ contents = [
     ("Benchrift Forge and The 3 AM Deployment", "82 - 83", 82),
     ("The Memory Monster and Memory City", "84 - 85", 84),
     ("The Cache That Lied and the Truth Map", "86 - 87", 86),
-    ("Data, quality and operating constraints", "88 - 89", 88),
-    ("Success criteria and release plan", "90 - 91", 90),
-    ("Roadmap, risks and open decisions", "92", 92),
+    ("The Million Request Challenge", "88 - 89", 88),
+    ("Data, quality and operating constraints", "90 - 91", 90),
+    ("Success criteria and release plan", "92 - 93", 92),
+    ("Roadmap, risks and open decisions", "94", 94),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
-    col, row = divmod(index, 23)
+    col, row = divmod(index, 24)
     left = M + col * (column + 18)
-    top = y + row * 15.7
+    top = y + row * 15
     size = min(9, (column - 40) * 9 / c.stringWidth(title, "R", 9))
     assert size > 7.2, (title, size)
     label(left, top, title, size, INK, "R")
     label(left + column, top, number, 8.2, VIOLET, "B", True)
     link(left, top - 2, column, 15, dest)
     rect(left, top + 13, column, 0.45, LINE)
-y += 23 * 15.7
+y += 24 * 15
 end("Project vision", "vision.md")
 
 page(
@@ -512,7 +515,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 92 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 94 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -4017,7 +4020,83 @@ note(
 end("Truth Map acceptance tests", "../tests/truth.test.mjs")
 
 page(
-    "87   /   Technical contract",
+    "87   /   Phase 3.43     •     Benchrift Forge",
+    "The Million Request Challenge",
+    "At 20:00, Nexa opens a concert sale. Let learners slow incoming work, protect payments and prove that every request has an outcome when three services struggle.",
+)
+req(
+    [
+        (
+            "RUSH-01",
+            "Find the boundary.",
+            "Send 100 requests at 990 ms and 100 at 1,010 ms. Reset a fixed counter at one second. Show how 200 pass in 20 ms. Compare a shared counter with per-customer limits.",
+        ),
+        (
+            "RUSH-02",
+            "Repair a token bucket.",
+            "Select four expressions and pass eight checks. Time six algorithms in a worker using the same 100,000 attempts. Report accepted work, peak bursts, scheduled work, live timestamps and client gaps.",
+        ),
+        (
+            "RUSH-03",
+            "Coordinate three servers.",
+            "Vary demand on server C. Compare independent, shared, sticky, leased and hybrid limits. Disconnect the quota store. Demonstrate a single atomic claim for the last permit.",
+        ),
+        (
+            "RUSH-04",
+            "Push back safely.",
+            "Compare six schedules for ten slots. Tune queue limits, retries and payment priority. Track backlog outside and inside the service. Let learners pause, scrub and inspect a first request per class.",
+        ),
+        (
+            "RUSH-05",
+            "Defend the sale.",
+            "Run one million originals in ten seconds. Compare a saved design with Maya under identical demand and outages. Require all acceptance gates before awarding points. Offer a shifted peak in Blind mode.",
+        ),
+        (
+            "RUSH-06",
+            "Explain the decision.",
+            "Require five missions, five correct interview answers and a reflection of at least 12 characters. Preserve local progress. Export Markdown, JSON, SVG and print. Import settings only in Free play.",
+        ),
+    ]
+)
+note(
+    "Execution limits",
+    "Use controlled expressions and local rules for Maya. Measure JavaScript on the learner’s device. Model traffic in 100 ms batches. Keep all requests in memory and make no calls to a live target.",
+)
+end("Traffic walkthrough", "million-request-challenge.md")
+page(
+    "88   /   Reference experiment     •     Phase 3.43",
+    "How much work should enter?",
+    "At three seconds the database slows. One second later an API server fails. The shared counter goes offline at six seconds. Keep excess work in a waiting room outside the admitted queue.",
+)
+picture(
+    "rush-universe.png",
+    "At 4.1 seconds, unrestricted intake leaves 369,086 requests inside the queue.",
+    196,
+)
+table(
+    ["Design", "Peak queue", "Payment p95", "On time", "Drain"],
+    [
+        ("Unrestricted", "823,500", "31,300 ms", "909", "42.9 s"),
+        ("Bounded", "5,000", "500 ms", "50,000", "35.1 s"),
+        ("Adaptive", "2,500", "100 ms", "50,000", "35.5 s"),
+    ],
+    [24, 18, 23, 18, 17],
+    size=8.5,
+)
+body(
+    "Run Maya’s policy and change only the intake setting for the bounded comparison. Both complete 804,690 requests and block 195,310 automated attempts. Adaptive intake gradually restores capacity and adds 0.4 seconds to the drain time."
+)
+body(
+    "Require all 800,000 legitimate completions and at least 49,950 payments within 500 ms. Block at least 190,000 automated requests. Reach 95% fairness across three browsing groups at 20 seconds. Stay within the queue ceiling and finish before 60 seconds."
+)
+note(
+    "Accounting",
+    "At each tick, completed, blocked, waiting and admitted work must sum to original arrivals. Retries keep the original identity. Queue peaks include new admissions before service. Payment p95 is the time by which 95% of completed payments finished.",
+)
+end("Traffic acceptance tests", "../tests/traffic-forge.test.mjs")
+
+page(
+    "89   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -4080,7 +4159,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "88   /   Nonfunctional requirements",
+    "90   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -4134,7 +4213,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "89   /   Product validation",
+    "91   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -4184,7 +4263,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "90   /   Delivery",
+    "92   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -4235,7 +4314,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "91   /   Roadmap and governance",
+    "93   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -4271,8 +4350,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.38 adds Phase 3.42 and supersedes the Phase 3.41 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.39 adds Phase 3.43 and supersedes the Phase 3.42 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 92
+assert n == 94
 c.save()

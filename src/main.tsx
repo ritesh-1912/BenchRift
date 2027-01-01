@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Traffic = screen(() => import('./forge/traffic/Traffic'))
 const Truth = screen(() => import('./forge/truth/Truth'))
 const Memory = screen(() => import('./forge/memory/Memory'))
 const Forge = screen(() => import('./forge/Forge'))
@@ -93,9 +94,10 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
+  const traffic = route === '#forge/traffic'
   const truth = route === '#forge/truth'
   const memory = route === '#forge/memory'
-  const forge = route === '#forge' || memory || truth
+  const forge = route === '#forge' || memory || truth || traffic
   const career = route === '#career'
   const universe = route.split('?')[0] === '#universe'
   const architect = route.split('/')[0] === '#architect'
@@ -255,7 +257,7 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {truth ? <Truth /> : memory ? <Memory /> : forge && <Forge />}
+      {traffic ? <Traffic /> : truth ? <Truth /> : memory ? <Memory /> : forge && <Forge />}
       {career && <Career />}
       {universe && <Universe key={route} route={route} />}
       {architect && <Architect route={route} />}
@@ -395,7 +397,25 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (truth ? (
+            (traffic ? (
+              <div className="prose">
+                <h3>Protect the ticket sale</h3>
+                <p>
+                  Start with two bursts, then repair a limiter and test a shared quota. Backpressure
+                  means asking senders to slow down when the database falls behind.
+                </p>
+                <p>
+                  Use the timeline to inspect any tenth of a second. The queue contains admitted
+                  work. The waiting room keeps the rest outside. A retry is another attempt at the
+                  same request.
+                </p>
+                <p>
+                  The worker measures real JavaScript on this device. The concert, failures and
+                  service times are simulated locally. Free play keeps experiments separate from
+                  your saved campaign.
+                </p>
+              </div>
+            ) : truth ? (
               <div className="prose">
                 <h3>Follow NX-4824</h3>
                 <p>

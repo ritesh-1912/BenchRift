@@ -1,3 +1,4 @@
+import { checkRush } from './traffic-forge.mjs'
 import { checkTruth } from './truth.mjs'
 import { checkMemory } from './memory.mjs'
 import { checkForge } from './forge.mjs'
@@ -286,6 +287,7 @@ try {
   await checkForge(page, switchTheme)
   await checkMemory(page, switchTheme)
   await checkTruth(page, switchTheme)
+  await checkRush(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )
