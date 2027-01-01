@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Release = screen(() => import('./forge/release/Release'))
 const Ghost = screen(() => import('./forge/ghost/Ghost'))
 const Pool = screen(() => import('./forge/pool/Pool'))
 const Loop = screen(() => import('./forge/loop/Loop'))
@@ -99,6 +100,7 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
+  const release = route === '#forge/release'
   const ghost = route === '#forge/ghost'
   const pool = route === '#forge/pool'
   const loop = route === '#forge/loop'
@@ -108,7 +110,16 @@ function App() {
   const truth = route === '#forge/truth'
   const memory = route === '#forge/memory'
   const forge =
-    route === '#forge' || memory || truth || traffic || query || deadlock || loop || pool || ghost
+    route === '#forge' ||
+    memory ||
+    truth ||
+    traffic ||
+    query ||
+    deadlock ||
+    loop ||
+    pool ||
+    ghost ||
+    release
   const career = route === '#career'
   const universe = route.split('?')[0] === '#universe'
   const architect = route.split('/')[0] === '#architect'
@@ -268,7 +279,9 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {ghost ? (
+      {release ? (
+        <Release />
+      ) : ghost ? (
         <Ghost />
       ) : pool ? (
         <Pool />
@@ -426,7 +439,19 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (ghost ? (
+            (release ? (
+              <div className="prose">
+                <h3>Release checkout safely</h3>
+                <p>
+                  Rewind the deployment. Check the candidate against stable traffic before
+                  promoting. If orders fail, try a rollback and inspect both readers in Recover.
+                </p>
+                <p>
+                  Changes recalculate the same demand. Save branches in Review. Terminal commands
+                  run inside the simulation. The migration lab uses disposable local DuckDB tables.
+                </p>
+              </div>
+            ) : ghost ? (
               <div className="prose">
                 <h3>Replay a race</h3>
                 <p>

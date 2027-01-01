@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.48")
+c.setTitle("Benchrift | Product requirements | Phase 3.49")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.48", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.49", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0348    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0349    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -226,6 +226,7 @@ def picture(file, caption, height=166):
         "loop-universe.png": 384 / h,
         "pool-universe.png": 460 / h,
         "ghost-universe.png": 354 / h,
+        "release-universe.png": 493 / h,
         "memory-monster.png": 427 / h,
         "forge-results.png": 486 / h,
         "nexa-command.png": 470 / h,
@@ -274,6 +275,7 @@ def picture(file, caption, height=166):
         "loop-universe.png": (76, 832),
         "pool-universe.png": (75, 823),
         "ghost-universe.png": (76, 1208),
+        "release-universe.png": (76, 1208),
         "memory-monster.png": (36, 824),
         "forge-results.png": (95, 880),
         "nexa-command.png": (252, 815),
@@ -321,7 +323,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Catch an intermittent shopping cart failure. Rewind the requests, isolate the smallest useful example and turn it into a regression test.",
+    "Release checkout during a sale. Spot a failing payment method, limit exposure and prove that both versions can read the database.",
     M,
     247,
     U - 36,
@@ -344,18 +346,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Simulated observer effect on two cart edits, default seed.
+# Failed sale requests, default seed.
 for i, (key, at, tint) in enumerate(
     [
-        ("Original", 310, "#B6A1FF"),
-        ("With logging", 24, "#FFAF88"),
-        ("Repaired", 0, "#53D6B5"),
+        ("Original", 8219, "#B6A1FF"),
+        ("Guarded", 96, "#FFAF88"),
+        ("Preflight fix", 0, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 310)
+    width = round((U - 105) * at / 8219)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -370,15 +372,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The Ghost Bug   /   Failures per 1,000 simulated two-edit cart runs.",
+    "Forge 10   /   Failed requests per million simulated sale requests.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0348  /  v1.44"),
-        ("Scope", "Phases 1 through 3.48"),
+        ("Document", "BR-PRD-0349  /  v1.45"),
+        ("Scope", "Phases 1 through 3.49"),
         ("Status", "For review"),
         ("Revision", "1 January 2027"),
     ]
@@ -400,7 +402,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.48 adds The Ghost Bug on pages 98 and 99.")
+body("Phase 3.49 adds the deployment incident on pages 100 and 101.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -414,7 +416,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.44 is pending review and learner testing.",
+            "Revision 1.45 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -470,22 +472,23 @@ contents = [
     ("The Infinite Event Loop", "94 - 95", 94),
     ("The Connection Pool Crisis", "96 - 97", 96),
     ("The Ghost Bug", "98 - 99", 98),
-    ("Data, quality and operating constraints", "100 - 101", 100),
-    ("Success criteria and release plan", "102 - 103", 102),
-    ("Roadmap, risks and open decisions", "104", 104),
+    ("The Deployment That Broke Everything", "100 - 101", 100),
+    ("Data, quality and operating constraints", "102 - 103", 102),
+    ("Success criteria and release plan", "104 - 105", 104),
+    ("Roadmap, risks and open decisions", "106", 106),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
-    col, row = divmod(index, 26)
+    col, row = divmod(index, 27)
     left = M + col * (column + 18)
-    top = y + row * 13.8
+    top = y + row * 13.3
     size = min(9, (column - 40) * 9 / c.stringWidth(title, "R", 9))
     assert size > 7.2, (title, size)
     label(left, top, title, size, INK, "R")
     label(left + column, top, number, 8.2, VIOLET, "B", True)
-    link(left, top - 2, column, 13.8, dest)
+    link(left, top - 2, column, 13.3, dest)
     rect(left, top + 13, column, 0.45, LINE)
-y += 26 * 13.8
+y += 27 * 13.3
 end("Project vision", "vision.md")
 
 page(
@@ -537,7 +540,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 104 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 106 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -4495,7 +4498,80 @@ note(
 end("Replay acceptance tests", "../tests/ghost-forge.test.mjs")
 
 page(
-    "99   /   Technical contract",
+    "99   /   Phase 3.49     •     Benchrift Forge",
+    "The Deployment That Broke Everything",
+    "A release passes its checks. During the Friday sale, Android shoppers in India start seeing UPI payment timeouts. Can the learner ship a working version within the failure budget?",
+)
+req(
+    [
+        (
+            "DEL-01",
+            "Gate the release.",
+            "Edit 15 pipeline stages by dragging or using buttons. Schedule independent checks together. Block invalid prerequisites, failed tests, timeouts and pending approvals.",
+        ),
+        (
+            "DEL-02",
+            "Compare rollouts.",
+            "Replay a million requests across 720 seconds. Compare recreate, rolling, blue-green and canary releases on identical demand. Inspect both fleets and in-flight orders.",
+        ),
+        (
+            "DEL-03",
+            "Limit exposure.",
+            "Choose audiences, sample size and observation time. Require all five groups before canary promotion. Support a pause, rollback or feature shutdown when signals deteriorate.",
+        ),
+        (
+            "DEL-04",
+            "Test recovery.",
+            "Record commands on the timeline. Show the effect of delayed flags, draining and incompatible readers. Use DuckDB to test old and new queries against synthetic records.",
+        ),
+        (
+            "DEL-05",
+            "Explain the result.",
+            "Report failures, latency, data integrity, recovery time and credits. Compare a saved plan with Maya. Keep the interview and written explanation alongside the evidence.",
+        ),
+        (
+            "DEL-06",
+            "Reproduce safely.",
+            "Validate imported BRD1 plans. Offer four local branches, a postmortem, printable report, runbook, diagram, configuration and CI template. Keep all deployment commands simulated.",
+        ),
+    ]
+)
+note(
+    "Release boundary",
+    "Only the migration exercise executes SQL. All traffic, service state and costs are modeled locally. The exported CI file requires project-specific npm scripts.",
+)
+end("Release walkthrough", "deployment-crisis.md")
+page(
+    "100   /   Reference experiment     •     Phase 3.49",
+    "How much traffic reached the bug?",
+    "Use guided mode, seed 847291 and the UPI timeout. At 05:00 payments begin to fail. Watch the candidate separately because the healthy version still receives most requests.",
+)
+picture(
+    "release-universe.png",
+    "At 05:25 compare the two fleets and inspect the payment error rate.",
+    215,
+)
+table(
+    ["Plan", "Failures", "Recovery", "Credits", "Result"],
+    [
+        ("Original", "8,219", "420 s", "367", "Fail"),
+        ("Guarded repair", "96", "2 s", "463", "Pass"),
+        ("Maya preflight", "0", "0 s", "530", "Pass"),
+    ],
+    [30, 17, 20, 17, 16],
+    size=8.5,
+)
+body(
+    "Set the canary to 5%, require 2,000 samples over 45 seconds and enable automatic promotion, rollback and a follow-up hotfix. Maya prepares the fix before launch. Recovery measures the longest unhealthy interval."
+)
+note(
+    "Acceptance",
+    "Require a verified pipeline, 60 healthy seconds at full release, at most 500 failures within budget, no order defects, p95 under 250 ms, recovery under 60 seconds and at most 750 credits.",
+)
+end("Release acceptance tests", "../tests/release-forge.test.mjs")
+
+page(
+    "101   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -4558,7 +4634,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "100   /   Nonfunctional requirements",
+    "102   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -4612,7 +4688,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "101   /   Product validation",
+    "103   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -4662,7 +4738,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "102   /   Delivery",
+    "104   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -4713,7 +4789,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "103   /   Roadmap and governance",
+    "105   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -4749,8 +4825,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.44 adds Phase 3.48 and supersedes the Phase 3.47 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.45 adds Phase 3.49 and supersedes the Phase 3.48 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 104
+assert n == 106
 c.save()

@@ -1,0 +1,397 @@
+.rl {
+  --blue: #81c8ff;
+  --risk: #ff9388;
+}
+.light .rl {
+  --blue: #005e9f;
+  --risk: #a9352a;
+}
+.rl .fg-top {
+  margin-bottom: 19px;
+}
+.rl .fg-steps,
+.rl-layout,
+.rl-stats,
+.rl-fields,
+.rl-box,
+.rl-next,
+.rl details {
+  margin: 15px 0;
+}
+.rl-layout,
+.rl-stats,
+.rl-fields,
+.rl-fleets,
+.rl-flag {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 2.1fr) minmax(310px, 1fr);
+  align-items: start;
+}
+.rl-stats {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+}
+.rl-stats > div,
+.rl-box {
+  border: var(--line);
+  border-radius: 12px;
+  padding: 13px 16px;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+.rl-stats strong {
+  display: block;
+  font-size: clamp(17px, 1.85vw, 24px);
+  font-weight: 560;
+  letter-spacing: -0.04em;
+}
+.rl-stats div:nth-child(2) strong,
+.rl .rl-alert {
+  color: var(--risk);
+}
+.rl-box {
+  background: var(--bg);
+}
+.rl small {
+  line-height: 1.55;
+}
+.rl-box small,
+.rl-fields button small,
+.rl p small {
+  display: block;
+  margin-top: 5px;
+}
+.rl .fg-pad {
+  padding: 18px 21px;
+}
+.rl .fg-pad > .fg-row,
+.rl-box > .fg-row {
+  margin: 12px 0;
+}
+.rl summary {
+  cursor: pointer;
+  color: var(--purple);
+}
+.rl pre {
+  font: 12px/1.65 Mono;
+  color: var(--text);
+  background: var(--bg);
+  padding: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+  max-height: 360px;
+  overflow: auto;
+}
+.rl-map {
+  padding: 17px 6%;
+  background:
+    radial-gradient(ellipse at center, var(--tint), transparent),
+    radial-gradient(var(--edge) 0.8px, transparent 0.8px) 0 0 / 15px 15px,
+    var(--bg);
+}
+.rl-fleets,
+.rl-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+.rl-fleets {
+  gap: 6%;
+}
+.rl-balancer {
+  font: 12px Mono;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  margin: auto;
+  border: var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  padding: 10px 17px;
+}
+.rl-link {
+  width: 53%;
+  height: 22px;
+  margin: auto;
+  border: 1px solid var(--purple);
+  border-bottom: 0;
+  position: relative;
+  margin-top: 12px;
+  border-radius: 8px 8px 0 0;
+}
+.rl-link:before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  height: 13px;
+  width: 1px;
+  background: var(--purple);
+}
+.rl-fleets + .rl-link {
+  transform: rotate(180deg);
+  margin: 0 auto 12px;
+}
+.rl-fleet {
+  --tone: var(--blue);
+  border: 1px solid color-mix(in srgb, var(--tone) 55%, var(--edge));
+  border-radius: 14px;
+  padding: 15px;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--tone) 9%, var(--panel)),
+    var(--panel)
+  );
+}
+.rl-new {
+  --tone: var(--purple);
+}
+.rl-fleet .fg-head {
+  color: var(--tone);
+  font: 14px Mono;
+}
+.rl-slots {
+  margin: 13px 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.rl .rl-slots button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  font: 12px Mono;
+  padding: 0;
+}
+.rl-slots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cache);
+  box-shadow: 0 0 7px var(--cache);
+}
+.rl-slots button:not([data-state='Healthy']) i {
+  background: var(--risk);
+  border-radius: 1px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 6px var(--risk);
+}
+.rl .rl-slots button[data-state='Starting'] i {
+  background: var(--scan);
+  border-radius: 50%;
+  box-shadow: none;
+}
+.rl-slots small {
+  grid-column: 1/-1;
+}
+.rl-controls {
+  padding: 15px 20px;
+}
+.rl .rl-chart {
+  width: 100%;
+  height: 66px;
+  display: block;
+  background: repeating-linear-gradient(to right, var(--edge) 0 1px, transparent 1px 8.333%);
+  margin: 12px 0 6px;
+}
+.rl .rl-metric,
+.rl .rl-cohort {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: var(--line);
+  padding: 6px 0;
+}
+.rl .rl-cohort {
+  width: 100%;
+  margin: 6px 0;
+  padding: 9px 12px;
+  text-align: left;
+}
+.rl .rl-metric b {
+  font: 13px Mono;
+}
+.rl button svg {
+  vertical-align: middle;
+}
+.rl label {
+  font-size: 13px;
+  display: block;
+  margin: 6px 0;
+}
+.rl label select,
+.rl textarea {
+  display: block;
+  width: 100%;
+  margin: 7px 0;
+}
+.rl select {
+  max-width: 100%;
+  min-width: 0;
+}
+.rl input[type='range'] {
+  background: linear-gradient(var(--rail), var(--rail)) center/100% 4px no-repeat;
+  width: 100%;
+  margin: 7px 0;
+}
+.rl form input {
+  background: var(--bg);
+  border: var(--line);
+  color: var(--text);
+  padding: 10px;
+  border-radius: 8px;
+  flex: 1;
+  min-width: 0;
+  font: 12px Mono;
+}
+.rl textarea {
+  min-height: 86px;
+  resize: vertical;
+}
+.rl .rl-fields button {
+  text-align: left;
+  padding: 13px;
+}
+.rl-flag {
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 175px;
+}
+.rl-flow {
+  display: grid;
+  gap: 5px;
+}
+.rl .rl-flow button {
+  display: grid;
+  grid-template-columns: 155px 1fr 100px;
+  text-align: left;
+  align-items: center;
+  gap: 9px;
+  cursor: grab;
+}
+.rl-flow small {
+  text-align: right;
+}
+.rl-gantt {
+  height: 8px;
+  background: var(--rail);
+  border-radius: 4px;
+}
+.rl-gantt i {
+  display: block;
+  height: 100%;
+  background: var(--purple);
+  border-radius: 4px;
+}
+@media (max-width: 950px) {
+  .rl-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rl-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .rl .fg-pad,
+  .rl-controls,
+  .rl-box,
+  .rl-stats > div {
+    padding: 12px;
+  }
+  .rl-map {
+    padding: 14px 9px;
+  }
+  .rl-stats,
+  .rl-fields {
+    gap: 6px;
+  }
+  .rl-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rl-stats > div:last-child {
+    grid-column: 1/-1;
+  }
+  .rl .fg-steps {
+    padding: 3px;
+    gap: 1px;
+  }
+  .rl .fg-steps button {
+    display: block;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+  .rl-fleets {
+    gap: 4%;
+  }
+  .rl-fleet {
+    padding: 9px;
+  }
+  .rl-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rl-fields,
+  .rl-flag {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rl .rl-flow button {
+    grid-template-columns: 1fr 80px;
+  }
+  .rl-gantt {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .rl-flow small {
+    font-size: 10px;
+  }
+  .rl .rl-fleet .fg-head {
+    font-size: 12px;
+  }
+}
+@media print {
+  html:has(.rl-report),
+  body:has(.rl-report),
+  body:has(.rl-report)
+    :is(
+      #root,
+      .app,
+      .rl,
+      .rl-layout,
+      .rl-layout > div,
+      .rl .fg-pad:has(.rl-report),
+      .rl-report,
+      pre
+    ) {
+    background: white !important;
+    color: black !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: 100% !important;
+    overflow: visible;
+    border: 0;
+  }
+  body:has(.rl-report)
+    :is(
+      header,
+      nav,
+      .rl > :not(.rl-layout),
+      .rl aside,
+      .rl .fg-panel > :not(.rl-report),
+      .rl-report .fg-row
+    ) {
+    display: none !important;
+  }
+  .rl-report h2 {
+    color: black !important;
+  }
+  .rl .rl-report pre {
+    font: 9pt/1.25 monospace !important;
+  }
+}

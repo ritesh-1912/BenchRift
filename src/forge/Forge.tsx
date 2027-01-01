@@ -294,6 +294,9 @@ export default function Forge() {
           <a className="fg-link" href="#forge/ghost">
             09 · The Ghost Bug <ArrowRight />
           </a>
+          <a className="fg-link" href="#forge/release">
+            10 · The Deployment That Broke Everything <ArrowRight />
+          </a>
           <span className="fg-save">{offline ? 'Storage unavailable' : 'Local draft'}</span>
           <button onClick={() => expand(!focus)}>
             {focus ? <Minimize2 /> : <Maximize2 />}

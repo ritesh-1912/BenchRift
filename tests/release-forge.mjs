@@ -1,0 +1,98 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { quiz } from '../src/forge/release/state.ts'
+import { decode, simulate } from '../src/forge/release/model.ts'
+export async function checkRelease(page, switchTheme, snap = async () => {}) {
+  await page.setViewportSize({ width: 1360, height: 980 })
+  await page.getByRole('navigation').getByRole('link', { name: 'Forge', exact: true }).click()
+  await page.getByRole('link', { name: /10 · The Deployment/ }).click()
+  const root = page.locator('main.rl')
+  const see = (x) => root.getByText(x).first().waitFor({ timeout: 12000 })
+  const click = (name) => root.getByRole('button', { name, exact: true }).click({ timeout: 4000 })
+  const select = (name, n) =>
+    root.getByRole('combobox', { name }).selectOption(String(n), { timeout: 4000 })
+  const get = async (name) => {
+    const [d] = await Promise.all([page.waitForEvent('download'), click(name)])
+    return readFile(await d.path(), 'utf8')
+  }
+  page.on('pageerror', (e) => console.log(e.message))
+  await see('Deployment Command Center')
+  await snap('release-universe')
+  await click('New 1 Degraded')
+  await see('Candidate #1')
+  await root.getByText('Release log and simulated terminal').click()
+  await root.getByLabel('Deployment command').fill('benchrift rollback checkout')
+  await click('Execute')
+  await see('Traffic returned')
+  await click('Reset decisions')
+  await click('01 Pipeline')
+  await see('Release ready')
+  await select('Inject failure', 4)
+  await see('Release blocked')
+  await click('Transient fault · Off')
+  await see('Release ready')
+  await click('Run sequentially')
+  await click('Restore pipeline')
+  const y = await get('Export CI workflow')
+  assert.ok(y.includes('actions/checkout@v7') && y.includes('npm test'))
+  await snap('ci', y)
+  await snap('release-pipeline')
+  await click('03 Canary')
+  await click('Auto promote · Off')
+  await select('Guard response', 2)
+  await click('Hotfix after rollback · Off')
+  await see('Blast radius')
+  await click('04 Recover')
+  await click('Try unsafe rollback')
+  await see('Old reader · Incompatible')
+  await click('Start safe migration')
+  await see('New reader · Incompatible')
+  for (const name of ['Expand', 'Dual write', 'Backfill', 'Verify readers']) {
+    await click(name)
+    await see(new RegExp(name + ' · DuckDB'))
+  }
+  await see('0 mismatches')
+  await click('Retire v1 readers')
+  await click('Close rollback window')
+  await snap('release-migration')
+  await click('Contract')
+  await see('Old reader · Incompatible')
+  await click('Use snapshot in replay')
+  await click('Roll back')
+  await see('Rollback failed')
+  await click('Restore compatibility')
+  await click('Retry rollback')
+  await see('Traffic returned')
+  await click('Review release')
+  await click('Save branch')
+  await click('Load Maya’s plan')
+  await see('Healthy release')
+  await click('Show DNA')
+  const dna = await root.getByLabel('Import BRD1').inputValue()
+  assert.ok(simulate(decode(dna)).safe)
+  await click('Restore 1')
+  await click('Import release')
+  await see('Release loaded')
+  for (const [i, q] of quiz.entries()) await click(q[1 + (i % 2)])
+  await root
+    .getByLabel('Explain a release trade-off')
+    .fill('The extra fleet consumes credits but leaves room to drain existing orders.')
+  await page.reload()
+  await see('Maya’s interview · 6/6')
+  await snap('release-report')
+  for (const [name, token] of [
+    ['Postmortem', 'Decision log'],
+    ['Architecture SVG', '<svg'],
+    ['Release JSON', '"pipe"'],
+    ['Rollback runbook', 'checklist'],
+    ['Environment template', 'CANARY_PERCENT'],
+  ])
+    assert.ok((await get(name)).includes(token))
+  await click('02 Deploy')
+  await click('Mystery')
+  await see('Hidden fault')
+  await click('Nightmare')
+  await switchTheme('Light')
+  await snap('release-light')
+  await switchTheme('Dark')
+}

@@ -83,3 +83,7 @@ Investigate [Incident 06 · The Deadlock at Midnight](deadlock-at-midnight.md).
 ## 09 · The Ghost Bug
 
 [Investigate a cart race](ghost-bug.md) at `#forge/ghost`. Reorder events, compare fixes, share a GH1 recording and run a million local simulations.
+
+## 10 · The Deployment That Broke Everything
+
+[Replay the Friday release](deployment-crisis.md). Design a CI pipeline, route traffic to a new version and investigate a payment timeout. Compare a reactive fix with a preventive one, then verify database compatibility in DuckDB before rolling back.
