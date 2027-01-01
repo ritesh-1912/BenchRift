@@ -273,6 +273,9 @@ export default function Forge() {
           <a className="fg-link" href="#forge/memory">
             02 · The Memory Monster <ArrowRight />
           </a>
+          <a className="fg-link" href="#forge/truth">
+            03 · The Cache That Lied <ArrowRight />
+          </a>
           <span className="fg-save">{offline ? 'Storage unavailable' : 'Local draft'}</span>
           <button onClick={() => expand(!focus)}>
             {focus ? <Minimize2 /> : <Maximize2 />}

@@ -1,0 +1,248 @@
+.forge.ct {
+  width: min(1280px, 94%);
+  padding-top: 28px;
+}
+.ct-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(355px, 1fr);
+  gap: 18px;
+}
+.ct-grid > div {
+  min-width: 0;
+}
+.ct .fg-panel {
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.ct .ct-line,
+.ct .ct-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.ct .ct-line {
+  justify-content: space-between;
+}
+.ct .ct-line:first-child {
+  margin-top: 0;
+}
+.ct .ct-line b {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ct .ct-map {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 16px auto;
+}
+.ct h3 {
+  font-size: 15px;
+  margin: 20px 0 12px;
+}
+.ct label {
+  display: block;
+  margin: 16px 0;
+  font-weight: 550;
+}
+.ct select {
+  max-width: 100%;
+  min-width: 0;
+}
+.ct label select,
+.ct label small {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.ct input[type='range'] {
+  margin: 9px 0 6px;
+  background: linear-gradient(var(--rail), var(--rail)) center / 100% 4px no-repeat;
+}
+.ct .ct-toggle,
+.ct .ct-screen {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  text-align: left;
+}
+.ct .ct-screen span {
+  flex: 1;
+  text-align: center;
+}
+.ct .ct-focus {
+  margin: 16px 0 6px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--tint);
+  border: 1px solid var(--rail);
+}
+.ct .ct-focus .ct-line b {
+  color: var(--purple);
+}
+.ct .ct-bad {
+  color: var(--scan);
+}
+.ct .ct-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 16px;
+}
+.ct .ct-stats div {
+  border: var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  padding: 12px 10px;
+}
+.ct .ct-stats strong {
+  display: block;
+  font: 600 clamp(14px, 1.5vw, 19px) Mono;
+  margin-top: 4px;
+}
+.ct .ct-bars {
+  display: flex;
+  gap: 2px;
+  align-items: end;
+  height: 74px;
+}
+.ct-bars i {
+  flex: 1;
+  background: var(--purple);
+  min-width: 1px;
+}
+.ct textarea {
+  display: block;
+  font: 13px/1.5 Mono;
+  width: 100%;
+  resize: vertical;
+  height: 78px;
+  margin: 10px 0;
+}
+.ct .fg-main {
+  margin: 16px 0 4px;
+}
+.ct small {
+  line-height: 1.5;
+}
+.ct .fg-code .cm-editor {
+  min-height: 140px;
+  font-size: 13px;
+}
+.ct .ct-report p {
+  white-space: pre-wrap;
+}
+.ct-report .ct-map {
+  max-width: 640px;
+}
+.ct .ct-section {
+  break-inside: avoid;
+}
+@media (max-width: 960px) {
+  .ct-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ct .ct-grid > div:first-child {
+    display: contents;
+  }
+  .ct-grid > div:nth-child(2) {
+    order: 1;
+  }
+}
+@media (max-width: 620px) {
+  .ct .fg-steps {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .ct .fg-steps button {
+    flex: 1 1 29%;
+    font-size: 11px;
+    flex-direction: row;
+  }
+  .ct .fg-pad {
+    padding: 14px;
+  }
+  .ct button,
+  .ct select {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  .ct .ct-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ct .ct-screen {
+    padding: 9px 6px;
+  }
+  .ct .ct-line,
+  .ct .ct-row {
+    gap: 6px;
+  }
+}
+@media print {
+  body:has(.ct-report),
+  .app:has(.ct-report),
+  .ct .ct-report,
+  .ct .ct-report :is(h2, h3, p) {
+    background: white !important;
+    color: #171827 !important;
+  }
+  .app:has(.ct-report) :is(header, .ct-work, .ct-row) {
+    display: none !important;
+  }
+  .ct,
+  .ct .ct-report {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+  .ct-report .ct-map {
+    max-width: 490px;
+  }
+  .ct .ct-report p {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  .ct .ct-report .sec4 {
+    break-before: page;
+  }
+  .ct .ct-report .sec8 p {
+    font-size: 9px;
+  }
+}
+
+.ct-lanes {
+  padding: 12px 0 0;
+}
+.ct-lanes > div {
+  display: grid;
+  grid-template-columns: 54px 1fr 48px;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+}
+.ct-lanes > div > div {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--rail);
+}
+.ct-lanes i {
+  position: absolute;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--purple);
+}
+.ct-lanes > div:nth-child(2) i {
+  background: var(--scan);
+}
+.ct-lanes > div:last-child i {
+  background: var(--cache);
+}

@@ -63,3 +63,5 @@ Explain one trade-off in at least 40 characters and one monitoring lesson in at 
 [Runner](../src/forge/runner.ts) · [Model tests](../tests/forge.test.mjs) · [Browser journey](../tests/forge.mjs) · [PRD, pages 82–83](../output/pdf/Benchrift-PRD.pdf)
 
 Continue to [Incident 02 · The Memory Monster](memory-monster.md).
+
+Investigate [Incident 03 · The Cache That Lied](cache-that-lied.md).

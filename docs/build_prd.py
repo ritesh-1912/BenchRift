@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.41")
+c.setTitle("Benchrift | Product requirements | Phase 3.42")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.41", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.42", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0341    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0342    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -219,6 +219,7 @@ def picture(file, caption, height=166):
         "surge-hour.png": 650 / h,
         "viral-post.png": 579 / h,
         "nexa-city.png": 476 / h,
+        "truth-map.png": 366 / h,
         "memory-monster.png": 427 / h,
         "forge-results.png": 486 / h,
         "nexa-command.png": 470 / h,
@@ -260,6 +261,7 @@ def picture(file, caption, height=166):
         "surge-hour.png": (72, 770),
         "viral-post.png": (72, 770),
         "nexa-city.png": (95, 789),
+        "truth-map.png": (46, 792),
         "memory-monster.png": (36, 824),
         "forge-results.png": (95, 880),
         "nexa-command.png": (252, 815),
@@ -307,7 +309,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Investigate why memory grows while active users stay flat. Trace retained objects, benchmark JavaScript collections and keep Nexa running for a simulated day.",
+    "Follow Anaya’s cancelled ticket across five screens. Repair stale cache writes, verify a cancellation locally and protect a festival with one million ticket scans.",
     M,
     247,
     U - 36,
@@ -330,18 +332,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Modeled peak memory in MB.
+# Modeled peak database reads per second.
 for i, (key, at, tint) in enumerate(
     [
-        ("Original", 4204, "#B6A1FF"),
-        ("Budget", 4096, "#FFAF88"),
-        ("Repaired", 970, "#53D6B5"),
+        ("No public cache", 1908, "#B6A1FF"),
+        ("Capacity", 1200, "#FFAF88"),
+        ("Repaired", 1133, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 4204)
+    width = round((U - 105) * at / 1908)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -349,15 +351,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The Memory Monster   /   Modeled peak memory and service budget in MB.",
+    "The Cache That Lied   /   Peak database reads per second with verified entry.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0341  /  v1.37"),
-        ("Scope", "Phases 1 through 3.41"),
+        ("Document", "BR-PRD-0342  /  v1.38"),
+        ("Scope", "Phases 1 through 3.42"),
         ("Status", "For review"),
         ("Revision", "1 January 2027"),
     ]
@@ -379,7 +381,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.41 adds The Memory Monster and Memory City on pages 84 and 85.")
+body("Phase 3.42 adds The Cache That Lied and the Truth Map on pages 86 and 87.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -393,7 +395,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.37 is pending review and learner testing.",
+            "Revision 1.38 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -442,9 +444,10 @@ contents = [
     ("The Hundred Million Club and Nexa Command", "80 - 81", 80),
     ("Benchrift Forge and The 3 AM Deployment", "82 - 83", 82),
     ("The Memory Monster and Memory City", "84 - 85", 84),
-    ("Data, quality and operating constraints", "86 - 87", 86),
-    ("Success criteria and release plan", "88 - 89", 88),
-    ("Roadmap, risks and open decisions", "90", 90),
+    ("The Cache That Lied and the Truth Map", "86 - 87", 86),
+    ("Data, quality and operating constraints", "88 - 89", 88),
+    ("Success criteria and release plan", "90 - 91", 90),
+    ("Roadmap, risks and open decisions", "92", 92),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
@@ -509,7 +512,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 90 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 92 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -3938,7 +3941,83 @@ note(
 end("Memory acceptance tests", "../tests/memory.test.mjs")
 
 page(
-    "85   /   Technical contract",
+    "85   /   Phase 3.42     •     Benchrift Forge",
+    "The Cache That Lied",
+    "Anaya cancels NX-4824. The database records version 43, yet the venue accepts version 42. Trace the incorrect decision and keep legitimate fans moving during recovery.",
+)
+req(
+    [
+        (
+            "CTL-01",
+            "Compare five ticket views.",
+            "Display the database, Redis, API cache and venue edge. Inspect source, version, age and expiry. Link mobile, desktop, support, scanner and booking outcomes to their reads.",
+        ),
+        (
+            "CTL-02",
+            "Reproduce the race.",
+            "Move a reply across the invalidation boundary. Fork an event without changing its history. Count rejected writes, stale reads and unsafe admissions separately.",
+        ),
+        (
+            "CTL-03",
+            "Verify controlled repairs.",
+            "Check supported cache operations. Run the approved SQL twice on 10,000 local DuckDB rows. Require one changed row. Verify 10,000 rejected old fills, fresh reads and expirations in a worker.",
+        ),
+        (
+            "CTL-04",
+            "Restore delivery.",
+            "Offer seven faults and five protections including a durable outbox and reconciliation. Test convergence independently for each fault. Preserve past errors after a later repair.",
+        ),
+        (
+            "CTL-05",
+            "Protect the gate.",
+            "Compare four offline policies. Simulate three hours of festival demand. Enforce safe actions, service for valid fans, freshness, latency, recovery and database limits.",
+        ),
+        (
+            "CTL-06",
+            "Defend and share.",
+            "Require five correct answers and a 40-character reflection. Save locally. Export Markdown, JSON, SVG and print. Reproduce a design in Free Play without importing scores.",
+        ),
+    ]
+)
+note(
+    "Operating limits",
+    "Measure local SQL and JavaScript operations only. Model the network, broker, admissions, prices and service timings. Maya uses local rules. Never evaluate pasted code as a program.",
+)
+end("Truth Map walkthrough", "cache-that-lied.md")
+page(
+    "86   /   Reference experiment     •     Phase 3.42",
+    "Can a high hit rate hide a bad decision?",
+    "At 30 ms, cancellation commits. At 40 ms, the repair deletes the old API copy and remembers version 43. At 80 ms, an earlier request tries to store version 42. Reject the write even when the cache is empty.",
+)
+picture(
+    "truth-map.png",
+    "Original decision at 130 ms. The API and venue still hold an active ticket after cancellation.",
+    196,
+)
+table(
+    ["Reference run", "Public hits", "Invalid entries", "Peak reads/s", "P95"],
+    [
+        ("Original", "98.36%", "29,995", "27", "125 ms"),
+        ("No public cache", "0%", "0", "1,908", "600 ms"),
+        ("Repaired", "96.77%", "0", "1,133", "125 ms"),
+    ],
+    [24, 18, 22, 21, 15],
+    size=8.5,
+)
+body(
+    "Compare the original with two protected runs. Both verify payments, hold offline scans and recheck against the database. Set the public TTL to zero or 30 seconds. With caching, all 970,005 valid fans enter and 0.0233% of public reads are stale."
+)
+body(
+    "Require one million scans, all legitimate fans served, zero invalid or duplicate admissions, wrong charges and owner violations. Require public stale reads below 0.1%, at least 85% hits, P95 under 150 ms, recovery within 30 seconds and at most 1,200 database reads per second."
+)
+note(
+    "Interpretation",
+    "API response time includes a reply asking a fan to wait. At 19:45 the protected queue holds 814,800 valid fans. Copies converge in 10 modeled seconds. Admission work drains separately by 20:00.",
+)
+end("Truth Map acceptance tests", "../tests/truth.test.mjs")
+
+page(
+    "87   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -4001,7 +4080,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "86   /   Nonfunctional requirements",
+    "88   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -4055,7 +4134,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "87   /   Product validation",
+    "89   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -4105,7 +4184,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "88   /   Delivery",
+    "90   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -4147,7 +4226,7 @@ body(
     "03   Verify recovery, routing #148, scaling #313 and the stock conflict at 300 ms."
 )
 body(
-    "04   Verify both Forge incidents and exports, queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL, chaos, Maya offline and AI fallback. Check 600 credits, link races, stock, Orbit, Pulse, Dash, Drift, Ripple, Universe, career backups, rollback, festival replay and HQ migration."
+    "04   Verify all Forge incidents and exports, queues, refunds, traces, BR-1507, stale fills, BR-6901, elections, H12, failback, SQL, chaos, Maya offline and AI fallback. Check 600 credits, link races, stock, Orbit, Pulse, Dash, Drift, Ripple, Universe, career backups, rollback, festival replay and HQ migration."
 )
 note(
     "Rollback and support",
@@ -4156,7 +4235,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "89   /   Roadmap and governance",
+    "91   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -4192,8 +4271,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.37 adds Phase 3.41 and supersedes the Phase 3.40 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.38 adds Phase 3.42 and supersedes the Phase 3.41 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 90
+assert n == 92
 c.save()

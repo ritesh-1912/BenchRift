@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Truth = screen(() => import('./forge/truth/Truth'))
 const Memory = screen(() => import('./forge/memory/Memory'))
 const Forge = screen(() => import('./forge/Forge'))
 const Career = screen(() => import('./career/Career'))
@@ -92,8 +93,9 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
+  const truth = route === '#forge/truth'
   const memory = route === '#forge/memory'
-  const forge = route === '#forge' || memory
+  const forge = route === '#forge' || memory || truth
   const career = route === '#career'
   const universe = route.split('?')[0] === '#universe'
   const architect = route.split('/')[0] === '#architect'
@@ -253,7 +255,7 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {memory ? <Memory /> : forge && <Forge />}
+      {truth ? <Truth /> : memory ? <Memory /> : forge && <Forge />}
       {career && <Career />}
       {universe && <Universe key={route} route={route} />}
       {architect && <Architect route={route} />}
@@ -393,7 +395,25 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (memory ? (
+            (truth ? (
+              <div className="prose">
+                <h3>Follow NX-4824</h3>
+                <p>
+                  Step through the cancellation, inspect the five screens and fork the late reply.
+                  Each repair replays the same request from the start. The saved fork keeps the
+                  original settings.
+                </p>
+                <p>
+                  Complete five missions and run the festival to earn a case study. DuckDB and
+                  JavaScript Map checks execute locally. Traffic, outages and gate decisions are
+                  simulated. No account or API key is required.
+                </p>
+                <p>
+                  Open Free play to load a CT1 scenario. It reproduces settings without importing
+                  someone else's proof or progress.
+                </p>
+              </div>
+            ) : memory ? (
               <div className="prose">
                 <h3>Find what stays alive</h3>
                 <p>

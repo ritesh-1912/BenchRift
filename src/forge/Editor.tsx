@@ -6,10 +6,12 @@ export default function Editor({
   value,
   edit,
   line,
+  ticket = false,
 }: {
   value: string
   edit: (s: string) => void
   line: number
+  ticket?: boolean
 }) {
   const host = useRef<HTMLDivElement>(null)
   const view = useRef<EditorView | null>(null)
@@ -21,9 +23,16 @@ export default function Editor({
       doc: value,
       extensions: [
         basicSetup,
-        sql({ schema: { orders: ['id', 'amount', 'customer_id'], customers: ['id', 'name'] } }),
+        sql({
+          schema: ticket
+            ? { tickets: ['id', 'status', 'version'] }
+            : { orders: ['id', 'amount', 'customer_id'], customers: ['id', 'name'] },
+        }),
         EditorView.lineWrapping,
-        EditorView.contentAttributes.of({ 'aria-label': 'SQL patch', spellcheck: 'false' }),
+        EditorView.contentAttributes.of({
+          'aria-label': ticket ? 'Ticket SQL' : 'SQL patch',
+          spellcheck: 'false',
+        }),
         EditorView.updateListener.of((u) => {
           if (u.docChanged) latest.current(u.state.doc.toString())
         }),
