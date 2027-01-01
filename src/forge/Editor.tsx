@@ -7,11 +7,13 @@ export default function Editor({
   edit,
   line,
   ticket = false,
+  inspect,
 }: {
   value: string
   edit: (s: string) => void
   line: number
   ticket?: boolean
+  inspect?: (clause: string) => void
 }) {
   const host = useRef<HTMLDivElement>(null)
   const view = useRef<EditorView | null>(null)
@@ -34,6 +36,14 @@ export default function Editor({
           spellcheck: 'false',
         }),
         EditorView.updateListener.of((u) => {
+          if (inspect && u.selectionSet) {
+            const selection = u.state.selection.main
+            inspect(
+              selection.empty
+                ? u.state.doc.lineAt(selection.head).text
+                : u.state.sliceDoc(selection.from, selection.to),
+            )
+          }
           if (u.docChanged) latest.current(u.state.doc.toString())
         }),
       ],

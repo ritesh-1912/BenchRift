@@ -67,3 +67,5 @@ Continue to [Incident 02 · The Memory Monster](memory-monster.md).
 Investigate [Incident 03 · The Cache That Lied](cache-that-lied.md).
 
 Investigate [Incident 04 · The Million Request Challenge](million-request-challenge.md).
+
+Investigate [Incident 05 · The Query That Killed Production](query-that-killed-production.md).

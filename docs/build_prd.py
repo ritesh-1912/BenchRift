@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.43")
+c.setTitle("Benchrift | Product requirements | Phase 3.44")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.43", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.44", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0343    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0344    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -221,6 +221,7 @@ def picture(file, caption, height=166):
         "nexa-city.png": 476 / h,
         "truth-map.png": 366 / h,
         "rush-universe.png": 380 / h,
+        "query-universe.png": 374 / h,
         "memory-monster.png": 427 / h,
         "forge-results.png": 486 / h,
         "nexa-command.png": 470 / h,
@@ -264,6 +265,7 @@ def picture(file, caption, height=166):
         "nexa-city.png": (95, 789),
         "truth-map.png": (46, 792),
         "rush-universe.png": (78, 830),
+        "query-universe.png": (76, 824),
         "memory-monster.png": (36, 824),
         "forge-results.png": (95, 880),
         "nexa-command.png": (252, 815),
@@ -311,7 +313,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Protect a concert sale from one million requests. Repair a rate limiter, compare six algorithms and keep payments moving through a database slowdown.",
+    "Trace a slow order page back to 1,001 database calls. Measure SQL in the browser, inspect real execution plans and protect guest orders during Black Friday.",
     M,
     247,
     U - 36,
@@ -334,18 +336,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Modeled admitted queue peaks.
+# Illustrative query count per page.
 for i, (key, at, tint) in enumerate(
     [
-        ("No intake limit", 823500, "#B6A1FF"),
-        ("Bounded", 5000, "#FFAF88"),
-        ("Adaptive", 2500, "#53D6B5"),
+        ("Individual lookups", 1001, "#B6A1FF"),
+        ("Batch", 2, "#FFAF88"),
+        ("Left join", 1, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * (at / 823500) ** 0.35)
+    width = round((U - 105) * (at / 1001) ** 0.35)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -353,15 +355,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The Million Request Challenge   /   Peak queue size, power scale (0.35).",
+    "The Query That Killed Production   /   Calls per order page, power scale (0.35).",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0343  /  v1.39"),
-        ("Scope", "Phases 1 through 3.43"),
+        ("Document", "BR-PRD-0344  /  v1.40"),
+        ("Scope", "Phases 1 through 3.44"),
         ("Status", "For review"),
         ("Revision", "1 January 2027"),
     ]
@@ -383,7 +385,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.43 adds The Million Request Challenge on pages 88 and 89.")
+body("Phase 3.44 adds The Query That Killed Production on pages 90 and 91.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -397,7 +399,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.39 is pending review and learner testing.",
+            "Revision 1.40 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -448,9 +450,10 @@ contents = [
     ("The Memory Monster and Memory City", "84 - 85", 84),
     ("The Cache That Lied and the Truth Map", "86 - 87", 86),
     ("The Million Request Challenge", "88 - 89", 88),
-    ("Data, quality and operating constraints", "90 - 91", 90),
-    ("Success criteria and release plan", "92 - 93", 92),
-    ("Roadmap, risks and open decisions", "94", 94),
+    ("The Query That Killed Production", "90 - 91", 90),
+    ("Data, quality and operating constraints", "92 - 93", 92),
+    ("Success criteria and release plan", "94 - 95", 94),
+    ("Roadmap, risks and open decisions", "96", 96),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
@@ -515,7 +518,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 94 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 96 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -4096,7 +4099,83 @@ note(
 end("Traffic acceptance tests", "../tests/traffic-forge.test.mjs")
 
 page(
-    "89   /   Technical contract",
+    "89   /   Phase 3.44     •     Benchrift Forge",
+    "The Query That Killed Production",
+    "At 09:42, a new order history feature fills Nexa’s connection pool. Investigate the SQL, protect guest orders and defend a repair under Black Friday traffic.",
+)
+req(
+    [
+        (
+            "QRY-01",
+            "Find excess calls.",
+            "Fetch 1,000 orders using individual lookups, eight in flight, a batch or a join. Compare every position with expected IDs, customer names and amounts. Display the first difference. Require at most five calls.",
+        ),
+        (
+            "QRY-02",
+            "Measure index costs.",
+            "Compare no index, a customer index and a second index. Measure creation, lookup and a rolled-back insert of 1,000 rows. Report the actual access path even if DuckDB chooses a scan.",
+        ),
+        (
+            "QRY-03",
+            "Read an execution plan.",
+            "Compare a full sort and a limited ranking. Reject incorrect spend totals. Connect SQL clauses to reported operators. Show row counts and timing when available. Retain the raw plan.",
+        ),
+        (
+            "QRY-04",
+            "Keep pages stable.",
+            "Move page depth from 1% to 95%. Insert or delete an earlier order. Check the next 20 results and a second boundary. Use time and unique ID together to resolve ties.",
+        ),
+        (
+            "QRY-05",
+            "Rehearse a sale.",
+            "Keep local runs and one saved branch. Simulate two minutes of traffic under six battle rules. Require four matching proofs, payment and latency targets, storage limits and recovery before scoring.",
+        ),
+        (
+            "QRY-06",
+            "Share the evidence.",
+            "Require five correct answers and a 40-character reflection. Export Markdown, JSON, SVG and print. Load settings in Free play without importing scores. Support cancellation and a small dataset.",
+        ),
+    ]
+)
+note(
+    "Execution limits",
+    "Run supported SQL patterns on synthetic data in a local DuckDB worker. Separate device timing and query plans from simulated service costs. Use local rules for Maya and require no account.",
+)
+end("Query walkthrough", "query-that-killed-production.md")
+page(
+    "90   /   Reference experiment     •     Phase 3.44",
+    "Can a faster query lose orders?",
+    "Use 10,000 orders. Every 47th order belongs to a guest. An inner join drops those orders and fills the page with later ones. The page still contains 1,000 rows. Compare row 47 with the expected guest order.",
+)
+picture(
+    "query-universe.png",
+    "At 60 seconds the original design reaches the modeled timeout with all 500 connections busy.",
+    196,
+)
+table(
+    ["Design", "Calls", "Page matches", "Sale p95", "Index budget used"],
+    [
+        ("Original", "1,001", "Yes", "12,800 ms", "0 KiB"),
+        ("Batch", "2", "Yes", "77 ms", "235 KiB"),
+        ("Left join", "1", "Yes", "84 ms", "235 KiB"),
+    ],
+    [20, 12, 23, 18, 27],
+    size=8.5,
+)
+body(
+    "For both repairs, use one customer index, the ten highest spenders and a composite cursor. Replay Balanced. Both protect all payments. The model assigns a lower service cost to batching. Actual local timings can favor a different strategy."
+)
+body(
+    "Require correct results, five or fewer calls, modeled p95 below 300 ms, payment success of at least 99.9%, at most 24 MiB of index storage and recovery within 30 seconds. Invalidate evidence when the relevant settings change."
+)
+note(
+    "Measurement scope",
+    "Time local execution and result handling separately from dataset generation and plan collection. Inspect DuckDB’s reported operators. Server saturation, connection counts and storage estimates are teaching models.",
+)
+end("Query acceptance tests", "../tests/query-forge.test.mjs")
+
+page(
+    "91   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -4159,7 +4238,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "90   /   Nonfunctional requirements",
+    "92   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -4213,7 +4292,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "91   /   Product validation",
+    "93   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -4263,7 +4342,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "92   /   Delivery",
+    "94   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -4314,7 +4393,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "93   /   Roadmap and governance",
+    "95   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -4350,8 +4429,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.39 adds Phase 3.43 and supersedes the Phase 3.42 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.40 adds Phase 3.44 and supersedes the Phase 3.43 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 94
+assert n == 96
 c.save()

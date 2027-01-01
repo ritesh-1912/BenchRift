@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Query = screen(() => import('./forge/query/Query'))
 const Traffic = screen(() => import('./forge/traffic/Traffic'))
 const Truth = screen(() => import('./forge/truth/Truth'))
 const Memory = screen(() => import('./forge/memory/Memory'))
@@ -94,10 +95,11 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
+  const query = route === '#forge/query'
   const traffic = route === '#forge/traffic'
   const truth = route === '#forge/truth'
   const memory = route === '#forge/memory'
-  const forge = route === '#forge' || memory || truth || traffic
+  const forge = route === '#forge' || memory || truth || traffic || query
   const career = route === '#career'
   const universe = route.split('?')[0] === '#universe'
   const architect = route.split('/')[0] === '#architect'
@@ -257,7 +259,17 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {traffic ? <Traffic /> : truth ? <Truth /> : memory ? <Memory /> : forge && <Forge />}
+      {query ? (
+        <Query />
+      ) : traffic ? (
+        <Traffic />
+      ) : truth ? (
+        <Truth />
+      ) : memory ? (
+        <Memory />
+      ) : (
+        forge && <Forge />
+      )}
       {career && <Career />}
       {universe && <Universe key={route} route={route} />}
       {architect && <Architect route={route} />}
@@ -397,7 +409,25 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (traffic ? (
+            (query ? (
+              <div className="prose">
+                <h3>Find the slow query</h3>
+                <p>
+                  Choose a SQL pattern or edit it to match another supported pattern. Run it
+                  locally. A green check means the result passed the mission, including missing
+                  customers and tied times where relevant.
+                </p>
+                <p>
+                  Read the measured results and inspect the plan. Use Time machine to revisit
+                  earlier runs. Choosing a new dataset keeps history but requires fresh evidence for
+                  the sale.
+                </p>
+                <p>
+                  DuckDB runs in this browser. The server load, index storage budget, payment rates
+                  and battle scores are models. Maya uses local guidance.
+                </p>
+              </div>
+            ) : traffic ? (
               <div className="prose">
                 <h3>Protect the ticket sale</h3>
                 <p>
