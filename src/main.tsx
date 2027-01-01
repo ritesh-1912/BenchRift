@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Loop = screen(() => import('./forge/loop/Loop'))
 const Deadlock = screen(() => import('./forge/deadlock/Deadlock'))
 const Query = screen(() => import('./forge/query/Query'))
 const Traffic = screen(() => import('./forge/traffic/Traffic'))
@@ -96,12 +97,13 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
+  const loop = route === '#forge/loop'
   const deadlock = route === '#forge/deadlock'
   const query = route === '#forge/query'
   const traffic = route === '#forge/traffic'
   const truth = route === '#forge/truth'
   const memory = route === '#forge/memory'
-  const forge = route === '#forge' || memory || truth || traffic || query || deadlock
+  const forge = route === '#forge' || memory || truth || traffic || query || deadlock || loop
   const career = route === '#career'
   const universe = route.split('?')[0] === '#universe'
   const architect = route.split('/')[0] === '#architect'
@@ -261,7 +263,9 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {deadlock ? (
+      {loop ? (
+        <Loop />
+      ) : deadlock ? (
         <Deadlock />
       ) : query ? (
         <Query />
@@ -413,7 +417,22 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (deadlock ? (
+            (loop ? (
+              <div className="prose">
+                <h3>Follow a callback</h3>
+                <p>
+                  Predict the console order, then run the browser checks. Select a line or step
+                  through the virtual clock to see when each callback gets to run. A zero-delay
+                  timer still waits for the script and microtasks.
+                </p>
+                <p>
+                  The puzzle editor accepts displayed patterns. Free play can load an EL1 code
+                  without changing your saved campaign. Native checks and worker benchmarks run on
+                  your device. The Node.js example, starvation, miniature store and traffic are
+                  modeled.
+                </p>
+              </div>
+            ) : deadlock ? (
               <div className="prose">
                 <h3>Follow the blocked transaction</h3>
                 <p>

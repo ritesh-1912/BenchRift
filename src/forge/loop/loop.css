@@ -1,0 +1,324 @@
+.ev .fg-top {
+  margin-bottom: 22px;
+}
+.ev-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(310px, 30%);
+  align-items: start;
+  gap: 18px;
+}
+.ev-layout > div {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ev.fg-focus .ev-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ev button,
+.ev b,
+.ev a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.ev .fg-row {
+  margin-block: 8px;
+}
+.ev .fg-head .fg-row {
+  margin: 0;
+}
+.ev .ev-mentor {
+  background: linear-gradient(125deg, var(--tint), var(--panel));
+}
+.ev label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.ev :is(input, textarea, select) {
+  min-width: 0;
+  max-width: 100%;
+}
+.ev input:not([type='range']) {
+  border: var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 10px;
+}
+.ev input[type='range'] {
+  flex: 1;
+  min-width: 60px;
+  background: linear-gradient(var(--edge), var(--edge)) center/100% 4px no-repeat;
+}
+.ev .ev-grid,
+.ev-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 14px 0;
+}
+.ev-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ev-stats div {
+  background: var(--bg);
+  padding: 12px 9px;
+  border: var(--line);
+  border-radius: 10px;
+}
+.ev-stats b {
+  display: block;
+  font: 500 clamp(15px, 1.5vw, 21px) Mono;
+  letter-spacing: -0.045em;
+}
+.ev .ev-grid label {
+  margin: 0;
+}
+.ev details {
+  border-top: var(--line);
+  margin-top: 14px;
+  padding-top: 12px;
+}
+.ev summary {
+  color: var(--purple);
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+.ev pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 14px;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+@media print {
+  html:has(.ev-report),
+  body:has(.ev-report),
+  body:has(.ev-report)
+    :is(.app, #root, .ev, .ev-layout, .ev-layout > div, .ev .fg-pad, .ev-report, pre) {
+    background: white !important;
+    color: black !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    border: 0;
+    overflow: visible;
+    display: block !important;
+  }
+  body:has(.ev-report)
+    :is(
+      header,
+      nav,
+      .ev > :not(.ev-layout),
+      .ev-layout > div + div,
+      .ev-map,
+      .ev-layout .fg-row,
+      .ev .fg-pad > :not(.ev-report)
+    ) {
+    display: none !important;
+  }
+  .ev-report h2 {
+    color: black !important;
+  }
+  body .ev .ev-report pre {
+    font: 9pt/1.18 monospace !important;
+  }
+}
+.ev fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+.ev .ev-code {
+  width: 100%;
+  font: 13px/1.8 Mono;
+  resize: vertical;
+  margin-top: 10px;
+  background: var(--bg);
+}
+.ev-field {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 20%;
+  position: relative;
+  padding: 28px 4%;
+  background:
+    radial-gradient(var(--edge) 0.85px, transparent 1px) 0 0/16px 16px,
+    radial-gradient(ellipse at center, var(--tint), var(--bg) 70%);
+}
+.ev-track {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--purple);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 7px var(--tint),
+    0 0 0 15px var(--panel);
+  background: var(--panel);
+  width: 14%;
+  aspect-ratio: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+}
+.ev .ev-track svg {
+  width: 30%;
+  height: auto;
+  color: var(--purple);
+}
+.ev-track small {
+  font: 11px Mono;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ev-playing .ev-track svg {
+    animation: ev-spin 2s linear infinite;
+  }
+}
+@keyframes ev-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ev .ev-cell {
+  --accent: var(--purple);
+  border-radius: 14px;
+  background: var(--panel);
+  padding: 14px;
+  min-height: 106px;
+  display: grid;
+  justify-content: stretch;
+  align-content: start;
+  gap: 12px;
+  text-align: left;
+}
+.ev .ev-cell[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--panel);
+}
+.ev-cell b {
+  justify-self: start;
+  color: var(--accent);
+}
+.ev .ev-c1 {
+  --accent: var(--scan);
+}
+.ev .ev-c2 {
+  --accent: var(--text);
+}
+.ev .ev-c3 {
+  --accent: var(--cache);
+}
+.ev-cell span {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+  font: 12px Mono;
+  color: var(--sub);
+}
+.ev-cell em {
+  padding: 6px;
+  border: var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-style: normal;
+}
+.ev-control {
+  padding: 16px 22px;
+  border-top: var(--line);
+}
+.ev-control p {
+  font-size: 14px;
+}
+.ev .ev-wide {
+  display: block;
+  text-align: left;
+  margin-block: 8px;
+  width: 100%;
+}
+.ev .ev-bar {
+  display: block;
+  margin-block: 8px;
+  height: 6px;
+  background: var(--edge);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ev-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+}
+.ev-store,
+.ev-trial {
+  margin-top: 14px;
+  padding: 15px;
+  border: var(--line);
+  background: var(--bg);
+  border-radius: 12px;
+}
+.ev-trial small {
+  display: block;
+  margin-top: 6px;
+}
+@media (max-width: 940px) {
+  .ev-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .ev .fg-pad,
+  .ev-control {
+    padding: 14px;
+  }
+  .ev .ev-grid {
+    grid-template-columns: 1fr;
+  }
+  .ev-field {
+    padding: 12px;
+    gap: 10px;
+  }
+  .ev-track {
+    position: static;
+    transform: none;
+    grid-column: span 2;
+    width: 100%;
+    aspect-ratio: auto;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    display: flex;
+    justify-content: center;
+  }
+  .ev .ev-track svg {
+    width: 19px;
+  }
+  .ev .ev-cell {
+    padding: 9px;
+    font-size: 12px;
+  }
+  .ev-cell span {
+    font-size: 10px;
+  }
+  .ev-stats div {
+    padding: 8px 4px;
+  }
+  .ev-stats b {
+    font-size: 14px;
+  }
+  .ev .fg-steps button {
+    display: block;
+  }
+}

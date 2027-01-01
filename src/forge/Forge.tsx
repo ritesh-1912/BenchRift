@@ -285,6 +285,9 @@ export default function Forge() {
           <a className="fg-link" href="#forge/deadlock">
             06 · The Deadlock at Midnight <ArrowRight />
           </a>
+          <a className="fg-link" href="#forge/loop">
+            07 · The Infinite Event Loop <ArrowRight />
+          </a>
           <span className="fg-save">{offline ? 'Storage unavailable' : 'Local draft'}</span>
           <button onClick={() => expand(!focus)}>
             {focus ? <Minimize2 /> : <Maximize2 />}

@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.45")
+c.setTitle("Benchrift | Product requirements | Phase 3.46")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.45", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.46", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0345    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0346    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -223,6 +223,7 @@ def picture(file, caption, height=166):
         "rush-universe.png": 380 / h,
         "query-universe.png": 374 / h,
         "lock-universe.png": 384 / h,
+        "loop-universe.png": 384 / h,
         "memory-monster.png": 427 / h,
         "forge-results.png": 486 / h,
         "nexa-command.png": 470 / h,
@@ -268,6 +269,7 @@ def picture(file, caption, height=166):
         "rush-universe.png": (78, 830),
         "query-universe.png": (76, 824),
         "lock-universe.png": (76, 832),
+        "loop-universe.png": (76, 832),
         "memory-monster.png": (36, 824),
         "forge-results.png": (95, 880),
         "nexa-command.png": (252, 815),
@@ -315,7 +317,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Investigate a frozen checkout. Follow database locks through a cycle, roll back a transfer and protect payments when the midnight sale opens.",
+    "Trace a delayed payment through the JavaScript event loop. Compare checkout schedules, test browser workers and keep a sale responsive.",
     M,
     247,
     U - 36,
@@ -338,18 +340,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Modeled lock wait during the midnight sale.
+# Modeled checkout times.
 for i, (key, at, tint) in enumerate(
     [
-        ("Original", 682, "#B6A1FF"),
-        ("Detect and retry", 28, "#FFAF88"),
-        ("Ordered locks", 28, "#53D6B5"),
+        ("Sequential", 1800, "#B6A1FF"),
+        ("Dependent", 1100, "#FFAF88"),
+        ("Independent", 600, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * (at / 682) ** 0.35)
+    width = round((U - 105) * at / 1800)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -357,15 +359,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The Deadlock at Midnight   /   Modeled p95 lock wait in ms, power scale (0.35).",
+    "The Infinite Event Loop   /   Four checkout requests, modeled duration in ms.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0345  /  v1.41"),
-        ("Scope", "Phases 1 through 3.45"),
+        ("Document", "BR-PRD-0346  /  v1.42"),
+        ("Scope", "Phases 1 through 3.46"),
         ("Status", "For review"),
         ("Revision", "1 January 2027"),
     ]
@@ -387,7 +389,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.45 adds The Deadlock at Midnight on pages 92 and 93.")
+body("Phase 3.46 adds The Infinite Event Loop on pages 94 and 95.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -401,7 +403,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.41 is pending review and learner testing.",
+            "Revision 1.42 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -454,9 +456,10 @@ contents = [
     ("The Million Request Challenge", "88 - 89", 88),
     ("The Query That Killed Production", "90 - 91", 90),
     ("The Deadlock at Midnight", "92 - 93", 92),
-    ("Data, quality and operating constraints", "94 - 95", 94),
-    ("Success criteria and release plan", "96 - 97", 96),
-    ("Roadmap, risks and open decisions", "98", 98),
+    ("The Infinite Event Loop", "94 - 95", 94),
+    ("Data, quality and operating constraints", "96 - 97", 96),
+    ("Success criteria and release plan", "98 - 99", 98),
+    ("Roadmap, risks and open decisions", "100", 100),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
@@ -521,7 +524,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 98 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 100 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -4254,7 +4257,83 @@ note(
 end("Midnight acceptance tests", "../tests/deadlock-forge.test.mjs")
 
 page(
-    "93   /   Technical contract",
+    "93   /   Phase 3.46     •     Benchrift Forge",
+    "The Infinite Event Loop",
+    "A payment takes four milliseconds to execute but waits over eight seconds after it becomes eligible. Help a developer find what kept it waiting and protect checkout during a sale.",
+)
+req(
+    [
+        (
+            "LOOP-01",
+            "Predict callback order.",
+            "Step through stack changes, microtasks, timers and output. Check a prediction against browser callbacks and eight examples. Accept only supported patterns. Label the Node.js comparison as a model.",
+        ),
+        (
+            "LOOP-02",
+            "Keep essential results.",
+            "Compare six scheduling strategies. Adjust delays, failures, dependencies and concurrency. Keep three required results when Discount fails and finish within 1,000 ms.",
+        ),
+        (
+            "LOOP-03",
+            "Unblock the store.",
+            "Identify a microtask that replaces itself. Compare six strategies. Restore cart input with a modeled wait of 16 ms or less. Keep recursive work inside the simulation.",
+        ),
+        (
+            "LOOP-04",
+            "Measure background work.",
+            "Compare three small samples and three full worker runs. Require matching checksums within each group and evidence of buffer transfer. Support cancellation and a worker interruption.",
+        ),
+        (
+            "LOOP-05",
+            "Protect payments.",
+            "Replay one million requests across eight categories. Track each original through completion, cancellation, loss or backlog. Apply safety checks before awarding points in six modes.",
+        ),
+        (
+            "LOOP-06",
+            "Explain the trade-off.",
+            "Keep a local campaign, a saved branch and separate Free play. Require five correct answers and a reflection of at least 40 characters. Export JSON, Markdown, SVG and a printable case study.",
+        ),
+    ]
+)
+note(
+    "Evidence boundaries",
+    "The browser runs supported callback patterns and worker workloads. Checkout timing, starvation and sale traffic are simulations. No remote service or paid account is required.",
+)
+end("Runtime walkthrough", "infinite-event-loop.md")
+page(
+    "94   /   Reference experiment     •     Phase 3.46",
+    "Why did the timer have to wait?",
+    "In the default puzzle A and D print immediately. Promise reaction C runs when the script returns. The timer prints B last. Imagine C continuously scheduling another microtask. The timer would keep waiting.",
+)
+picture(
+    "loop-universe.png",
+    "Step through the script and watch C enter the microtask queue while B waits.",
+    198,
+)
+table(
+    ["Speed policy", "Completed", "Cancelled", "Lost", "Lag p95"],
+    [
+        ("Original", "205,000", "0", "795,000", "8,420 ms"),
+        ("Maya", "989,200", "10,800", "0", "18 ms"),
+        ("Keep stale work", "1,000,000", "0", "0", "18 ms"),
+    ],
+    [25, 21, 18, 18, 18],
+    size=8.5,
+)
+body(
+    "Run Speed with Maya’s settings. All 50,000 payments meet the deadline and all 120 health checks pass. Turn off cancellation to keep stale recommendations. The same pool can finish those too."
+)
+body(
+    "Require at least 49,950 on-time payments, all health checks, p95 lag below 50 ms, recovery under 30 seconds and cost at most 100 credits. Reject loss, duplicate charges, starvation and unfinished work."
+)
+note(
+    "Reading the results",
+    "Lag describes the simulated event loop. It is sampled once per active second. Worker timings depend on the learner’s device and do not set the simulated capacity.",
+)
+end("Runtime acceptance tests", "../tests/loop-forge.test.mjs")
+
+page(
+    "95   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -4317,7 +4396,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "94   /   Nonfunctional requirements",
+    "96   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -4371,7 +4450,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "95   /   Product validation",
+    "97   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -4421,7 +4500,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "96   /   Delivery",
+    "98   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -4472,7 +4551,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "97   /   Roadmap and governance",
+    "99   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -4508,8 +4587,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.41 adds Phase 3.45 and supersedes the Phase 3.44 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.42 adds Phase 3.46 and supersedes the Phase 3.45 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 98
+assert n == 100
 c.save()

@@ -7,6 +7,7 @@ const browser = await chromium.launch({ channel: 'chrome' })
 try {
   for (const [hash, selector] of [
     ['', 'main'],
+    ['#forge/loop', '.ev-map'],
     ['#forge/deadlock', '.dl-universe'],
     ['#forge/query', '.qu-map'],
     ['#forge/traffic', '.rush-map'],

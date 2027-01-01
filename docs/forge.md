@@ -71,3 +71,7 @@ Investigate [Incident 04 · The Million Request Challenge](million-request-chall
 Investigate [Incident 05 · The Query That Killed Production](query-that-killed-production.md).
 
 Investigate [Incident 06 · The Deadlock at Midnight](deadlock-at-midnight.md).
+
+## 07 · The Infinite Event Loop
+
+[Investigate a delayed payment](infinite-event-loop.md) at `#forge/loop`. Compare browser callbacks and worker benchmarks with a simulated checkout and traffic replay.
