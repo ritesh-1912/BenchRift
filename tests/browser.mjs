@@ -1,3 +1,4 @@
+import { checkGhost } from './ghost-forge.mjs'
 import { checkPool } from './pool-forge.mjs'
 import { checkLoop } from './loop-forge.mjs'
 import { checkDeadlock } from './deadlock-forge.mjs'
@@ -296,6 +297,7 @@ try {
   await checkDeadlock(page, switchTheme)
   await checkLoop(page, switchTheme)
   await checkPool(page, switchTheme)
+  await checkGhost(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

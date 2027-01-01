@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Ghost = screen(() => import('./forge/ghost/Ghost'))
 const Pool = screen(() => import('./forge/pool/Pool'))
 const Loop = screen(() => import('./forge/loop/Loop'))
 const Deadlock = screen(() => import('./forge/deadlock/Deadlock'))
@@ -98,6 +99,7 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
+  const ghost = route === '#forge/ghost'
   const pool = route === '#forge/pool'
   const loop = route === '#forge/loop'
   const deadlock = route === '#forge/deadlock'
@@ -106,7 +108,7 @@ function App() {
   const truth = route === '#forge/truth'
   const memory = route === '#forge/memory'
   const forge =
-    route === '#forge' || memory || truth || traffic || query || deadlock || loop || pool
+    route === '#forge' || memory || truth || traffic || query || deadlock || loop || pool || ghost
   const career = route === '#career'
   const universe = route.split('?')[0] === '#universe'
   const architect = route.split('/')[0] === '#architect'
@@ -266,7 +268,9 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {pool ? (
+      {ghost ? (
+        <Ghost />
+      ) : pool ? (
         <Pool />
       ) : loop ? (
         <Loop />
@@ -422,7 +426,21 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (pool ? (
+            (ghost ? (
+              <div className="prose">
+                <h3>Replay a race</h3>
+                <p>
+                  Step through an intent, its write and its response. Open Causality to trace a
+                  conflict. Change a delay under Breakpoints and timing or compare repairs on the
+                  same recorded events.
+                </p>
+                <p>
+                  Ghost Hunter runs a local simulation in a background worker. Changing missions
+                  stops a running batch. Save a branch before switching cases. GH1 recordings
+                  contain only modeled actions.
+                </p>
+              </div>
+            ) : pool ? (
               <div className="prose">
                 <h3>Trace the outage</h3>
                 <p>

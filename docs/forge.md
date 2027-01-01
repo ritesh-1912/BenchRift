@@ -79,3 +79,7 @@ Investigate [Incident 06 · The Deadlock at Midnight](deadlock-at-midnight.md).
 ## 08 · The Connection Pool Crisis
 
 [Trace a checkout failure](connection-pool-crisis.md) at `#forge/pool`. Investigate a hidden cause, respond to a timed case, move work across loan boundaries and compare pool designs in the Black Friday replay.
+
+## 09 · The Ghost Bug
+
+[Investigate a cart race](ghost-bug.md) at `#forge/ghost`. Reorder events, compare fixes, share a GH1 recording and run a million local simulations.
