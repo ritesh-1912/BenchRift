@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const FinOps = screen(() => import('./liveops/finops/FinOps'))
 const Meltdown = screen(() => import('./liveops/meltdown/Meltdown'))
 const TimeLab = screen(() => import('./liveops/time/TimeLab'))
 const TLS = screen(() => import('./liveops/tls/TLS'))
@@ -111,7 +112,8 @@ function App() {
   const tls = route === '#liveops/tls'
   const time = route === '#liveops/time'
   const meltdown = route === '#liveops/meltdown'
-  const live = meltdown || time || tls || route === '#liveops' || black || storage
+  const finops = route === '#liveops/finops'
+  const live = finops || meltdown || time || tls || route === '#liveops' || black || storage
   const release = route === '#forge/release'
   const ghost = route === '#forge/ghost'
   const pool = route === '#forge/pool'
@@ -304,7 +306,9 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {meltdown ? (
+      {finops ? (
+        <FinOps />
+      ) : meltdown ? (
         <Meltdown />
       ) : time ? (
         <TimeLab />
@@ -478,7 +482,17 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (meltdown ? (
+            (finops ? (
+              <div className="prose">
+                <h3>Follow the bill</h3>
+                <p>
+                  Compare a 30-day forecast with spending already incurred. Attach six findings, tag
+                  resources, and load-test a smaller fleet. Advance 30 seconds to finish deployment.
+                  Defend the budget with evidence and run a year of cost incidents. Save a
+                  comparison before rewinding.
+                </p>
+              </div>
+            ) : meltdown ? (
               <div className="prose">
                 <h3>Protect payments first</h3>
                 <p>

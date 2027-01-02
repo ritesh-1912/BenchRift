@@ -1,3 +1,4 @@
+import { checkFinOps } from './finops-live.mjs'
 import { checkMeltdown } from './meltdown-live.mjs'
 import { checkTime } from './time-live.mjs'
 import { checkTLS } from './tls-live.mjs'
@@ -312,6 +313,7 @@ try {
   await checkTLS(page, switchTheme)
   await checkTime(page, switchTheme)
   await checkMeltdown(page, switchTheme)
+  await checkFinOps(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

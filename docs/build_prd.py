@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.55")
+c.setTitle("Benchrift | Product requirements | Phase 3.56")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.55", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.56", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0355    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0356    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -229,6 +229,7 @@ def picture(file, caption, height=166):
         "release-universe.png": 493 / h,
         "live-ops.png": 312 / h,
         "black-lens.png": 319 / h,
+        "finops-overview.png": 572 / h,
         "meltdown-tower.png": 515 / h,
         "time-observatory.png": 581 / h,
         "tls-journey.png": 410 / h,
@@ -284,6 +285,7 @@ def picture(file, caption, height=166):
         "release-universe.png": (76, 1208),
         "live-ops.png": (198, 1121),
         "black-lens.png": (276, 1055),
+        "finops-overview.png": (44, 990),
         "meltdown-tower.png": (44, 990),
         "time-observatory.png": (66, 946),
         "tls-journey.png": (40, 1280),
@@ -335,7 +337,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Trace a payment provider outage. Verify uncertain charges, contain retries and restore checkout without overloading the backups.",
+    "Investigate a cloud bill that jumps to 24 times its baseline. Test a smaller fleet, protect customer data and defend the budget.",
     M,
     247,
     U - 36,
@@ -358,18 +360,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Successful checkouts per thousand.
+# Monthly forecast in thousands of INR.
 for i, (key, at, tint) in enumerate(
     [
-        ("Opening", 428, "#B6A1FF"),
-        ("Breaker open", 200, "#FFAF88"),
-        ("Recovered", 1000, "#53D6B5"),
+        ("Opening", 4800, "#B6A1FF"),
+        ("Half deployed", 2535, "#FFAF88"),
+        ("Optimized", 270, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 1000)
+    width = round((U - 105) * at / 4800)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -384,15 +386,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "Dependency Control Tower   /   Confirmed checkouts per 1,000 attempts.",
+    "Cloud Cost Command Center   /   30-day forecast in thousands of INR, rounded.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0355  /  v1.51"),
-        ("Scope", "Phases 1 through 3.55"),
+        ("Document", "BR-PRD-0356  /  v1.52"),
+        ("Scope", "Phases 1 through 3.56"),
         ("Status", "For review"),
         ("Revision", "2 January 2027"),
     ]
@@ -414,7 +416,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.55 adds The Third-Party Meltdown on pages 112 and 113.")
+body("Phase 3.56 adds The Runaway Cloud Bill on pages 114 and 115.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -428,7 +430,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.51 is pending review and learner testing.",
+            "Revision 1.52 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -491,9 +493,10 @@ contents = [
     ("The Expired Certificate", "108 - 109", 108),
     ("The Day Time Broke", "110 - 111", 110),
     ("The Third-Party Meltdown", "112 - 113", 112),
-    ("Data, quality and operating constraints", "114 - 115", 114),
-    ("Success criteria and release plan", "116 - 117", 116),
-    ("Roadmap, risks and open decisions", "118", 118),
+    ("The Runaway Cloud Bill", "114 - 115", 114),
+    ("Data, quality and operating constraints", "116 - 117", 116),
+    ("Success criteria and release plan", "118 - 119", 118),
+    ("Roadmap, risks and open decisions", "120", 120),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
@@ -558,7 +561,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 118 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 120 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -5074,7 +5077,86 @@ note(
 end("Dependency acceptance tests", "../tests/meltdown-live.test.mjs")
 
 page(
-    "113   /   Technical contract",
+    "113   /   Phase 3.56     •     Benchrift LiveOps",
+    "The Runaway Cloud Bill",
+    "Nexa’s 30-day forecast rises from INR 200,000 to INR 4,800,000. Explain the increase and bring the forecast within INR 300,000 while protecting reliability.",
+)
+req(
+    [
+        (
+            "FIN-01",
+            "Separate actual and projected cost.",
+            "Show hourly cost, accrued charges, the live run rate and posted billing. Model 60 and 120 seconds of reporting delay in the harder modes. Currency conversion affects display only.",
+        ),
+        (
+            "FIN-02",
+            "Trace six spending increases.",
+            "Connect logs, transfers, worker retries, compute, storage and replicas to their deployments. Reconcile 248 resources and 104,160 synthetic charges in local DuckDB.",
+        ),
+        (
+            "FIN-03",
+            "Test a smaller fleet.",
+            "Preview all thirteen controls. Test peak demand and spot interruptions. Deploy to 10%, 50% and 100% at ten-second intervals. Preserve audit records, events, data placement and backups.",
+        ),
+        (
+            "FIN-04",
+            "Compare architecture costs.",
+            "Inspect cost, usage, excess spending and risk by component. Count transfer once. Compare successful order cost, customer cost and contribution at fixed demand.",
+        ),
+        (
+            "FIN-05",
+            "Defend the finance proposal.",
+            "Use live budget and test evidence. Require a standby, 25% peak headroom, at least 99.95% modeled availability and a P95 no higher than 250 ms.",
+        ),
+        (
+            "FIN-06",
+            "Test the next 365 days.",
+            "Replay twelve monthly faults. Allow at most one breach. Reject automatic production shutdown. Support local comparison and JSON, CSV, Markdown and SVG exports.",
+        ),
+    ]
+)
+note(
+    "Model boundary",
+    "The browser uses fictional prices, currency rates and capacity estimates. It cannot query a provider account or modify infrastructure. Historical records stay fixed after rollout.",
+)
+end("FinOps walkthrough", "runaway-cloud-bill.md")
+page(
+    "114   /   Reference experiment     •     Phase 3.56",
+    "What a smaller fleet can sustain",
+    "Start Guided. Compare the INR 320,000 already accrued with the forecast for the next 30 days. A successful rollout changes only future spending.",
+)
+picture(
+    "finops-overview.png",
+    "The weekend rollout coincides with a sharp rise in projected spending.",
+    218,
+)
+table(
+    ["Point", "Acceptance result"],
+    [
+        (
+            "Opening",
+            "Verify INR 4,600,000 in excess spending and 42 missing owners. Attach the six findings and assign owners from the service directory.",
+        ),
+        (
+            "T+30",
+            "Apply the balanced draft after both tests. Expect INR 269,760 per 30 days, 50% peak headroom, 163 ms P95 and INR 0.26976 per successful order.",
+        ),
+        (
+            "Annual replay",
+            "With safe controls and an INR 300,000 limit, expect INR 3,511,540 for the year. December is the only breach at INR 421,752. Maturity reaches 95 of 100.",
+        ),
+    ],
+    [23, 77],
+    size=8.5,
+)
+note(
+    "Counterexample",
+    "Removing the standby lowers the bill but sacrifices recovery coverage. Deleting protected snapshots also prevents full credit, even after a later rollout fixes the configuration.",
+)
+end("FinOps acceptance tests", "../tests/finops-live.test.mjs")
+
+page(
+    "115   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -5137,7 +5219,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "114   /   Nonfunctional requirements",
+    "116   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -5191,7 +5273,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "115   /   Product validation",
+    "117   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -5241,7 +5323,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "116   /   Delivery",
+    "118   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -5292,7 +5374,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "117   /   Roadmap and governance",
+    "119   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -5328,8 +5410,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.51 adds Phase 3.55 and supersedes the Phase 3.54 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.52 adds Phase 3.56 and supersedes the Phase 3.55 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 118
+assert n == 120
 c.save()

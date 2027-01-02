@@ -340,6 +340,9 @@ export default function LiveOps() {
           <a className="lo-primary" href="#liveops/meltdown">
             06 · The Third-Party Meltdown →
           </a>
+          <a className="lo-primary" href="#liveops/finops">
+            07 · The Runaway Cloud Bill →
+          </a>
           <button onClick={() => show(!palette)}>
             <Command /> Tools
           </button>
