@@ -325,6 +325,9 @@ export default function LiveOps() {
           <h1>The Silent Outage</h1>
         </div>
         <div className="lo-row">
+          <a className="lo-primary" href="#liveops/black-box">
+            02 · The Black Box →
+          </a>
           <button onClick={() => show(!palette)}>
             <Command /> Tools
           </button>

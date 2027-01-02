@@ -381,3 +381,11 @@
   color: var(--purple);
   cursor: pointer;
 }
+
+.lo a.lo-primary {
+  border-radius: 9px;
+  padding: 8px 12px;
+  color: var(--purple);
+  background: var(--tint);
+  border: 1px solid var(--purple);
+}

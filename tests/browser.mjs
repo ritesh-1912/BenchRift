@@ -1,3 +1,4 @@
+import { checkBlackBox } from './black-box.mjs'
 import { checkLive } from './liveops.mjs'
 import { checkRelease } from './release-forge.mjs'
 import { checkGhost } from './ghost-forge.mjs'
@@ -302,6 +303,7 @@ try {
   await checkGhost(page, switchTheme)
   await checkRelease(page, switchTheme)
   await checkLive(page, switchTheme)
+  await checkBlackBox(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

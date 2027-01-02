@@ -1,0 +1,284 @@
+.bb {
+  max-width: 1360px;
+}
+.bb .lo-tag,
+.bb-board svg,
+.bb-work [role='status'] {
+  color: var(--cache);
+}
+.bb-call,
+.bb-between,
+.bb-read {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.bb-call {
+  background: linear-gradient(105deg, var(--tint), var(--panel));
+  border-color: color-mix(in srgb, var(--purple) 32%, var(--edge));
+}
+.bb-call b {
+  color: var(--purple);
+}
+.bb-call small {
+  margin-left: auto;
+}
+.bb-between {
+  justify-content: space-between;
+}
+.bb-shell {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.bb-board {
+  display: grid;
+  gap: 5px;
+  padding: 14px;
+}
+.bb-board > button {
+  justify-content: flex-start;
+  padding: 10px 8px;
+  gap: 10px;
+  background: transparent;
+  border-color: transparent;
+  font-size: 13px;
+}
+.bb-board > button:nth-of-type(7),
+.bb-budget {
+  margin-top: 13px;
+  border-top: 1px solid var(--edge);
+}
+.bb-board > .bb-between,
+.bb-budget {
+  padding: 10px 7px;
+}
+.bb-budget meter {
+  width: 100%;
+  accent-color: var(--purple);
+}
+.bb-lens {
+  background: linear-gradient(145deg, var(--panel), var(--bg));
+}
+.bb-lens .lo-row {
+  margin: 0;
+}
+.bb-lens p {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+.bb-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.bb-stats div {
+  padding-left: 12px;
+  border-left: 2px solid var(--rail);
+}
+.bb-stats strong {
+  display: block;
+  letter-spacing: -0.04em;
+  font-size: clamp(19px, 2vw, 32px);
+}
+.bb-stats div:first-child strong {
+  color: var(--cache);
+}
+.bb-stats div:last-child strong,
+.bb-pipe .warn small {
+  color: var(--scan);
+}
+.bb-plot {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 29px, var(--edge) 30px), var(--bg);
+  margin-bottom: 7px;
+}
+.bb-plot svg {
+  width: 100%;
+  height: 120px;
+  display: block;
+}
+.bb-plot i {
+  position: absolute;
+  inset-block: 0;
+  border-left: 2px solid var(--purple);
+}
+.bb-plot input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.bb-plot i:after {
+  content: '↔';
+  position: absolute;
+  top: 42px;
+  left: -16px;
+  border-radius: 50%;
+  padding: 4px 7px;
+  background: var(--purple);
+  color: var(--bg);
+}
+.bb-plot:focus-within {
+  outline: 2px solid var(--purple);
+}
+.bb-pipe {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+}
+.bb-pipe button {
+  position: relative;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  padding: 14px 4px;
+}
+.bb-pipe button small {
+  color: var(--cache);
+  font: 12px Geist;
+}
+.bb-pipe .warn {
+  border-color: color-mix(in srgb, var(--scan) 50%, var(--edge));
+}
+.bb-pipe button + button:before {
+  content: '';
+  position: absolute;
+  left: -19px;
+  top: 50%;
+  width: 18px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--rail), var(--purple), var(--rail)) 0 0/18px;
+  animation: bb-flow 1.15s linear infinite;
+}
+.bb-pipe .warn:before {
+  animation: none;
+  background: repeating-linear-gradient(90deg, var(--scan) 0 3px, transparent 3px 6px);
+}
+@keyframes bb-flow {
+  to {
+    background-position: 18px 0;
+  }
+}
+.bb-read {
+  background: var(--tint);
+  padding: 15px;
+  border-radius: 10px;
+  margin: 12px 0;
+  justify-content: space-between;
+}
+.bb-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 14px;
+}
+.bb-fields label {
+  display: grid;
+  gap: 6px;
+}
+.bb input[type='range'] {
+  width: 100%;
+  margin: 0;
+}
+.bb-dist {
+  height: 80px;
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+}
+.bb-dist i {
+  flex: 1;
+  height: 15px;
+  background: var(--cache);
+}
+.bb-dist i.tail {
+  height: 75px;
+  background: var(--lo-hot);
+}
+.bb summary {
+  cursor: pointer;
+  color: var(--purple);
+}
+@media (max-width: 1050px) {
+  .bb-pipe {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bb-pipe button:nth-child(4):before {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  .bb-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bb-board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bb-board .bb-between,
+  .bb-board > div:last-child,
+  .bb-budget {
+    grid-column: 1/-1;
+  }
+  .bb-board > button:nth-of-type(7),
+  .bb-budget {
+    margin: 0;
+  }
+  .bb-board button {
+    font-size: 12px;
+    padding: 6px 4px;
+    gap: 4px;
+  }
+  .bb-board p {
+    margin: 4px 0;
+  }
+  .bb-budget {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .bb-board h2 {
+    font-size: 15px;
+  }
+}
+@media (max-width: 580px) {
+  .bb-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bb-lens .lo-row {
+    gap: 3px;
+  }
+  .bb-lens button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .bb-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bb-pipe {
+    gap: 6px;
+  }
+  .bb-pipe button:before {
+    display: none;
+  }
+  .bb-pipe button {
+    font-size: 12px;
+  }
+  .bb .lo-clock input {
+    order: 8;
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bb-pipe button:before {
+    animation: none !important;
+  }
+}

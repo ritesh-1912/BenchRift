@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const BlackBox = screen(() => import('./liveops/black/BlackBox'))
 const LiveOps = screen(() => import('./liveops/LiveOps'))
 const Release = screen(() => import('./forge/release/Release'))
 const Ghost = screen(() => import('./forge/ghost/Ghost'))
@@ -101,7 +102,8 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
-  const live = route === '#liveops'
+  const black = route === '#liveops/black-box'
+  const live = route === '#liveops' || black
   const release = route === '#forge/release'
   const ghost = route === '#forge/ghost'
   const pool = route === '#forge/pool'
@@ -294,7 +296,9 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {live ? (
+      {black ? (
+        <BlackBox />
+      ) : live ? (
         <LiveOps />
       ) : release ? (
         <Release />
@@ -458,7 +462,16 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (live ? (
+            (black ? (
+              <div className="prose">
+                <h3>The Black Box</h3>
+                <p>
+                  Collect six clues in any order. Compare the opening failure with the current
+                  system. Keep the payment ledger and the monitoring pipeline separate. Test an
+                  alert against the original sale, then verify recovery in Review.
+                </p>
+              </div>
+            ) : live ? (
               <div className="prose">
                 <h3>Operate Nexa</h3>
                 <p>
