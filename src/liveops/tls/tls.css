@@ -1,0 +1,150 @@
+.tls .good,
+.tls .tls-path .good small {
+  color: var(--cache);
+}
+.tls .bad,
+.tls .tls-path .bad small {
+  color: var(--lo-hot);
+}
+.tls a {
+  color: var(--purple);
+}
+.tls-layout,
+.tls-pair,
+.tls-edges,
+.tls-metrics,
+.tls-path {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr) 265px;
+  align-items: start;
+}
+.tls-metrics {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  padding: 17px;
+  border-radius: 15px;
+}
+.tls-metrics strong {
+  display: block;
+  font-size: clamp(16px, 1.6vw, 25px);
+  letter-spacing: -0.04em;
+}
+.tls-path {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 22px 0;
+  background: linear-gradient(transparent 49%, var(--edge) 49%, var(--edge) 51%, transparent 51%) 0
+    0/100% 50%;
+}
+.tls .tls-path button {
+  display: grid;
+  justify-items: center;
+  font-size: 13px;
+  padding: 12px 1px;
+  gap: 5px;
+  animation: tls-enter 0.4s ease backwards;
+}
+.tls-path .idle {
+  color: var(--sub);
+}
+.tls .tls-path button.bad {
+  background: color-mix(in srgb, var(--lo-hot) 10%, var(--panel));
+  border-color: var(--lo-hot);
+  color: var(--lo-hot);
+}
+.tls-pair {
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 22px;
+}
+.tls-window,
+.tls pre {
+  border-radius: 13px;
+  background: var(--bg);
+  padding: 16px;
+  border: 1px solid var(--edge);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tls .tls-task {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 6px 0;
+  background: transparent;
+  border-color: transparent;
+  padding: 7px;
+}
+.tls-task span {
+  font: 13px Mono;
+  color: var(--sub);
+  margin-right: 10px;
+}
+.tls .tls-task:hover {
+  border-color: var(--purple);
+}
+.tls-edges {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 16px 0;
+}
+.tls progress {
+  width: 100%;
+  display: block;
+  accent-color: var(--cache);
+}
+.tls h2 {
+  margin-top: 6px;
+}
+@keyframes tls-enter {
+  from {
+    opacity: 0.45;
+    transform: translateY(3px);
+  }
+}
+@media (max-width: 1050px) {
+  .tls-layout {
+    grid-template-columns: 100%;
+  }
+  .tls .tls-task {
+    display: inline-block;
+    width: 48%;
+  }
+}
+@media (max-width: 720px) {
+  .tls-metrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tls-pair {
+    grid-template-columns: 100%;
+  }
+  .tls-path,
+  .tls-edges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tls .tls-task {
+    width: 100%;
+  }
+  .tls .lo-card {
+    padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tls .tls-path button {
+    animation: none;
+  }
+}
+.tls .tls-edges button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+}
+.tls .tls-edges {
+  align-items: stretch;
+}
+.tls .tls-edges small {
+  display: inline-block;
+  margin-top: 4px;
+}

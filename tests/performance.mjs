@@ -7,6 +7,7 @@ const browser = await chromium.launch({ channel: 'chrome' })
 try {
   for (const [hash, selector] of [
     ['', 'main'],
+    ['#liveops/tls', '.tls-journey'],
     ['#liveops/storage', '.ds-atlas'],
     ['#liveops/black-box', '.bb-lens'],
     ['#liveops', '.lo-map'],

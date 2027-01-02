@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const TLS = screen(() => import('./liveops/tls/TLS'))
 const StorageLab = screen(() => import('./liveops/storage/Storage'))
 const BlackBox = screen(() => import('./liveops/black/BlackBox'))
 const LiveOps = screen(() => import('./liveops/LiveOps'))
@@ -105,7 +106,8 @@ function App() {
   const [route, setRoute] = useState(location.hash)
   const black = route === '#liveops/black-box'
   const storage = route === '#liveops/storage'
-  const live = route === '#liveops' || black || storage
+  const tls = route === '#liveops/tls'
+  const live = tls || route === '#liveops' || black || storage
   const release = route === '#forge/release'
   const ghost = route === '#forge/ghost'
   const pool = route === '#forge/pool'
@@ -298,7 +300,9 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {storage ? (
+      {tls ? (
+        <TLS />
+      ) : storage ? (
         <StorageLab />
       ) : black ? (
         <BlackBox />
@@ -466,7 +470,17 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (storage ? (
+            (tls ? (
+              <div className="prose">
+                <h3>Follow a fresh connection</h3>
+                <p>
+                  Inspect the first failed step. Compare the served certificate with the renewal
+                  job’s public proof. Stage and activate one edge at a time, then probe all three
+                  regions and advance 30 seconds. Rewinding and acting replaces later events. Save a
+                  branch before trying another repair.
+                </p>
+              </div>
+            ) : storage ? (
               <div className="prose">
                 <h3>Protect every paid order</h3>
                 <p>

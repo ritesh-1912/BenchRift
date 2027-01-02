@@ -331,6 +331,9 @@ export default function LiveOps() {
           <a className="lo-primary" href="#liveops/storage">
             03 · The Database Is Full →
           </a>
+          <a className="lo-primary" href="#liveops/tls">
+            04 · The Expired Certificate →
+          </a>
           <button onClick={() => show(!palette)}>
             <Command /> Tools
           </button>

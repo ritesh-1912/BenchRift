@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.52")
+c.setTitle("Benchrift | Product requirements | Phase 3.53")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.52", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.53", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0352    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0353    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -229,6 +229,7 @@ def picture(file, caption, height=166):
         "release-universe.png": 493 / h,
         "live-ops.png": 312 / h,
         "black-lens.png": 319 / h,
+        "tls-journey.png": 410 / h,
         "storage-atlas.png": 446 / h,
         "memory-monster.png": 427 / h,
         "forge-results.png": 486 / h,
@@ -281,6 +282,7 @@ def picture(file, caption, height=166):
         "release-universe.png": (76, 1208),
         "live-ops.png": (198, 1121),
         "black-lens.png": (276, 1055),
+        "tls-journey.png": (40, 1280),
         "storage-atlas.png": (40, 1280),
         "memory-monster.png": (36, 824),
         "forge-results.png": (95, 880),
@@ -329,7 +331,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Rescue a database before a festival sale. Find the fastest growth, schedule maintenance and prove an archive can be restored before releasing the original.",
+    "Find out why checkout fails before requests reach the app. Repair certificate renewal, verify the rollout and test the next year of operations.",
     M,
     247,
     U - 36,
@@ -352,18 +354,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Free disk in the guided storage incident, nearest GB.
+# Successful handshakes per thousand.
 for i, (key, at, tint) in enumerate(
     [
-        ("Opening", 101, "#B6A1FF"),
-        ("After archive", 679, "#FFAF88"),
-        ("End of shift", 666, "#53D6B5"),
+        ("Before expiry", 1000, "#B6A1FF"),
+        ("At midnight", 316, "#FFAF88"),
+        ("After rollout", 1000, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 679)
+    width = round((U - 105) * at / 1000)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -378,15 +380,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "Storage Atlas   /   Free disk in GB, rounded. Guided replay, seed 1052.",
+    "Connection Journey   /   Successful TLS handshakes per 1,000 fresh connections.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0352  /  v1.48"),
-        ("Scope", "Phases 1 through 3.52"),
+        ("Document", "BR-PRD-0353  /  v1.49"),
+        ("Scope", "Phases 1 through 3.53"),
         ("Status", "For review"),
         ("Revision", "2 January 2027"),
     ]
@@ -408,7 +410,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.52 adds The Database Is Full on pages 106 and 107.")
+body("Phase 3.53 adds The Expired Certificate on pages 108 and 109.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -422,7 +424,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.48 is pending review and learner testing.",
+            "Revision 1.49 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -482,9 +484,10 @@ contents = [
     ("LiveOps and The Silent Outage", "102 - 103", 102),
     ("The Black Box and Reality Lens", "104 - 105", 104),
     ("The Database Is Full and Storage Atlas", "106 - 107", 106),
-    ("Data, quality and operating constraints", "108 - 109", 108),
-    ("Success criteria and release plan", "110 - 111", 110),
-    ("Roadmap, risks and open decisions", "112", 112),
+    ("The Expired Certificate", "108 - 109", 108),
+    ("Data, quality and operating constraints", "110 - 111", 110),
+    ("Success criteria and release plan", "112 - 113", 112),
+    ("Roadmap, risks and open decisions", "114", 114),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
@@ -549,7 +552,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 112 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 114 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -4824,7 +4827,90 @@ note(
 end("Storage acceptance tests", "../tests/storage-live.test.mjs")
 
 page(
-    "107   /   Technical contract",
+    "107   /   Phase 3.53     •     Benchrift LiveOps",
+    "The Expired Certificate",
+    "A customer sees a browser warning at midnight. The application looks healthy. Trace the first failed step and restore secure checkout in every region.",
+)
+req(
+    [
+        (
+            "TLS-01",
+            "Locate the broken connection.",
+            "Show ten stages. Compare a new handshake with a reused socket. Stop before HTTP when validation fails. Keep device clock experiments separate from fleet metrics.",
+        ),
+        (
+            "TLS-02",
+            "Inspect the public certificate.",
+            "Compare six endpoints with stored bundles. Show hostname, validity and issuer failures. Reject mismatched keys before activation.",
+        ),
+        (
+            "TLS-03",
+            "Test a DNS change.",
+            "Keep two independent resolver timers per origin. Apply a new lifetime at refresh. Limit each destination to 450 completed requests per second.",
+        ),
+        (
+            "TLS-04",
+            "Repair renewal.",
+            "Expose the retired zone. Require visible proof before issuance. Allow a DNS record or simulated HTTP file. Separate storage, staging and activation.",
+        ),
+        (
+            "TLS-05",
+            "Verify recovery.",
+            "Probe both endpoints per region. Require 30 stable seconds after verification. Invalidate probes after deployment or route changes.",
+        ),
+        (
+            "TLS-06",
+            "Prevent recurrence.",
+            "Test a year with an injected fault. Require a validated renewal, monitoring, escalation and a simulated team update for full credit. Preserve replay and comparison locally.",
+        ),
+    ]
+)
+note(
+    "Execution boundary",
+    "No network diagnostics or certificate authority calls. The optional DuckDB audit groups six synthetic rows in the browser. The console recognizes five fixed commands.",
+)
+end("Incident walkthrough", "expired-certificate.md")
+page(
+    "108   /   Reference experiment     •     Phase 3.53",
+    "Why the checkout logs went quiet",
+    "Run the guided incident. Measure fresh connections separately from completed checkouts. All times below are simulated seconds from 23:58 UTC.",
+)
+picture(
+    "tls-journey.png",
+    "Validation fails on a new Mumbai connection. HTTP and all later stages stay idle.",
+    205,
+)
+table(
+    ["Time", "Action and acceptance result"],
+    [
+        (
+            "T+119",
+            "All 1,000 fresh connections succeed. The legacy certificate expires one second later.",
+        ),
+        (
+            "T+140",
+            "Mumbai loses 400 and Singapore loses 284. Frankfurt still serves 316. Inspect validation and compare DNS records. Publish proof to the current zone.",
+        ),
+        (
+            "T+170",
+            "Issue the certificate. Activate Mumbai A to reach 516 successful connections. Replace the three remaining expired endpoints and probe all regions.",
+        ),
+        (
+            "T+200",
+            "Confirm 30 stable seconds. Run a year with daily checks, one edge per batch, monitoring and verification. Post the team update to reach 1,000 points.",
+        ),
+    ],
+    [23, 77],
+    size=8.5,
+)
+note(
+    "Alternate branch",
+    "Redirect Mumbai to Frankfurt at T+140. At T+240 the two caches agree. Of 716 trusted connections, only 450 complete checkout. The region is at capacity.",
+)
+end("TLS acceptance tests", "../tests/tls-live.test.mjs")
+
+page(
+    "109   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -4887,7 +4973,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "108   /   Nonfunctional requirements",
+    "110   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -4941,7 +5027,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "109   /   Product validation",
+    "111   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -4991,7 +5077,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "110   /   Delivery",
+    "112   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -5042,7 +5128,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "111   /   Roadmap and governance",
+    "113   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -5078,8 +5164,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.48 adds Phase 3.52 and supersedes the Phase 3.51 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.49 adds Phase 3.53 and supersedes the Phase 3.52 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 112
+assert n == 114
 c.save()
