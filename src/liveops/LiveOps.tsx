@@ -328,6 +328,9 @@ export default function LiveOps() {
           <a className="lo-primary" href="#liveops/black-box">
             02 · The Black Box →
           </a>
+          <a className="lo-primary" href="#liveops/storage">
+            03 · The Database Is Full →
+          </a>
           <button onClick={() => show(!palette)}>
             <Command /> Tools
           </button>

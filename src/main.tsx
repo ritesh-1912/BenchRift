@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const StorageLab = screen(() => import('./liveops/storage/Storage'))
 const BlackBox = screen(() => import('./liveops/black/BlackBox'))
 const LiveOps = screen(() => import('./liveops/LiveOps'))
 const Release = screen(() => import('./forge/release/Release'))
@@ -103,7 +104,8 @@ function Spark({ strategy, input }: { strategy: Strategy; input: Inputs }) {
 function App() {
   const [route, setRoute] = useState(location.hash)
   const black = route === '#liveops/black-box'
-  const live = route === '#liveops' || black
+  const storage = route === '#liveops/storage'
+  const live = route === '#liveops' || black || storage
   const release = route === '#forge/release'
   const ghost = route === '#forge/ghost'
   const pool = route === '#forge/pool'
@@ -296,7 +298,9 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {black ? (
+      {storage ? (
+        <StorageLab />
+      ) : black ? (
         <BlackBox />
       ) : live ? (
         <LiveOps />
@@ -462,7 +466,20 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (black ? (
+            (storage ? (
+              <div className="prose">
+                <h3>Protect every paid order</h3>
+                <p>
+                  Audit growth, preserve error logs and inspect WAL. Start recovery work in Planner
+                  and Archive. Run the clock to finish tasks. Verify a restore before releasing
+                  historical data.
+                </p>
+                <p>
+                  If writes stop, queue new payments before charging. Reconcile receipts after
+                  recovery. Check Time Machine and Review before closing.
+                </p>
+              </div>
+            ) : black ? (
               <div className="prose">
                 <h3>The Black Box</h3>
                 <p>

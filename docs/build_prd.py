@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.51")
+c.setTitle("Benchrift | Product requirements | Phase 3.52")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.51", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.52", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0351    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0352    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -229,6 +229,7 @@ def picture(file, caption, height=166):
         "release-universe.png": 493 / h,
         "live-ops.png": 312 / h,
         "black-lens.png": 319 / h,
+        "storage-atlas.png": 446 / h,
         "memory-monster.png": 427 / h,
         "forge-results.png": 486 / h,
         "nexa-command.png": 470 / h,
@@ -280,6 +281,7 @@ def picture(file, caption, height=166):
         "release-universe.png": (76, 1208),
         "live-ops.png": (198, 1121),
         "black-lens.png": (276, 1055),
+        "storage-atlas.png": (40, 1280),
         "memory-monster.png": (36, 824),
         "forge-results.png": (95, 880),
         "nexa-command.png": (252, 815),
@@ -327,7 +329,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Investigate a green dashboard while paid orders disappear. Verify customer impact, restore the missing signals and reconcile every charge.",
+    "Rescue a database before a festival sale. Find the fastest growth, schedule maintenance and prove an archive can be restored before releasing the original.",
     M,
     247,
     U - 36,
@@ -350,18 +352,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Guided Black Box ledger at second 60.
+# Free disk in the guided storage incident, nearest GB.
 for i, (key, at, tint) in enumerate(
     [
-        ("Unmatched", 2127, "#B6A1FF"),
-        ("Orders restored", 1702, "#FFAF88"),
-        ("Refunds", 425, "#53D6B5"),
+        ("Opening", 101, "#B6A1FF"),
+        ("After archive", 679, "#FFAF88"),
+        ("End of shift", 666, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 2127)
+    width = round((U - 105) * at / 679)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -376,15 +378,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The Black Box   /   Resolution of 2,127 unmatched payments at 09:17:00.",
+    "Storage Atlas   /   Free disk in GB, rounded. Guided replay, seed 1052.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0351  /  v1.47"),
-        ("Scope", "Phases 1 through 3.51"),
+        ("Document", "BR-PRD-0352  /  v1.48"),
+        ("Scope", "Phases 1 through 3.52"),
         ("Status", "For review"),
         ("Revision", "2 January 2027"),
     ]
@@ -406,7 +408,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.51 adds The Black Box on pages 104 and 105.")
+body("Phase 3.52 adds The Database Is Full on pages 106 and 107.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -420,7 +422,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.47 is pending review and learner testing.",
+            "Revision 1.48 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -479,22 +481,23 @@ contents = [
     ("The Deployment That Broke Everything", "100 - 101", 100),
     ("LiveOps and The Silent Outage", "102 - 103", 102),
     ("The Black Box and Reality Lens", "104 - 105", 104),
-    ("Data, quality and operating constraints", "106 - 107", 106),
-    ("Success criteria and release plan", "108 - 109", 108),
-    ("Roadmap, risks and open decisions", "110", 110),
+    ("The Database Is Full and Storage Atlas", "106 - 107", 106),
+    ("Data, quality and operating constraints", "108 - 109", 108),
+    ("Success criteria and release plan", "110 - 111", 110),
+    ("Roadmap, risks and open decisions", "112", 112),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
-    col, row = divmod(index, 28)
+    col, row = divmod(index, 29)
     left = M + col * (column + 18)
-    top = y + row * 12.8
+    top = y + row * 12.35
     size = min(9, (column - 40) * 9 / c.stringWidth(title, "R", 9))
     assert size > 7.2, (title, size)
     label(left, top, title, size, INK, "R")
     label(left + column, top, number, 8.2, VIOLET, "B", True)
-    link(left, top - 2, column, 12.8, dest)
+    link(left, top - 2, column, 12.35, dest)
     rect(left, top + 11.8, column, 0.45, LINE)
-y += 28 * 12.8
+y += 29 * 12.35
 end("Project vision", "vision.md")
 
 page(
@@ -546,7 +549,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 110 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 112 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -4738,7 +4741,90 @@ note(
 end("Black Box acceptance tests", "../tests/black-box.test.mjs")
 
 page(
-    "105   /   Technical contract",
+    "105   /   Phase 3.52     •     Benchrift LiveOps",
+    "The Database Is Full",
+    "Nexa has 101 GB free and 11 minutes before the festival sale. Protect paid orders, restore disk headroom and demonstrate that historical records remain recoverable.",
+)
+req(
+    [
+        (
+            "DSK-01",
+            "Locate the growth.",
+            "Switch the eight allocations between capacity, growth, potential recovery and risk. Show physical free space, reusable pages and temporary reservations separately.",
+        ),
+        (
+            "DSK-02",
+            "Stabilize writes.",
+            "Keep error logging, rotate old files, stop the reporting spill and catch up replica C. Block a passing review if required transaction history was destroyed.",
+        ),
+        (
+            "DSK-03",
+            "Schedule maintenance.",
+            "Scale concurrent tasks by disk demand. Model locks, work space and prerequisites. Compare vacuum, an orders rewrite, index replacement and three expansion sizes.",
+        ),
+        (
+            "DSK-04",
+            "Verify the archive.",
+            "Allow 2022 or 2023 to move to warm or cold storage. Compare a DuckDB test restore in both directions. A missing row must prevent release until the copy is repaired.",
+        ),
+        (
+            "DSK-05",
+            "Survive zero space.",
+            "Continue after exhaustion. Cap the queue at 12,000. Count rejected shoppers separately from paid receipts. Allow repeated reconciliation without creating a second order.",
+        ),
+        (
+            "DSK-06",
+            "Prove recovery.",
+            "Require healthy direct checkout for six ticks, matching receipts, verified release, safe maintenance, 15% free disk, lifecycle protection and budget compliance. Compare four saved plans.",
+        ),
+    ]
+)
+note(
+    "Execution boundary",
+    "DuckDB runs SQL on synthetic records. Storage sizes, replication, locks, costs, queued purchases and teammate replies are simulated locally.",
+)
+end("Storage walkthrough", "database-full.md")
+page(
+    "106   /   Reference experiment     •     Phase 3.52",
+    "Recover without expanding the disk",
+    "Use Guided, seed 1052. The volume opens at 1,947 of 2,048 GB. Growth of 9.2 GB per minute fills it at 21:00 on the ten-second clock if nobody intervenes.",
+)
+picture(
+    "storage-atlas.png",
+    "Switch to Growth. The orders allocation is largest but debug logs grow fastest.",
+    202,
+)
+table(
+    ["Time", "Action and acceptance result"],
+    [
+        (
+            "20:49:00",
+            "Audit growth and WAL. Keep errors. Start rotation, catch-up, report cancellation and the 2022 copy. Omit order 42.",
+        ),
+        ("20:50:00", "Start the scheduled vacuum. Obsolete slots can be reused."),
+        (
+            "21:02:20",
+            "Detect one difference. Recopy and verify all 2,200 rows. Release 110 GB. Enable prevention. Free space reaches 679.5 GB.",
+        ),
+        (
+            "21:30:00",
+            "Confirm 190,130 orders and no gaps. The shift costs 90 credits. Free space is 666.2 GB. Another 123.4 GB is reusable inside the file.",
+        ),
+    ],
+    [23, 77],
+    size=8.5,
+)
+body(
+    "With the default daily assumptions, the 30-day projection ends at 1,451.4 GB of demand. Forecast expansion costs are separate from the shift budget."
+)
+note(
+    "Counterexample",
+    "A stalled consumer can pin transaction logs. Deleting required history breaks recovery even if the volume has ample room. Rewind and repair replication instead.",
+)
+end("Storage acceptance tests", "../tests/storage-live.test.mjs")
+
+page(
+    "107   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -4801,7 +4887,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "106   /   Nonfunctional requirements",
+    "108   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -4855,7 +4941,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "107   /   Product validation",
+    "109   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -4905,7 +4991,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "108   /   Delivery",
+    "110   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -4956,7 +5042,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "109   /   Roadmap and governance",
+    "111   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -4992,8 +5078,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.47 adds Phase 3.51 and supersedes the Phase 3.50 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.48 adds Phase 3.52 and supersedes the Phase 3.51 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 110
+assert n == 112
 c.save()

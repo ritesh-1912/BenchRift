@@ -1,0 +1,293 @@
+.ds {
+  max-width: 1370px;
+}
+.ds .ds-banner,
+.ds-between,
+.ds-read,
+.ds-tabs,
+.ds-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ds .ds-banner {
+  background: linear-gradient(110deg, var(--tint), var(--panel));
+  padding: 20px 26px;
+}
+.ds .critical {
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--lo-hot) 10%, var(--panel)),
+    var(--panel)
+  );
+  border-color: color-mix(in srgb, var(--lo-hot) 36%, var(--edge));
+}
+.ds-banner b,
+.ds-banner strong,
+.ds-banner small {
+  display: block;
+}
+.ds-banner b {
+  color: var(--cache);
+  font-size: 19px;
+}
+.ds-banner strong {
+  font-size: 24px;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+.ds .critical b,
+.ds .critical div:last-child strong {
+  color: var(--lo-hot);
+}
+.ds-tabs button {
+  flex: 1 0 auto;
+}
+.ds-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 16px;
+  align-items: start;
+}
+.ds-grid aside {
+  display: grid;
+  gap: 12px;
+}
+.ds .lo-card {
+  min-width: 0;
+}
+.ds-message {
+  margin: 16px 0;
+  color: var(--purple);
+}
+.ds-atlas {
+  display: flex;
+  gap: 5px;
+  height: 320px;
+  margin-top: 8px;
+}
+.ds-atlas > div {
+  display: flex;
+  flex-direction: column;
+  flex-basis: 0;
+  min-width: 0;
+  gap: 5px;
+  transition: flex-grow 0.4s;
+}
+.ds .ds-atlas button {
+  min-height: 0;
+  flex-basis: 0;
+  padding: 0 6px;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 15px;
+  transition:
+    flex-grow 0.4s,
+    background-color 0.3s;
+  overflow: hidden;
+}
+.ds .ds-atlas button,
+.ds .ds-atlas button:hover,
+.ds .ds-atlas button[aria-pressed='true'] {
+  color: #17192a;
+  border: 2px solid transparent;
+}
+.ds .ds-atlas button:hover,
+.ds .ds-atlas button[aria-pressed='true'] {
+  border-color: #201730;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+.ds-atlas span {
+  font: 12px Mono;
+}
+.ds-atlas > div:last-child button:last-child {
+  min-height: 52px;
+}
+.ds-read {
+  padding: 14px;
+  background: var(--tint);
+  border-radius: 10px;
+  margin: 15px 0;
+}
+.ds-list > div {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.ds-list span {
+  color: var(--sub);
+}
+.ds-list b {
+  font: 13px Mono;
+}
+.ds-list meter {
+  width: 40%;
+}
+.ds .ds-curve {
+  height: 86px;
+  width: 100%;
+  display: block;
+  margin: 14px auto;
+  background: repeating-linear-gradient(0deg, transparent, transparent 20px, var(--edge) 21px);
+}
+.ds h3 {
+  margin: 18px 0 8px;
+}
+.ds summary {
+  color: var(--purple);
+  cursor: pointer;
+}
+.ds details {
+  margin-top: 14px;
+}
+.ds input[type='range'] {
+  width: 100%;
+  margin: 0;
+}
+.ds input[type='number'] {
+  width: 92px;
+}
+.ds label {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 5px;
+}
+.ds-wal,
+.ds-bar {
+  position: relative;
+  height: 14px;
+  overflow: hidden;
+  background: var(--rail);
+  border-radius: 5px;
+  margin: 12px 0;
+}
+.ds-wal {
+  height: 38px;
+  background: repeating-linear-gradient(90deg, var(--scan), var(--scan) 7px, var(--panel) 8px);
+}
+.ds-wal span,
+.ds-bar i {
+  position: absolute;
+  inset-block: 0;
+  background: var(--cache);
+  transition: width 0.3s;
+}
+.ds-task {
+  margin: 12px 0;
+}
+.ds-pages {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.ds-pages i {
+  background: var(--cache);
+  height: 22px;
+  border-radius: 3px;
+}
+.ds-pages .dead {
+  background: var(--lo-hot);
+}
+.ds-pages .empty {
+  background: transparent;
+  border: 1px dashed var(--sub);
+}
+.ds-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.ds-tiers > div,
+.ds-tiers > button {
+  display: grid;
+  gap: 8px;
+  align-content: center;
+  text-align: center;
+}
+.ds-tiers > button {
+  border-style: dashed;
+}
+.ds-tiers button {
+  white-space: normal;
+}
+@media (max-width: 1020px) {
+  .ds-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ds-grid aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ds .ds-banner {
+    padding: 14px;
+  }
+}
+@media (max-width: 660px) {
+  .ds-grid aside {
+    grid-template-columns: 100%;
+  }
+  .ds-banner > div:first-child {
+    width: 100%;
+  }
+  .ds-banner strong {
+    font-size: 17px;
+  }
+  .ds .ds-banner small {
+    font-size: 10px;
+  }
+  .ds .ds-banner {
+    gap: 6px;
+    padding: 11px;
+  }
+  .ds .ds-atlas button {
+    font-size: 12px;
+    padding: 0 1px;
+  }
+  .ds-atlas span {
+    font: 10px Geist;
+  }
+  .ds-atlas > div {
+    min-width: 24%;
+  }
+  .ds .ds-between .lo-row button,
+  .ds-tabs button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .ds .lo-row {
+    gap: 5px;
+  }
+  .ds-tabs {
+    gap: 5px;
+  }
+  .ds .ds-tiers {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ds-tiers > div {
+    grid-column: 1/-1;
+  }
+  .ds .ds-tiers button {
+    padding: 12px 4px;
+  }
+  .ds .ds-list meter {
+    width: 18%;
+  }
+  .ds .ds-list b {
+    font-size: 11px;
+  }
+  .ds .ds-list span {
+    font-size: 12px;
+  }
+  .ds .ds-atlas {
+    gap: 3px;
+    height: 300px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds * {
+    transition: none !important;
+  }
+}
