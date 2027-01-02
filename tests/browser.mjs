@@ -1,3 +1,4 @@
+import { checkConfig } from './config-live.mjs'
 import { checkBackup } from './backup-live.mjs'
 import { checkMigration } from './migration-live.mjs'
 import { checkFinOps } from './finops-live.mjs'
@@ -318,6 +319,7 @@ try {
   await checkFinOps(page, switchTheme)
   await checkMigration(page, switchTheme)
   await checkBackup(page, switchTheme)
+  await checkConfig(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )

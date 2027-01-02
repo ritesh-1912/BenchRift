@@ -81,6 +81,7 @@ Does it help someone choose, explain or revisit an engineering decision? A singl
 - **Phase 3.56 · The Runaway Cloud Bill.** [Trace cost increases from the bill to the deployment](runaway-cloud-bill.md). Right-size a fleet, protect service quality and test twelve monthly incidents.
 - **Phase 3.57 · The Great Migration.** [Move Nexa while orders keep arriving](great-migration.md). Verify data with local SQL, switch writers and prove that a rollback preserves acknowledged orders.
 - **Phase 3.58 · The Backup That Never Worked.** [Prove a recovery from damaged backups](backup-recovery.md). Rescue valid transactions, verify financial records and test a year of recovery drills.
+- **Phase 3.59 · The Configuration Catastrophe.** [Investigate a global feature release](configuration-catastrophe.md). Compare desired and effective values, trace a customer and prove a safe rollout.
 
 The [product requirements](../output/pdf/Benchrift-PRD.pdf) define the acceptance checks and proposed roadmap.
 - **Future · local repository runner.** With explicit permission, use a selected revision and generate competing patches in separate environments. Keep the test criteria outside agent control. Show changes, failed checks and reproducible reports. Require review before applying a patch.

@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.58")
+c.setTitle("Benchrift | Product requirements | Phase 3.59")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.58", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.59", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0358    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0359    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -229,6 +229,7 @@ def picture(file, caption, height=166):
         "release-universe.png": 493 / h,
         "live-ops.png": 312 / h,
         "black-lens.png": 319 / h,
+        "config-map.png": 527 / h,
         "backup-time.png": 530 / h,
         "migration-control.png": 576 / h,
         "finops-overview.png": 572 / h,
@@ -287,6 +288,7 @@ def picture(file, caption, height=166):
         "release-universe.png": (76, 1208),
         "live-ops.png": (198, 1121),
         "black-lens.png": (276, 1055),
+        "config-map.png": (44, 990),
         "backup-time.png": (44, 990),
         "migration-control.png": (44, 990),
         "finops-overview.png": (44, 990),
@@ -341,7 +343,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Investigate a backup that reports success. Rebuild the order ledger, verify payments and test the recovery plan against a year of failures.",
+    "Trace a checkout failure across five regions. Find the settings that survived rollback and release a repaired feature one group at a time.",
     M,
     247,
     U - 36,
@@ -364,18 +366,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Queued requests during guided recovery.
+# Servers differing from the stable baseline.
 for i, (key, at, tint) in enumerate(
     [
-        ("After 100 s", 4000, "#B6A1FF"),
-        ("After 207 s", 8280, "#FFAF88"),
-        ("Reopened", 0, "#53D6B5"),
+        ("Opening", 100, "#B6A1FF"),
+        ("After 30 s", 80, "#FFAF88"),
+        ("Repaired", 0, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 8280)
+    width = round((U - 105) * at / 100)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -390,15 +392,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The Backup That Never Worked   /   Requests held in the queue at 40 arrivals per second.",
+    "The Configuration Catastrophe   /   Servers that differ from the clean v42 baseline.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0358  /  v1.54"),
-        ("Scope", "Phases 1 through 3.58"),
+        ("Document", "BR-PRD-0359  /  v1.55"),
+        ("Scope", "Phases 1 through 3.59"),
         ("Status", "For review"),
         ("Revision", "2 January 2027"),
     ]
@@ -420,7 +422,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.58 adds The Backup That Never Worked on pages 118 and 119.")
+body("Phase 3.59 adds The Configuration Catastrophe on pages 120 and 121.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -434,7 +436,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.54 is pending review and learner testing.",
+            "Revision 1.55 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -500,22 +502,23 @@ contents = [
     ("The Runaway Cloud Bill", "114 - 115", 114),
     ("The Great Migration", "116 - 117", 116),
     ("The Backup That Never Worked", "118 - 119", 118),
-    ("Data, quality and operating constraints", "120 - 121", 120),
-    ("Success criteria and release plan", "122 - 123", 122),
-    ("Roadmap, risks and open decisions", "124", 124),
+    ("The Configuration Catastrophe", "120 - 121", 120),
+    ("Data, quality and operating constraints", "122 - 123", 122),
+    ("Success criteria and release plan", "124 - 125", 124),
+    ("Roadmap, risks and open decisions", "126", 126),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
-    col, row = divmod(index, 31)
+    col, row = divmod(index, 32)
     left = M + col * (column + 18)
-    top = y + row * 11.55
+    top = y + row * 11.2
     size = min(9, (column - 40) * 9 / c.stringWidth(title, "R", 9))
     assert size > 7.2, (title, size)
     label(left, top, title, size, INK, "R")
     label(left + column, top, number, 8.2, VIOLET, "B", True)
-    link(left, top - 2, column, 11.55, dest)
-    rect(left, top + 11.1, column, 0.45, LINE)
-y += 31 * 11.55
+    link(left, top - 2, column, 11.2, dest)
+    rect(left, top + 10.8, column, 0.45, LINE)
+y += 32 * 11.2
 end("Project vision", "vision.md")
 
 page(
@@ -567,7 +570,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 124 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 126 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -5330,7 +5333,93 @@ note(
 )
 end("Recovery acceptance tests", "../tests/backup-live.test.mjs")
 page(
-    "119   /   Technical contract",
+    "119   /   Phase 3.59     •     Benchrift LiveOps",
+    "The Configuration Catastrophe",
+    "Investigate an outage without a code deployment. Separate the desired configuration from the values that actually govern checkout.",
+)
+req(
+    [
+        (
+            "CFG-01",
+            "Inspect the fleet",
+            "Show 5, 8 or 12 regions with 100, 500 or 2,000 servers. Inspect a server, trace timeout precedence and distinguish the three causal changes from unrelated catalog edits.",
+        ),
+        (
+            "CFG-02",
+            "Limit exposure",
+            "Keep customer buckets stable on retries. Support region and audience filters, an emergency bypass, regional isolation and a freeze. Label the user and revenue estimates.",
+        ),
+        (
+            "CFG-03",
+            "Prove delivery",
+            "Model push, polling, cached values, disconnected clients and old software. Query server records locally with DuckDB. Count regional overrides even when the base version matches.",
+        ),
+        (
+            "CFG-04",
+            "Verify recovery",
+            "Replay checkout under the chosen settings. Require a recorded trace, agreement across every region and removal of emergency controls before starting the employee canary.",
+        ),
+        (
+            "CFG-05",
+            "Release in stages",
+            "Observe employees and six public cohorts. Require a clean final window. Excessive latency, errors or duplicate payments must pause or reverse the rollout.",
+        ),
+        (
+            "CFG-06",
+            "Prevent recurrence",
+            "Test a draft against configurable safety rules. Run ten drills, compare saved runs and export evidence. Allow separate experiments up to 100 million simulated customers.",
+        ),
+    ]
+)
+note(
+    "Evidence boundary",
+    "Aggregate customer impact, delivery timing, latency and INR values are model estimates. DuckDB queries temporary server rows. Only the checkout flag drives incident failures.",
+)
+end("Configuration walkthrough", "configuration-catastrophe.md")
+page(
+    "120   /   Reference experiment     •     Phase 3.59",
+    "When rollback reports success",
+    "Start Guided at 18:42. Keep the clock paused between actions. One global flag exposes ten million customers to a new checkout with a 300 ms deadline.",
+)
+picture(
+    "config-map.png",
+    "The opening fleet shows a cached value, a local override, a disconnected region and an old client.",
+    179,
+)
+table(
+    ["Stage", "Action and acceptance result"],
+    [
+        (
+            "Investigate",
+            "Select Mumbai and inspect a server. Identify timeout, activation and exposure changes. Trace customer 48291. An 840 ms response misses the deadline.",
+        ),
+        (
+            "T+0 to 30",
+            "Reduce exposure to 1%, publish v42 and advance 30 seconds. SQL should count 40 on v42 and 60 on v43. Mumbai still overrides the timeout. Expect 80 servers differing and 35,280 customers affected.",
+        ),
+        (
+            "Repair",
+            "Clear Mumbai and refresh Singapore. Repair and refresh London and Virginia. Verify all 100 servers on v42 and confirm checkout.",
+        ),
+        (
+            "Canary",
+            "Inject slow payments for one 60-second window and verify automatic rollback. Remove the fault. Observe employees and 1%, 5%, 10%, 25%, 50% and 100% for 60 seconds each.",
+        ),
+        (
+            "T+510",
+            "Enable ten safeguards with default settings. Run all drills. Expect 1,000 points, zero baseline drift and a modeled 0.03% error rate for the repaired feature.",
+        ),
+    ],
+    [22, 78],
+    size=8.5,
+)
+note(
+    "Acceptance distinction",
+    "A successful central update is only the first step. A version acknowledgement can still conceal a conflicting local value.",
+)
+end("Configuration acceptance tests", "../tests/config-live.test.mjs")
+page(
+    "121   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -5393,7 +5482,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "120   /   Nonfunctional requirements",
+    "122   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -5447,7 +5536,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "121   /   Product validation",
+    "123   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -5497,7 +5586,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "122   /   Delivery",
+    "124   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -5548,7 +5637,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "123   /   Roadmap and governance",
+    "125   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -5584,8 +5673,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.54 adds Phase 3.58 and supersedes the Phase 3.57 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.55 adds Phase 3.59 and supersedes the Phase 3.58 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 124
+assert n == 126
 c.save()

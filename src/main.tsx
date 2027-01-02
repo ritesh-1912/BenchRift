@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const ConfigIncident = screen(() => import('./liveops/config/Config'))
 const Backup = screen(() => import('./liveops/backup/Backup'))
 const Migration = screen(() => import('./liveops/migration/Migration'))
 const FinOps = screen(() => import('./liveops/finops/FinOps'))
@@ -115,9 +116,11 @@ function App() {
   const time = route === '#liveops/time'
   const meltdown = route === '#liveops/meltdown'
   const finops = route === '#liveops/finops'
+  const catastrophe = route === '#liveops/config'
   const backup = route === '#liveops/backup'
   const migration = route === '#liveops/migration'
   const live =
+    catastrophe ||
     backup ||
     migration ||
     finops ||
@@ -319,7 +322,9 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {backup ? (
+      {catastrophe ? (
+        <ConfigIncident />
+      ) : backup ? (
         <Backup />
       ) : migration ? (
         <Migration />
@@ -499,7 +504,16 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (backup ? (
+            (catastrophe ? (
+              <div className="prose">
+                <h3>Check the running configuration</h3>
+                <p>
+                  Inspect the fleet and compare versions in X-Ray. Record a checkout, limit exposure
+                  and roll back. Wait for every server to agree before gradually releasing the
+                  repaired feature.
+                </p>
+              </div>
+            ) : backup ? (
               <div className="prose">
                 <h3>Prove the restore</h3>
                 <p>

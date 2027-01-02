@@ -1,0 +1,173 @@
+.cf-network {
+  background:
+    radial-gradient(ellipse at top, var(--tint), transparent 75%),
+    radial-gradient(var(--edge) 0.7px, transparent 0.9px) 0 0/14px 14px,
+    var(--bg);
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  padding: 22px 14px;
+  text-align: center;
+}
+.cf-hub,
+.cf-path,
+.cf-path span,
+.cf-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+.cf-hub {
+  margin: auto;
+  padding: 12px;
+  border: 1px solid var(--purple);
+  color: var(--purple);
+  width: fit-content;
+  border-radius: 12px;
+  background: var(--panel);
+  font-weight: 650;
+}
+.cf-network > svg {
+  display: block;
+  width: 100%;
+  height: 62px;
+  fill: none;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  animation: send-cfg 1.25s linear infinite;
+}
+@keyframes send-cfg {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+.cf-cities {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 15px;
+}
+.cf-cities button {
+  background: var(--panel);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 14px 4px;
+}
+.cf-cities svg {
+  color: var(--purple);
+  height: 22px;
+  width: 22px;
+}
+.cf-cities strong {
+  font-size: clamp(17px, 1.6vw, 24px);
+  letter-spacing: -0.04em;
+}
+.cf-cities small {
+  font-size: 11px;
+}
+.cf-fleet {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12px, 1fr));
+  gap: 4px;
+}
+.cf .cf-fleet button {
+  padding: 0;
+  border: 0;
+  background: var(--lo-hot);
+  height: 12px;
+  border-radius: 4px;
+}
+.cf .cf-fleet button.ok {
+  background: var(--cache);
+}
+.cf .cf-row {
+  width: 100%;
+  justify-content: space-between;
+  padding: 12px;
+  flex-wrap: wrap;
+  text-align: left;
+  border-bottom: 1px solid var(--edge);
+  margin: 5px 0;
+}
+.cf-row > :first-child {
+  flex: 1;
+  min-width: 100px;
+}
+.cf-row span,
+.cf-row b {
+  min-width: 70px;
+}
+.cf .cf-region {
+  border-top: 1px solid var(--edge);
+  padding-top: 10px;
+}
+.cf progress,
+.cf .mig-grid input {
+  width: 100%;
+  accent-color: var(--purple);
+}
+.cf-path {
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.cf-path > * {
+  padding: 10px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.cf .cf-active {
+  background: var(--tint);
+  color: var(--purple);
+  border-color: var(--purple);
+}
+.cf summary {
+  cursor: pointer;
+  padding: 14px 0;
+  color: var(--purple);
+}
+.cf .mig-metrics strong {
+  font-size: clamp(15px, 1.3vw, 22px);
+}
+@media (max-width: 800px) {
+  .cf-cities {
+    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+    margin-top: 14px;
+  }
+  .cf-network > svg {
+    display: none;
+  }
+  .cf .mig-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cf .lo-card {
+    padding: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf-network > svg {
+    animation: none;
+  }
+}
+.cf textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px Mono;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 12px;
+}
+.cf-comparison {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--edge);
+  padding: 10px 0;
+  font-variant-numeric: tabular-nums;
+}
+.cf-comparison > :not(:first-child) {
+  text-align: right;
+}
