@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Migration = screen(() => import('./liveops/migration/Migration'))
 const FinOps = screen(() => import('./liveops/finops/FinOps'))
 const Meltdown = screen(() => import('./liveops/meltdown/Meltdown'))
 const TimeLab = screen(() => import('./liveops/time/TimeLab'))
@@ -113,7 +114,9 @@ function App() {
   const time = route === '#liveops/time'
   const meltdown = route === '#liveops/meltdown'
   const finops = route === '#liveops/finops'
-  const live = finops || meltdown || time || tls || route === '#liveops' || black || storage
+  const migration = route === '#liveops/migration'
+  const live =
+    migration || finops || meltdown || time || tls || route === '#liveops' || black || storage
   const release = route === '#forge/release'
   const ghost = route === '#forge/ghost'
   const pool = route === '#forge/pool'
@@ -306,7 +309,9 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {finops ? (
+      {migration ? (
+        <Migration />
+      ) : finops ? (
         <FinOps />
       ) : meltdown ? (
         <Meltdown />
@@ -482,7 +487,18 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (finops ? (
+            (migration ? (
+              <div className="prose">
+                <h3>Protect every order</h3>
+                <p>
+                  Restart partition 04 and raise replication capacity above incoming writes. Compare
+                  aligned records, backfill the expanded schema and shadow reads. Arm reverse
+                  replication before promotion. Verify the original database before rolling back,
+                  then repair the query and repeat cutover. Acting after rewind replaces later
+                  decisions.
+                </p>
+              </div>
+            ) : finops ? (
               <div className="prose">
                 <h3>Follow the bill</h3>
                 <p>

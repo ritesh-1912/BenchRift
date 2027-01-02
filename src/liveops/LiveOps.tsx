@@ -343,6 +343,9 @@ export default function LiveOps() {
           <a className="lo-primary" href="#liveops/finops">
             07 · The Runaway Cloud Bill →
           </a>
+          <a className="lo-primary" href="#liveops/migration">
+            08 · The Great Migration →
+          </a>
           <button onClick={() => show(!palette)}>
             <Command /> Tools
           </button>

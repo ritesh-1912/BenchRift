@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.56")
+c.setTitle("Benchrift | Product requirements | Phase 3.57")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.56", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.57", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0356    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0357    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -229,6 +229,7 @@ def picture(file, caption, height=166):
         "release-universe.png": 493 / h,
         "live-ops.png": 312 / h,
         "black-lens.png": 319 / h,
+        "migration-control.png": 576 / h,
         "finops-overview.png": 572 / h,
         "meltdown-tower.png": 515 / h,
         "time-observatory.png": 581 / h,
@@ -285,6 +286,7 @@ def picture(file, caption, height=166):
         "release-universe.png": (76, 1208),
         "live-ops.png": (198, 1121),
         "black-lens.png": (276, 1055),
+        "migration-control.png": (44, 990),
         "finops-overview.png": (44, 990),
         "meltdown-tower.png": (44, 990),
         "time-observatory.png": (66, 946),
@@ -337,7 +339,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Investigate a cloud bill that jumps to 24 times its baseline. Test a smaller fleet, protect customer data and defend the budget.",
+    "Move 55 million records while customers keep placing orders. Find missing updates, switch databases and prove a safe rollback.",
     M,
     247,
     U - 36,
@@ -360,18 +362,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Monthly forecast in thousands of INR.
+# Pending changes during guided recovery.
 for i, (key, at, tint) in enumerate(
     [
-        ("Opening", 4800, "#B6A1FF"),
-        ("Half deployed", 2535, "#FFAF88"),
-        ("Optimized", 270, "#53D6B5"),
+        ("Opening", 144000, "#B6A1FF"),
+        ("After 30 s", 54000, "#FFAF88"),
+        ("After 48 s", 0, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 4800)
+    width = round((U - 105) * at / 144000)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -386,15 +388,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "Cloud Cost Command Center   /   30-day forecast in thousands of INR, rounded.",
+    "The Great Migration   /   Pending changes with eight workers and 3,000 new writes per second.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0356  /  v1.52"),
-        ("Scope", "Phases 1 through 3.56"),
+        ("Document", "BR-PRD-0357  /  v1.53"),
+        ("Scope", "Phases 1 through 3.57"),
         ("Status", "For review"),
         ("Revision", "2 January 2027"),
     ]
@@ -416,7 +418,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.56 adds The Runaway Cloud Bill on pages 114 and 115.")
+body("Phase 3.57 adds The Great Migration on pages 116 and 117.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -430,7 +432,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.52 is pending review and learner testing.",
+            "Revision 1.53 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -494,22 +496,23 @@ contents = [
     ("The Day Time Broke", "110 - 111", 110),
     ("The Third-Party Meltdown", "112 - 113", 112),
     ("The Runaway Cloud Bill", "114 - 115", 114),
-    ("Data, quality and operating constraints", "116 - 117", 116),
-    ("Success criteria and release plan", "118 - 119", 118),
-    ("Roadmap, risks and open decisions", "120", 120),
+    ("The Great Migration", "116 - 117", 116),
+    ("Data, quality and operating constraints", "118 - 119", 118),
+    ("Success criteria and release plan", "120 - 121", 120),
+    ("Roadmap, risks and open decisions", "122", 122),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
-    col, row = divmod(index, 30)
+    col, row = divmod(index, 31)
     left = M + col * (column + 18)
-    top = y + row * 11.94
+    top = y + row * 11.55
     size = min(9, (column - 40) * 9 / c.stringWidth(title, "R", 9))
     assert size > 7.2, (title, size)
     label(left, top, title, size, INK, "R")
     label(left + column, top, number, 8.2, VIOLET, "B", True)
-    link(left, top - 2, column, 11.94, dest)
-    rect(left, top + 11.4, column, 0.45, LINE)
-y += 30 * 11.94
+    link(left, top - 2, column, 11.55, dest)
+    rect(left, top + 11.1, column, 0.45, LINE)
+y += 31 * 11.55
 end("Project vision", "vision.md")
 
 page(
@@ -561,7 +564,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 120 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 122 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -5156,7 +5159,89 @@ note(
 end("FinOps acceptance tests", "../tests/finops-live.test.mjs")
 
 page(
-    "115   /   Technical contract",
+    "115   /   Phase 3.57     •     Benchrift LiveOps",
+    "The Great Migration",
+    "Keep checkout open while moving Nexa’s orders. Learners must show which database owns writes and prove that every acknowledged change can survive a switch.",
+)
+req(
+    [
+        (
+            "MIG-01",
+            "Find the stalled copy",
+            "Show snapshot progress separately from pending changes. Inspect eight partitions, restart stopped workers and compare a maintenance window, dual writes and change data capture.",
+        ),
+        (
+            "MIG-02",
+            "Prove integrity",
+            "Offer ten local SQL investigations. Include an equal-count trap. Repair eight defects and require six passing checks at matching positions. Invalidate evidence after a fault or repair.",
+        ),
+        (
+            "MIG-03",
+            "Protect readers",
+            "Keep both schemas available. Backfill the new fields and retire old readers. Compare at least 750 shadow reads before routing traffic. Block early removal of old columns.",
+        ),
+        (
+            "MIG-04",
+            "Transfer writes",
+            "Require all reads on the destination, a checkpoint, reverse replication and P95 latency at or below 250 ms. Queue writes during a fence. Release them to the original writer after five seconds if transfer fails.",
+        ),
+        (
+            "MIG-05",
+            "Recover safely",
+            "Inject a slow query ten seconds after promotion. Reject rollback until the old database has caught up and passed verification. Target zero lost writes and recovery within 60 seconds.",
+        ),
+        (
+            "MIG-06",
+            "Demonstrate recovery",
+            "Patch the query and repeat the rollout. Require all ten rehearsals for full credit. Support three difficulties, replay, local comparisons and downloadable evidence.",
+        ),
+    ]
+)
+note(
+    "Model boundary",
+    "The 680 GB workload runs on counters. DuckDB-Wasm checks a smaller synthetic sample on demand. No external database, account or paid infrastructure is required.",
+)
+end("Migration walkthrough", "great-migration.md")
+page(
+    "116   /   Reference experiment     •     Phase 3.57",
+    "Can we switch back?",
+    "Use Guided mode. Keep time paused between steps. A successful backup alone cannot recover orders placed after the switch.",
+)
+picture(
+    "migration-control.png",
+    "At opening, 11,000 snapshot rows are still missing. The live stream also trails by 144,000 changes.",
+    206,
+)
+table(
+    ["Time", "Action and acceptance result"],
+    [
+        (
+            "T+0 to 60",
+            "Restart partition 04 with eight workers. Expect 54,000 pending at 30 seconds and zero at 48. Find order 41 missing and order 71 extra despite equal counts. Repair all eight cases and run six checks.",
+        ),
+        (
+            "T+60 to 65",
+            "Expand, backfill and retire legacy readers. Shadow 20% of reads for five seconds. Advance reads to 100%, save a checkpoint, arm reverse capture, fence and promote.",
+        ),
+        (
+            "T+65 to 85",
+            "Pause reverse capture for ten seconds. At 820 ms latency, block rollback with 30,000 changes outstanding. Resume for ten seconds. Verify the source, fence, switch back and patch the query.",
+        ),
+        (
+            "T+90",
+            "Repeat the read rollout and promote again. Pass ten rehearsals. Expect both positions at 414,000, recovery in ten seconds and 1,000 points.",
+        ),
+    ],
+    [23, 77],
+    size=8.5,
+)
+note(
+    "Why it works",
+    "Eight workers apply 6,000 changes per second while customers add 3,000. Each second removes 3,000 from the queue.",
+)
+end("Migration acceptance tests", "../tests/migration-live.test.mjs")
+page(
+    "117   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -5219,7 +5304,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "116   /   Nonfunctional requirements",
+    "118   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -5273,7 +5358,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "117   /   Product validation",
+    "119   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -5323,7 +5408,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "118   /   Delivery",
+    "120   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -5374,7 +5459,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "119   /   Roadmap and governance",
+    "121   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -5410,8 +5495,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.52 adds Phase 3.56 and supersedes the Phase 3.55 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.53 adds Phase 3.57 and supersedes the Phase 3.56 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 120
+assert n == 122
 c.save()
