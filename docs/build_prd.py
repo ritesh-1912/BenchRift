@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.57")
+c.setTitle("Benchrift | Product requirements | Phase 3.58")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.57", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.58", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0357    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0358    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -229,6 +229,7 @@ def picture(file, caption, height=166):
         "release-universe.png": 493 / h,
         "live-ops.png": 312 / h,
         "black-lens.png": 319 / h,
+        "backup-time.png": 530 / h,
         "migration-control.png": 576 / h,
         "finops-overview.png": 572 / h,
         "meltdown-tower.png": 515 / h,
@@ -286,6 +287,7 @@ def picture(file, caption, height=166):
         "release-universe.png": (76, 1208),
         "live-ops.png": (198, 1121),
         "black-lens.png": (276, 1055),
+        "backup-time.png": (44, 990),
         "migration-control.png": (44, 990),
         "finops-overview.png": (44, 990),
         "meltdown-tower.png": (44, 990),
@@ -339,7 +341,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Move 55 million records while customers keep placing orders. Find missing updates, switch databases and prove a safe rollback.",
+    "Investigate a backup that reports success. Rebuild the order ledger, verify payments and test the recovery plan against a year of failures.",
     M,
     247,
     U - 36,
@@ -362,18 +364,18 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Pending changes during guided recovery.
+# Queued requests during guided recovery.
 for i, (key, at, tint) in enumerate(
     [
-        ("Opening", 144000, "#B6A1FF"),
-        ("After 30 s", 54000, "#FFAF88"),
-        ("After 48 s", 0, "#53D6B5"),
+        ("After 100 s", 4000, "#B6A1FF"),
+        ("After 207 s", 8280, "#FFAF88"),
+        ("Reopened", 0, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
     label(M, yy, key, 10, "#E3E5F4", "B")
     x = M + 105
-    width = round((U - 105) * at / 144000)
+    width = round((U - 105) * at / 8280)
     rect(x, yy, U - 105, 16, "#292C46", 3)
     if width:
         rect(x, yy, width, 16, tint, 3)
@@ -388,15 +390,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "The Great Migration   /   Pending changes with eight workers and 3,000 new writes per second.",
+    "The Backup That Never Worked   /   Requests held in the queue at 40 arrivals per second.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0357  /  v1.53"),
-        ("Scope", "Phases 1 through 3.57"),
+        ("Document", "BR-PRD-0358  /  v1.54"),
+        ("Scope", "Phases 1 through 3.58"),
         ("Status", "For review"),
         ("Revision", "2 January 2027"),
     ]
@@ -418,7 +420,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.57 adds The Great Migration on pages 116 and 117.")
+body("Phase 3.58 adds The Backup That Never Worked on pages 118 and 119.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -432,7 +434,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.53 is pending review and learner testing.",
+            "Revision 1.54 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -497,9 +499,10 @@ contents = [
     ("The Third-Party Meltdown", "112 - 113", 112),
     ("The Runaway Cloud Bill", "114 - 115", 114),
     ("The Great Migration", "116 - 117", 116),
-    ("Data, quality and operating constraints", "118 - 119", 118),
-    ("Success criteria and release plan", "120 - 121", 120),
-    ("Roadmap, risks and open decisions", "122", 122),
+    ("The Backup That Never Worked", "118 - 119", 118),
+    ("Data, quality and operating constraints", "120 - 121", 120),
+    ("Success criteria and release plan", "122 - 123", 122),
+    ("Roadmap, risks and open decisions", "124", 124),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
@@ -564,7 +567,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 122 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 124 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -5241,7 +5244,93 @@ note(
 )
 end("Migration acceptance tests", "../tests/migration-live.test.mjs")
 page(
-    "117   /   Technical contract",
+    "117   /   Phase 3.58     •     Benchrift LiveOps",
+    "The Backup That Never Worked",
+    "Recover Nexa after a maintenance job damages 2.4 million records. A restore can finish while the recovery still lacks thousands of legitimate orders.",
+)
+req(
+    [
+        (
+            "BKR-01",
+            "Contain damage",
+            "Model incoming requests, rejected writes and propagation. Require isolation, an independent queue and stopped replication. Losing containment discards the sandbox.",
+        ),
+        (
+            "BKR-02",
+            "Select a base",
+            "Inspect 30 jobs and trace full, differential and incremental dependencies. Surface missing files, failed checksums, unavailable keys and regional outages. Reject an unusable chain.",
+        ),
+        (
+            "BKR-03",
+            "Recover to a second",
+            "Zoom, pin and compare timestamps. Restore into isolation with explicit disk, bandwidth, worker and log replay limits. Report elapsed time, queued work and simulated cost.",
+        ),
+        (
+            "BKR-04",
+            "Rescue valid events",
+            "Exclude destructive writes, preserve parent order, deduplicate payments and reconcile refunds. Fill log gaps from receipts. Replaying the damaging job must fail verification.",
+        ),
+        (
+            "BKR-05",
+            "Verify and reopen",
+            "Use eight local SQL checks. Require zero discrepancies before increasing reads. Hold payments and background jobs until full release. Measure recovery against 20, 10 or 5 minutes by difficulty.",
+        ),
+        (
+            "BKR-06",
+            "Prove resilience",
+            "Compare backup plans, run ten drills and model 40 incidents over 365 days. Require all drills and annual incidents to pass for the prevention goal. Preserve replay, comparison and report exports.",
+        ),
+    ]
+)
+note(
+    "Evidence boundary",
+    "Local DuckDB queries inspect synthetic ledger tables and a summarized damage batch. File transfers, queue release, outages and costs are modeled. No production systems are accessed.",
+)
+end("Recovery walkthrough", "backup-recovery.md")
+page(
+    "118   /   Reference experiment     •     Phase 3.58",
+    "Which orders survived?",
+    "Start Guided at 02:17 UTC. Keep playback paused. The upper clock controls incident time. The historical cursor chooses which version of the data to restore.",
+)
+picture(
+    "backup-time.png",
+    "The integrity drop marks the maintenance job at 02:15. Pin a point on either side to compare damage.",
+    143,
+)
+table(
+    ["Stage", "Action and acceptance result"],
+    [
+        (
+            "Contain",
+            "Isolate production, queue requests and stop replication. Select 02:14:59. Trace B4 through missing B6. Select the remote B2 differential and its B3 full base.",
+        ),
+        (
+            "Restore",
+            "Use eight workers, 4 GB/s, 800 GB disk and 60× log replay. Expect 766 GB and 207 seconds. The queue holds 8,280 new requests. The restored ledger lacks 18,420 orders.",
+        ),
+        (
+            "Fail safely",
+            "Replay without filters. Expect 84 duplicate payments, 12 orphans, 248 missing refunds and 2.4 million damaged records. Reject rollout.",
+        ),
+        (
+            "Recover",
+            "Enable all five protections and replay. Run SQL, verify eight zero results and advance five stages. Release the queue only at 100%.",
+        ),
+        (
+            "Prevent",
+            "Use daily full copies and tests, five-minute increments, five-second logs, 30 days of history, two regions, immutable copies and hot standby. Pass all drills and all 40 annual incidents for 1,000 points.",
+        ),
+    ],
+    [22, 78],
+    size=8.5,
+)
+note(
+    "Accounting check",
+    "Each synthetic payment adds 50,000 paise. Each refund subtracts 10,000. Compare the recovered net amount with 16,890 payments and 248 refunds.",
+)
+end("Recovery acceptance tests", "../tests/backup-live.test.mjs")
+page(
+    "119   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -5304,7 +5393,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "118   /   Nonfunctional requirements",
+    "120   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -5358,7 +5447,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "119   /   Product validation",
+    "121   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -5408,7 +5497,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "120   /   Delivery",
+    "122   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -5459,7 +5548,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "121   /   Roadmap and governance",
+    "123   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -5495,8 +5584,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.53 adds Phase 3.57 and supersedes the Phase 3.56 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.54 adds Phase 3.58 and supersedes the Phase 3.57 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 122
+assert n == 124
 c.save()

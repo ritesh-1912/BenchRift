@@ -1,0 +1,93 @@
+.bk .bk-scope,
+.bk-pair > div {
+  background: radial-gradient(ellipse at top, var(--tint), transparent 76%), var(--bg);
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  padding: 16px;
+}
+.bk .bk-scope svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.bk .bk-scope input,
+.bk progress {
+  width: 100%;
+  accent-color: var(--purple);
+  padding: 0;
+}
+.bk .bk-scope button {
+  padding: 5px 10px;
+  margin: 2px;
+}
+.bk summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 10px 0;
+}
+.bk button.bk-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  margin: 6px 0;
+  padding: 12px;
+}
+.bk .bk-vault,
+.bk-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(116px, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+.bk-vault small {
+  display: block;
+  margin-top: 4px;
+}
+.bk .bk-pair > div {
+  text-align: center;
+  padding: 24px;
+}
+.bk .bk-pair svg {
+  width: 32px;
+  height: 32px;
+  color: var(--purple);
+}
+.bk .bk-scope .lo-row {
+  margin: 0;
+}
+.bk .bk-time details {
+  margin: 12px 0;
+}
+.bk .bk-time .lo-top small {
+  letter-spacing: 0.04em;
+}
+.bk .bk-scope rect {
+  animation: bk-appear 0.35s ease-out;
+}
+@keyframes bk-appear {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bk .bk-scope rect {
+    animation: none;
+  }
+}
+@media (max-width: 650px) {
+  .bk .bk-row {
+    flex-wrap: wrap;
+  }
+  .bk .mig-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bk .lo-card {
+    padding: 13px;
+  }
+  .bk .bk-vault {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

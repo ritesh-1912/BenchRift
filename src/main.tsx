@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Backup = screen(() => import('./liveops/backup/Backup'))
 const Migration = screen(() => import('./liveops/migration/Migration'))
 const FinOps = screen(() => import('./liveops/finops/FinOps'))
 const Meltdown = screen(() => import('./liveops/meltdown/Meltdown'))
@@ -114,9 +115,18 @@ function App() {
   const time = route === '#liveops/time'
   const meltdown = route === '#liveops/meltdown'
   const finops = route === '#liveops/finops'
+  const backup = route === '#liveops/backup'
   const migration = route === '#liveops/migration'
   const live =
-    migration || finops || meltdown || time || tls || route === '#liveops' || black || storage
+    backup ||
+    migration ||
+    finops ||
+    meltdown ||
+    time ||
+    tls ||
+    route === '#liveops' ||
+    black ||
+    storage
   const release = route === '#forge/release'
   const ghost = route === '#forge/ghost'
   const pool = route === '#forge/pool'
@@ -309,7 +319,9 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {migration ? (
+      {backup ? (
+        <Backup />
+      ) : migration ? (
         <Migration />
       ) : finops ? (
         <FinOps />
@@ -487,7 +499,16 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (migration ? (
+            (backup ? (
+              <div className="prose">
+                <h3>Prove the restore</h3>
+                <p>
+                  Contain the incident, choose the second before corruption and trace a working
+                  backup chain. Rescue valid payments, verify the ledger and reopen traffic in
+                  stages. Test your plan in Game Day.
+                </p>
+              </div>
+            ) : migration ? (
               <div className="prose">
                 <h3>Protect every order</h3>
                 <p>
