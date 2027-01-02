@@ -337,6 +337,9 @@ export default function LiveOps() {
           <a className="lo-primary" href="#liveops/time">
             05 · The Day Time Broke →
           </a>
+          <a className="lo-primary" href="#liveops/meltdown">
+            06 · The Third-Party Meltdown →
+          </a>
           <button onClick={() => show(!palette)}>
             <Command /> Tools
           </button>

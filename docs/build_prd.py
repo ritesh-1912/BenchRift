@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.54")
+c.setTitle("Benchrift | Product requirements | Phase 3.55")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.54", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.55", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0354    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0355    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -229,6 +229,7 @@ def picture(file, caption, height=166):
         "release-universe.png": 493 / h,
         "live-ops.png": 312 / h,
         "black-lens.png": 319 / h,
+        "meltdown-tower.png": 515 / h,
         "time-observatory.png": 581 / h,
         "tls-journey.png": 410 / h,
         "storage-atlas.png": 446 / h,
@@ -283,6 +284,7 @@ def picture(file, caption, height=166):
         "release-universe.png": (76, 1208),
         "live-ops.png": (198, 1121),
         "black-lens.png": (276, 1055),
+        "meltdown-tower.png": (44, 990),
         "time-observatory.png": (66, 946),
         "tls-journey.png": (40, 1280),
         "storage-atlas.png": (40, 1280),
@@ -333,7 +335,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Investigate a payment that appears to precede its order. Compare clocks, recover six affected servers and test a year of time failures.",
+    "Trace a payment provider outage. Verify uncertain charges, contain retries and restore checkout without overloading the backups.",
     M,
     247,
     U - 36,
@@ -359,8 +361,8 @@ for k, xx in enumerate([M, M + 180, M + 360]):
 # Successful checkouts per thousand.
 for i, (key, at, tint) in enumerate(
     [
-        ("Opening", 748, "#B6A1FF"),
-        ("After two waves", 899, "#FFAF88"),
+        ("Opening", 428, "#B6A1FF"),
+        ("Breaker open", 200, "#FFAF88"),
         ("Recovered", 1000, "#53D6B5"),
     ]
 ):
@@ -382,15 +384,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "Time Observatory   /   Successful checkouts per 1,000 attempts, rounded.",
+    "Dependency Control Tower   /   Confirmed checkouts per 1,000 attempts.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0354  /  v1.50"),
-        ("Scope", "Phases 1 through 3.54"),
+        ("Document", "BR-PRD-0355  /  v1.51"),
+        ("Scope", "Phases 1 through 3.55"),
         ("Status", "For review"),
         ("Revision", "2 January 2027"),
     ]
@@ -412,7 +414,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.54 adds The Day Time Broke on pages 110 and 111.")
+body("Phase 3.55 adds The Third-Party Meltdown on pages 112 and 113.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -426,7 +428,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.50 is pending review and learner testing.",
+            "Revision 1.51 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -488,9 +490,10 @@ contents = [
     ("The Database Is Full and Storage Atlas", "106 - 107", 106),
     ("The Expired Certificate", "108 - 109", 108),
     ("The Day Time Broke", "110 - 111", 110),
-    ("Data, quality and operating constraints", "112 - 113", 112),
-    ("Success criteria and release plan", "114 - 115", 114),
-    ("Roadmap, risks and open decisions", "116", 116),
+    ("The Third-Party Meltdown", "112 - 113", 112),
+    ("Data, quality and operating constraints", "114 - 115", 114),
+    ("Success criteria and release plan", "116 - 117", 116),
+    ("Roadmap, risks and open decisions", "118", 118),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
@@ -555,7 +558,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 116 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 118 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -4992,7 +4995,86 @@ note(
 end("Time acceptance tests", "../tests/time-live.test.mjs")
 
 page(
-    "111   /   Technical contract",
+    "111   /   Phase 3.55     •     Benchrift LiveOps",
+    "The Third-Party Meltdown",
+    "Nexa receives 4,000 checkout attempts per second. A payment provider loses responses. Restore throughput while protecting customers from duplicate charges.",
+)
+req(
+    [
+        (
+            "DEP-01",
+            "Trace the dependency.",
+            "Inspect eight services across health, latency, traffic, errors, cost and blast radius. Inject an outage. Show confirmed volume, fees and value at risk separately.",
+        ),
+        (
+            "DEP-02",
+            "Investigate five payments.",
+            "Replay requests and delayed confirmations. Require provider evidence and the matching remedy. An unsafe retry across providers blocks full credit.",
+        ),
+        (
+            "DEP-03",
+            "Contain retries.",
+            "Compare deadlines, retry budgets, backoff and jitter. Expose connection and queue limits. Show closed, open and half-open states with cooldown and recovery probes.",
+        ),
+        (
+            "DEP-04",
+            "Route new attempts.",
+            "Preview six strategies. Apply over 30 seconds. Require at least 98% success, P95 below two seconds, fees at most 2.2% and no unsupported or overloaded traffic.",
+        ),
+        (
+            "DEP-05",
+            "Keep checkout usable.",
+            "Configure eight fallback paths. Preserve fraud assessment and uncertain payments. Review the storefront and reconcile the opening batch before closing the incident.",
+        ),
+        (
+            "DEP-06",
+            "Test ten faults.",
+            "Compare the opening and applied policies under identical stress. Report held demand, duplicate risks and approvals. Save a local comparison and export a replay.",
+        ),
+    ]
+)
+note(
+    "Execution boundary",
+    "All services and charges are fictional. Use the local DuckDB worker to compare 12,840 synthetic order and payment pairs. The eight commands never contact providers.",
+)
+end("Incident walkthrough", "third-party-meltdown.md")
+page(
+    "112   /   Reference experiment     •     Phase 3.55",
+    "Why the breaker alone is insufficient",
+    "Run Guided at T+12. Isolating PayNova protects connections but its share of traffic still needs a new destination.",
+)
+picture(
+    "meltdown-tower.png",
+    "PayNova loses or delays 71.5% of its 3,200 responses each second.",
+    239,
+)
+table(
+    ["Point", "Acceptance result"],
+    [
+        (
+            "Opening",
+            "Confirm 1,712 of 4,000 attempts per second. Investigate five exceptions. After reconciliation, one refund remains under settlement tracking.",
+        ),
+        (
+            "T+42",
+            "Apply guardrails at T+12. After 30 seconds, the breaker blocks normal PayNova calls. The original backup allocations handle only 800 attempts per second.",
+        ),
+        (
+            "T+72",
+            "Shift new requests over 30 seconds. SwiftPay takes 2,400 per second and LedgerPay takes 1,600. P95 reaches 320 ms and the blended fee is 2.10%.",
+        ),
+    ],
+    [23, 77],
+    size=8.5,
+)
+note(
+    "Capacity limit",
+    "Both backups are full. In the fivefold Game Day test, 16,000 of 20,000 attempts per second must wait. A passing result can still include substantial unmet demand.",
+)
+end("Dependency acceptance tests", "../tests/meltdown-live.test.mjs")
+
+page(
+    "113   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -5055,7 +5137,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "112   /   Nonfunctional requirements",
+    "114   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -5109,7 +5191,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "113   /   Product validation",
+    "115   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -5159,7 +5241,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "114   /   Delivery",
+    "116   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -5210,7 +5292,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "115   /   Roadmap and governance",
+    "117   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -5246,8 +5328,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.50 adds Phase 3.54 and supersedes the Phase 3.53 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.51 adds Phase 3.55 and supersedes the Phase 3.54 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 116
+assert n == 118
 c.save()

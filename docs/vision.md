@@ -77,6 +77,7 @@ Does it help someone choose, explain or revisit an engineering decision? A singl
 - **Phase 3.52 · The Database Is Full.** [Protect paid orders during storage exhaustion](database-full.md). Plan maintenance, check archive integrity and compare capacity forecasts.
 - **Phase 3.53 · The Expired Certificate.** [Trace a checkout that fails before HTTP](expired-certificate.md). Compare DNS caches, deploy a replacement and test renewal under failure.
 - **Phase 3.54 · The Day Time Broke.** [Reconstruct an order across drifting clocks](day-time-broke.md). Restore synchronization safely and compare time policies over a simulated year.
+- **Phase 3.55 · The Third-Party Meltdown.** [Recover from a payment provider outage](third-party-meltdown.md). Verify uncertain charges, isolate slow dependencies and compare ten stress scenarios.
 
 The [product requirements](../output/pdf/Benchrift-PRD.pdf) define the acceptance checks and proposed roadmap.
 - **Future · local repository runner.** With explicit permission, use a selected revision and generate competing patches in separate environments. Keep the test criteria outside agent control. Show changes, failed checks and reproducible reports. Require review before applying a patch.

@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const Meltdown = screen(() => import('./liveops/meltdown/Meltdown'))
 const TimeLab = screen(() => import('./liveops/time/TimeLab'))
 const TLS = screen(() => import('./liveops/tls/TLS'))
 const StorageLab = screen(() => import('./liveops/storage/Storage'))
@@ -109,7 +110,8 @@ function App() {
   const storage = route === '#liveops/storage'
   const tls = route === '#liveops/tls'
   const time = route === '#liveops/time'
-  const live = time || tls || route === '#liveops' || black || storage
+  const meltdown = route === '#liveops/meltdown'
+  const live = meltdown || time || tls || route === '#liveops' || black || storage
   const release = route === '#forge/release'
   const ghost = route === '#forge/ghost'
   const pool = route === '#forge/pool'
@@ -302,7 +304,9 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {time ? (
+      {meltdown ? (
+        <Meltdown />
+      ) : time ? (
         <TimeLab />
       ) : tls ? (
         <TLS />
@@ -474,7 +478,17 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (time ? (
+            (meltdown ? (
+              <div className="prose">
+                <h3>Protect payments first</h3>
+                <p>
+                  Attach the complaint and trace PayNova. Check each transaction before retrying.
+                  Limit retries and isolate connections. Shift new requests gradually, reconcile the
+                  ledger and verify fallbacks under ten scenarios. Acting after a rewind replaces
+                  later decisions.
+                </p>
+              </div>
+            ) : time ? (
               <div className="prose">
                 <h3>Follow the clocks</h3>
                 <p>

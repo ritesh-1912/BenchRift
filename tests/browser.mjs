@@ -1,3 +1,4 @@
+import { checkMeltdown } from './meltdown-live.mjs'
 import { checkTime } from './time-live.mjs'
 import { checkTLS } from './tls-live.mjs'
 import { checkStorage } from './storage-live.mjs'
@@ -310,6 +311,7 @@ try {
   await checkStorage(page, switchTheme)
   await checkTLS(page, switchTheme)
   await checkTime(page, switchTheme)
+  await checkMeltdown(page, switchTheme)
   assert.ok(
     assets.every((url) => new URL(url).origin === new URL(server.resolvedUrls.local[0]).origin),
   )
