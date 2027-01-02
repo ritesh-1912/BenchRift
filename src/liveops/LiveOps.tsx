@@ -334,6 +334,9 @@ export default function LiveOps() {
           <a className="lo-primary" href="#liveops/tls">
             04 · The Expired Certificate →
           </a>
+          <a className="lo-primary" href="#liveops/time">
+            05 · The Day Time Broke →
+          </a>
           <button onClick={() => show(!palette)}>
             <Command /> Tools
           </button>

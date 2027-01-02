@@ -34,7 +34,7 @@ INK, MUTED, VIOLET, JADE, LINE, WASH, WHITE = (
 REPO = "https://github.com/ritesh-1912/BenchRift"
 DOC = REPO + "/blob/main/docs/"
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle("Benchrift | Product requirements | Phase 3.53")
+c.setTitle("Benchrift | Product requirements | Phase 3.54")
 c.setCreator("Benchrift documentation")
 c.setAuthor("Benchrift")
 c.setSubject("Browser-based engineering experiments, architecture and resilience")
@@ -115,7 +115,7 @@ def page(section, title, lead):
     c.addOutlineEntry(title, "p" + str(n))
     logo(M, 24, 0.56)
     label(M + 25, 27, "Benchrift", 11, INK, "B")
-    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.53", 8, MUTED, "B", True)
+    label(W - M, 28, "PRODUCT REQUIREMENTS     /     3.54", 8, MUTED, "B", True)
     rect(M, 56, U, 0.8, LINE)
     label(M, 76, section.upper(), 9, VIOLET, "B")
     size = min(25, U / fm.stringWidth(title, "B", 1))
@@ -135,7 +135,7 @@ def end(source="", file=""):
         from urllib.parse import urljoin
 
         link(M + 68, 793, 275, 18, urljoin(DOC, file) if file else REPO)
-    label(W - M, 798, "BR-PRD-0353    /    " + str(n).zfill(2), 8, MUTED, "B", True)
+    label(W - M, 798, "BR-PRD-0354    /    " + str(n).zfill(2), 8, MUTED, "B", True)
     c.showPage()
 
 
@@ -229,6 +229,7 @@ def picture(file, caption, height=166):
         "release-universe.png": 493 / h,
         "live-ops.png": 312 / h,
         "black-lens.png": 319 / h,
+        "time-observatory.png": 581 / h,
         "tls-journey.png": 410 / h,
         "storage-atlas.png": 446 / h,
         "memory-monster.png": 427 / h,
@@ -282,6 +283,7 @@ def picture(file, caption, height=166):
         "release-universe.png": (76, 1208),
         "live-ops.png": (198, 1121),
         "black-lens.png": (276, 1055),
+        "time-observatory.png": (66, 946),
         "tls-journey.png": (40, 1280),
         "storage-atlas.png": (40, 1280),
         "memory-monster.png": (36, 824),
@@ -331,7 +333,7 @@ label(W - M, 51, "PRODUCT  /  ENGINEERING", 9, "#C1B5FF", "B", True)
 label(M, 148, "Product requirements", 37, WHITE, "B")
 label(M, 198, "Engineering experiments in the browser", 18, "#BBA6FF", "B")
 para(
-    "Find out why checkout fails before requests reach the app. Repair certificate renewal, verify the rollout and test the next year of operations.",
+    "Investigate a payment that appears to precede its order. Compare clocks, recover six affected servers and test a year of time failures.",
     M,
     247,
     U - 36,
@@ -354,12 +356,12 @@ for k, xx in enumerate([M, M + 180, M + 360]):
         rect(xx + 145, 410, 35, 2, "#A48BFB")
         for at in [145, 180]:
             rect(xx + at - 3, 408, 6, 6, "#BAA5FC", 3)
-# Successful handshakes per thousand.
+# Successful checkouts per thousand.
 for i, (key, at, tint) in enumerate(
     [
-        ("Before expiry", 1000, "#B6A1FF"),
-        ("At midnight", 316, "#FFAF88"),
-        ("After rollout", 1000, "#53D6B5"),
+        ("Opening", 748, "#B6A1FF"),
+        ("After two waves", 899, "#FFAF88"),
+        ("Recovered", 1000, "#53D6B5"),
     ]
 ):
     yy = 480 + 29 * i
@@ -380,15 +382,15 @@ for i, (key, at, tint) in enumerate(
 label(
     M,
     580,
-    "Connection Journey   /   Successful TLS handshakes per 1,000 fresh connections.",
+    "Time Observatory   /   Successful checkouts per 1,000 attempts, rounded.",
     9,
     "#C9CDE0",
 )
 rect(M, 637, U, 1, "#434563")
 for i, (key, value) in enumerate(
     [
-        ("Document", "BR-PRD-0353  /  v1.49"),
-        ("Scope", "Phases 1 through 3.53"),
+        ("Document", "BR-PRD-0354  /  v1.50"),
+        ("Scope", "Phases 1 through 3.54"),
         ("Status", "For review"),
         ("Revision", "2 January 2027"),
     ]
@@ -410,7 +412,7 @@ page(
 )
 head("Product decision")
 body("Keep practice free. Measure a lookup and test a design locally.")
-body("Phase 3.53 adds The Expired Certificate on pages 108 and 109.")
+body("Phase 3.54 adds The Day Time Broke on pages 110 and 111.")
 table(
     ["Responsibility", "Review expectation"],
     [
@@ -424,7 +426,7 @@ table(
         ),
         (
             "Review status",
-            "Revision 1.49 is pending review and learner testing.",
+            "Revision 1.50 is pending review and learner testing.",
         ),
     ],
     [27, 73],
@@ -485,22 +487,23 @@ contents = [
     ("The Black Box and Reality Lens", "104 - 105", 104),
     ("The Database Is Full and Storage Atlas", "106 - 107", 106),
     ("The Expired Certificate", "108 - 109", 108),
-    ("Data, quality and operating constraints", "110 - 111", 110),
-    ("Success criteria and release plan", "112 - 113", 112),
-    ("Roadmap, risks and open decisions", "114", 114),
+    ("The Day Time Broke", "110 - 111", 110),
+    ("Data, quality and operating constraints", "112 - 113", 112),
+    ("Success criteria and release plan", "114 - 115", 114),
+    ("Roadmap, risks and open decisions", "116", 116),
 ]
 column = (U - 18) / 2
 for index, (title, number, dest) in enumerate(contents):
-    col, row = divmod(index, 29)
+    col, row = divmod(index, 30)
     left = M + col * (column + 18)
-    top = y + row * 12.35
+    top = y + row * 11.94
     size = min(9, (column - 40) * 9 / c.stringWidth(title, "R", 9))
     assert size > 7.2, (title, size)
     label(left, top, title, size, INK, "R")
     label(left + column, top, number, 8.2, VIOLET, "B", True)
-    link(left, top - 2, column, 12.35, dest)
-    rect(left, top + 11.8, column, 0.45, LINE)
-y += 29 * 12.35
+    link(left, top - 2, column, 11.94, dest)
+    rect(left, top + 11.4, column, 0.45, LINE)
+y += 30 * 11.94
 end("Project vision", "vision.md")
 
 page(
@@ -552,7 +555,7 @@ note(
 )
 head("Scope priorities")
 body(
-    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 114 is a separate set of proposals."
+    "Launch blockers cover valid inputs, reproducible routing, accurate counts, accessible controls, data integrity and truthful evidence labels. Guided prompts and layout refinements can change after pilot feedback. The roadmap on page 116 is a separate set of proposals."
 )
 end("Product journey", "vision.md")
 page(
@@ -4910,7 +4913,86 @@ note(
 end("TLS acceptance tests", "../tests/tls-live.test.mjs")
 
 page(
-    "109   /   Technical contract",
+    "109   /   Phase 3.54     •     Benchrift LiveOps",
+    "The Day Time Broke",
+    "All twelve servers respond, yet customers lose sessions. Investigate conflicting timestamps and restore reliable ordering before the midnight sale.",
+)
+req(
+    [
+        (
+            "TIME-01",
+            "Compare twelve clocks.",
+            "Show three cities, a UTC reference, offset lanes, a historical graph and a pair comparison. Measure six drifting clocks in Guided and seven in Nightmare.",
+        ),
+        (
+            "TIME-02",
+            "Reconstruct order NX-82491.",
+            "Offer drag and keyboard controls. Compare recorded, corrected, Lamport and vector values. Accept every ordering that puts each parent before its children.",
+        ),
+        (
+            "TIME-03",
+            "Explain customer impact.",
+            "Test login, cart, payment, sale, lease and scheduled work. Keep slider experiments separate from fleet verification.",
+        ),
+        (
+            "TIME-04",
+            "Repair the reference.",
+            "Require diagnosis and independent peers. Allow two isolated repairs at once. Penalize large live jumps. Compare wall and monotonic durations.",
+        ),
+        (
+            "TIME-05",
+            "Verify recovery.",
+            "Require all twelve clocks aligned and six customer checks. In Independent and Nightmare, finish verification before midnight. Save a comparison and replay locally.",
+        ),
+        (
+            "TIME-06",
+            "Evaluate prevention.",
+            "Compare nine policy controls over 33 incidents in a year. Support ten individual fault types and a mixed test. Show exposure and rejection counts for the worst day.",
+        ),
+    ]
+)
+note(
+    "Execution boundary",
+    "Simulate all clocks and seven terminal commands locally. Run optional DuckDB queries on fictional event records. Never change a device clock or contact a time service.",
+)
+end("Incident walkthrough", "day-time-broke.md")
+page(
+    "110   /   Reference experiment     •     Phase 3.54",
+    "A payment before its order",
+    "Start Guided at T+30. The sale begins at T+780. The incident uses accelerated clock drift and illustrative customer impacts.",
+)
+picture(
+    "time-observatory.png",
+    "Compare each service with the UTC reference, then record the differences.",
+    245,
+)
+table(
+    ["Point", "Acceptance result"],
+    [
+        (
+            "Opening",
+            "Six clocks disagree. Login succeeds 61.4% of the time and checkout succeeds 74.8%. Correcting the payment timestamp puts capture at T+14, after creation at T+8.",
+        ),
+        (
+            "T+30 to 120",
+            "Restore independent peers. Isolate Auth and Orders, Payments and Cart, then Sale and Leases. Advance 30 seconds per pair. Verify all six journeys.",
+        ),
+        (
+            "Year test",
+            "The resilient preset reduces simulated rejected sessions from 57,600 to 2,040, duplicate jobs from 33 to zero and ordering errors from 5,280 to zero.",
+        ),
+    ],
+    [23, 77],
+    size=8.5,
+)
+note(
+    "Counterexample",
+    "Stepping a live clock by more than two seconds loses the safe recovery points even when the final offset is zero. Rewind and isolate the server first.",
+)
+end("Time acceptance tests", "../tests/time-live.test.mjs")
+
+page(
+    "111   /   Technical contract",
     "Data and execution boundaries",
     "Distinguish shareable links, editable projects, local sessions and exported reports.",
 )
@@ -4973,7 +5055,7 @@ note(
 end("Studio persistence", "studio.md")
 
 page(
-    "110   /   Nonfunctional requirements",
+    "112   /   Nonfunctional requirements",
     "Quality and operating limits",
     "Bound work on each device. Explain interrupted experiments and keep core interactions accessible.",
 )
@@ -5027,7 +5109,7 @@ note(
 end("Repository and build instructions")
 
 page(
-    "111   /   Product validation",
+    "113   /   Product validation",
     "How to judge success",
     "A successful session ends with a defensible decision. Opening the simulator or finishing an animation alone gives little evidence of learning.",
 )
@@ -5077,7 +5159,7 @@ note(
 end("Validation hypothesis", "vision.md")
 
 page(
-    "112   /   Delivery",
+    "114   /   Delivery",
     "Release and verification plan",
     "Merge criteria protect the simulated results and the learner journey. Public hosting requires a separate operational review.",
 )
@@ -5128,7 +5210,7 @@ note(
 end("Browser regression suite", "../tests/browser.mjs")
 
 page(
-    "113   /   Roadmap and governance",
+    "115   /   Roadmap and governance",
     "What comes next",
     "Expand the architecture lab only where users can observe a new engineering decision. Keep the free educational path independent of future hosted compute.",
 )
@@ -5164,8 +5246,8 @@ body(
 )
 note(
     "Change control",
-    "Revision 1.49 adds Phase 3.53 and supersedes the Phase 3.52 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
+    "Revision 1.50 adds Phase 3.54 and supersedes the Phase 3.53 baseline. Revise the acceptance fixtures, walkthroughs and this document together when simulation behavior changes.",
 )
 end("Product direction", "vision.md")
-assert n == 114
+assert n == 116
 c.save()

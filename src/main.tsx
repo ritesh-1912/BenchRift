@@ -46,6 +46,7 @@ import './styles.css'
 import './benchmark/benchmark.css'
 import './canvas/canvas.css'
 
+const TimeLab = screen(() => import('./liveops/time/TimeLab'))
 const TLS = screen(() => import('./liveops/tls/TLS'))
 const StorageLab = screen(() => import('./liveops/storage/Storage'))
 const BlackBox = screen(() => import('./liveops/black/BlackBox'))
@@ -107,7 +108,8 @@ function App() {
   const black = route === '#liveops/black-box'
   const storage = route === '#liveops/storage'
   const tls = route === '#liveops/tls'
-  const live = tls || route === '#liveops' || black || storage
+  const time = route === '#liveops/time'
+  const live = time || tls || route === '#liveops' || black || storage
   const release = route === '#forge/release'
   const ghost = route === '#forge/ghost'
   const pool = route === '#forge/pool'
@@ -300,7 +302,9 @@ function App() {
         </div>
       </header>
       {(bench || visited) && <Benchmark active={bench} input={input} guide={() => open('guide')} />}
-      {tls ? (
+      {time ? (
+        <TimeLab />
+      ) : tls ? (
         <TLS />
       ) : storage ? (
         <StorageLab />
@@ -470,7 +474,17 @@ function App() {
         >
           {modal === 'graph' && <Chart {...chart} />}
           {modal === 'guide' &&
-            (tls ? (
+            (time ? (
+              <div className="prose">
+                <h3>Follow the clocks</h3>
+                <p>
+                  Attach a customer case, compare timestamps and measure the servers. Use parent IDs
+                  to order events. Check time sources in Console. Repair two clocks per wave, then
+                  advance 30 seconds. Verify all journeys and stress-test a year. Save a comparison
+                  before rewinding.
+                </p>
+              </div>
+            ) : tls ? (
               <div className="prose">
                 <h3>Follow a fresh connection</h3>
                 <p>
